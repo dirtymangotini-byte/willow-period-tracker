@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.NotificationStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
@@ -47,6 +48,23 @@ data class ReminderSettings(
     val periodDaysBefore: Int = 2
 )
 
+/**
+ * Privacy and protection settings: optional app lock, notification detail and the scheduled
+ * encrypted local backup. The backup passphrase itself is never stored here; only the day of
+ * the last automatic backup and the settings live in DataStore.
+ */
+data class PrivacySettings(
+    val lockEnabled: Boolean = false,
+    val pinSalt: String? = null,
+    val pinHash: String? = null,
+    val biometricEnabled: Boolean = false,
+    val lockAfterMinutes: Int = 1,
+    val notificationStyle: NotificationStyle = NotificationStyle.HIDDEN,
+    val autoBackupEnabled: Boolean = false,
+    val autoBackupIntervalDays: Int = AutoBackup.DEFAULT_INTERVAL_DAYS,
+    val autoBackupLastDay: Long? = null
+)
+
 /** Stores profile settings and reminder settings in DataStore. No account, no ads. */
 class ProfileRepository(context: Context) {
 
@@ -75,6 +93,46 @@ class ProfileRepository(context: Context) {
             periodEnabled = prefs[PERIOD_ENABLED] ?: false,
             periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2
         )
+    }
+
+    val privacyFlow: Flow<PrivacySettings> = safeData.map { prefs ->
+        PrivacySettings(
+            lockEnabled = prefs[LOCK_ENABLED] ?: false,
+            pinSalt = prefs[PIN_SALT],
+            pinHash = prefs[PIN_HASH],
+            biometricEnabled = prefs[BIOMETRIC_ENABLED] ?: false,
+            lockAfterMinutes = prefs[LOCK_AFTER_MINUTES] ?: 1,
+            notificationStyle = NotificationStyle.fromName(prefs[NOTIFICATION_STYLE]),
+            autoBackupEnabled = prefs[AUTO_BACKUP_ENABLED] ?: false,
+            autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
+            autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY]
+        )
+    }
+
+    suspend fun updatePrivacy(transform: (PrivacySettings) -> PrivacySettings) {
+        dataStore.edit { prefs ->
+            val current = PrivacySettings(
+                lockEnabled = prefs[LOCK_ENABLED] ?: false,
+                pinSalt = prefs[PIN_SALT],
+                pinHash = prefs[PIN_HASH],
+                biometricEnabled = prefs[BIOMETRIC_ENABLED] ?: false,
+                lockAfterMinutes = prefs[LOCK_AFTER_MINUTES] ?: 1,
+                notificationStyle = NotificationStyle.fromName(prefs[NOTIFICATION_STYLE]),
+                autoBackupEnabled = prefs[AUTO_BACKUP_ENABLED] ?: false,
+                autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
+                autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY]
+            )
+            val next = transform(current)
+            prefs[LOCK_ENABLED] = next.lockEnabled
+            if (next.pinSalt == null) prefs.remove(PIN_SALT) else prefs[PIN_SALT] = next.pinSalt
+            if (next.pinHash == null) prefs.remove(PIN_HASH) else prefs[PIN_HASH] = next.pinHash
+            prefs[BIOMETRIC_ENABLED] = next.biometricEnabled
+            prefs[LOCK_AFTER_MINUTES] = next.lockAfterMinutes
+            prefs[NOTIFICATION_STYLE] = next.notificationStyle.name
+            prefs[AUTO_BACKUP_ENABLED] = next.autoBackupEnabled
+            prefs[AUTO_BACKUP_INTERVAL_DAYS] = next.autoBackupIntervalDays
+            if (next.autoBackupLastDay == null) prefs.remove(AUTO_BACKUP_LAST_DAY) else prefs[AUTO_BACKUP_LAST_DAY] = next.autoBackupLastDay
+        }
     }
 
     suspend fun completeOnboarding(
@@ -196,5 +254,14 @@ class ProfileRepository(context: Context) {
         val LEARN_FROM_HISTORY = booleanPreferencesKey("learn_from_history")
         val UPDATE_LAST_CHECK_DAY = longPreferencesKey("update_last_check_day")
         val UPDATE_DISMISSED_KEY = stringPreferencesKey("update_dismissed_key")
+        val LOCK_ENABLED = booleanPreferencesKey("lock_enabled")
+        val PIN_SALT = stringPreferencesKey("pin_salt")
+        val PIN_HASH = stringPreferencesKey("pin_hash")
+        val BIOMETRIC_ENABLED = booleanPreferencesKey("biometric_enabled")
+        val LOCK_AFTER_MINUTES = intPreferencesKey("lock_after_minutes")
+        val NOTIFICATION_STYLE = stringPreferencesKey("notification_style")
+        val AUTO_BACKUP_ENABLED = booleanPreferencesKey("auto_backup_enabled")
+        val AUTO_BACKUP_INTERVAL_DAYS = intPreferencesKey("auto_backup_interval_days")
+        val AUTO_BACKUP_LAST_DAY = longPreferencesKey("auto_backup_last_day")
     }
 }
