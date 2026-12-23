@@ -43,7 +43,7 @@ object HealthConnectRationale {
         HealthDataUse(
             title = "Temperature",
             dataType = "Basal body temperature",
-            purpose = "Willow shares and reads the body temperature you log in degrees Celsius."
+            purpose = "Willow shares and reads the body temperature you log in degrees Celsius. A second reading on the same day (for example in the evening) is shared as its own record, so a re-sync replaces it instead of making a duplicate."
         ),
         HealthDataUse(
             title = "Weight",
@@ -54,6 +54,16 @@ object HealthConnectRationale {
             title = "Water",
             dataType = "Hydration",
             purpose = "Willow shares and reads how much water you drink, in millilitres."
+        ),
+        HealthDataUse(
+            title = "Sleep",
+            dataType = "Sleep",
+            purpose = "Willow shares the hours you sleep as a sleep session, and reads sleep sessions from other apps to fill days you have not logged yet. Repeated records from the same day are counted once."
+        ),
+        HealthDataUse(
+            title = "Exercise",
+            dataType = "Exercise",
+            purpose = "Willow shares your exercise minutes as an exercise session, and reads exercise sessions from other apps to fill days you have not logged yet. Repeated records from the same day are counted once."
         )
     )
 
@@ -74,7 +84,9 @@ object HealthConnectRationale {
         "SEXUAL_ACTIVITY",
         "BASAL_BODY_TEMPERATURE",
         "WEIGHT",
-        "HYDRATION"
+        "HYDRATION",
+        "SLEEP",
+        "EXERCISE"
     )
 
     /**

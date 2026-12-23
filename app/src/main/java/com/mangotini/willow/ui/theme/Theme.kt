@@ -149,6 +149,43 @@ private val WillowTypography = Typography(
     )
 )
 
+/**
+ * Returns the typography with every text size and line height multiplied by [factor].
+ * Used by simple mode for bigger text. The system font scale still applies on top, so the
+ * two combine without clipping.
+ */
+fun Typography.scaled(factor: Float): Typography {
+    if (factor == 1f) return this
+    fun TextStyle.s(): TextStyle = copy(fontSize = fontSize * factor, lineHeight = lineHeight * factor)
+    return Typography(
+        displayLarge = displayLarge.s(),
+        displayMedium = displayMedium.s(),
+        displaySmall = displaySmall.s(),
+        headlineLarge = headlineLarge.s(),
+        headlineMedium = headlineMedium.s(),
+        headlineSmall = headlineSmall.s(),
+        titleLarge = titleLarge.s(),
+        titleMedium = titleMedium.s(),
+        titleSmall = titleSmall.s(),
+        bodyLarge = bodyLarge.s(),
+        bodyMedium = bodyMedium.s(),
+        bodySmall = bodySmall.s(),
+        labelLarge = labelLarge.s(),
+        labelMedium = labelMedium.s(),
+        labelSmall = labelSmall.s()
+    )
+}
+
+/** Wraps the content in a MaterialTheme with the text scaled by [factor]. 1f keeps the theme as is. */
+@Composable
+fun WillowTypeScale(factor: Float, content: @Composable () -> Unit) {
+    if (factor == 1f) {
+        content()
+    } else {
+        MaterialTheme(typography = MaterialTheme.typography.scaled(factor), content = content)
+    }
+}
+
 private val WillowShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),

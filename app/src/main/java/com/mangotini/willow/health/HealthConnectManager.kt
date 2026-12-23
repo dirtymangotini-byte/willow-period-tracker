@@ -5,6 +5,7 @@ import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.BasalBodyTemperatureRecord
 import androidx.health.connect.client.records.CervicalMucusRecord
+import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HydrationRecord
 import androidx.health.connect.client.records.IntermenstrualBleedingRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord
@@ -12,6 +13,7 @@ import androidx.health.connect.client.records.MenstruationPeriodRecord
 import androidx.health.connect.client.records.OvulationTestRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SexualActivityRecord
+import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
@@ -132,7 +134,9 @@ class HealthConnectManager(context: Context) {
             sex = read(SexualActivityRecord::class),
             temperature = read(BasalBodyTemperatureRecord::class),
             weight = read(WeightRecord::class),
-            water = read(HydrationRecord::class)
+            water = read(HydrationRecord::class),
+            sleep = read(SleepSessionRecord::class),
+            exercise = read(ExerciseSessionRecord::class)
         )
         HealthConnectMapper.toDayLogs(bundle, zone)
     }.getOrDefault(emptyMap())
@@ -150,7 +154,9 @@ class HealthConnectManager(context: Context) {
             SexualActivityRecord::class,
             BasalBodyTemperatureRecord::class,
             WeightRecord::class,
-            HydrationRecord::class
+            HydrationRecord::class,
+            SleepSessionRecord::class,
+            ExerciseSessionRecord::class
         )
 
         /** Every read and write permission Willow asks for. Duplicates are removed. */
