@@ -23,7 +23,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.data.UserProfile
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
@@ -56,15 +62,20 @@ fun PregnancyCard(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         WillowCard(contentPadding = PaddingValues(18.dp), containerColor = WillowColors.SageSoft) {
-            SectionLabel(text = "Pregnancy · trimester ${progress.trimester}", color = WillowColors.Sage)
+            SectionLabel(
+                text = stringResource(R.string.pregnancy_label, progress.trimester),
+                color = WillowColors.Sage,
+                modifier = Modifier.semantics { heading() }
+            )
             Text(
                 text = Pregnancy.weekLabel(progress),
                 style = MaterialTheme.typography.headlineMedium,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 4.dp)
             )
+            val weekLabel = Pregnancy.weekLabel(progress)
             Text(
-                text = "Due ${DateMath.formatFull(progress.dueDate)} · ${Pregnancy.dueText(progress)}",
+                text = stringResource(R.string.pregnancy_due, DateMath.formatFull(progress.dueDate), Pregnancy.dueText(progress)),
                 style = MaterialTheme.typography.titleSmall,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 2.dp)
@@ -76,7 +87,8 @@ fun PregnancyCard(
                     .fillMaxWidth()
                     .padding(top = 10.dp)
                     .height(6.dp)
-                    .clip(CircleShape),
+                    .clip(CircleShape)
+                    .semantics { contentDescription = weekLabel },
                 color = WillowColors.Sage,
                 trackColor = Color.White
             )
@@ -88,14 +100,14 @@ fun PregnancyCard(
             )
             if (profile.pregnancyDueDate == null) {
                 Text(
-                    text = "This due date is worked out from your last period start (${DateMath.formatFull(prediction.cycleStart)}). You can set or change it in Settings.",
+                    text = stringResource(R.string.pregnancy_due_from_period, DateMath.formatFull(prediction.cycleStart)),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 6.dp)
                 )
             }
             Text(
-                text = "General information, not medical advice. Your midwife or GP is the best source for your care.",
+                text = stringResource(R.string.pregnancy_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 6.dp)
@@ -103,29 +115,33 @@ fun PregnancyCard(
         }
 
         WillowCard {
-            SectionLabel(text = "Appointments", color = WillowColors.Plum)
+            SectionLabel(
+                text = stringResource(R.string.appointments_label),
+                color = WillowColors.Plum,
+                modifier = Modifier.semantics { heading() }
+            )
             if (appointment != null) {
                 Text(
-                    text = "${DateMath.formatFull(appointment.date)} · ${appointment.appointment}",
+                    text = stringResource(R.string.appointment_entry, DateMath.formatFull(appointment.date), appointment.appointment.orEmpty()),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    text = "To add or change an appointment, open that day in the calendar and use the Appointment field in the detailed log.",
+                    text = stringResource(R.string.appointment_edit_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
                 )
             } else {
                 Text(
-                    text = "No appointment logged yet.",
+                    text = stringResource(R.string.appointment_none),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    text = "Log a future day, open its detailed log and add an appointment note (for example \"Midwife, 10:30\"). It will show here.",
+                    text = stringResource(R.string.appointment_add_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
@@ -134,9 +150,9 @@ fun PregnancyCard(
             Button(
                 onClick = onOpenSettings,
                 shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
             ) {
-                Text("Open settings")
+                Text(stringResource(R.string.action_open_settings))
             }
         }
     }
@@ -155,14 +171,18 @@ fun PerimenopauseCard(
     val insights = prediction.insights
     val signs = Trends.menopauseSignCounts(logs).take(4)
     WillowCard {
-        SectionLabel(text = "Perimenopause", color = WillowColors.Plum)
+        SectionLabel(
+            text = stringResource(R.string.perimenopause_label),
+            color = WillowColors.Plum,
+            modifier = Modifier.semantics { heading() }
+        )
         Text(
             text = when {
                 insights.variationDays != null && insights.variationDays > 7 ->
-                    "Your cycles vary by ${insights.variationDays} days. Changing cycle length is common in perimenopause."
+                    stringResource(R.string.perimenopause_vary_many, insights.variationDays)
                 insights.variationDays != null ->
-                    "Your recent cycles vary by ${insights.variationDays} ${if (insights.variationDays == 1) "day" else "days"}."
-                else -> "Log two complete cycles to see how much your cycle changes."
+                    pluralStringResource(R.plurals.perimenopause_vary, insights.variationDays, insights.variationDays)
+                else -> stringResource(R.string.perimenopause_vary_none)
             },
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
@@ -176,11 +196,14 @@ fun PerimenopauseCard(
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
+        val signParts = signs.map { sign ->
+            pluralStringResource(R.plurals.perimenopause_sign_days, sign.count, sign.label, sign.count)
+        }
         Text(
             text = if (signs.isEmpty()) {
-                "No perimenopause signs logged yet. Add them in the detailed log on a day: hot flushes, night sweats, sleep, mood and more."
+                stringResource(R.string.perimenopause_no_signs)
             } else {
-                "Most logged signs: " + signs.joinToString(", ") { "${it.label} (${it.count} ${if (it.count == 1) "day" else "days"})" }
+                stringResource(R.string.perimenopause_most_signs, signParts.joinToString(", "))
             },
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Ink,
@@ -194,7 +217,7 @@ fun PerimenopauseCard(
                 Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(WillowColors.Amber))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Predictions use your logged dates and are less steady when cycles change. That is expected, not a mistake.",
+                    text = stringResource(R.string.perimenopause_steady_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -203,9 +226,9 @@ fun PerimenopauseCard(
         Button(
             onClick = onOpenPatterns,
             shape = CircleShape,
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(44.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(48.dp)
         ) {
-            Text("See patterns")
+            Text(stringResource(R.string.action_see_patterns))
         }
     }
 }
@@ -215,15 +238,19 @@ fun PerimenopauseCard(
 fun ContraceptionNoteCard() {
     Surface(color = WillowColors.AmberSoft, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            SectionLabel(text = "Contraception mode", color = WillowColors.Plum)
+            SectionLabel(
+                text = stringResource(R.string.contraception_label),
+                color = WillowColors.Plum,
+                modifier = Modifier.semantics { heading() }
+            )
             Text(
-                text = "This mode tracks your periods and reminders only. It shows no fertile window and no chance-of-pregnancy estimate.",
+                text = stringResource(R.string.contraception_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 6.dp)
             )
             Text(
-                text = "Willow is not contraception. Talk to a GP, sexual health clinic or pharmacy about birth control that suits you.",
+                text = stringResource(R.string.contraception_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 6.dp)

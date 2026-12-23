@@ -84,7 +84,7 @@ fun LogPastPeriodDialog(
                     TextButton(onClick = {
                         draftDate = today.minusYears(1)
                         monthText = YearMonth.from(draftDate).toString()
-                    }) { Text(stringResource(R.string.log_past_one_month)) }
+                    }) { Text(stringResource(R.string.log_past_one_year)) }
                 }
                 PickerCalendar(
                     month = YearMonth.parse(monthText),
