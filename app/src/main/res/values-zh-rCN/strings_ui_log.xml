@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">周期第 %1$d 天</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s期</string>
     <string name="log_subtitle_period_day">经期日</string>
     <string name="log_save_changes">保存更改</string>

@@ -74,7 +74,7 @@
 
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">يوم الدورة %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">مرحلة %1$s</string>
     <string name="log_subtitle_period_day">يوم دورة</string>
     <string name="log_save_changes">حفظ التغييرات</string>

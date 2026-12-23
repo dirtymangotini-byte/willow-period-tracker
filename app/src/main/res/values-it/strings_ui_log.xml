@@ -2,7 +2,7 @@
 <resources>
     <!-- Schermata Registro -->
     <string name="log_subtitle_cycle_day">Giorno del ciclo %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">Fase %1$s</string>
     <string name="log_subtitle_period_day">Giorno di mestruazioni</string>
     <string name="log_save_changes">Salva modifiche</string>

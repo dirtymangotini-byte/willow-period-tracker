@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">Döngü günü %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s evresi</string>
     <string name="log_subtitle_period_day">Adet günü</string>
     <string name="log_save_changes">Değişiklikleri kaydet</string>

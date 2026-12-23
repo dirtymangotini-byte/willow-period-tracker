@@ -51,6 +51,8 @@ class AppFlowTest {
     private fun shot(name: String) {
         rule.waitForIdle()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        // Give the surface one frame to show the latest composition before the capture.
+        Thread.sleep(350)
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
         val values = ContentValues().apply {
@@ -179,8 +181,9 @@ class AppFlowTest {
         tapText("Start using Willow")
 
         // ------------------------------------------------------------ Today: one job, one primary action
-        waitForText("How this is predicted")
+        waitForText("Log today")
         shot("05-today")
+        waitForText("How this is predicted")
         assertTextAbsent("Log period")
         assertTextAbsent("Log a past period")
         assertTextAbsent("View cycle history")

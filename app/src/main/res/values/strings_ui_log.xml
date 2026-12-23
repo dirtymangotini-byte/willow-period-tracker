@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">Cycle day %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s phase</string>
     <string name="log_subtitle_period_day">Period day</string>
     <string name="log_save_changes">Save changes</string>

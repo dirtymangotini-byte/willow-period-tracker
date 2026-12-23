@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">周期%1$d日目</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s</string>
     <string name="log_subtitle_period_day">生理日</string>
     <string name="log_save_changes">変更を保存</string>

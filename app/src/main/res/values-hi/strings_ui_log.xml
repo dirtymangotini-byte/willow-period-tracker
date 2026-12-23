@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">साइकिल दिन %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s चरण</string>
     <string name="log_subtitle_period_day">पीरियड का दिन</string>
     <string name="log_save_changes">बदलाव सहेजें</string>

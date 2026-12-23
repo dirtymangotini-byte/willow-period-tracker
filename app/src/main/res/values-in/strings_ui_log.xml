@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">Hari siklus %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">Fase %1$s</string>
     <string name="log_subtitle_period_day">Hari haid</string>
     <string name="log_save_changes">Simpan perubahan</string>

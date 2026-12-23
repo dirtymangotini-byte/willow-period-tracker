@@ -101,7 +101,7 @@
 
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">Zyklustag %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s-Phase</string>
     <string name="log_subtitle_period_day">Periodentag</string>
     <string name="log_save_changes">Änderungen speichern</string>

@@ -319,7 +319,7 @@
 
     <!-- strings_ui_log.xml -->
     <string name="log_subtitle_cycle_day">Dia %1$d do ciclo</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">Fase %1$s</string>
     <string name="log_subtitle_period_day">Dia de menstruação</string>
     <string name="log_save_changes">Salvar alterações</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Log screen -->
     <string name="log_subtitle_cycle_day">День цикла %1$d</string>
-    <string name="log_subtitle_separator"> · </string>
+    <string name="log_subtitle_separator">" · "</string>
     <string name="log_subtitle_phase">%1$s фаза</string>
     <string name="log_subtitle_period_day">День месячных</string>
     <string name="log_save_changes">Сохранить изменения</string>
