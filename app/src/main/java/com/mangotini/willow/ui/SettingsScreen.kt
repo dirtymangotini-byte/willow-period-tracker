@@ -112,9 +112,13 @@ fun SettingsScreen(
     onOpenPrivacy: () -> Unit = {},
     onOpenImport: () -> Unit = {},
     onOpenLearn: () -> Unit = {},
-    onOpenPatterns: () -> Unit = {}
+    onOpenPatterns: () -> Unit = {},
+    onOpenHelp: () -> Unit = {},
+    onOpenDiagnostics: () -> Unit = {},
+    onOpenClinician: () -> Unit = {}
 ) {
     val context = LocalContext.current
+
     val profile = state.profile
     val reminders = state.reminders
     val prediction = state.prediction
@@ -490,6 +494,14 @@ fun SettingsScreen(
                 backupError = null
                 showBackupDialog = true
             }
+        )
+
+        settingsBatch3Items(
+            state = state,
+            viewModel = viewModel,
+            onOpenHelp = onOpenHelp,
+            onOpenDiagnostics = onOpenDiagnostics,
+            onOpenClinician = onOpenClinician
         )
 
         item {
