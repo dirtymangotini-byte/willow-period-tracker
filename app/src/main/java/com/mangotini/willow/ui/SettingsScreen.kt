@@ -1,8 +1,10 @@
 package com.mangotini.willow.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -28,15 +30,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -56,13 +64,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.health.connect.client.PermissionController
 import com.mangotini.willow.BuildConfig
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.data.BackupCodec
+import com.mangotini.willow.data.BackupData
+import com.mangotini.willow.data.BackupParseResult
+import com.mangotini.willow.domain.CsvExport
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.health.HealthConnectAvailability
+import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.PickerCalendar
@@ -70,6 +85,7 @@ import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.Stepper
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
+import java.io.File
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -88,6 +104,9 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
     var pickerMonthText by remember { mutableStateOf(YearMonth.from(shownLastStart).toString()) }
     var showTimeDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
+    var showHealthDialog by remember { mutableStateOf(false) }
+    var pendingBackup by remember { mutableStateOf<BackupData?>(null) }
+    val hc = state.healthConnect
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -107,6 +126,52 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                 Toast.LENGTH_SHORT
             ).show()
         }
+    }
+
+    // Health Connect permission screen. Willow asks only after the user turns the switch on.
+    val healthPermissionLauncher = rememberLauncherForActivityResult(
+        PermissionController.createRequestPermissionResultContract()
+    ) { granted -> viewModel.onHealthConnectPermissionsResult(granted) }
+
+    // Reads a backup file chosen by the user. Nothing is replaced until the user confirms.
+    val restoreLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            val text = runCatching {
+                context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { reader ->
+                    val builder = StringBuilder()
+                    val buffer = CharArray(8192)
+                    var read = reader.read(buffer)
+                    while (read >= 0 && builder.length <= BackupCodec.MAX_CHARS + 1) {
+                        builder.append(buffer, 0, read)
+                        read = reader.read(buffer)
+                    }
+                    builder.toString()
+                } ?: ""
+            }.getOrDefault("")
+            when (val result = BackupCodec.decode(text)) {
+                is BackupParseResult.Success -> pendingBackup = result.data
+                is BackupParseResult.Error -> Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun shareCsv(fileName: String, content: String) {
+        val ok = runCatching {
+            val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+            val file = File(dir, fileName)
+            file.writeText(content, Charsets.UTF_8)
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/csv"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, fileName)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(intent, "Export $fileName"))
+        }.isSuccess
+        if (!ok) Toast.makeText(context, "Could not share the file", Toast.LENGTH_SHORT).show()
     }
 
     fun askNotificationPermissionIfNeeded() {
@@ -316,12 +381,123 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
             }
         }
 
+        // ------------------------------------------------------------------ Health Connect
+        item {
+            WillowCard {
+                SectionLabel(text = "Health Connect", color = WillowColors.Plum)
+                SwitchRow(
+                    title = "Sync with Health Connect",
+                    subtitle = "Share your logs with Health Connect on this phone, and bring in records that are already there. Off until you turn it on.",
+                    checked = hc.enabled,
+                    onCheckedChange = { enabled ->
+                        if (enabled) {
+                            if (viewModel.healthConnectAvailability() == HealthConnectAvailability.AVAILABLE) {
+                                healthPermissionLauncher.launch(HealthConnectManager.permissions)
+                            } else {
+                                showHealthDialog = true
+                            }
+                        } else {
+                            viewModel.disableHealthConnect()
+                        }
+                    }
+                )
+                when {
+                    hc.connected -> Row(
+                        modifier = Modifier.padding(top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = WillowColors.Sage,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Health Connect connected",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = WillowColors.Sage
+                        )
+                    }
+                    hc.needsPermission -> Row(
+                        modifier = Modifier.padding(top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Rounded.Info,
+                            contentDescription = null,
+                            tint = WillowColors.Amber,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Permission needed. Turn the switch off and on to allow it.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Amber
+                        )
+                    }
+                }
+                if (hc.busy) {
+                    Row(
+                        modifier = Modifier.padding(top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CircularProgressIndicator(
+                            color = WillowColors.Plum,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Talking to Health Connect…",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
+                }
+                hc.message?.let { message ->
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+                if (hc.connected) {
+                    FilledTonalButton(
+                        onClick = { viewModel.syncHealthConnect() },
+                        enabled = !hc.busy,
+                        shape = CircleShape,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Sync now")
+                    }
+                }
+                Text(
+                    text = "What is shared: period flow and period days, spotting, discharge, ovulation tests, sex, temperature, weight and water. " +
+                        "Health Connect has no symptom type that fits Willow, so symptoms, moods and notes stay in Willow only. " +
+                        "Health Connect is a health store on this phone. Nothing is sent to a server, and Willow has no internet permission.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 10.dp)
+                )
+                Text(
+                    text = "Turn the switch off to stop syncing and remove Willow's access in Health Connect. Records that were already shared stay in Health Connect until you delete them there.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+
         // ------------------------------------------------------------------ Data
         item {
             WillowCard {
                 SectionLabel(text = "Your data", color = WillowColors.Plum)
                 Text(
-                    text = "Share a plain-text summary of your cycle and logs, or save a JSON backup file that you can keep somewhere safe.",
+                    text = "Share a plain-text summary, export CSV files for spreadsheets, or save a JSON backup file. You can restore a backup on this phone.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 6.dp)
@@ -358,6 +534,44 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                         Text("Save backup", maxLines = 1)
                     }
                 }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    FilledTonalButton(
+                        onClick = { shareCsv(CsvExport.logsFileName(today), CsvExport.logsCsv(state.logs.values)) },
+                        shape = CircleShape,
+                        modifier = Modifier.weight(1f).height(46.dp)
+                    ) {
+                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Logs CSV", maxLines = 1)
+                    }
+                    FilledTonalButton(
+                        onClick = { shareCsv(CsvExport.cyclesFileName(today), CsvExport.cyclesCsv(prediction?.cycles ?: emptyList())) },
+                        shape = CircleShape,
+                        modifier = Modifier.weight(1f).height(46.dp)
+                    ) {
+                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Cycles CSV", maxLines = 1)
+                    }
+                }
+                OutlinedButton(
+                    onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) },
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(46.dp)
+                ) {
+                    Icon(Icons.Rounded.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Restore from backup")
+                }
+                Text(
+                    text = "CSV files open in any spreadsheet app. A JSON backup holds every log, your cycle settings and reminder settings. Restoring a backup replaces everything on this phone.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 10.dp)
+                )
                 TextButton(
                     onClick = { showResetDialog = true },
                     modifier = Modifier.padding(top = 4.dp)
@@ -521,6 +735,77 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                 TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
             }
         )
+    }
+
+    if (showHealthDialog) {
+        val updateNeeded = viewModel.healthConnectAvailability() == HealthConnectAvailability.UPDATE_REQUIRED
+        AlertDialog(
+            onDismissRequest = { showHealthDialog = false },
+            title = { Text(if (updateNeeded) "Update Health Connect" else "Health Connect is not installed") },
+            text = {
+                Text(
+                    if (updateNeeded) {
+                        "The Health Connect app on this phone needs an update before Willow can use it. Update it from the Play Store, then turn the switch on again. Willow keeps working without it."
+                    } else {
+                        "Health Connect is built in on Android 14 and newer. On Android 8 to 13, install Health Connect from the Play Store, then turn the switch on again. Willow keeps working without it."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showHealthDialog = false
+                    openHealthConnectStore(context)
+                }) { Text("Open Play Store") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showHealthDialog = false }) { Text("Close") }
+            }
+        )
+    }
+
+    pendingBackup?.let { backup ->
+        val currentCount = state.logs.size
+        val first = backup.logs.firstOrNull()?.date
+        val last = backup.logs.lastOrNull()?.date
+        val range = if (first != null && last != null) {
+            if (first == last) " (${DateMath.formatShort(first)})" else " (${DateMath.formatShort(first)} – ${DateMath.formatShort(last)})"
+        } else {
+            ""
+        }
+        AlertDialog(
+            onDismissRequest = { pendingBackup = null },
+            title = { Text("Restore this backup?") },
+            text = {
+                Text(
+                    "The file holds ${backup.logs.size} daily ${if (backup.logs.size == 1) "log" else "logs"}$range, plus your cycle settings and reminder settings.\n\n" +
+                        "Restoring replaces ALL data on this phone: the $currentCount daily ${if (currentCount == 1) "log" else "logs"} saved now, " +
+                        "your goal, cycle and period settings, and your reminder settings. This cannot be undone."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val data = backup
+                    pendingBackup = null
+                    viewModel.restoreBackup(data)
+                    Toast.makeText(context, "Backup restored", Toast.LENGTH_SHORT).show()
+                }) {
+                    Text("Replace my data", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingBackup = null }) { Text("Cancel") }
+            }
+        )
+    }
+}
+
+/** Opens the Health Connect listing in the Play Store, with a web fallback. */
+private fun openHealthConnectStore(context: Context) {
+    val pkg = HealthConnectManager.PLAY_STORE_PACKAGE
+    val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg"))
+    val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg"))
+    runCatching { context.startActivity(market) }.onFailure {
+        runCatching { context.startActivity(web) }
     }
 }
 
