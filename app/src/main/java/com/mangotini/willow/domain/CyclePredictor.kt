@@ -82,8 +82,10 @@ object CyclePredictor {
     fun predict(
         profile: CycleProfile,
         periodDays: Collection<LocalDate>,
-        today: LocalDate
+        today: LocalDate,
+        pregnantRanges: List<PregnantRange> = emptyList()
     ): CyclePrediction {
+        val ranges = pregnantRanges.filter { it.isValid }.sortedBy { it.start }
         val cycles = buildCycles(periodDays)
         val loggedLastStart = cycles.maxOfOrNull { it.start }
         val cycleStart = if (loggedLastStart != null && loggedLastStart.isAfter(profile.lastPeriodStart)) {
@@ -151,7 +153,21 @@ object CyclePredictor {
         val cycleDay = rawCycleDay.coerceAtLeast(1)
 
         val daysUntilNextPeriod = ChronoUnit.DAYS.between(today, nextPeriodStart)
-        val isLate = daysUntilNextPeriod < 0
+        // Pregnant days never count as late or missed: suppress the late state while today,
+        // the expected period start, or any day from the expected start to today is pregnant.
+        val todayPregnant = PregnantRange.anyContains(ranges, today)
+        var expectedInPregnancy = PregnantRange.anyContains(ranges, nextPeriodStart)
+        if (!expectedInPregnancy && daysUntilNextPeriod < 0) {
+            var cursor = nextPeriodStart
+            while (!cursor.isAfter(today)) {
+                if (PregnantRange.anyContains(ranges, cursor)) {
+                    expectedInPregnancy = true
+                    break
+                }
+                cursor = cursor.plusDays(1)
+            }
+        }
+        val isLate = daysUntilNextPeriod < 0 && !todayPregnant && !expectedInPregnancy
         val lateDays = if (isLate) (-daysUntilNextPeriod).toInt() else 0
         val daysUntilOvulation = ChronoUnit.DAYS.between(today, ovulation)
 
@@ -241,7 +257,8 @@ object CyclePredictor {
             certainty = certainty,
             explanation = explanation,
             irregularNote = irregularNote,
-            cyclesUsed = if (keptLengths.size >= MIN_COMPLETE_CYCLES) keptLengths.size else 0
+            cyclesUsed = if (keptLengths.size >= MIN_COMPLETE_CYCLES) keptLengths.size else 0,
+            pregnantRanges = ranges
         )
     }
 
@@ -319,6 +336,11 @@ object CyclePredictor {
      * [FORECAST_CYCLES] predicted cycles.
      */
     fun statusFor(prediction: CyclePrediction, date: LocalDate): DayStatus {
+        // Pregnant days have no period, fertile window or ovulation prediction, even when a
+        // forecast cycle would otherwise start or be fertile on that day.
+        if (PregnantRange.anyContains(prediction.pregnantRanges, date)) {
+            return DayStatus(isPregnant = true)
+        }
         val cycleStart = prediction.cycleStart
         if (date.isBefore(cycleStart)) return DayStatus()
 
@@ -369,6 +391,7 @@ object CyclePredictor {
      * window (future days only). Used by the calendar to draw the range around the main estimate.
      */
     fun rangeFlags(prediction: CyclePrediction, date: LocalDate): Pair<Boolean, Boolean> {
+        if (PregnantRange.anyContains(prediction.pregnantRanges, date)) return false to false
         val cycleStart = prediction.cycleStart
         val cycleLength = prediction.effectiveCycleLength.toLong()
         val luteal = prediction.lutealPhase().toLong()

@@ -22,12 +22,13 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -91,6 +92,11 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier, color: Color = Wil
     )
 }
 
+/**
+ * Selectable chip. Selected: filled primary (plum) with white bold text and a check mark.
+ * Not selected: white with a clear outline. The chip can wrap onto two lines so it stays
+ * readable at 200% font scale and in every language.
+ */
 @Composable
 fun ChoiceChip(
     label: String,
@@ -98,23 +104,70 @@ fun ChoiceChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    FilterChip(
+    Surface(
         selected = selected,
         onClick = onClick,
-        label = { Text(label, style = MaterialTheme.typography.labelLarge) },
         modifier = modifier,
         shape = CircleShape,
-        colors = FilterChipDefaults.filterChipColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            labelColor = WillowColors.Ink,
-            selectedContainerColor = WillowColors.Plum,
-            selectedLabelColor = Color.White
-        ),
-        border = FilterChipDefaults.filterChipBorder(
-            enabled = true,
-            selected = selected,
-            borderColor = WillowColors.Line,
-            selectedBorderColor = WillowColors.Plum
+        color = if (selected) WillowColors.Plum else Color.White,
+        contentColor = if (selected) Color.White else WillowColors.Ink,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.5.dp,
+            color = if (selected) WillowColors.Plum else WillowColors.Muted
+        )
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (selected) {
+                Icon(
+                    Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+            )
+        }
+    }
+}
+
+/**
+ * App switch. When on it uses the strong primary colour (plum) with a white thumb. When off
+ * it has a visible outline so the state is never pale or unclear.
+ */
+@Composable
+fun WillowSwitch(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        enabled = enabled,
+        modifier = modifier,
+        colors = SwitchDefaults.colors(
+            checkedThumbColor = Color.White,
+            checkedTrackColor = WillowColors.Plum,
+            checkedBorderColor = WillowColors.Plum,
+            checkedIconColor = Color.White,
+            uncheckedThumbColor = WillowColors.Muted,
+            uncheckedTrackColor = Color.White,
+            uncheckedBorderColor = WillowColors.Muted,
+            uncheckedIconColor = WillowColors.Muted,
+            disabledCheckedThumbColor = Color.White,
+            disabledCheckedTrackColor = WillowColors.Plum.copy(alpha = 0.45f),
+            disabledUncheckedThumbColor = WillowColors.Muted.copy(alpha = 0.5f),
+            disabledUncheckedTrackColor = Color.White,
+            disabledUncheckedBorderColor = WillowColors.Muted.copy(alpha = 0.5f)
         )
     )
 }

@@ -47,6 +47,7 @@ import com.mangotini.willow.domain.HelpContent
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackingFor
+import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
@@ -60,6 +61,7 @@ import java.time.DayOfWeek
  */
 @OptIn(ExperimentalLayoutApi::class)
 fun LazyListScope.settingsBatch3Items(
+    section: String? = null,
     state: WillowUiState,
     viewModel: MainViewModel,
     onOpenHelp: () -> Unit,
@@ -67,12 +69,12 @@ fun LazyListScope.settingsBatch3Items(
     onOpenClinician: () -> Unit
 ) {
     // ------------------------------------------------------------------ Flexible reminders
-    item(key = "batch3_reminders") {
+    if (section == null || section == "REMINDERS") item(key = "batch3_reminders") {
         FlexibleRemindersCard(state = state, viewModel = viewModel)
     }
 
     // ------------------------------------------------------------------ Identity and wording
-    item(key = "batch3_identity") {
+    if (section == null || section == "LANGUAGE_IDENTITY") item(key = "batch3_identity") {
         WillowCard {
             SectionLabel(text = stringResource(R.string.settings_identity_label), color = WillowColors.Plum)
             Text(
@@ -120,7 +122,7 @@ fun LazyListScope.settingsBatch3Items(
                     )
                 }
                 Spacer(modifier = Modifier.width(10.dp))
-                Switch(
+                WillowSwitch(
                     checked = state.privacy.hideGenderedWords,
                     onCheckedChange = { viewModel.setHideGenderedWords(it) },
                     modifier = Modifier.semantics {
@@ -169,7 +171,7 @@ fun LazyListScope.settingsBatch3Items(
     }
 
     // ------------------------------------------------------------------ Simple mode
-    item(key = "batch3_simple") {
+    if (section == null || section == "LOGGING") item(key = "batch3_simple") {
         WillowCard {
             SectionLabel(text = stringResource(R.string.settings_simple_label), color = WillowColors.Plum)
             Row(
@@ -190,7 +192,7 @@ fun LazyListScope.settingsBatch3Items(
                     )
                 }
                 Spacer(modifier = Modifier.width(10.dp))
-                Switch(
+                WillowSwitch(
                     checked = state.privacy.simpleMode,
                     onCheckedChange = { viewModel.setSimpleMode(it) }
                 )
@@ -205,7 +207,7 @@ fun LazyListScope.settingsBatch3Items(
     }
 
     // ------------------------------------------------------------------ Help and diagnostics
-    item(key = "batch3_help") {
+    if (section == null || section == "ABOUT_DIAG") item(key = "batch3_help") {
         WillowCard {
             SectionLabel(text = stringResource(R.string.settings_help_label), color = WillowColors.Plum)
             Text(
@@ -239,7 +241,7 @@ fun LazyListScope.settingsBatch3Items(
     }
 
     // ------------------------------------------------------------------ Start fresh
-    item(key = "batch3_start_fresh") {
+    if (section == null || section == "DATA_BACKUP") item(key = "batch3_start_fresh") {
         StartFreshCard(viewModel = viewModel)
     }
 }
@@ -410,7 +412,7 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            Switch(
+            WillowSwitch(
                 checked = settings.skipDailyWhenLogged,
                 onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(skipDailyWhenLogged = it) } }
             )
@@ -474,7 +476,7 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            Switch(
+            WillowSwitch(
                 checked = settings.quietEnabled,
                 onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(quietEnabled = it) } }
             )
@@ -573,7 +575,7 @@ private fun ReminderRow(
             Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
         }
         Spacer(modifier = Modifier.width(10.dp))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        WillowSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
     if (checked) {
         Row(

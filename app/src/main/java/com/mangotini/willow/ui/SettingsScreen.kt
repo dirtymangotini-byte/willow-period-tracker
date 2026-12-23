@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -35,6 +36,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
@@ -64,6 +67,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,6 +92,8 @@ import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
 import com.mangotini.willow.data.BackupParseResult
+import com.mangotini.willow.data.BackupSaveResult
+import com.mangotini.willow.data.BackupService
 import com.mangotini.willow.data.EncryptedBackup
 import com.mangotini.willow.domain.CsvExport
 import com.mangotini.willow.domain.CyclePredictor
@@ -100,6 +107,7 @@ import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.security.PinLock
 import com.mangotini.willow.text.AppLanguage
 import com.mangotini.willow.text.AppStrings
+import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.PickerCalendar
@@ -107,9 +115,22 @@ import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.Stepper
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
 import java.time.YearMonth
+
+/** Top-level groups of the Settings tab. Each one opens its own sub-page. */
+enum class SettingsGroup(val titleRes: Int) {
+    LOGGING(R.string.settings_group_logging),
+    REMINDERS(R.string.settings_group_reminders),
+    PRIVACY_LOCK(R.string.settings_group_privacy_lock),
+    DATA_BACKUP(R.string.settings_group_data_backup),
+    LANGUAGE_IDENTITY(R.string.settings_group_language_identity),
+    ABOUT_DIAG(R.string.settings_group_about_diag)
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -125,6 +146,9 @@ fun SettingsScreen(
     onOpenClinician: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var openGroup by rememberSaveable { mutableStateOf<String?>(null) }
+    BackHandler(enabled = openGroup != null) { openGroup = null }
 
     val profile = state.profile
     val reminders = state.reminders
@@ -166,19 +190,33 @@ fun SettingsScreen(
         ActivityResultContracts.RequestPermission()
     ) { }
 
+    // Save backup: the JSON is built and written off the main thread through BackupService.
+    // Every failure becomes a clear message; nothing here can close the app.
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
         if (uri != null) {
-            val ok = runCatching {
-                val stream = context.contentResolver.openOutputStream(uri) ?: error("No output stream")
-                stream.use { it.write(viewModel.backupJson().toByteArray(Charsets.UTF_8)) }
-            }.isSuccess
-            Toast.makeText(
-                context,
-                context.getString(if (ok) R.string.set_backup_saved else R.string.set_backup_save_failed),
-                Toast.LENGTH_SHORT
-            ).show()
+            scope.launch {
+                val appContext = context.applicationContext
+                val result = withContext(Dispatchers.Default) {
+                    val json = runCatching { viewModel.backupJson() }.getOrNull()
+                    if (json == null) {
+                        BackupSaveResult.Error(
+                            AppStrings.get(
+                                R.string.backup_save_failed_reason,
+                                AppStrings.get(R.string.backup_error_unknown)
+                            )
+                        )
+                    } else {
+                        BackupService.savePlainBackup(appContext, json, uri)
+                    }
+                }
+                val text = when (result) {
+                    is BackupSaveResult.Ok -> context.getString(R.string.set_backup_saved)
+                    is BackupSaveResult.Error -> result.message
+                }
+                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -222,15 +260,7 @@ fun SettingsScreen(
     }
 
     fun shareFile(file: File, mime: String, title: String) {
-        val ok = runCatching {
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = mime
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            context.startActivity(Intent.createChooser(intent, title))
-        }.isSuccess
+        val ok = BackupService.shareFile(context, file, mime, title)
         if (!ok) Toast.makeText(context, context.getString(R.string.set_share_failed), Toast.LENGTH_SHORT).show()
     }
 
@@ -258,20 +288,14 @@ fun SettingsScreen(
     }
 
     fun shareCsv(fileName: String, content: String) {
-        val ok = runCatching {
+        scope.launch {
             val dir = File(context.cacheDir, "exports").apply { mkdirs() }
             val file = File(dir, fileName)
-            file.writeText(content, Charsets.UTF_8)
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/csv"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, fileName)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            when (val saved = BackupService.savePlainBackupToFile(file, content, context.applicationContext)) {
+                is BackupSaveResult.Error -> Toast.makeText(context, saved.message, Toast.LENGTH_LONG).show()
+                is BackupSaveResult.Ok -> shareFile(file, "text/csv", context.getString(R.string.set_export_title, fileName))
             }
-            context.startActivity(Intent.createChooser(intent, context.getString(R.string.set_export_title, fileName)))
-        }.isSuccess
-        if (!ok) Toast.makeText(context, context.getString(R.string.set_share_failed), Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun askNotificationPermissionIfNeeded() {
@@ -289,21 +313,76 @@ fun SettingsScreen(
     ) {
         item {
             Column(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp)) {
+                if (openGroup == null) {
+                    Text(
+                        text = stringResource(R.string.set_title),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = stringResource(R.string.set_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = { openGroup = null }, modifier = Modifier.size(48.dp)) {
+                            Icon(
+                                Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.action_back),
+                                tint = WillowColors.Ink
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(
+                                SettingsGroup.entries.firstOrNull { it.name == openGroup }?.titleRes ?: R.string.set_title
+                            ),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = WillowColors.Ink
+                        )
+                    }
+                }
+            }
+        }
+        if (openGroup == null) {
+            item {
                 Text(
-                    text = stringResource(R.string.set_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = WillowColors.Ink
-                )
-                Text(
-                    text = stringResource(R.string.set_subtitle),
+                    text = stringResource(R.string.settings_groups_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
             }
+            SettingsGroup.entries.forEach { group ->
+                item(key = "settings_group_${group.name}") {
+                    WillowCard {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable { openGroup = group.name }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(group.titleRes),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = WillowColors.Ink,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                tint = WillowColors.Plum
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         // ------------------------------------------------------------------ Language
-        item {
+        if (openGroup == null || openGroup == SettingsGroup.LANGUAGE_IDENTITY.name) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_language_label), color = WillowColors.Plum)
                 Text(
@@ -355,7 +434,7 @@ fun SettingsScreen(
         }
 
         // ------------------------------------------------------------------ Cycle info
-        item {
+        if (openGroup == null || openGroup == SettingsGroup.LOGGING.name) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_cycle_goal_label), color = WillowColors.Plum)
                 Text(
@@ -510,6 +589,7 @@ fun SettingsScreen(
         }
 
         settingsTailItems(
+            section = openGroup,
             state = state,
             viewModel = viewModel,
             reminders = reminders,
@@ -560,6 +640,7 @@ fun SettingsScreen(
         )
 
         settingsBatch3Items(
+            section = openGroup,
             state = state,
             viewModel = viewModel,
             onOpenHelp = onOpenHelp,
@@ -900,7 +981,7 @@ fun SettingsScreen(
                                 Text(stringResource(R.string.set_biometric_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
                                 Text(stringResource(R.string.set_biometric_subtitle), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
                             }
-                            Switch(checked = lockBiometric, onCheckedChange = { lockBiometric = it })
+                            WillowSwitch(checked = lockBiometric, onCheckedChange = { lockBiometric = it })
                         }
                     }
                     lockError?.let { message ->
@@ -1110,7 +1191,7 @@ internal fun SwitchRow(
             Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
         }
         Spacer(modifier = Modifier.width(10.dp))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        WillowSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 

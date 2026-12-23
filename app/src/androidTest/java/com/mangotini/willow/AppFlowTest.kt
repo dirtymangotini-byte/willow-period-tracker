@@ -1,0 +1,193 @@
+package com.mangotini.willow
+
+import android.graphics.Bitmap
+import android.os.Build
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * On-device journey through Willow, run on the KVM emulator in GitHub Actions.
+ * Covers: onboarding, one-tap quick flow with Undo, a pregnant date range, the Charts tab and
+ * its Cycles sub-page, every Settings group, saving an encrypted backup with a passphrase and
+ * the Diagnostics screen. Screenshots are written to the app external files folder and pulled
+ * by the workflow as an artifact.
+ */
+@RunWith(AndroidJUnit4::class)
+class AppFlowTest {
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun shot(name: String) {
+        rule.waitForIdle()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        val dir = File(context.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
+        FileOutputStream(File(dir, "$name.png")).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+        bitmap.recycle()
+    }
+
+    private fun waitForText(text: String, substring: Boolean = false, timeout: Long = 20_000) {
+        rule.waitUntil(timeout) {
+            rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun scrollToText(text: String, substring: Boolean = false) {
+        runCatching {
+            rule.onAllNodes(hasScrollToNodeAction()).onFirst()
+                .performScrollToNode(hasText(text, substring = substring))
+        }
+        rule.waitForIdle()
+    }
+
+    private fun tapText(text: String, substring: Boolean = false) {
+        scrollToText(text, substring)
+        rule.onAllNodesWithText(text, substring = substring).onFirst().performClick()
+        rule.waitForIdle()
+    }
+
+    private fun tapTab(label: String) {
+        rule.onAllNodesWithContentDescription(label).onFirst().performClick()
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun fullJourney() {
+        // ------------------------------------------------------------ Onboarding
+        waitForText("Get started")
+        shot("01-onboarding-start")
+        tapText("Get started")
+        waitForText("Continue")
+        shot("02-onboarding-goal")
+        tapText("Continue")
+        waitForText("Continue")
+        shot("03-onboarding-date")
+        tapText("Continue")
+        waitForText("Start using Willow")
+        shot("04-onboarding-summary")
+        tapText("Start using Willow")
+
+        // ------------------------------------------------------------ Today and one-tap quick log
+        waitForText("Log today")
+        shot("05-today")
+        tapText("Log today")
+        waitForText("Quick log")
+        shot("06-quick-log")
+        tapText("Medium")
+        waitForText("Undo")
+        shot("07-quick-log-saved")
+        tapText("Undo")
+        rule.waitUntil(10_000) {
+            rule.onAllNodesWithText("Undo").fetchSemanticsNodes().isEmpty()
+        }
+        shot("08-quick-log-undone")
+        // Save a flow again so the day has data for the later screens.
+        tapText("Light")
+        waitForText("Undo")
+        shot("09-quick-log-light-saved")
+        rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
+        rule.waitForIdle()
+
+        // ------------------------------------------------------------ Calendar: pregnant range
+        tapTab("Calendar")
+        waitForText("Mark pregnant dates")
+        shot("10-calendar")
+        tapText("Mark pregnant dates")
+        waitForText("Pregnant dates")
+        shot("11-pregnant-dialog")
+        tapText("Save")
+        waitForText("Pregnant dates")
+        shot("12-calendar-pregnant-range")
+
+        // ------------------------------------------------------------ Charts tab
+        tapTab("Cycles")
+        waitForText("Charts")
+        waitForText("Cycle length over time")
+        shot("13-charts-top")
+        scrollToText("Weight")
+        waitForText("Weight")
+        shot("14-charts-lower")
+        scrollToText("Charts")
+        rule.onNodeWithTag("charts_cycles_button").performClick()
+        rule.waitForIdle()
+        waitForText("Your cycles")
+        shot("15-cycles-list")
+        rule.onAllNodesWithContentDescription("Back to charts").onFirst().performClick()
+        rule.waitForIdle()
+        waitForText("Charts")
+
+        // ------------------------------------------------------------ Settings groups
+        tapTab("Settings")
+        waitForText("Choose a group to open its settings.")
+        shot("16-settings-groups")
+
+        val groups = listOf(
+            "Logging" to "Your goal",
+            "Reminders" to "Notification detail",
+            "Privacy and lock" to "Lock Willow with a PIN",
+            "Language and identity" to "App language",
+            "About and diagnostics" to "App updates",
+            "Data and backup" to "Your data"
+        )
+        for ((group, expected) in groups) {
+            tapText(group)
+            waitForText(expected)
+            shot("17-settings-" + group.lowercase().replace(' ', '-'))
+            rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
+            rule.waitForIdle()
+            waitForText("Choose a group to open its settings.")
+        }
+
+        // ------------------------------------------------------------ Encrypted backup with passphrase
+        tapText("Data and backup")
+        waitForText("Your data")
+        scrollToText("Automatic encrypted backup")
+        rule.onAllNodes(isToggleable()).onFirst().performClick()
+        rule.waitForIdle()
+        waitForText("Set a backup passphrase")
+        rule.onAllNodes(hasSetTextAction())[0].performTextInput("willowtest123")
+        rule.onAllNodes(hasSetTextAction())[1].performTextInput("willowtest123")
+        shot("18-backup-passphrase-dialog")
+        tapText("Turn on backup")
+        waitForText("Last automatic backup", substring = true, timeout = 30_000)
+        shot("19-backup-enabled")
+        rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
+        rule.waitForIdle()
+        waitForText("Choose a group to open its settings.")
+
+        // ------------------------------------------------------------ Diagnostics
+        tapText("About and diagnostics")
+        waitForText("App updates")
+        scrollToText("Open diagnostics")
+        tapText("Open diagnostics")
+        waitForText("Diagnostics")
+        waitForText("Recent errors", substring = true)
+        shot("20-diagnostics")
+        scrollToText("Clear error log")
+        waitForText("Clear error log")
+        shot("21-diagnostics-errors")
+        // No crash text should be present on a clean run.
+        rule.waitForIdle()
+    }
+}

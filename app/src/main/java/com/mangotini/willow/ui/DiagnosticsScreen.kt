@@ -25,7 +25,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -58,9 +60,12 @@ fun DiagnosticsScreen(
     val context = LocalContext.current
     val shareSubject = stringResource(R.string.diagui_subject)
     val shareChooserTitle = stringResource(R.string.diagnostics_share)
-    // Recompute when the visible state changes.
+    // Recompute when the visible state changes or when the screen is opened again.
+    var refreshKey by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { refreshKey++ }
     val text = remember(
-        state.logs.size, state.reminders, state.healthConnect, state.privacy.simpleMode, state.privacy.lockEnabled
+        refreshKey, state.logs.size, state.reminders, state.healthConnect, state.privacy.simpleMode,
+        state.privacy.lockEnabled, state.privacy.autoBackupEnabled
     ) { viewModel.diagnosticsText() }
     var showFreshDialog by remember { mutableStateOf(false) }
     var typed by remember { mutableStateOf("") }
@@ -106,19 +111,30 @@ fun DiagnosticsScreen(
             }
         }
         item {
-            Button(
-                onClick = {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, shareSubject)
-                        putExtra(Intent.EXTRA_TEXT, text)
-                    }
-                    runCatching { context.startActivity(Intent.createChooser(intent, shareChooserTitle)) }
-                },
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().height(48.dp)
-            ) {
-                Text(stringResource(R.string.diagnostics_share))
+            Column {
+                Button(
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, shareSubject)
+                            putExtra(Intent.EXTRA_TEXT, text)
+                        }
+                        runCatching { context.startActivity(Intent.createChooser(intent, shareChooserTitle)) }
+                    },
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
+                ) {
+                    Text(stringResource(R.string.diagnostics_share))
+                }
+                TextButton(
+                    onClick = {
+                        viewModel.clearErrorLog()
+                        refreshKey++
+                    },
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
+                ) {
+                    Text(stringResource(R.string.diag_clear_errors), color = WillowColors.Plum)
+                }
             }
         }
         item {

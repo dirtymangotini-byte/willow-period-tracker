@@ -19,23 +19,36 @@ data class UpdateInfo(
 /**
  * Pure update logic: reads the GitHub release JSON and compares versions. No Android or
  * network code lives here, so it is unit tested on the JVM.
+ *
+ * The release asset name carries the version, for example `willow-1.5.0-debug.apk`. The check
+ * reads the version from the release marker line and picks the asset with that version in its
+ * name. If the exact name is absent it still accepts any `willow-*-debug.apk` asset, and the
+ * old fixed name `willow-period-tracker-debug.apk` as a last fallback, so a rename of the asset
+ * in a later release does not break the updater.
  */
 object UpdateCheck {
 
     const val REPO = "dirtymangotini-byte/willow-period-tracker"
     const val RELEASE_TAG = "android-latest"
+
+    /** Old fixed asset name, kept only as a fallback for older releases. */
     const val APK_ASSET_NAME = "willow-period-tracker-debug.apk"
     const val RELEASE_API_URL = "https://api.github.com/repos/$REPO/releases/tags/$RELEASE_TAG"
+
+    private val VERSIONED_ASSET = Regex("""^willow-.*-debug\.apk$""", RegexOption.IGNORE_CASE)
 
     private val VERSION_MARKER = Regex(
         """Version\s+(\d+(?:\.\d+)*)\s*[·•|,-]?\s*build\s+(\d+)""",
         RegexOption.IGNORE_CASE
     )
 
+    /** The versioned APK file name for [versionName], for example `willow-1.5.0-debug.apk`. */
+    fun assetNameFor(versionName: String): String = "willow-${versionName.trim().removePrefix("v")}-debug.apk"
+
     /**
      * Reads the release JSON. The release body must hold the marker line written by the
      * GitHub Actions workflow, for example "Version 1.1.0 · build 42". Returns null when the
-     * JSON or the APK asset is missing.
+     * JSON or the matching APK asset is missing.
      */
     fun parseReleaseJson(json: String): UpdateInfo? = runCatching {
         val root = JSONObject(json)
@@ -44,17 +57,20 @@ object UpdateCheck {
         val version = match.groupValues[1]
         val build = match.groupValues[2].toIntOrNull() ?: return null
         val assets = root.optJSONArray("assets")
-        var apkUrl: String? = null
+        val candidates = ArrayList<Pair<String, String>>()
         if (assets != null) {
             for (i in 0 until assets.length()) {
                 val asset = assets.optJSONObject(i) ?: continue
-                if (asset.optString("name") == APK_ASSET_NAME) {
-                    apkUrl = asset.optString("browser_download_url").takeIf { it.isNotBlank() }
-                    break
-                }
+                val name = asset.optString("name")
+                val url = asset.optString("browser_download_url")
+                if (name.isNotBlank() && url.isNotBlank()) candidates += name to url
             }
         }
-        val url = apkUrl ?: return null
+        val expected = assetNameFor(version)
+        val url = candidates.firstOrNull { it.first == expected }?.second
+            ?: candidates.firstOrNull { VERSIONED_ASSET.matches(it.first) }?.second
+            ?: candidates.firstOrNull { it.first == APK_ASSET_NAME }?.second
+            ?: return null
         UpdateInfo(
             versionName = version,
             buildNumber = build,

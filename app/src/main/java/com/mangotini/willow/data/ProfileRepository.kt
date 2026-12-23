@@ -14,6 +14,7 @@ import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
+import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackingFor
@@ -183,6 +184,18 @@ class ProfileRepository(context: Context) {
             simpleMode = prefs[SIMPLE_MODE] ?: false,
             healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
         )
+    }
+
+    /** Pregnant date ranges, oldest first. They stay in the data and switch predictions off. */
+    val pregnantRangesFlow: Flow<List<PregnantRange>> = safeData.map { prefs ->
+        decodePregnantRanges(prefs[PREGNANT_RANGES])
+    }
+
+    suspend fun setPregnantRanges(ranges: List<PregnantRange>) {
+        dataStore.edit { prefs ->
+            val clean = ranges.filter { it.isValid }.sortedBy { it.start }
+            if (clean.isEmpty()) prefs.remove(PREGNANT_RANGES) else prefs[PREGNANT_RANGES] = encodePregnantRanges(clean)
+        }
     }
 
     suspend fun updatePrivacy(transform: (PrivacySettings) -> PrivacySettings) {
@@ -366,7 +379,7 @@ class ProfileRepository(context: Context) {
         dataStore.edit { prefs -> prefs.remove(UPDATE_DISMISSED_KEY) }
     }
 
-    private companion object {
+    internal companion object {
         val ONBOARDED = booleanPreferencesKey("onboarded")
         val GOAL = stringPreferencesKey("goal")
         val LAST_PERIOD_START = longPreferencesKey("last_period_start")
@@ -415,5 +428,25 @@ class ProfileRepository(context: Context) {
         val TRACKING_FOR = stringPreferencesKey("tracking_for")
         val SIMPLE_MODE = booleanPreferencesKey("simple_mode")
         val HC_LAST_SYNC = longPreferencesKey("health_connect_last_sync_day")
+        val PREGNANT_RANGES = stringPreferencesKey("pregnant_ranges")
+
+        /** Encodes ranges as "start|end" pairs, comma separated. An empty end means ongoing. */
+        fun encodePregnantRanges(ranges: List<PregnantRange>): String =
+            ranges.joinToString(",") { range ->
+                "${range.start.toEpochDay()}|${range.end?.toEpochDay()?.toString().orEmpty()}"
+            }
+
+        fun decodePregnantRanges(text: String?): List<PregnantRange> {
+            if (text.isNullOrBlank()) return emptyList()
+            return text.split(",").mapNotNull { part ->
+                val bits = part.split("|")
+                val start = bits.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
+                val end = bits.getOrNull(1)?.toLongOrNull()
+                PregnantRange(
+                    start = LocalDate.ofEpochDay(start),
+                    end = end?.let { LocalDate.ofEpochDay(it) }
+                ).takeIf { it.isValid }
+            }.sortedBy { it.start }
+        }
     }
 }

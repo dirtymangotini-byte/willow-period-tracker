@@ -12,6 +12,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
+import com.mangotini.willow.data.BackupSaveResult
+import com.mangotini.willow.data.BackupService
 import com.mangotini.willow.data.DayLogEntity
 import com.mangotini.willow.data.EncryptedBackup
 import com.mangotini.willow.data.ErrorLog
@@ -34,6 +36,7 @@ import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
+import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackerImport
@@ -92,7 +95,11 @@ data class WillowUiState(
     val healthConnect: HealthConnectState = HealthConnectState(),
     val update: UpdateUiState = UpdateUiState(),
     val privacy: PrivacySettings = PrivacySettings(),
-    val lock: LockUiState = LockUiState()
+    val lock: LockUiState = LockUiState(),
+    /** Pregnant date ranges. Predictions stay off inside them. */
+    val pregnantRanges: List<PregnantRange> = emptyList(),
+    /** Last backup save error, shown in Settings until the next try. */
+    val backupError: String? = null
 )
 
 /** One view model for the whole app. The data set is small, so screens share one state. */
@@ -108,20 +115,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val updateFlow = MutableStateFlow(UpdateUiState())
     private val privacyFlow = MutableStateFlow(PrivacySettings())
     private val lockFlow = MutableStateFlow(LockUiState())
+    private val backupErrorFlow = MutableStateFlow<String?>(null)
     private var backgroundAt: Long? = null
 
     private val baseState =
         combine(
-            combine(repo.profileFlow, repo.remindersFlow, dao.observeAll(), todayFlow) { profile, reminders, entities, today ->
+            combine(repo.profileFlow, repo.remindersFlow, dao.observeAll(), todayFlow, repo.pregnantRangesFlow) { profile, reminders, entities, today, pregnant ->
                 val logs = entities.map { it.toDomain() }.associateBy { it.date }
                 val periodDays = logs.values.filter { it.isPeriodDay }.map { it.date }
-                val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today)
+                val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today, pregnant)
                 WillowUiState(
                     loaded = true,
                     profile = profile,
                     reminders = reminders,
                     logs = logs,
-                    prediction = prediction
+                    prediction = prediction,
+                    pregnantRanges = pregnant
                 )
             },
             combine(healthFlow, privacyFlow) { hc, privacy -> hc to privacy }
@@ -129,7 +138,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val state: StateFlow<WillowUiState> =
         combine(
-            combine(baseState, updateFlow) { ui, update -> ui.copy(update = update) },
+            combine(baseState, updateFlow, backupErrorFlow) { ui, update, backupError ->
+                ui.copy(update = update, backupError = backupError)
+            },
             lockFlow
         ) { ui, lock -> ui.copy(lock = lock) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, WillowUiState())
@@ -475,16 +486,74 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun backupJson(): String {
         val current = state.value
-        return BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList())
+        return runCatching {
+            BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList(), current.pregnantRanges)
+        }.getOrElse { error ->
+            ErrorLog.record(app, "Backup encode failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            throw error
+        }
+    }
+
+    /** Clears the last backup error message. */
+    fun clearBackupError() {
+        backupErrorFlow.value = null
     }
 
     /** Replaces every log, the cycle settings and the reminder settings with a backup file. */
     fun restoreBackup(data: BackupData) {
         viewModelScope.launch {
-            dao.clear()
-            dao.upsertAll(data.logs.map { it.toEntity() })
-            repo.restore(data.profile, data.reminders)
-            Reminders.schedule(app, data.reminders)
+            runCatching {
+                dao.clear()
+                dao.upsertAll(data.logs.map { it.toEntity() })
+                repo.restore(data.profile, data.reminders)
+                repo.setPregnantRanges(data.pregnantRanges)
+                Reminders.schedule(app, data.reminders)
+            }.onFailure { error ->
+                ErrorLog.record(app, "Restore failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- Pregnant date ranges
+
+    /** Adds a pregnant range, or replaces [original] when it is edited. End null means ongoing. */
+    fun savePregnantRange(original: PregnantRange?, start: LocalDate, end: LocalDate?) {
+        val range = PregnantRange.of(start, end) ?: return
+        viewModelScope.launch {
+            val current = state.value.pregnantRanges
+            val next = current.filterNot { it == original } + range
+            repo.setPregnantRanges(next)
+        }
+    }
+
+    fun removePregnantRange(range: PregnantRange) {
+        viewModelScope.launch {
+            repo.setPregnantRanges(state.value.pregnantRanges.filterNot { it == range })
+        }
+    }
+
+    /**
+     * Restores the days in [before] to their earlier state (null means the day had no log).
+     * Used by the Undo action after a one-tap flow save. Safe: errors are logged, not thrown.
+     */
+    fun restoreLogs(before: Map<LocalDate, DayLog?>) {
+        if (before.isEmpty()) return
+        viewModelScope.launch {
+            runCatching {
+                val current = state.value
+                for ((date, log) in before) {
+                    if (log == null || !log.hasAnything) dao.delete(date.toEpochDay()) else dao.upsert(log.toEntity())
+                }
+                val after = current.logs.toMutableMap()
+                for ((date, log) in before) {
+                    if (log == null || !log.hasAnything) after.remove(date) else after[date] = log
+                }
+                syncLastPeriodStart(current.profile, after)
+                if (healthFlow.value.connected) health.pushAll(after.values)
+                runAutoBackupIfDue()
+            }.onFailure { error ->
+                ErrorLog.record(app, "Undo failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
         }
     }
 
@@ -589,48 +658,73 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * Turns on the scheduled encrypted backup. The passphrase is sealed in the Android keystore
      * on this phone so the schedule can run without asking again. The backup files need the
      * passphrase to open anywhere else. False when the passphrase is too short or cannot be sealed.
+     * The first encrypted backup is written off the main thread; any failure becomes a message
+     * in [WillowUiState.backupError] and a line in the phone-only error log, never a crash.
      */
     fun enableAutoBackup(passphrase: String, intervalDays: Int): Boolean {
         if (passphrase.length < EncryptedBackup.MIN_PASSPHRASE_LENGTH) return false
+        backupErrorFlow.value = null
         if (!PassphraseVault.wrap(app, passphrase)) return false
         val interval = intervalDays.coerceAtLeast(1)
         privacyFlow.update { it.copy(autoBackupEnabled = true, autoBackupIntervalDays = interval) }
         viewModelScope.launch {
-            repo.updatePrivacy { it.copy(autoBackupEnabled = true, autoBackupIntervalDays = interval) }
-            if (writeAutoBackup(passphrase)) {
-                val day = LocalDate.now().toEpochDay()
-                privacyFlow.update { it.copy(autoBackupLastDay = day) }
-                repo.updatePrivacy { it.copy(autoBackupLastDay = day) }
+            runCatching {
+                repo.updatePrivacy { it.copy(autoBackupEnabled = true, autoBackupIntervalDays = interval) }
+                val today = LocalDate.now()
+                backupNow(passphrase, today)?.let { message -> backupErrorFlow.value = message }
+            }.onFailure { error ->
+                ErrorLog.record(app, "Auto backup enable failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+                backupErrorFlow.value = AppStrings.get(R.string.backup_save_failed_reason, AppStrings.get(R.string.backup_error_unknown))
             }
         }
         return true
     }
 
     fun disableAutoBackup() {
+        backupErrorFlow.value = null
         PassphraseVault.clear(app)
         privacyFlow.update { it.copy(autoBackupEnabled = false, autoBackupLastDay = null) }
         viewModelScope.launch {
-            repo.updatePrivacy { it.copy(autoBackupEnabled = false, autoBackupLastDay = null) }
+            runCatching {
+                repo.updatePrivacy { it.copy(autoBackupEnabled = false, autoBackupLastDay = null) }
+            }.onFailure { error ->
+                ErrorLog.record(app, "Auto backup disable failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
         }
     }
 
     fun setAutoBackupInterval(days: Int) {
         val interval = days.coerceAtLeast(1)
         privacyFlow.update { it.copy(autoBackupIntervalDays = interval) }
-        viewModelScope.launch { repo.updatePrivacy { it.copy(autoBackupIntervalDays = interval) } }
+        viewModelScope.launch {
+            runCatching { repo.updatePrivacy { it.copy(autoBackupIntervalDays = interval) } }
+        }
     }
 
-    private fun writeAutoBackup(passphrase: String): Boolean = runCatching {
+    /**
+     * Writes one encrypted automatic backup through BackupService (IO thread, all errors caught).
+     * Returns an error message on failure, or null on success (and records the last day).
+     */
+    private suspend fun backupNow(passphrase: String, today: LocalDate): String? {
         val current = state.value
-        val json = BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList())
-        val encrypted = EncryptedBackup.encrypt(json, passphrase)
-        val dir = autoBackupDir().apply { mkdirs() }
-        val today = LocalDate.now()
-        File(dir, AutoBackup.fileName(today)).writeText(encrypted, Charsets.UTF_8)
-        val names = dir.list()?.toList().orEmpty()
-        for (old in AutoBackup.filesToDelete(names)) File(dir, old).delete()
-        true
-    }.getOrDefault(false)
+        val json = runCatching {
+            BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList(), current.pregnantRanges)
+        }.getOrElse { error ->
+            val message = AppStrings.get(R.string.backup_save_failed_reason, AppStrings.get(R.string.backup_error_unknown))
+            ErrorLog.record(app, "Auto backup encode failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            return message
+        }
+        val result = BackupService.saveEncryptedAutoBackup(app, json, passphrase, today)
+        return when (result) {
+            is BackupSaveResult.Ok -> {
+                val day = today.toEpochDay()
+                privacyFlow.update { it.copy(autoBackupLastDay = day) }
+                runCatching { repo.updatePrivacy { it.copy(autoBackupLastDay = day) } }
+                null
+            }
+            is BackupSaveResult.Error -> result.message
+        }
+    }
 
     /** Runs the scheduled encrypted backup when it is due. Silent: a failed backup never crashes. */
     private suspend fun runAutoBackupIfDue() {
@@ -640,9 +734,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val today = LocalDate.now()
         if (!AutoBackup.isDue(privacy.autoBackupLastDay, today.toEpochDay(), privacy.autoBackupIntervalDays)) return
         val passphrase = PassphraseVault.unwrap(app) ?: return
-        if (writeAutoBackup(passphrase)) {
-            privacyFlow.update { it.copy(autoBackupLastDay = today.toEpochDay()) }
-            repo.updatePrivacy { it.copy(autoBackupLastDay = today.toEpochDay()) }
+        runCatching { backupNow(passphrase, today) }.onFailure { error ->
+            ErrorLog.record(app, "Auto backup failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
         }
     }
 

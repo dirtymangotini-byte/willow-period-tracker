@@ -184,7 +184,10 @@ fun WillowRoot(viewModel: MainViewModel) {
                             logs = state.logs,
                             prediction = prediction,
                             onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                            showFertility = state.profile.goal.showsFertility
+                            showFertility = state.profile.goal.showsFertility,
+                            pregnantRanges = state.pregnantRanges,
+                            onSavePregnantRange = { original, start, end -> viewModel.savePregnantRange(original, start, end) },
+                            onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) }
                         )
                     }
                 }
@@ -193,6 +196,7 @@ fun WillowRoot(viewModel: MainViewModel) {
                     if (prediction != null) {
                         CyclesScreen(
                             prediction = prediction,
+                            logs = state.logs,
                             onLogPastPeriod = { date -> viewModel.logPeriod(date) },
                             onDeleteCycle = { date -> viewModel.deletePeriod(date) },
                             onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
@@ -271,7 +275,12 @@ fun WillowRoot(viewModel: MainViewModel) {
                             viewModel.saveLog(log)
                             navController.popBackStack()
                         },
-                        onDeletePeriod = { date -> viewModel.deletePeriod(date) }
+                        onDeletePeriod = { date -> viewModel.deletePeriod(date) },
+                        onQuickFlow = { log -> viewModel.saveLog(log) },
+                        onRestoreLogs = { before -> viewModel.restoreLogs(before) },
+                        pregnantRanges = state.pregnantRanges,
+                        onSavePregnantRange = { original, start, end -> viewModel.savePregnantRange(original, start, end) },
+                        onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) }
                     )
                 }
             }

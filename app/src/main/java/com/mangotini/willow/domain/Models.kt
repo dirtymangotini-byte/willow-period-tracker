@@ -197,8 +197,32 @@ data class CyclePrediction(
     /** Set when the history is too irregular for a reliable prediction. */
     val irregularNote: String? = null,
     /** Number of complete cycle lengths used for the learned average. */
-    val cyclesUsed: Int = 0
+    val cyclesUsed: Int = 0,
+    /** Pregnant date ranges. Predictions stay off inside them. */
+    val pregnantRanges: List<PregnantRange> = emptyList()
 )
+
+/**
+ * A date range when the user was pregnant. [end] is null when the pregnancy is ongoing.
+ * Pregnant days stay in the data. No period, fertile window or ovulation is predicted inside
+ * them, and they are never counted as late or missed.
+ */
+data class PregnantRange(val start: LocalDate, val end: LocalDate? = null) {
+    fun contains(date: LocalDate): Boolean =
+        !date.isBefore(start) && (end == null || !date.isAfter(end))
+
+    val isValid: Boolean get() = end == null || !end.isBefore(start)
+
+    companion object {
+        fun of(start: LocalDate, end: LocalDate?): PregnantRange? {
+            val range = PregnantRange(start, end)
+            return if (range.isValid) range else null
+        }
+
+        fun anyContains(ranges: Collection<PregnantRange>, date: LocalDate): Boolean =
+            ranges.any { it.contains(date) }
+    }
+}
 
 /** Predicted state of one calendar day. Logged data is applied on top in the UI layer. */
 data class DayStatus(
@@ -210,5 +234,7 @@ data class DayStatus(
     /** True inside the wider estimate range for a predicted period. */
     val isPeriodRange: Boolean = false,
     /** True inside the wider estimate range for the fertile window. */
-    val isFertileRange: Boolean = false
+    val isFertileRange: Boolean = false,
+    /** True when the day is inside a pregnant date range. */
+    val isPregnant: Boolean = false
 )

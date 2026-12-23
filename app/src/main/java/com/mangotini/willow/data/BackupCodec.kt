@@ -6,6 +6,7 @@ import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.text.AppStrings
 import org.json.JSONArray
 import org.json.JSONObject
@@ -15,7 +16,9 @@ import java.time.LocalDate
 data class BackupData(
     val profile: UserProfile,
     val reminders: ReminderSettings,
-    val logs: List<DayLog>
+    val logs: List<DayLog>,
+    /** Pregnant date ranges. Empty for older backup files that do not hold them. */
+    val pregnantRanges: List<PregnantRange> = emptyList()
 )
 
 sealed interface BackupParseResult {
@@ -42,7 +45,12 @@ object BackupCodec {
     private const val DEFAULT_REMINDER_MINUTES = 20 * 60
     private const val DEFAULT_PERIOD_DAYS_BEFORE = 2
 
-    fun encode(profile: UserProfile, reminders: ReminderSettings, logs: List<DayLog>): String {
+    fun encode(
+        profile: UserProfile,
+        reminders: ReminderSettings,
+        logs: List<DayLog>,
+        pregnantRanges: List<PregnantRange> = emptyList()
+    ): String {
         val root = JSONObject()
         root.put("format", FORMAT)
         root.put("version", VERSION)
@@ -103,6 +111,17 @@ object BackupCodec {
             )
         }
         root.put("logs", logArray)
+
+        val rangeArray = JSONArray()
+        for (range in pregnantRanges.filter { it.isValid }.sortedBy { it.start }) {
+            rangeArray.put(
+                JSONObject().apply {
+                    put("start", range.start.toString())
+                    put("end", range.end?.toString() ?: JSONObject.NULL)
+                }
+            )
+        }
+        root.put("pregnantRanges", rangeArray)
         return root.toString(2)
     }
 
@@ -204,11 +223,26 @@ object BackupCodec {
             }
         }
 
+        val pregnantRanges = mutableListOf<PregnantRange>()
+        val rangeArray = root.optJSONArray("pregnantRanges")
+        if (rangeArray != null) {
+            for (i in 0 until rangeArray.length()) {
+                val obj = rangeArray.optJSONObject(i) ?: continue
+                val start = obj.stringOrNull("start")
+                    ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                    ?: continue
+                val end = obj.stringOrNull("end")
+                    ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                PregnantRange.of(start, end)?.let { pregnantRanges += it }
+            }
+        }
+
         return BackupParseResult.Success(
             BackupData(
                 profile = profile,
                 reminders = reminders,
-                logs = byDate.values.sortedBy { it.date }
+                logs = byDate.values.sortedBy { it.date },
+                pregnantRanges = pregnantRanges.sortedBy { it.start }
             )
         )
     }

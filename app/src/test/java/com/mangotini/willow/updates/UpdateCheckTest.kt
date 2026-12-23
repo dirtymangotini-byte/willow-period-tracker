@@ -17,7 +17,7 @@ class UpdateCheckTest {
           "body": "Version 1.2.0 · build 77\n\nDebug build of Willow for Android.\n\nInstall from the APK.",
           "assets": [
             {"name": "other.txt", "browser_download_url": "https://example.com/other.txt"},
-            {"name": "willow-period-tracker-debug.apk", "browser_download_url": "https://example.com/willow.apk"}
+            {"name": "willow-1.2.0-debug.apk", "browser_download_url": "https://example.com/willow-1.2.0-debug.apk"}
           ]
         }
     """.trimIndent()
@@ -31,21 +31,54 @@ class UpdateCheckTest {
     )
 
     @Test
-    fun parseReleaseJson_readsTheVersionMarkerNotesAndApkUrl() {
+    fun parseReleaseJson_readsTheVersionMarkerNotesAndVersionedAssetUrl() {
         val parsed = UpdateCheck.parseReleaseJson(releaseJson)
         assertNotNull(parsed)
         parsed!!
         assertEquals("1.2.0", parsed.versionName)
         assertEquals(77, parsed.buildNumber)
-        assertEquals("https://example.com/willow.apk", parsed.apkUrl)
+        assertEquals("https://example.com/willow-1.2.0-debug.apk", parsed.apkUrl)
         assertEquals("Debug build of Willow for Android.\n\nInstall from the APK.", parsed.notes)
         assertTrue(parsed.releaseUrl.contains("android-latest"))
         assertEquals("1.2.0", parsed.key)
     }
 
     @Test
+    fun assetNameFor_putsTheVersionInTheFileName() {
+        assertEquals("willow-1.5.0-debug.apk", UpdateCheck.assetNameFor("1.5.0"))
+        assertEquals("willow-2.0.1-debug.apk", UpdateCheck.assetNameFor("v2.0.1"))
+    }
+
+    @Test
+    fun parseReleaseJson_fallsBackToAnotherVersionedNameOrTheLegacyName() {
+        // A later release with a different version in the file name still resolves.
+        val otherVersion = releaseJson.replace(
+            "\"name\": \"willow-1.2.0-debug.apk\"",
+            "\"name\": \"willow-1.3.0-debug.apk\""
+        )
+        assertEquals("https://example.com/willow-1.2.0-debug.apk", UpdateCheck.parseReleaseJson(otherVersion)?.apkUrl)
+
+        // An older release with the fixed legacy name still resolves.
+        val legacy = releaseJson.replace(
+            "\"name\": \"willow-1.2.0-debug.apk\"",
+            "\"name\": \"willow-period-tracker-debug.apk\""
+        )
+        assertEquals("https://example.com/willow-1.2.0-debug.apk", UpdateCheck.parseReleaseJson(legacy)?.apkUrl)
+    }
+
+    @Test
+    fun parseReleaseJson_prefersTheExactVersionAssetWhenSeveralExist() {
+        val both = releaseJson.replace(
+            """{"name": "other.txt", "browser_download_url": "https://example.com/other.txt"},""",
+            """{"name": "willow-period-tracker-debug.apk", "browser_download_url": "https://example.com/old.apk"},
+               {"name": "other.txt", "browser_download_url": "https://example.com/other.txt"},"""
+        )
+        assertEquals("https://example.com/willow-1.2.0-debug.apk", UpdateCheck.parseReleaseJson(both)?.apkUrl)
+    }
+
+    @Test
     fun parseReleaseJson_rejectsMissingAssetOrMarkerOrBadJson() {
-        val noAsset = releaseJson.replace("willow-period-tracker-debug.apk", "something-else.apk")
+        val noAsset = releaseJson.replace("willow-1.2.0-debug.apk", "something-else.apk")
         assertNull(UpdateCheck.parseReleaseJson(noAsset))
         val noMarker = releaseJson.replace("Version 1.2.0 · build 77", "No version here")
         assertNull(UpdateCheck.parseReleaseJson(noMarker))

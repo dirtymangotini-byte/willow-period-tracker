@@ -47,6 +47,7 @@ import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.DateMath
+import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.PickerCalendar
 import com.mangotini.willow.ui.components.SectionLabel
@@ -166,7 +167,7 @@ fun ClinicianSummaryScreen(
                             color = WillowColors.Muted
                         )
                     }
-                    Switch(checked = includeNotes, onCheckedChange = { includeNotes = it })
+                    WillowSwitch(checked = includeNotes, onCheckedChange = { includeNotes = it })
                 }
             }
         }

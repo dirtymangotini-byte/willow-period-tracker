@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backup save errors -->
+    <string name="backup_save_failed_reason">The backup was not saved. %1$s</string>
+    <string name="backup_error_unknown">An unknown error occurred.</string>
+    <string name="backup_error_storage">Willow could not write the file on this phone.</string>
+    <string name="backup_error_crypto">Willow could not lock the backup with the passphrase.</string>
+    <string name="backup_error_no_stream">Willow could not open the file you chose.</string>
+    <string name="diag_clear_errors">Clear error log</string>
+    <!-- Update installer conflicts -->
+    <string name="update_conflict_short">This update cannot install over the old Willow app because the signing key or version does not match. Uninstall the old Willow once, then install this APK again. Uninstalling deletes the local logs and settings of Willow from the phone.</string>
+    <string name="update_conflict_help">Android refused the update because it was signed with a different key than the installed app, or its version is lower. Uninstall the old Willow once, then install this APK again. Uninstalling deletes the local logs and settings of Willow from the phone. Save a backup first if you need the old data.</string>
+    <string name="update_no_installer">No app on this phone can open the installer. Open the downloaded APK from your Files app.</string>
+    <string name="update_asset_missing">The release has no APK for version %1$s.</string>
+    <!-- Quick log one tap and undo -->
+    <string name="log_flow_one_tap_hint">Tap a flow to save it for this day at once. Spotting is logged on its own and does not count as a period day.</string>
+    <string name="log_flow_saved">%1$s saved for this day.</string>
+    <string name="log_undo">Undo</string>
+    <string name="log_flow_undo_done">Flow removed.</string>
+    <!-- Settings groups -->
+    <string name="settings_group_logging">Logging</string>
+    <string name="settings_group_reminders">Reminders</string>
+    <string name="settings_group_privacy_lock">Privacy and lock</string>
+    <string name="settings_group_data_backup">Data and backup</string>
+    <string name="settings_group_language_identity">Language and identity</string>
+    <string name="settings_group_about_diag">About and diagnostics</string>
+    <string name="settings_groups_subtitle">Choose a group to open its settings.</string>
+    <!-- Charts -->
+    <string name="charts_cycles_button">Cycles</string>
+    <string name="charts_title">Charts</string>
+    <string name="charts_subtitle">Charts from your logged days.</string>
+    <string name="charts_cycle_length_title">Cycle length over time</string>
+    <string name="charts_period_length_title">Period length over time</string>
+    <string name="charts_flow_mix_title">Flow mix</string>
+    <string name="charts_symptom_title">Symptoms by cycle day</string>
+    <string name="charts_sleep_title">Sleep</string>
+    <string name="charts_temperature_title">Temperature</string>
+    <string name="charts_weight_title">Weight</string>
+    <string name="charts_pain_title">Pain</string>
+    <string name="charts_stat_average">Average %1$s</string>
+    <string name="charts_stat_latest">Latest %1$s</string>
+    <string name="charts_stat_count">Count %1$d</string>
+    <string name="charts_stat_days">Days logged %1$d</string>
+    <string name="charts_empty">No data yet. Log a few days to see this chart.</string>
+    <string name="charts_most_common">Most common: %1$s (%2$d)</string>
+    <string name="charts_cycle_day_axis">Day %1$d</string>
+    <string name="charts_back_to_charts">Back to charts</string>
+    <!-- Pregnant date ranges -->
+    <string name="pregnant_button">Mark pregnant dates</string>
+    <string name="pregnant_title">Pregnant dates</string>
+    <string name="pregnant_start">Start date</string>
+    <string name="pregnant_end">End date</string>
+    <string name="pregnant_ongoing">Still pregnant</string>
+    <string name="pregnant_ongoing_label">Ongoing</string>
+    <string name="pregnant_remove">Remove</string>
+    <string name="pregnant_edit">Edit</string>
+    <string name="pregnant_note">Willow will not predict periods, fertile days or ovulation inside these dates, and will not count them as late.</string>
+    <string name="pregnant_range_summary">%1$s to %2$s</string>
+    <string name="pregnant_range_ongoing_summary">%1$s to now (ongoing)</string>
+    <string name="pregnant_dialog_hint">Choose the first pregnant day. Add an end date, or turn on Still pregnant for an open range.</string>
+    <string name="pregnant_saved">Pregnant dates saved</string>
+    <string name="pregnant_removed">Pregnant dates removed</string>
+    <string name="calendar_day_status_pregnant">pregnant day</string>
+    <string name="legend_pregnant">Pregnant</string>
+</resources>

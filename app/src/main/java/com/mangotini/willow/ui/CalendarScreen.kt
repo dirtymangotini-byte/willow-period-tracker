@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +53,7 @@ import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.DayStatus
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.ui.components.MonthHeader
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.components.SectionLabel
@@ -64,11 +66,18 @@ fun CalendarScreen(
     logs: Map<LocalDate, DayLog>,
     prediction: CyclePrediction,
     onOpenLog: (LocalDate) -> Unit,
-    showFertility: Boolean = true
+    showFertility: Boolean = true,
+    pregnantRanges: List<PregnantRange> = emptyList(),
+    onSavePregnantRange: (PregnantRange?, LocalDate, LocalDate?) -> Unit = { _, _, _ -> },
+    onRemovePregnantRange: (PregnantRange) -> Unit = {}
 ) {
     val today = prediction.today
     var monthText by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
     val month = remember(monthText) { YearMonth.parse(monthText) }
+    var showPregnantDialog by rememberSaveable { mutableStateOf(false) }
+    var editingStartDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
+    var editingRangeKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val editingRange = editingRangeKey?.let { key -> pregnantRanges.firstOrNull { it.key == key } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -99,6 +108,19 @@ fun CalendarScreen(
                 ) {
                     Text(stringResource(R.string.action_today), color = WillowColors.Plum)
                 }
+            }
+        }
+        item {
+            OutlinedButton(
+                onClick = {
+                    editingStartDay = today.toEpochDay()
+                    editingRangeKey = null
+                    showPregnantDialog = true
+                },
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth().height(46.dp)
+            ) {
+                Text(stringResource(R.string.pregnant_button), color = WillowColors.Pregnancy)
             }
         }
         item {
@@ -151,10 +173,43 @@ fun CalendarScreen(
                 )
             }
         }
+        if (pregnantRanges.isNotEmpty()) {
+            item {
+                PregnantRangesCard(
+                    ranges = pregnantRanges,
+                    onEdit = { range ->
+                        editingStartDay = range.start.toEpochDay()
+                        editingRangeKey = range.key
+                        showPregnantDialog = true
+                    },
+                    onRemove = { range -> onRemovePregnantRange(range) }
+                )
+            }
+        }
         item { MonthNoteCard(month = month, logs = logs, prediction = prediction, showFertility = showFertility) }
         item { ComingUpCard(prediction, showFertility = showFertility) }
     }
+
+    if (showPregnantDialog) {
+        PregnantRangeDialog(
+            initialStart = LocalDate.ofEpochDay(editingStartDay),
+            initialEnd = editingRange?.end,
+            existing = editingRange,
+            onDismiss = { showPregnantDialog = false },
+            onSave = { original, start, end ->
+                onSavePregnantRange(original, start, end)
+                showPregnantDialog = false
+            },
+            onRemove = { range ->
+                onRemovePregnantRange(range)
+                showPregnantDialog = false
+            }
+        )
+    }
 }
+
+/** Stable key for a pregnant range, used to find it again while editing. */
+private val PregnantRange.key: String get() = "$start|$end"
 
 @Composable
 private fun DayCell(
@@ -168,7 +223,9 @@ private fun DayCell(
     val loggedPeriod = log?.isPeriodDay == true
     val spotting = log?.flow == FlowLevel.SPOTTING
     val isToday = date == today
+    val pregnant = status.isPregnant
     val statusText = when {
+        pregnant -> stringResource(R.string.calendar_day_status_pregnant)
         loggedPeriod -> stringResource(R.string.calendar_day_status_period)
         status.isPredictedPeriod -> stringResource(R.string.calendar_day_status_predicted)
         status.isFertile -> stringResource(R.string.calendar_day_status_fertile)
@@ -197,6 +254,7 @@ private fun DayCell(
             val center = Offset(size.width / 2, size.height / 2)
 
             when {
+                pregnant -> drawCircle(WillowColors.PregnancySoft, radius = radius, center = center)
                 loggedPeriod -> drawCircle(WillowColors.Rose, radius = radius, center = center)
                 status.isPredictedPeriod -> drawCircle(WillowColors.RoseSoft, radius = radius, center = center)
                 status.isPeriodRange -> drawCircle(WillowColors.RoseSoft.copy(alpha = 0.45f), radius = radius, center = center)
@@ -205,7 +263,16 @@ private fun DayCell(
                 isToday -> drawCircle(WillowColors.PlumSoft, radius = radius, center = center)
             }
 
-            if (spotting && !loggedPeriod) {
+            if (pregnant) {
+                drawCircle(
+                    color = WillowColors.Pregnancy,
+                    radius = radius,
+                    center = center,
+                    style = Stroke(width = 2.dp.toPx())
+                )
+            }
+
+            if (spotting && !loggedPeriod && !pregnant) {
                 drawCircle(
                     color = WillowColors.Rose,
                     radius = radius,
@@ -243,6 +310,7 @@ private fun DayCell(
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (isToday || loggedPeriod) FontWeight.Bold else FontWeight.Normal,
             color = when {
+                pregnant -> WillowColors.Pregnancy
                 loggedPeriod -> Color.White
                 status.isPredictedPeriod -> WillowColors.Rose
                 isToday -> WillowColors.Plum
@@ -280,6 +348,7 @@ private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean
             LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = stringResource(R.string.legend_ovulation))
         }
         LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = stringResource(R.string.action_today))
+        LegendSwatch(fill = WillowColors.PregnancySoft, ring = WillowColors.Pregnancy, dashed = false, label = stringResource(R.string.legend_pregnant))
     }
 }
 
@@ -351,12 +420,22 @@ private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = t
         val periodLength = prediction.effectivePeriodLength.toLong()
         val luteal = java.time.temporal.ChronoUnit.DAYS.between(prediction.ovulation, prediction.nextPeriodStart)
         val start = prediction.cycleStart
-        for (k in 1..3) {
+        var shown = 0
+        for (k in 1..6) {
+            if (shown >= 3) break
             val cycleStart = start.plusDays(cycleLength * k)
             val cycleEnd = cycleStart.plusDays(periodLength - 1)
             val rangeStart = start.plusDays(prediction.cycleLengthEarliest.toLong() * k)
             val rangeEnd = start.plusDays(prediction.cycleLengthLatest.toLong() * k).plusDays(periodLength - 1)
             val ovulation = cycleStart.plusDays(cycleLength - luteal)
+            // Never offer a predicted period or fertile window inside pregnant dates.
+            val overlapsPregnancy = prediction.pregnantRanges.any { range ->
+                !cycleEnd.isBefore(range.start) && (range.end == null || !cycleStart.isAfter(range.end)) ||
+                    !rangeEnd.isBefore(range.start) && (range.end == null || !rangeStart.isAfter(range.end)) ||
+                    !ovulation.isBefore(range.start) && (range.end == null || !ovulation.isAfter(range.end))
+            }
+            if (overlapsPregnancy) continue
+            shown++
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically

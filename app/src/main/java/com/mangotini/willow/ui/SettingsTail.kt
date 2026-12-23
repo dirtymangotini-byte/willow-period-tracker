@@ -67,6 +67,7 @@ import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.health.HealthConnectAvailability
+import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.SectionLabel
@@ -81,6 +82,7 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalLayoutApi::class)
 internal fun LazyListScope.settingsTailItems(
+    section: String? = null,
     state: WillowUiState,
     viewModel: MainViewModel,
     reminders: ReminderSettings,
@@ -110,7 +112,7 @@ internal fun LazyListScope.settingsTailItems(
     onEnableBackup: () -> Unit
 ) {
         // ------------------------------------------------------------------ Reminders
-        item {
+        if (section == null || section == "REMINDERS") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settings_reminders_label), color = WillowColors.Plum)
 
@@ -217,7 +219,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Health Connect
-        item {
+        if (section == null || section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_hc_label), color = WillowColors.Plum)
                 SwitchRow(
@@ -327,7 +329,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Data
-        item {
+        if (section == null || section == "DATA_BACKUP") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_your_data_label), color = WillowColors.Plum)
                 Text(
@@ -435,7 +437,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ App lock
-        item {
+        if (section == null || section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_app_lock_label), color = WillowColors.Plum)
                 SwitchRow(
@@ -487,7 +489,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Encrypted backup
-        item {
+        if (section == null || section == "DATA_BACKUP") item {
             val privacy = state.privacy
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_encrypted_backup_label), color = WillowColors.Plum)
@@ -537,6 +539,14 @@ internal fun LazyListScope.settingsTailItems(
                         Text(stringResource(R.string.settail_share_latest_backup))
                     }
                 }
+                state.backupError?.let { message ->
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
                 Text(
                     text = stringResource(R.string.settail_backup_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -547,7 +557,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Log groups
-        item {
+        if (section == null || section == "LOGGING") item {
             val privacy = state.privacy
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_log_groups_label), color = WillowColors.Plum)
@@ -582,7 +592,7 @@ internal fun LazyListScope.settingsTailItems(
                             }
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Switch(
+                        WillowSwitch(
                             checked = group in privacy.logGroups,
                             onCheckedChange = { viewModel.setLogGroupVisible(group, it) }
                         )
@@ -598,7 +608,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Learn
-        item {
+        if (section == null || section == "ABOUT_DIAG") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_learn_label), color = WillowColors.Plum)
                 Text(
@@ -630,7 +640,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Privacy
-        item {
+        if (section == null || section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
                 Text(
@@ -650,7 +660,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Updates
-        item {
+        if (section == null || section == "ABOUT_DIAG") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_updates_label), color = WillowColors.Plum)
                 Text(
@@ -747,7 +757,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ About
-        item {
+        if (section == null || section == "ABOUT_DIAG") item {
             WillowCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LogoMark(modifier = Modifier.size(44.dp))

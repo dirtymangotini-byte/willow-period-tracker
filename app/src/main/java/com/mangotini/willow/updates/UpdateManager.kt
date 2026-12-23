@@ -1,18 +1,26 @@
 package com.mangotini.willow.updates
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.content.pm.Signature
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.util.Base64
 import androidx.core.content.FileProvider
 import com.mangotini.willow.R
+import com.mangotini.willow.data.ErrorLog
 import com.mangotini.willow.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 
 /** Result of a network or install step. Errors carry a short plain-English message. */
 sealed interface UpdateResult<out T> {
@@ -24,6 +32,13 @@ sealed interface UpdateResult<out T> {
  * Talks to GitHub Releases only to check for an update and download its APK. Every call is
  * wrapped so no network, rate limit or download error can crash Willow. Nothing is installed
  * without the user tapping Update, and Android asks for permission before the installer opens.
+ *
+ * Before the installer is opened, the downloaded APK is checked against the installed app:
+ * same package name, not a lower version code, and the same signing certificate. If the
+ * signature or version differs (for example an old install with a different signing key),
+ * Willow shows a plain message that tells the user to uninstall the old app once. The Android
+ * installer (ACTION_VIEW) does not return its result to Willow, so this check is done before
+ * the installer is launched.
  */
 class UpdateManager(context: Context) {
 
@@ -123,19 +138,84 @@ class UpdateManager(context: Context) {
             true
         }
 
-    /** Opens the Android package installer for the downloaded APK. Never runs without a tap. */
-    fun install(apk: File): UpdateResult<Unit> = runCatching {
-        val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.fileprovider", apk)
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/vnd.android.package-archive")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    /**
+     * Checks whether [apk] can install over the app on this phone. Returns an error with the
+     * "signature or version conflict" message when the package name differs, the version code
+     * is lower than the installed app, or the signing certificate differs. Never throws.
+     */
+    fun installCheck(apk: File): UpdateResult<Unit> = try {
+        if (!apk.isFile || apk.length() <= 0L) {
+            UpdateResult.Error(AppStrings.get(R.string.update_not_willow))
+        } else {
+            val archive = packageInfo(apk)
+            if (archive == null || archive.packageName != appContext.packageName) {
+                ErrorLog.record(appContext, "Update blocked: not a Willow APK")
+                UpdateResult.Error(AppStrings.get(R.string.update_not_willow))
+            } else {
+                val installed = runCatching {
+                    appContext.packageManager.getPackageInfo(appContext.packageName, signingFlags())
+                }.getOrNull()
+                when {
+                    installed == null -> UpdateResult.Ok(Unit)
+                    versionCodeOf(archive) < versionCodeOf(installed) -> conflict("lower version code")
+                    else -> {
+                        val archiveCerts = signerDigests(archive)
+                        val installedCerts = signerDigests(installed)
+                        if (archiveCerts.isEmpty() || installedCerts.isEmpty() || archiveCerts != installedCerts) {
+                            conflict("signing certificate differs")
+                        } else {
+                            UpdateResult.Ok(Unit)
+                        }
+                    }
+                }
+            }
         }
-        appContext.startActivity(intent)
-    }.fold(
-        onSuccess = { UpdateResult.Ok(Unit) },
-        onFailure = { UpdateResult.Error(AppStrings.get(R.string.update_installer_failed)) }
-    )
+    } catch (t: Throwable) {
+        ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
+        UpdateResult.Error(AppStrings.get(R.string.update_unreadable_details))
+    }
+
+    private fun conflict(detail: String): UpdateResult.Error {
+        runCatching { ErrorLog.record(appContext, "Update blocked: $detail") }
+        val short = AppStrings.get(R.string.update_conflict_short)
+        val help = AppStrings.get(R.string.update_conflict_help)
+        return UpdateResult.Error("$short\n\n$help")
+    }
+
+    /**
+     * Opens the Android package installer for the downloaded APK. Never runs without a tap.
+     * If the signature or version conflicts, the installer is not opened and a plain message
+     * explains that the old app must be uninstalled once.
+     */
+    fun install(apk: File): UpdateResult<Unit> {
+        when (val check = installCheck(apk)) {
+            is UpdateResult.Error -> return check
+            is UpdateResult.Ok -> Unit
+        }
+        return try {
+            val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.fileprovider", apk)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                clipData = ClipData.newRawUri(apk.name, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            if (intent.resolveActivity(appContext.packageManager) == null) {
+                UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
+            } else {
+                appContext.startActivity(intent)
+                UpdateResult.Ok(Unit)
+            }
+        } catch (e: ActivityNotFoundException) {
+            UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
+        } catch (e: SecurityException) {
+            ErrorLog.record(appContext, "Update installer blocked: SecurityException")
+            UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
+        } catch (t: Throwable) {
+            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
+            UpdateResult.Error(AppStrings.get(R.string.update_installer_failed))
+        }
+    }
 
     /** The Android settings page where the user allows installs from Willow. */
     fun installSettingsIntent(): Intent =
@@ -153,7 +233,49 @@ class UpdateManager(context: Context) {
             setRequestProperty("Accept", accept)
         }
 
+    private fun signingFlags(): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            @Suppress("DEPRECATION")
+            PackageManager.GET_SIGNATURES
+        }
+
     @Suppress("DEPRECATION")
-    private fun packageInfo(file: File): android.content.pm.PackageInfo? =
-        runCatching { appContext.packageManager.getPackageArchiveInfo(file.absolutePath, 0) }.getOrNull()
+    private fun packageInfo(file: File): PackageInfo? =
+        runCatching { appContext.packageManager.getPackageArchiveInfo(file.absolutePath, signingFlags()) }.getOrNull()
+
+    private fun versionCodeOf(info: PackageInfo): Long =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            info.longVersionCode
+        } else {
+            @Suppress("DEPRECATION")
+            info.versionCode.toLong()
+        }
+
+    /** SHA-256 digests of the signing certificates, as base64 strings. Empty when unknown. */
+    @Suppress("DEPRECATION")
+    private fun signerDigests(info: PackageInfo): Set<String> {
+        val signatures: List<Signature>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val signing = runCatching { info.signingInfo }.getOrNull()
+            when {
+                signing == null -> null
+                else -> runCatching {
+                    signing.apkContentsSigners?.takeIf { it.isNotEmpty() }?.toList()
+                        ?: signing.signingCertificateHistory?.toList()
+                }.getOrNull()
+            }
+        } else {
+            info.signatures?.toList()
+        }
+        if (signatures.isNullOrEmpty()) return emptySet()
+        val out = LinkedHashSet<String>()
+        for (signature in signatures) {
+            runCatching {
+                val digest = MessageDigest.getInstance("SHA-256").digest(signature.toByteArray())
+                out += Base64.encodeToString(digest, Base64.NO_WRAP)
+            }
+        }
+        return out
+    }
 }

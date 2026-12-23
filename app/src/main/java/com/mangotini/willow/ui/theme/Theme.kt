@@ -29,6 +29,9 @@ object WillowColors {
     val SageSoft = Color(0xFFCDEFE5)
     val Amber = Color(0xFFB97A12)
     val AmberSoft = Color(0xFFFFE9C2)
+    /** Light blue band for pregnant dates. Different from period rose, fertile sage and plum. */
+    val Pregnancy = Color(0xFF2E5E9E)
+    val PregnancySoft = Color(0xFFD6E6FA)
 }
 
 private val WillowColorScheme = lightColorScheme(

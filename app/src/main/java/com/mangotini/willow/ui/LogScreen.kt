@@ -59,6 +59,8 @@ import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.domain.PregnantRange
+import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
@@ -73,7 +75,12 @@ fun LogScreen(
     date: LocalDate,
     onBack: () -> Unit,
     onSave: (DayLog) -> Unit,
-    onDeletePeriod: (LocalDate) -> Unit = {}
+    onDeletePeriod: (LocalDate) -> Unit = {},
+    onQuickFlow: (DayLog) -> Unit = {},
+    onRestoreLogs: (Map<LocalDate, DayLog?>) -> Unit = {},
+    pregnantRanges: List<PregnantRange> = emptyList(),
+    onSavePregnantRange: (PregnantRange?, LocalDate, LocalDate?) -> Unit = { _, _, _ -> },
+    onRemovePregnantRange: (PregnantRange) -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -125,6 +132,12 @@ fun LogScreen(
     var showRemoveStartDialog by remember(date) { mutableStateOf(false) }
     var showDeletePeriodDialog by remember(date) { mutableStateOf(false) }
     var pendingLog by remember(date) { mutableStateOf<DayLog?>(null) }
+    // Undo after a one-tap flow save: snapshot of the days the save may touch.
+    var undoBefore by remember(date) { mutableStateOf<Map<LocalDate, DayLog?>?>(null) }
+    var lastSavedFlow by remember(date) { mutableStateOf<FlowLevel?>(null) }
+    var showPregnantDialog by remember(date) { mutableStateOf(false) }
+    var editingPregnantRange by remember(date) { mutableStateOf<PregnantRange?>(null) }
+    val pregnantRangeHere = remember(pregnantRanges, date) { pregnantRanges.firstOrNull { it.contains(date) } }
 
     val periodDays = state.logs.values.filter { it.isPeriodDay }.map { it.date }
     val periodRun = remember(periodDays, date) { CyclePredictor.periodRunContaining(periodDays, date) }
@@ -178,6 +191,35 @@ fun LogScreen(
         } else {
             onSave(log)
         }
+    }
+
+    /** One tap on a flow chip: saves that flow now and keeps the screen open for Undo. */
+    fun quickFlowTap(level: FlowLevel) {
+        if (isFuture) return
+        val log = currentLog().copy(flow = level)
+        val before = LinkedHashMap<LocalDate, DayLog?>()
+        for (offset in 0L..9L) {
+            val day = date.plusDays(offset)
+            if (!day.isAfter(today)) before[day] = state.logs[day]
+        }
+        undoBefore = before
+        lastSavedFlow = level
+        flow = level
+        if (level.isPeriod) lastPeriodFlow = level
+        onQuickFlow(log)
+    }
+
+    fun undoQuickFlow() {
+        val before = undoBefore ?: return
+        undoBefore = null
+        lastSavedFlow = null
+        flow = before[date]?.flow
+        onRestoreLogs(before)
+    }
+
+    fun openPregnantDialog() {
+        editingPregnantRange = pregnantRangeHere
+        showPregnantDialog = true
     }
 
     Scaffold(
@@ -277,7 +319,35 @@ fun LogScreen(
                         )
                     }
                 }
-                item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                item {
+                    val saved = lastSavedFlow
+                    if (undoBefore != null && saved != null) {
+                        WillowCard(containerColor = WillowColors.SageSoft) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.log_flow_saved, saved.label),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = WillowColors.Ink,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                TextButton(onClick = { undoQuickFlow() }) {
+                                    Text(stringResource(R.string.log_undo), color = WillowColors.Plum)
+                                }
+                            }
+                        }
+                    }
+                }
+                item {
+                    PeriodFlowCard(
+                        flow = flow,
+                        onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level },
+                        quick = true,
+                        onQuickTap = { level -> quickFlowTap(level) }
+                    )
+                }
                 item {
                     WillowCard {
                         Text(
@@ -318,6 +388,28 @@ fun LogScreen(
                     }
                 }
                 item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                item {
+                    WillowCard(containerColor = if (pregnantRangeHere != null) WillowColors.PregnancySoft else MaterialTheme.colorScheme.surface) {
+                        Text(
+                            text = if (pregnantRangeHere != null) {
+                                stringResource(R.string.calendar_day_status_pregnant)
+                            } else {
+                                stringResource(R.string.pregnant_button)
+                            },
+                            style = MaterialTheme.typography.titleSmall,
+                            color = WillowColors.Ink
+                        )
+                        TextButton(
+                            onClick = { openPregnantDialog() },
+                            modifier = Modifier.align(Alignment.Start).padding(top = 2.dp)
+                        ) {
+                            Text(
+                                text = if (pregnantRangeHere != null) stringResource(R.string.pregnant_edit) else stringResource(R.string.pregnant_button),
+                                color = WillowColors.Pregnancy
+                            )
+                        }
+                    }
+                }
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_symptoms))
@@ -588,6 +680,19 @@ fun LogScreen(
                 }
             }
 
+            // Pregnant date range action: always reachable from the log day sheet.
+            item {
+                TextButton(
+                    onClick = { openPregnantDialog() },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (pregnantRangeHere != null) stringResource(R.string.pregnant_edit) else stringResource(R.string.pregnant_button),
+                        color = WillowColors.Pregnancy
+                    )
+                }
+            }
+
             if (periodRun.isNotEmpty()) {
                 item {
                     TextButton(
@@ -645,6 +750,23 @@ fun LogScreen(
         )
     }
 
+    if (showPregnantDialog) {
+        PregnantRangeDialog(
+            initialStart = editingPregnantRange?.start ?: date,
+            initialEnd = editingPregnantRange?.end,
+            existing = editingPregnantRange,
+            onDismiss = { showPregnantDialog = false },
+            onSave = { original, start, end ->
+                onSavePregnantRange(original, start, end)
+                showPregnantDialog = false
+            },
+            onRemove = { range ->
+                onRemovePregnantRange(range)
+                showPregnantDialog = false
+            }
+        )
+    }
+
     if (showDeletePeriodDialog) {
         val count = periodRun.size
         AlertDialog(
@@ -680,51 +802,62 @@ fun LogScreen(
     }
 }
 
-/** "Period day" switch plus the four flow choices. Shared by the quick and detailed views. */
+/**
+ * Flow choices. In the quick view there is no Period day switch: one tap on a flow chip saves
+ * that flow at once (Light, Medium and Heavy set a period day; Spotting is its own tap).
+ * The detailed view keeps the Period day switch.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit) {
+private fun PeriodFlowCard(
+    flow: FlowLevel?,
+    onFlowChange: (FlowLevel?) -> Unit,
+    quick: Boolean = false,
+    onQuickTap: ((FlowLevel) -> Unit)? = null
+) {
     var lastPeriodFlow by remember { mutableStateOf(flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM) }
     WillowCard {
         SectionLabel(text = stringResource(R.string.log_period), color = WillowColors.Rose)
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.log_period_day),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = WillowColors.Ink
-                )
-                Text(
-                    text = if (flow?.isPeriod == true) {
-                        stringResource(R.string.log_period_day_on)
-                    } else {
-                        stringResource(R.string.log_period_day_off)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted
+        if (!quick) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.log_period_day),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = if (flow?.isPeriod == true) {
+                            stringResource(R.string.log_period_day_on)
+                        } else {
+                            stringResource(R.string.log_period_day_off)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+                Spacer(modifier = Modifier.size(10.dp))
+                WillowSwitch(
+                    checked = flow?.isPeriod == true,
+                    onCheckedChange = { checked ->
+                        if (checked) {
+                            onFlowChange(lastPeriodFlow)
+                        } else if (flow?.isPeriod == true) {
+                            onFlowChange(null)
+                        }
+                    }
                 )
             }
-            Spacer(modifier = Modifier.size(10.dp))
-            Switch(
-                checked = flow?.isPeriod == true,
-                onCheckedChange = { checked ->
-                    if (checked) {
-                        onFlowChange(lastPeriodFlow)
-                    } else if (flow?.isPeriod == true) {
-                        onFlowChange(null)
-                    }
-                }
+            Text(
+                text = stringResource(R.string.log_flow),
+                style = MaterialTheme.typography.titleMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(top = 10.dp)
             )
         }
-        Text(
-            text = stringResource(R.string.log_flow),
-            style = MaterialTheme.typography.titleMedium,
-            color = WillowColors.Ink,
-            modifier = Modifier.padding(top = 10.dp)
-        )
         FlowRow(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -735,15 +868,19 @@ private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit)
                     label = level.label,
                     selected = flow == level,
                     onClick = {
-                        val next = if (flow == level) null else level
-                        if (next != null && next.isPeriod) lastPeriodFlow = next
-                        onFlowChange(next)
+                        if (quick && onQuickTap != null) {
+                            onQuickTap(level)
+                        } else {
+                            val next = if (flow == level) null else level
+                            if (next != null && next.isPeriod) lastPeriodFlow = next
+                            onFlowChange(next)
+                        }
                     }
                 )
             }
         }
         Text(
-            text = stringResource(R.string.log_flow_note),
+            text = if (quick) stringResource(R.string.log_flow_one_tap_hint) else stringResource(R.string.log_flow_note),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
