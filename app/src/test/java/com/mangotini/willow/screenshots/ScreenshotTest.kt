@@ -179,6 +179,19 @@ class ScreenshotTest {
     }
 
     @Test
+    @Config(qualifiers = "w412dp-h2300dp-xhdpi")
+    fun settingsHealthConnectAndDataScreenshot() {
+        val state = sampleState()
+        val viewModel = MainViewModel(ApplicationProvider.getApplicationContext())
+        compose.setContent {
+            WillowTheme {
+                SettingsScreen(state = state, viewModel = viewModel)
+            }
+        }
+        capture("09-settings-health-connect")
+    }
+
+    @Test
     fun onboardingGoal() {
         compose.setContent {
             WillowTheme {
