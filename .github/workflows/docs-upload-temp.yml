@@ -14,8 +14,12 @@ jobs:
           fetch-depth: 0
       - name: Join chunks into docs
         run: |
-          cat docs/.upload/wcm.* > docs/willow-current-vs-market.md
-          cat docs/.upload/wbp.* > docs/willow-build-prompt.md
+          python3 - <<'PY'
+          import glob
+          for pre, out in (('wcm', 'docs/willow-current-vs-market.md'), ('wbp', 'docs/willow-build-prompt.md')):
+              parts = [open(f, 'rb').read() for f in sorted(glob.glob(f'docs/.upload/{pre}.*.txt'))]
+              open(out, 'wb').write(b'\n'.join(parts))
+          PY
       - name: Commit docs
         run: |
           git config user.name "github-actions[bot]"
