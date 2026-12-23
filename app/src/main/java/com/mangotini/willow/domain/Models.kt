@@ -39,6 +39,25 @@ enum class PregnancyChance(val label: String) {
     HIGH("High")
 }
 
+/** How much trust to put in a prediction, based on the logged history. */
+enum class PredictionCertainty(val label: String) {
+    SETTINGS("Based on your settings"),
+    STEADY("Based on steady cycles"),
+    VARIABLE("Based on cycles that vary"),
+    IRREGULAR("History is too irregular to predict well")
+}
+
+/** How much a reminder shows on the lock screen and in the notification shade. */
+enum class NotificationStyle(val label: String, val description: String) {
+    HIDDEN("No details", "Shows only that there is a Willow reminder. Nothing about your cycle."),
+    GENERIC("Generic", "Shows that it is a Willow reminder, with no cycle details."),
+    FULL("Show details", "Shows period or log details in the notification.");
+
+    companion object {
+        fun fromName(name: String?): NotificationStyle = entries.firstOrNull { it.name == name } ?: HIDDEN
+    }
+}
+
 /** Everything logged for one calendar day. */
 data class DayLog(
     val date: LocalDate,
@@ -107,7 +126,26 @@ data class CyclePrediction(
     /** True when the effective lengths above come from logged history instead of settings. */
     val usingHistory: Boolean,
     val insights: CycleInsights,
-    val cycles: List<CycleRecord>
+    val cycles: List<CycleRecord>,
+    /** Shortest and longest cycle length used for the estimate range. */
+    val cycleLengthEarliest: Int = effectiveCycleLength,
+    val cycleLengthLatest: Int = effectiveCycleLength,
+    /** Possible start days of the next period. [nextPeriodStart] is the middle estimate. */
+    val nextPeriodEarliest: LocalDate = nextPeriodStart,
+    val nextPeriodLatest: LocalDate = nextPeriodStart,
+    /** Possible ovulation days around [ovulation]. */
+    val ovulationEarliest: LocalDate = ovulation,
+    val ovulationLatest: LocalDate = ovulation,
+    /** Possible fertile window around [fertileStart]..[fertileEnd]. Always an estimate. */
+    val fertileEarliest: LocalDate = fertileStart,
+    val fertileLatest: LocalDate = fertileEnd,
+    val certainty: PredictionCertainty = PredictionCertainty.SETTINGS,
+    /** Plain-English reason for this prediction, for example "Based on your last 6 cycles, averaging 29 days." */
+    val explanation: String = "",
+    /** Set when the history is too irregular for a reliable prediction. */
+    val irregularNote: String? = null,
+    /** Number of complete cycle lengths used for the learned average. */
+    val cyclesUsed: Int = 0
 )
 
 /** Predicted state of one calendar day. Logged data is applied on top in the UI layer. */
@@ -116,5 +154,9 @@ data class DayStatus(
     val isFertile: Boolean = false,
     val isPredictedOvulation: Boolean = false,
     val cycleDay: Int? = null,
-    val phase: Phase? = null
+    val phase: Phase? = null,
+    /** True inside the wider estimate range for a predicted period. */
+    val isPeriodRange: Boolean = false,
+    /** True inside the wider estimate range for the fertile window. */
+    val isFertileRange: Boolean = false
 )

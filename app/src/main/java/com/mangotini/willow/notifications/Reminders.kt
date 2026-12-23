@@ -107,7 +107,7 @@ object Reminders {
         )
     }
 
-    fun notify(context: Context, channelId: String, notificationId: Int, title: String, text: String) {
+    fun notify(context: Context, channelId: String, notificationId: Int, content: NotificationContent) {
         if (!canNotify(context)) return
         val openApp = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -118,11 +118,19 @@ object Reminders {
             openApp,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        // Discreet styles hide the text on the lock screen. Only "Show details" lets the
+        // lock screen show what the reminder is about.
+        val visibility = if (content.showOnLockScreen) {
+            NotificationCompat.VISIBILITY_PRIVATE
+        } else {
+            NotificationCompat.VISIBILITY_SECRET
+        }
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_willow)
-            .setContentTitle(title)
-            .setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentTitle(content.title)
+            .setContentText(content.text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(content.text))
+            .setVisibility(visibility)
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
             .build()
@@ -154,16 +162,14 @@ object Reminders {
                     val repo = app.container.repository
                     val dao = app.container.logDao
                     val settings = repo.remindersFlow.first()
+                    val style = repo.privacyFlow.first().notificationStyle
                     val today = LocalDate.now()
 
                     if (action == ACTION_DAILY && settings.dailyLogEnabled) {
                         val loggedToday = dao.getAll().any { it.epochDay == today.toEpochDay() }
-                        if (!loggedToday) {
-                            notify(
-                                context, CHANNEL_DAILY, NOTIFICATION_DAILY,
-                                "How are you today?",
-                                "Take a moment to log your flow, mood or symptoms in Willow."
-                            )
+                        val content = NotificationText.daily(style, loggedToday)
+                        if (content != null) {
+                            notify(context, CHANNEL_DAILY, NOTIFICATION_DAILY, content)
                         }
                     }
 
@@ -180,9 +186,7 @@ object Reminders {
                             }
                             notify(
                                 context, CHANNEL_PERIOD, NOTIFICATION_PERIOD,
-                                "Your period is expected $whenText",
-                                "Predicted for ${DateMath.formatShortWithYear(prediction.nextPeriodStart)}. " +
-                                    "Keep a pad, tampon or cup handy."
+                                NotificationText.period(style, whenText, DateMath.formatShortWithYear(prediction.nextPeriodStart))
                             )
                         }
                     }
