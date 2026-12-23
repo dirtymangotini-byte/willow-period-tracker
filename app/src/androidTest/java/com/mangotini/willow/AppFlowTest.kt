@@ -193,10 +193,9 @@ class AppFlowTest {
         waitForText("Not enough to predict yet")
         waitForText("Willow cannot predict your next period yet.", substring = true)
         shot("05b-today-prediction")
+        // Collapse the prediction card again (its title also stays on the Today refusal card).
         tapText("How this is predicted")
-        rule.waitUntil(10_000) {
-            rule.onAllNodesWithText("Not enough to predict yet", ignoreCase = true).fetchSemanticsNodes().isEmpty()
-        }
+        rule.waitForIdle()
 
         // ------------------------------------------------------------ Quick log: one-tap flow, Undo below, Done, overflow menu
         tapText("Log today")

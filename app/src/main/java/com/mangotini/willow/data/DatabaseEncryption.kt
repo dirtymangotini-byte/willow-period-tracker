@@ -57,11 +57,13 @@ object DatabaseEncryption {
         val parent = file.parentFile ?: error("Database folder is missing")
         val encrypted = File(parent, "${file.name}.enc")
         deleteWithSuffixes(encrypted)
+        // CREATE_IF_NECESSARY is required so the later ATTACH can create the new encrypted
+        // file: SQLCipher applies the main connection's open flags to attached databases.
         val plain = SQLiteDatabase.openDatabase(
             file.path,
             "",
             null,
-            SQLiteDatabase.OPEN_READWRITE,
+            SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.CREATE_IF_NECESSARY,
             null
         )
         try {
