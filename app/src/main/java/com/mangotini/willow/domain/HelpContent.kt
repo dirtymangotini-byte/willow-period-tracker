@@ -78,14 +78,14 @@ object HelpContent {
             answer = "Reminders are off by default. In Settings you can turn on: period expected, a daily log nudge, " +
                 "a pill or contraception reminder, an appointment reminder and a backup reminder. Each has its own " +
                 "time, days of the week and quiet hours. A nudge is skipped when you already logged that day. " +
-                "Notifications are discreet by default: no cycle details on the lock screen. Use "Silence all" to " +
+                "Notifications are discreet by default: no cycle details on the lock screen. Use Silence all to " +
                 "stop every reminder in one tap.",
             keywords = "reminder notification pill alarm quiet hours discreet lock screen silence time"
         ),
         HelpEntry(
             id = "identity",
             question = "How do I change how Willow refers to me?",
-            answer = "Go to Settings, Identity and wording. You can pick she/her, he/him, they/them or a plain "you" " +
+            answer = "Go to Settings, Identity and wording. You can pick she/her, he/him, they/them or a plain you " +
                 "style, hide gendered words, and say who is tracking (your own cycle, a partner, after hormones, or " +
                 "after surgery or menopause). The choice changes wording on Today, in Learn, in the clinic summary " +
                 "and in notifications.",
@@ -103,7 +103,7 @@ object HelpContent {
             id = "simple",
             question = "What is simple mode?",
             answer = "Simple mode makes text bigger, shows fewer cards on Today, and keeps the quick log to flow only. " +
-                "Extra screens sit behind one "More" button. Turn it on or off in Settings. Your data is the same " +
+                "Extra screens sit behind one More button. Turn it on or off in Settings. Your data is the same " +
                 "in both modes.",
             keywords = "simple mode bigger text accessibility easier large font fewer cards"
         ),
