@@ -94,6 +94,7 @@ fun PrivacyScreen(
                     "Every daily log: flow, symptoms, moods, discharge, sex, water, temperature, weight, ovulation tests and notes.",
                     "Your cycle settings, reminders, app-lock PIN hash and backup settings.",
                     "Your cycle history and predictions, which are worked out on the phone.",
+                    "A short recent error log kept on this phone only. It holds version and error lines and no cycle details.",
                     "Nothing here is uploaded, sold or shared. There is no server for Willow."
                 )
             )
@@ -117,7 +118,9 @@ fun PrivacyScreen(
             PrivacyCard(
                 heading = "Health Connect (off by default)",
                 lines = listOf(
-                    "When you turn Health Connect on and allow it, Willow shares only these types with Health Connect on this phone: period flow and period days, spotting, discharge, ovulation tests, sex, temperature, weight and water.",
+                    "When you turn Health Connect on and allow it, Willow reads and writes only these types in Health Connect on this phone: period flow and period days, spotting, discharge, ovulation tests, sex, basal body temperature (both temperature readings of the day), weight, water, sleep and exercise sessions.",
+                    "In: period flow and periods, spotting, discharge, ovulation tests, sex, temperature, weight, water, sleep and exercise sessions that other apps saved in Health Connect.",
+                    "Out: the same types from your Willow logs. Each day and type is replaced, not added twice, so a re-sync never makes duplicates.",
                     "Symptoms, moods and notes stay in Willow only.",
                     "Health Connect is a health store on this phone, not a server. Willow sends nothing to the internet through it.",
                     "Turn the switch off in Settings to stop sharing and remove Willow's access in Health Connect."

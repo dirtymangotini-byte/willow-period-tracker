@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -21,13 +22,20 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
+import com.mangotini.willow.domain.CycleInsightEngine
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
@@ -47,8 +55,10 @@ import java.util.Locale
 fun PatternsScreen(
     logs: List<DayLog>,
     prediction: CyclePrediction,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenClinicianSummary: () -> Unit = {}
 ) {
+    val insightCards = remember(logs, prediction) { CycleInsightEngine.build(prediction, logs) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -64,7 +74,12 @@ fun PatternsScreen(
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Column {
-                    Text("Patterns", style = MaterialTheme.typography.headlineMedium, color = WillowColors.Ink)
+                    Text(
+                        "Patterns",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.semantics { heading() }
+                    )
                     Text(
                         "Trends from the days you log. Made on this phone.",
                         style = MaterialTheme.typography.bodySmall,
@@ -90,6 +105,34 @@ fun PatternsScreen(
                     )
                 }
             }
+        }
+
+        // ------------------------------------------------------------------ Cycle insight cards
+        item {
+            OutlinedButton(
+                onClick = onOpenClinicianSummary,
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth().height(48.dp)
+            ) {
+                Text(stringResource(R.string.patterns_clinician_button))
+            }
+        }
+        item {
+            Text(
+                text = "Cycle insights",
+                style = MaterialTheme.typography.titleLarge,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() }
+            )
+            Text(
+                text = "Plain-English cards from your logged cycles. Each card says how many cycles it is based on.",
+                style = MaterialTheme.typography.bodySmall,
+                color = WillowColors.Muted,
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+        }
+        items(insightCards, key = { it.id }) { card ->
+            InsightCardItem(card = card)
         }
 
         // ------------------------------------------------------------------ Cycle variation
