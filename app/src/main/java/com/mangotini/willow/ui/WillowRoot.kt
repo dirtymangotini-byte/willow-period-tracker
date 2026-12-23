@@ -1,0 +1,176 @@
+package com.mangotini.willow.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.mangotini.willow.MainViewModel
+import com.mangotini.willow.ui.theme.WillowColors
+import java.time.LocalDate
+
+private data class Tab(val route: String, val label: String, val icon: ImageVector)
+
+private val tabs = listOf(
+    Tab("today", "Today", Icons.Rounded.WbSunny),
+    Tab("calendar", "Calendar", Icons.Rounded.CalendarMonth),
+    Tab("cycles", "Cycles", Icons.Rounded.BarChart),
+    Tab("settings", "Settings", Icons.Rounded.Settings)
+)
+
+@Composable
+fun WillowRoot(viewModel: MainViewModel) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val navController = rememberNavController()
+
+    if (!state.loaded) {
+        Box(
+            modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(color = WillowColors.Plum)
+        }
+        return
+    }
+
+    val startDestination = remember {
+        if (state.profile.onboarded) "today" else "onboarding"
+    }
+
+    // After "erase all data", or on first launch, show onboarding.
+    LaunchedEffect(state.profile.onboarded) {
+        val currentRoute = navController.currentDestination?.route
+        if (!state.profile.onboarded && currentRoute != null && currentRoute != "onboarding") {
+            navController.navigate("onboarding") {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }
+
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val route = backStackEntry?.destination?.route
+    val showBar = tabs.any { it.route == route }
+
+    fun navigateTab(target: String) {
+        navController.navigate(target) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    Scaffold(
+        containerColor = WillowColors.Cream,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (showBar) {
+                NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
+                    tabs.forEach { tab ->
+                        NavigationBarItem(
+                            selected = route == tab.route,
+                            onClick = { if (route != tab.route) navigateTab(tab.route) },
+                            icon = { Icon(tab.icon, contentDescription = tab.label) },
+                            label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = WillowColors.Plum,
+                                selectedTextColor = WillowColors.Plum,
+                                indicatorColor = WillowColors.PlumSoft,
+                                unselectedIconColor = WillowColors.Muted,
+                                unselectedTextColor = WillowColors.Muted
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+        ) {
+            composable("onboarding") {
+                OnboardingScreen(
+                    onFinish = { goal, start, cycleLength, periodLength ->
+                        viewModel.completeOnboarding(goal, start, cycleLength, periodLength)
+                        navController.navigate("today") {
+                            popUpTo("onboarding") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            composable("today") {
+                TodayScreen(
+                    state = state,
+                    onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                    onOpenCalendar = { navigateTab("calendar") },
+                    onOpenCycles = { navigateTab("cycles") }
+                )
+            }
+            composable("calendar") {
+                val prediction = state.prediction
+                if (prediction != null) {
+                    CalendarScreen(
+                        logs = state.logs,
+                        prediction = prediction,
+                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") }
+                    )
+                }
+            }
+            composable("cycles") {
+                val prediction = state.prediction
+                if (prediction != null) {
+                    CyclesScreen(prediction = prediction)
+                }
+            }
+            composable("settings") {
+                SettingsScreen(state = state, viewModel = viewModel)
+            }
+            composable(
+                route = "log/{day}",
+                arguments = listOf(navArgument("day") { type = NavType.LongType })
+            ) { entry ->
+                val epochDay = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
+                LogScreen(
+                    state = state,
+                    date = LocalDate.ofEpochDay(epochDay),
+                    onBack = { navController.popBackStack() },
+                    onSave = { log ->
+                        viewModel.saveLog(log)
+                        navController.popBackStack()
+                    }
+                )
+            }
+        }
+    }
+}
