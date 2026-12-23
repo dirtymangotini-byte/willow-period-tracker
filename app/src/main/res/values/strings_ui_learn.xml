@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">Learn</string>
+    <string name="learn_subtitle">Short health articles and a simple guide. Works offline.</string>
+    <string name="learn_ask_guide">Ask the guide</string>
+    <string name="learn_ask_guide_subtitle">Pick a question. The guide asks 3 short questions and gives one answer. No AI, no internet.</string>
+    <string name="learn_cd_open">Open</string>
+    <string name="learn_cd_read">Read</string>
+    <string name="learn_health_library">Health library</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">%1$d short article, written in plain English.</item>
+        <item quantity="other">%1$d short articles, written in plain English.</item>
+    </plurals>
+    <string name="learn_sources_line">Sources: %1$s. Links open in your browser.</string>
+    <string name="learn_sources_for_page">Sources for this page</string>
+    <string name="learn_back_to_learn">Back to Learn</string>
+    <string name="learn_guide_title">Guide</string>
+    <string name="learn_question_progress">Question %1$d of %2$d</string>
+    <string name="learn_see_answer">See the answer</string>
+    <string name="learn_answer_first">Answer the questions first</string>
+    <string name="learn_what_this_can_mean">What this can mean</string>
+    <string name="learn_what_to_watch">What to watch</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">When to see a GP</string>
+    <string name="learn_read_on_web">Read %1$s on the web</string>
+    <string name="learn_start_again">Start again</string>
+    <string name="learn_rules_note">Your answers are checked against fixed rules on this phone. Nothing is sent anywhere.</string>
+    <string name="learn_source_links_note">Links open in your browser. Willow itself never opens the internet for these pages.</string>
+    <string name="learn_no_browser">No browser found to open %1$s</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">Hide answer</string>
+    <string name="helpscreen_show_answer">Show answer</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_subtitle">What stays on your phone, and the one thing that uses the internet.</string>
+    <string name="privacy_intro">Willow has no account, no ads, no tracking and no analytics. Your logs are stored only in this app on this phone.</string>
+    <string name="privacy_card_phone_heading">What stays on the phone</string>
+    <string name="privacy_card_phone_line1">Every daily log: flow, symptoms, moods, discharge, sex, water, temperature, weight, ovulation tests and notes.</string>
+    <string name="privacy_card_phone_line2">Your cycle settings, reminders, app-lock PIN hash and backup settings.</string>
+    <string name="privacy_card_phone_line3">Your cycle history and predictions, which are worked out on the phone.</string>
+    <string name="privacy_card_phone_line4">A short recent error log kept on this phone only. It holds version and error lines and no cycle details.</string>
+    <string name="privacy_card_phone_line5">Nothing here is uploaded, sold or shared. There is no server for Willow.</string>
+    <string name="privacy_card_internet_heading">The only thing that uses the internet</string>
+    <string name="privacy_card_internet_line1">The update check. Willow asks GitHub Releases for the latest Willow version once a day when the app opens, and when you tap Check for updates.</string>
+    <string name="privacy_card_internet_line2">It sends nothing about you or your cycle. GitHub sees a normal app request, like a web page visit.</string>
+    <string name="privacy_card_internet_line3">If you tap Update, Willow downloads the new APK from GitHub. Nothing is installed unless you tap Install update.</string>
+    <string name="privacy_card_internet_line4">No other feature uses the internet. Logging, predictions, reminders, backups, imports, the clinic PDF and Health Connect all work with no network.</string>
+    <string name="privacy_open_updates">Open app updates</string>
+    <string name="privacy_card_hc_heading">Health Connect (off by default)</string>
+    <string name="privacy_card_hc_line1">When you turn Health Connect on and allow it, Willow reads and writes only these types in Health Connect on this phone: period flow and period days, spotting, discharge, ovulation tests, sex, basal body temperature (both temperature readings of the day), weight, water, sleep and exercise sessions.</string>
+    <string name="privacy_card_hc_line2">In: period flow and periods, spotting, discharge, ovulation tests, sex, temperature, weight, water, sleep and exercise sessions that other apps saved in Health Connect.</string>
+    <string name="privacy_card_hc_line3">Out: the same types from your Willow logs. Each day and type is replaced, not added twice, so a re-sync never makes duplicates.</string>
+    <string name="privacy_card_hc_line4">Symptoms, moods and notes stay in Willow only.</string>
+    <string name="privacy_card_hc_line5">Health Connect is a health store on this phone, not a server. Willow sends nothing to the internet through it.</string>
+    <string name="privacy_card_hc_line6">Turn the switch off in Settings to stop sharing and remove Willow\'s access in Health Connect.</string>
+    <string name="privacy_card_notif_heading">Notifications</string>
+    <string name="privacy_card_notif_line1">Reminders show no cycle details on the lock screen by default. They say only that there is a Willow reminder.</string>
+    <string name="privacy_card_notif_line2">You can change what shows in Settings → Reminders → Notification detail.</string>
+    <string name="privacy_card_notif_line3">Reminders are local notifications from this phone. No push server is involved.</string>
+    <string name="privacy_card_lock_heading">App lock</string>
+    <string name="privacy_card_lock_line1">The app lock is optional. When it is on, Willow asks for a PIN, or your fingerprint or face if you turn that on.</string>
+    <string name="privacy_card_lock_line2">Willow saves only a salted hash of the PIN, never the PIN itself. Fingerprint and face checks are done by Android.</string>
+    <string name="privacy_card_lock_line3">If you forget the PIN, Willow cannot recover it. You can erase the app data in Android settings to start over.</string>
+    <string name="privacy_card_backup_heading">Backups and exports</string>
+    <string name="privacy_card_backup_line1">A plain JSON backup or CSV file is only created when you tap the button. It goes only where you send it through the share sheet.</string>
+    <string name="privacy_card_backup_line2">An encrypted backup is locked with your passphrase. Willow keeps the passphrase sealed on this phone so the scheduled backup can run. If you lose the passphrase, the backup cannot be opened.</string>
+    <string name="privacy_card_backup_line3">The clinic summary PDF is made on the phone and is only shared when you tap the share button.</string>
+    <string name="privacy_card_backup_line4">Imports from other trackers are pasted or opened by you and are read on the phone. Nothing is uploaded.</string>
+    <string name="privacy_updates_heading">Updates in one line</string>
+    <string name="privacy_updates_line">The internet is used only to check GitHub Releases for a new Willow version and to download the update when you ask.</string>
+    <string name="privacy_back_to_settings">Back to settings</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">Import from another tracker</string>
+    <string name="importui_subtitle">Pasted on this phone. Nothing is uploaded.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">Imported %1$d day</item>
+        <item quantity="other">Imported %1$d days</item>
+    </plurals>
+    <string name="importui_import_days">Import days</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">Import %1$d day</item>
+        <item quantity="other">Import %1$d days</item>
+    </plurals>
+    <string name="importui_step1_label">Step 1 · Paste the CSV</string>
+    <string name="importui_step1_help">Export your history from Flo, Clue, Apple Health or Google Health History, open the file, copy all of it, and paste it here. A file with a date column and a flow column works too.</string>
+    <string name="importui_placeholder">Date,Flow\n2026-11-28,Medium\n…</string>
+    <string name="importui_clear">Clear</string>
+    <string name="importui_privacy_note">Rows you paste stay on this phone. Willow reads them and shows a preview before anything is saved.</string>
+    <string name="importui_step2_label">Step 2 · Check the columns</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">Looks like %1$s · %2$d row · separator %3$s</item>
+        <item quantity="other">Looks like %1$s · %2$d rows · separator %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">tab</string>
+    <string name="importui_separator_semicolon">semicolon</string>
+    <string name="importui_separator_comma">comma</string>
+    <string name="importui_no_app_name">The app name was not in the header. That is fine: pick the columns below yourself.</string>
+    <string name="importui_date_column">Date column</string>
+    <string name="importui_flow_column">Flow column</string>
+    <string name="importui_note_column">Note column (optional)</string>
+    <string name="importui_none">None</string>
+    <string name="importui_step3_label">Step 3 · Preview</string>
+    <string name="importui_pick_date">Pick a date column to see the preview.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">%1$d day will be imported</item>
+        <item quantity="other">%1$d days will be imported</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · %1$d row skipped</item>
+        <item quantity="other"> · %1$d rows skipped</item>
+    </plurals>
+    <string name="importui_skipped_note">Skipped rows have no readable date, are in the future, or have no flow or note. Days you already logged keep their details; an imported flow only fills a day that has no flow yet.</string>
+    <string name="importui_flow_entry">%1$s flow</string>
+    <string name="importui_note_entry">note</string>
+    <string name="importui_more">… and %1$d more</string>
+</resources>

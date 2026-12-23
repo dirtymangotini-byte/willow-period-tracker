@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">Hari ini</string>
+    <string name="datemath_yesterday">Kemarin</string>
+    <string name="datemath_tomorrow">Besok</string>
+    <plurals name="datemath_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="other">dalam %1$d hari</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="other">terlambat %1$d hari</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="other">Berdasarkan %1$d siklus terakhir Anda, rata-rata %2$d hari.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">Berdasarkan pengaturan Anda: siklus %1$d hari. Catat 2 siklus lengkap dan Willow akan mempelajari rata-rata Anda.</string>
+    <string name="predictor_explanation_settings">Berdasarkan pengaturan Anda: siklus %1$d hari, haid %2$d hari. Catat haid Anda untuk meningkatkan perkiraan ini.</string>
+    <string name="predictor_irregular_variation">Siklus Anda baru-baru ini bervariasi %1$d hari, jadi rentang ini lebar. Anggap sebagai panduan kasar, dan catat setiap awal haid untuk membantu.</string>
+    <string name="predictor_irregular_unusual">Siklus terakhir Anda berada di luar rentang umum %1$d–%2$d hari, jadi anggap tanggal ini sebagai panduan kasar. Bicarakan dengan dokter jika berlanjut.</string>
+    <string name="predictor_irregular_gap">Beberapa jeda tampak seperti catatan yang terlewat dan tidak dimasukkan ke rata-rata.</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">Berkas ini terlalu besar untuk menjadi cadangan Willow.</string>
+    <string name="backup_empty">Berkas ini kosong, jadi bukan cadangan Willow.</string>
+    <string name="backup_not_backup">Berkas ini bukan cadangan Willow. Pilih berkas yang disimpan oleh Willow.</string>
+    <string name="backup_no_version">Berkas cadangan ini tidak memiliki nomor versi yang valid, jadi Willow tidak dapat membacanya.</string>
+    <string name="backup_newer_version">Cadangan ini dibuat oleh versi Willow yang lebih baru. Perbarui aplikasi, lalu coba lagi.</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub sedang sibuk dan meminta Willow menunggu. Coba lagi nanti.</string>
+    <string name="update_release_not_found">Willow tidak dapat menemukan rilis pembaruan di GitHub.</string>
+    <string name="update_github_code">GitHub tidak dapat menjawab pemeriksaan pembaruan saat ini (kode %1$d). Coba lagi nanti.</string>
+    <string name="update_unreadable_details">Willow tidak dapat membaca detail pembaruan terbaru. Coba lagi nanti.</string>
+    <string name="update_unreachable">Tidak dapat terhubung ke GitHub. Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="update_download_failed">Tidak dapat mengunduh pembaruan. Coba lagi nanti.</string>
+    <string name="update_download_http_code">Tidak dapat mengunduh pembaruan. GitHub menjawab dengan kode %1$d.</string>
+    <string name="update_empty_file">Berkas pembaruan yang diunduh kosong. Coba lagi.</string>
+    <string name="update_not_willow">Berkas yang diunduh bukan pembaruan Willow. Tidak ada yang dipasang.</string>
+    <string name="update_save_failed">Tidak dapat menyimpan berkas pembaruan. Coba lagi.</string>
+    <string name="update_download_connection">Tidak dapat mengunduh pembaruan. Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="update_installer_failed">Android tidak dapat membuka pemasang. Coba lagi.</string>
+    <string name="update_new_version_ready">Versi baru Willow sudah siap.</string>
+</resources>

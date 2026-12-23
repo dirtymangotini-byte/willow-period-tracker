@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">戻る</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">次へ</string>
+    <string name="action_not_now">今はしない</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_set_time">時刻を設定</string>
+    <string name="action_log_period">生理を記録</string>
+    <string name="action_open_settings">設定を開く</string>
+    <string name="action_see_patterns">傾向を見る</string>
+    <string name="action_today">今日</string>
+    <!-- Help -->
+    <string name="help_title">ヘルプ</string>
+    <string name="help_subtitle">回答はオフラインで読めます。どこにも送信しません。</string>
+    <string name="help_search_label">ヘルプを検索</string>
+    <string name="help_count_all">%1$d件の回答</string>
+    <string name="help_count_results">%1$d件の一致</string>
+    <string name="help_no_results">回答が見つかりません</string>
+    <string name="help_no_results_hint">もっと簡単な言葉で試してください（例：バックアップ、リマインダー、インポート、Health Connect）。</string>
+    <string name="help_storage_label">Willowが保存するもの</string>
+    <string name="help_storage_short">この端末から何も出ません。</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">診断</string>
+    <string name="diagnostics_subtitle">このインストールに関する情報です。この端末にのみ保存されます。</string>
+    <string name="diagnostics_report_label">診断レポート</string>
+    <string name="diagnostics_share">診断情報を共有</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">最初からやり直す</string>
+    <string name="start_fresh_explainer">この端末のすべての記録、周期の記録、設定を消去します。確認のため単語を入力する必要があります。</string>
+    <string name="start_fresh_button">最初からやり直す…</string>
+    <string name="start_fresh_title">最初からやり直しますか？</string>
+    <string name="start_fresh_dialog_text">この端末のすべての記録、周期の記録、リマインダー、設定を削除します。元に戻せません。確認のため「%1$s」と入力してください。</string>
+    <string name="start_fresh_confirm">すべて消去</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">診察用サマリー</string>
+    <string name="clinician_subtitle">期間を選んで、テキストまたはPDFで共有します。</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">診察用サマリー</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">リマインダー</string>
+    <string name="settings_reminders_title">静かで柔軟なリマインダー</string>
+    <string name="settings_identity_label">呼び方</string>
+    <string name="settings_identity_title">Willowのあなたへの呼び方</string>
+    <string name="settings_identity_explainer">代名詞や「あなた」だけの言い方を選び、性別を表す言葉を隠し、誰の記録かを設定できます。</string>
+    <string name="settings_identity_how">Willowのあなたへの呼び方</string>
+    <string name="settings_identity_hide_title">性別を表す言葉を隠す</string>
+    <string name="settings_identity_hide_desc">「女性」「女の人」の代わりに「人」「人々」を使います。</string>
+    <string name="settings_identity_example">例：%1$s</string>
+    <string name="settings_identity_who">誰の記録か</string>
+    <string name="settings_identity_note">今日、学ぶ、診察用サマリーの表現が変わります。記録した内容は変わりません。</string>
+    <string name="settings_simple_label">アクセシビリティ</string>
+    <string name="settings_simple_title">シンプルモード</string>
+    <string name="settings_simple_explainer">文字を大きくし、カードを減らし、追加の画面を1つのボタンにまとめます。</string>
+    <string name="settings_simple_note">どちらのモードでも、文字サイズは端末のフォントサイズ設定に従い、最大サイズまで大きくなります。</string>
+    <string name="settings_help_label">ヘルプと診断</string>
+    <string name="settings_help_title">ヘルプと診断</string>
+    <string name="settings_help_note">ヘルプはよくある質問にオフラインで答えます。診断ではアプリの情報と、この端末だけに保存される短いエラーログを表示します。</string>
+    <string name="action_open_help">ヘルプを開く</string>
+    <string name="action_open_diagnostics">診断を開く</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">リマインダーはオンにするまでオフです。通知は初期設定ではロック画面に周期の詳細を表示しません。</string>
+    <string name="reminders_turn_on">リマインダーを再開</string>
+    <string name="reminders_silence_all">すべてのリマインダーを止める</string>
+    <string name="reminder_period_title">生理予定</string>
+    <string name="reminder_period_sub">毎朝確認します。生理が近いことを知らせます。あくまで予測です。</string>
+    <string name="reminder_daily_title">毎日の記録のリマインダー</string>
+    <string name="reminder_daily_sub">今日の気分を記録するやさしいリマインダーです。</string>
+    <string name="reminder_skip_title">記録済みの日はスキップ</string>
+    <string name="reminder_skip_sub">その日の記録がすでにある場合は通知しません。</string>
+    <string name="reminder_pill_title">ピル・避妊</string>
+    <string name="reminder_pill_sub">設定した時刻に通知します。Willowはリマインダーであり、避妊薬ではありません。</string>
+    <string name="reminder_appointment_title">予約</string>
+    <string name="reminder_appointment_sub">記録した予約の前日と当日に通知します。</string>
+    <string name="reminder_backup_title">バックアップのリマインダー</string>
+    <string name="reminder_backup_sub">自動暗号化バックアップの時期に通知します。「暗号化された端末内バックアップ」をオンにする必要があります。</string>
+    <string name="reminder_quiet_title">通知しない時間帯</string>
+    <string name="reminder_quiet_sub">通知しない時間帯に入ったリマインダーは、時間帯の終わりに移動します。</string>
+    <string name="reminder_from">開始 %1$s</string>
+    <string name="reminder_to">終了 %1$s</string>
+    <string name="reminder_time_button">時刻：%1$s</string>
+    <string name="reminder_no_days">曜日が選ばれていません</string>
+    <string name="reminder_every_day">毎日</string>
+    <plurals name="reminder_days_count">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="other">%1$d日前</item>
+    </plurals>
+    <string name="reminder_time_period">生理リマインダーの時刻</string>
+    <string name="reminder_time_daily">毎日の記録リマインダーの時刻</string>
+    <string name="reminder_time_pill">ピルリマインダーの時刻</string>
+    <string name="reminder_time_appointment">予約リマインダーの時刻</string>
+    <string name="reminder_time_backup">バックアップリマインダーの時刻</string>
+    <string name="reminder_time_quiet_start">通知しない時間帯の開始</string>
+    <string name="reminder_time_quiet_end">通知しない時間帯の終了</string>
+    <string name="reminder_day_mon">月</string>
+    <string name="reminder_day_tue">火</string>
+    <string name="reminder_day_wed">水</string>
+    <string name="reminder_day_thu">木</string>
+    <string name="reminder_day_fri">金</string>
+    <string name="reminder_day_sat">土</string>
+    <string name="reminder_day_sun">日</string>
+    <!-- App lock -->
+    <string name="lock_title">Willowはロックされています</string>
+    <string name="lock_subtitle">記録を見るにはPINを入力してください。ロックを解除するまで何も表示されません。</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="lock_unlock_biometric">指紋または顔でロック解除</string>
+    <string name="lock_wrong_pin">PINが正しくありません。もう一度お試しください。</string>
+    <string name="lock_forgot">PINを忘れましたか？WillowはPINを復元できません。最初からやり直すにはAndroidの設定でアプリのデータを消去してください。</string>
+    <string name="lock_biometric_title">Willowのロックを解除</string>
+    <string name="lock_biometric_subtitle">指紋または顔を使用</string>
+    <string name="lock_biometric_negative">PINを使う</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">過去の生理を記録</string>
+    <string name="log_past_explainer">生理が始まった日を選択してください。Willowはその日から生理期間の日数分を生理日として記録します。あとで変更や削除ができます。</string>
+    <string name="log_past_one_month">1か月前</string>
+    <string name="log_past_one_year">1年前</string>
+    <string name="log_past_start_date">開始日：%1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">予測の根拠</string>
+    <string name="prediction_basis_ranges">次の生理の予測：%1$s。妊娠しやすい時期の予測：%2$s。</string>
+    <string name="prediction_basis_late">今日は予測の中央値を過ぎています。周期が変わりやすいときによくあることです。新しい生理は記録したときに始まります。</string>
+    <string name="prediction_basis_footer">これらの日付は予測であり、事実ではありません。Willowは避妊手段ではありません。</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">周期の長さ</string>
+    <string name="cycle_source_history">履歴を使用中：周期%1$d日、生理%2$d日</string>
+    <string name="cycle_source_history_note">記録済みの最近の完全な生理から学習しました。記録し忘れと思われる間隔は無視します。</string>
+    <string name="cycle_source_use_settings">設定を使う</string>
+    <string name="cycle_source_settings">設定を使用中：周期%1$d日、生理%2$d日</string>
+    <string name="cycle_source_logs_average">記録の平均は周期%1$d日、生理%2$d日です。</string>
+    <string name="cycle_source_use_history">履歴を使う</string>
+    <string name="cycle_source_needs_two">完全な周期を2回記録すると、Willowがここで周期と生理の長さを学習します。</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">妊娠 · 第%1$dトリメスター</string>
+    <string name="pregnancy_due">予定日 %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">この予定日は最後の生理開始日（%1$s）から計算しています。設定で変更できます。</string>
+    <string name="pregnancy_disclaimer">一般的な情報であり、医療アドバイスではありません。健診やケアについては助産師や医師に相談してください。</string>
+    <string name="appointments_label">予約</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">予約を追加・変更するには、カレンダーでその日を開き、詳細記録の「予約」欄を使用してください。</string>
+    <string name="appointment_none">まだ予約は記録されていません。</string>
+    <string name="appointment_add_hint">未来の日を記録し、その詳細記録を開いて予約メモ（例：「助産師、10:30」）を追加すると、ここに表示されます。</string>
+    <string name="perimenopause_label">更年期前半</string>
+    <string name="perimenopause_vary_many">周期の変動は%1$d日です。更年期前半に周期の長さが変わるのはよくあることです。</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="other">最近の周期の変動は%1$d日です。</item>
+    </plurals>
+    <string name="perimenopause_vary_none">完全な周期を2回記録すると、周期の変動がわかります。</string>
+    <string name="perimenopause_no_signs">更年期前半の症状はまだ記録されていません。詳細記録で、ほてり、夜間の汗、睡眠、気分などを追加できます。</string>
+    <string name="perimenopause_most_signs">よく記録された症状：%1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="other">%1$s（%2$d日）</item>
+    </plurals>
+    <string name="perimenopause_steady_note">予測は記録した日付に基づくため、周期が変わると安定しなくなります。これは想定内で、間違いではありません。</string>
+    <string name="contraception_label">避妊モード</string>
+    <string name="contraception_body">このモードは生理とリマインダーの記録だけを行います。妊娠しやすい時期や妊娠の可能性は表示しません。</string>
+    <string name="contraception_note">Willowは避妊手段ではありません。自分に合う避妊法については、医師、性健康クリニック、薬局に相談してください。</string>
+    <!-- Calendar -->
+    <string name="calendar_title">カレンダー</string>
+    <string name="calendar_subtitle">過去または今日の日をタップすると記録を開きます。</string>
+    <string name="legend_period">生理</string>
+    <string name="legend_predicted">予測</string>
+    <string name="legend_fertile">妊娠しやすい（予測）</string>
+    <string name="legend_range">予測の範囲</string>
+    <string name="legend_ovulation">排卵</string>
+    <string name="calendar_day_status_period">生理日</string>
+    <string name="calendar_day_status_predicted">生理予定日</string>
+    <string name="calendar_day_status_fertile">妊娠しやすい日（予測）</string>
+    <string name="calendar_day_status_ovulation">排卵予定日</string>
+    <string name="calendar_day_status_logged">記録あり</string>
+    <string name="calendar_day_status_today">今日</string>
+    <string name="calendar_day_description">%1$s、%2$s</string>
+    <string name="calendar_this_month">今月</string>
+    <string name="calendar_month_summary">%3$sには生理予定日が%1$d日、妊娠しやすい日が%2$d日あります。</string>
+    <string name="calendar_month_empty">%1$sには生理予定日も妊娠しやすい日もありません。今日に近い月を見てください。</string>
+    <string name="calendar_coming_up">これから</string>
+    <string name="calendar_next_periods">次の生理予定</string>
+    <string name="calendar_estimate_fertility">予測 %1$s · 排卵は%2$sごろ</string>
+    <string name="calendar_estimate">予測 %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">前の月</string>
+    <string name="cd_next_month">次の月</string>
+    <string name="cd_decrease">減らす</string>
+    <string name="cd_increase">増やす</string>
+    <string name="cd_date_selected">選択中</string>
+    <string name="ring_label">周期日</string>
+    <string name="ring_day">%1$d日目</string>
+    <string name="ring_late">生理が遅れています</string>
+    <string name="ring_late_sub">予測より%1$s</string>
+    <string name="ring_ovulation_in">排卵まであと%1$d日</string>
+    <string name="ring_ovulation_tomorrow">明日が排卵日</string>
+    <string name="ring_ovulation_today">今日が排卵日</string>
+    <string name="ring_ovulation_peak">妊娠しやすい時期のピーク</string>
+    <string name="ring_period_today">今日が生理予定日</string>
+    <string name="ring_period_today_sub">無理をせず休みましょう</string>
+    <string name="ring_period_in">生理まであと%1$d日</string>
+</resources>

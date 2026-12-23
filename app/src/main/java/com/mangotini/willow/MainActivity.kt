@@ -1,5 +1,6 @@
 package com.mangotini.willow
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -7,6 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
+import com.mangotini.willow.text.AppLanguage
+import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.ui.WillowRoot
 import com.mangotini.willow.ui.theme.WillowTheme
 
@@ -18,8 +21,13 @@ class MainActivity : FragmentActivity() {
 
     private val viewModel: MainViewModel by viewModels { MainViewModel.factory(application) }
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppStrings.useAndroid(applicationContext)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)

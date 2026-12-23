@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">ningún día elegido</string>
+    <string name="rplan_every_day">todos los días</string>
+    <string name="rplan_weekdays">entre semana</string>
+    <string name="rplan_weekends">fines de semana</string>
+    <string name="rplan_next_suffix">, siguiente %1$s a las %2$s</string>
+    <string name="rplan_schedule">%1$s, %2$s%3$s</string>
+    <string name="rplan_silenced">Todos los recordatorios están silenciados. No sonará nada hasta que los vuelvas a activar.</string>
+    <string name="rplan_quiet_range">%1$s a %2$s</string>
+    <string name="rplan_period_line">Periodo previsto: %1$s, a las %2$s (se comprueba cada mañana) · %3$s</string>
+    <string name="rplan_daily_line">Aviso diario de registro: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · se omite si ya registraste</string>
+    <string name="rplan_pill_line">Píldora o anticoncepción: %1$s</string>
+    <string name="rplan_appointment_line">Cita: %1$s</string>
+    <string name="rplan_backup_line">Recordatorio de copia de seguridad: %1$s</string>
+    <string name="rplan_none_on">No hay recordatorios activados.</string>
+    <string name="rplan_quiet_line">Horas de silencio: %1$s. Los recordatorios dentro de las horas de silencio pasan al final del periodo.</string>
+    <string name="rplan_when_today">hoy</string>
+    <string name="rplan_when_tomorrow">mañana</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="one">en %1$d día</item>
+        <item quantity="many">en %1$d de días</item>
+        <item quantity="other">en %1$d días</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="one">%1$d ciclo</item>
+        <item quantity="many">%1$d de ciclos</item>
+        <item quantity="other">%1$d ciclos</item>
+    </plurals>
+    <string name="insight_trend_not_enough">aún no hay datos suficientes</string>
+    <string name="insight_trend_shorter">se acorta</string>
+    <string name="insight_trend_longer">se alarga</string>
+    <string name="insight_trend_steady">estable</string>
+    <string name="insight_phase_period">durante tu periodo</string>
+    <string name="insight_phase_before">en los días previos a tu periodo</string>
+    <string name="insight_phase_ovulation">cerca de la ovulación</string>
+    <string name="insight_phase_middle">en mitad de tu ciclo</string>
+    <string name="insight_basis_based_on">Basado en %1$s.</string>
+    <string name="insight_basis_last_cycles">Basado en tus últimos %1$s.</string>
+    <string name="insight_not_enough_title">Aún no hay suficiente historial</string>
+    <string name="insight_avg_title">Tu ciclo medio es de %1$s días</string>
+    <string name="insight_avg_body">Tus ciclos van de %1$d días a %2$d días. El ciclo más corto empezó el %3$s. El ciclo más largo empezó el %4$s.</string>
+    <string name="insight_avg_not_enough_body">Willow necesita al menos 2 ciclos completos para mostrar tu promedio y tu rango. Ahora mismo las predicciones usan tu ajuste de %1$d días.</string>
+    <string name="insight_var_title">Tus ciclos son %1$s</string>
+    <string name="insight_var_very_steady">muy estables</string>
+    <string name="insight_var_fairly_steady">bastante estables</string>
+    <string name="insight_var_changeable">cambiantes</string>
+    <string name="insight_var_quite_variable">bastante variables</string>
+    <plurals name="insight_var_body">
+        <item quantity="one">El ciclo más largo y el más corto de tus ciclos recientes difieren en %1$d día.</item>
+        <item quantity="many">El ciclo más largo y el más corto de tus ciclos recientes difieren en %1$d de días.</item>
+        <item quantity="other">El ciclo más largo y el más corto de tus ciclos recientes difieren en %1$d días.</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">Registra 2 ciclos completos para ver cuánto varía la duración de tu ciclo.</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="one">%1$d ciclo completo</item>
+        <item quantity="many">%1$d de ciclos completos</item>
+        <item quantity="other">%1$d ciclos completos</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">Willow necesita al menos %1$s para decir algo. Tienes %2$s hasta ahora.</string>
+    <string name="insight_trend_title_not_enough">%1$s: aún no hay suficiente historial</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">Tendencia de tus últimos 6 ciclos</string>
+    <string name="insight_trend_title12">Tendencia de tus últimos 12 ciclos</string>
+    <string name="insight_period_trend_title">Tendencia de la duración del periodo</string>
+    <string name="insight_unit_days">días</string>
+    <string name="insight_trend_steady_cycle">La duración de tu ciclo es estable, alrededor de %1$s %2$s.</string>
+    <string name="insight_trend_steady_period">La duración de tu periodo es estable, alrededor de %1$s días.</string>
+    <string name="insight_trend_body">La duración de tu ciclo %1$s: alrededor de %2$s %3$s antes y %4$s %5$s más recientemente.</string>
+    <string name="insight_symptom_pattern">%1$s se registró con más frecuencia %2$s (%3$d de %4$d días registrados).</string>
+    <string name="insight_symptoms_title">Síntomas y en qué parte de tu ciclo aparecen</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="one">Basado en %1$d día con un síntoma en tus ciclos registrados.</item>
+        <item quantity="many">Basado en %1$d de días con un síntoma en tus ciclos registrados.</item>
+        <item quantity="other">Basado en %1$d días con un síntoma en tus ciclos registrados.</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">Aún no hay patrones de síntomas</string>
+    <string name="insight_no_symptom_patterns_body">Registra síntomas, dolores de cabeza, dolor de espalda o sensibilidad en los pechos durante unos días. Los síntomas se relacionan con la parte del ciclo en que aparecieron.</string>
+    <string name="insight_basis_zero_symptom_days">Basado en 0 días con síntomas.</string>
+    <string name="insight_no_clear_pattern_title">Aún no hay un patrón claro de síntomas</string>
+    <string name="insight_no_clear_pattern_body">Ningún síntoma se registró con suficiente frecuencia en una parte de tu ciclo como para llamarlo patrón. Sigue registrando o registra más días.</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="one">Basado en %1$d día con un síntoma.</item>
+        <item quantity="many">Basado en %1$d de días con un síntoma.</item>
+        <item quantity="other">Basado en %1$d días con un síntoma.</item>
+    </plurals>
+    <string name="insight_symptom_headache">Dolor de cabeza</string>
+    <string name="insight_symptom_back_pain">Dolor de espalda</string>
+    <string name="insight_symptom_breast_tenderness">Sensibilidad en los pechos</string>
+    <string name="insight_range_early">%1$d antes</string>
+    <string name="insight_range_late">%1$d después</string>
+    <plurals name="insight_range_title">
+        <item quantity="one">Tu periodo llegó fuera del rango previsto en %1$d de %2$d ciclo</item>
+        <item quantity="many">Tu periodo llegó fuera del rango previsto en %1$d de %2$d ciclos</item>
+        <item quantity="other">Tu periodo llegó fuera del rango previsto en %1$d de %2$d ciclos</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">Todos los periodos de este historial empezaron dentro del rango estimado que Willow dio en ese momento.</string>
+    <string name="insight_range_body_outside">Empezó fuera del rango (%1$s). Un rango es una estimación, así que un fallo ocasional es normal. Si muchos ciclos quedan fuera, habla con tu médico.</string>
+    <string name="insight_range_basis">Basado en %1$s en los que había una predicción disponible.</string>
+    <string name="insight_range_not_enough_body">Willow necesita al menos 2 ciclos completos para comprobar si tu periodo llega dentro del rango previsto.</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">Las primeras semanas. Mucha gente aún no sabe que está embarazada.</string>
+    <string name="preg_note_2">Semanas iniciales. El cansancio y las náuseas son comunes. Descansa cuando puedas.</string>
+    <string name="preg_note_3">Muchas personas tienen su primera cita prenatal por estas fechas.</string>
+    <string name="preg_note_4">A algunas personas la energía empieza a volverles. Mantén las comidas y el descanso regulares.</string>
+    <string name="preg_note_5">Muchas personas notan por primera vez que el bebé se mueve por esta época.</string>
+    <string name="preg_note_6">Tu matrona comprueba tu tensión y el crecimiento del bebé en las citas.</string>
+    <string name="preg_note_7">El descanso y el sueño pueden hacerse más difíciles. Sigue una rutina que te ayude.</string>
+    <string name="preg_note_8">El tercer trimestre. Las citas son más frecuentes.</string>
+    <string name="preg_note_9">Piensa en tu plan de parto y dónde vas a dar a luz.</string>
+    <string name="preg_note_10">El bebé nace pronto. Aprende las señales del parto y consulta a tu matrona tus dudas.</string>
+    <string name="preg_note_11">Ya pasó la fecha prevista. Tu matrona revisará cómo estás tú y el bebé. Contacta con tu unidad de maternidad si tienes dudas.</string>
+    <string name="preg_week_zero">Semana 0</string>
+    <string name="preg_week_day">Semana %1$d · día %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="one">falta %1$d día</item>
+        <item quantity="many">faltan %1$d de días</item>
+        <item quantity="other">faltan %1$d días</item>
+    </plurals>
+    <string name="preg_due_tomorrow">Nace mañana</string>
+    <string name="preg_due_today">Nace hoy</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="one">%1$d día después de la fecha prevista</item>
+        <item quantity="many">%1$d de días después de la fecha prevista</item>
+        <item quantity="other">%1$d días después de la fecha prevista</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Diagnóstico de Willow</string>
+    <string name="diag_report_app_version">Versión de la app: %1$s (compilación %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">Dispositivo: %1$s</string>
+    <string name="diag_report_db_version">Versión de la base de datos: %1$d</string>
+    <string name="diag_report_rows">Filas de registro diario: %1$d</string>
+    <string name="diag_report_period_days">Días de periodo registrados: %1$d</string>
+    <string name="diag_report_simple_mode">Modo sencillo: %1$s</string>
+    <string name="diag_report_app_lock">Bloqueo de la app: %1$s</string>
+    <string name="diag_report_auto_backup">Copia de seguridad cifrada automática: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">Interruptor: %1$s</string>
+    <string name="diag_report_available">Disponible: %1$s</string>
+    <string name="diag_report_permission">Permiso concedido: %1$s</string>
+    <string name="diag_report_reminders">Recordatorios</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">Errores recientes (solo se guardan en este teléfono)</string>
+    <string name="diag_report_none_recorded">Ninguno registrado.</string>
+    <string name="diag_report_footer">Este informe no tiene detalles del ciclo. Se creó en el teléfono y solo lo compartes tú.</string>
+    <string name="diag_on">activado</string>
+    <string name="diag_off">desactivado</string>
+    <string name="diag_yes">sí</string>
+    <string name="diag_no">no</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow Period Tracker – resumen de datos</string>
+    <string name="dsum_created">Creado: %1$s</string>
+    <string name="dsum_goal">Objetivo: %1$s</string>
+    <string name="dsum_last_period_start">Inicio del último periodo: %1$s</string>
+    <string name="dsum_avg_cycle">Duración media del ciclo: %1$d días</string>
+    <string name="dsum_avg_period">Duración media del periodo: %1$d días</string>
+    <string name="dsum_next_period">Próximo periodo previsto: %1$s</string>
+    <string name="dsum_ovulation">Ovulación prevista: %1$s</string>
+    <string name="dsum_fertile_window">Ventana fértil prevista: %1$s</string>
+    <string name="dsum_cycle_history">Historial de ciclos (%1$d registrados)</string>
+    <string name="dsum_no_cycles">- Aún no hay ciclos registrados</string>
+    <string name="dsum_cycle_line">- Inicio %1$s · ciclo %2$s · periodo %3$d días</string>
+    <string name="dsum_cycle_length_days">%1$d días</string>
+    <string name="dsum_ongoing">en curso</string>
+    <string name="dsum_daily_logs">Registros diarios (%1$d)</string>
+    <string name="dsum_no_days">- Aún no hay días registrados</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">flujo: %1$s</string>
+    <string name="dsum_part_symptoms">síntomas: %1$s</string>
+    <string name="dsum_part_mood">estado de ánimo: %1$s</string>
+    <string name="dsum_part_discharge">secreción: %1$s</string>
+    <string name="dsum_part_sex">sexo: %1$s</string>
+    <string name="dsum_part_ovulation_test">test de ovulación: %1$s</string>
+    <string name="dsum_part_water">agua: %1$s</string>
+    <string name="dsum_part_temperature">temperatura: %1$s °C</string>
+    <string name="dsum_part_weight">peso: %1$s kg</string>
+    <string name="dsum_part_sleep">sueño: %1$s h</string>
+    <string name="dsum_part_exercise">ejercicio: %1$s</string>
+    <string name="dsum_part_cravings">antojos: %1$s</string>
+    <string name="dsum_part_appetite">apetito: %1$s</string>
+    <string name="dsum_part_headache">dolor de cabeza: %1$s</string>
+    <string name="dsum_part_back_pain">dolor de espalda: %1$s</string>
+    <string name="dsum_part_breast_tenderness">sensibilidad en los pechos: %1$s</string>
+    <string name="dsum_part_skin">piel: %1$s</string>
+    <string name="dsum_part_digestion">digestión: %1$s</string>
+    <string name="dsum_part_libido">libido: %1$s</string>
+    <string name="dsum_part_medication">medicación: %1$s</string>
+    <string name="dsum_part_evening_temperature">temperatura de la tarde: %1$s °C</string>
+    <string name="dsum_part_perimenopause">signos de perimenopausia: %1$s</string>
+    <string name="dsum_part_appointment">cita: %1$s</string>
+    <string name="dsum_part_note">nota: %1$s</string>
+    <string name="dsum_footer_1">Las predicciones son estimaciones basadas en las fechas registradas. Willow no es consejo médico</string>
+    <string name="dsum_footer_2">y no debe usarse como método anticonceptivo.</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">Resumen</string>
+    <string name="clin_section_timeline">Cronología (P = día de periodo, . = otro día)</string>
+    <string name="clin_section_symptoms">Patrones de síntomas</string>
+    <string name="clin_section_insights">Claves del ciclo</string>
+    <string name="clin_section_notes">Notas elegidas por la usuaria</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · duración del ciclo: %1$d días</string>
+    <string name="clin_timeline_next_not_in_range"> · el próximo periodo no está en el rango</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="one">Periodo %1$s · %2$d día%3$s</item>
+        <item quantity="many">Periodo %1$s · %2$d de días%3$s</item>
+        <item quantity="other">Periodo %1$s · %2$d días%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">No hay periodos registrados en este rango de fechas.</string>
+    <plurals name="clin_date_range">
+        <item quantity="one">Rango de fechas: %1$s a %2$s (%3$d día)</item>
+        <item quantity="many">Rango de fechas: %1$s a %2$s (%3$d de días)</item>
+        <item quantity="other">Rango de fechas: %1$s a %2$s (%3$d días)</item>
+    </plurals>
+    <string name="clin_goal_in_app">Objetivo en la app: %1$s</string>
+    <string name="clin_cycles_complete">Ciclos completos en el rango: %1$d</string>
+    <string name="clin_average_cycle_range">Ciclo medio en el rango: %1$s días (más corto %2$d, más largo %3$d, variación %4$d días)</string>
+    <string name="clin_period_length_range">Duración del periodo en el rango: %1$s días</string>
+    <string name="clin_not_enough_cycles">No hay suficientes ciclos completos en este rango para calcular el promedio. Registra al menos 2 periodos.</string>
+    <string name="clin_avg_cycle_used">Ciclo medio usado para las predicciones: %1$d días (%2$s)</string>
+    <string name="clin_learned_from_logged">aprendido de los ciclos registrados</string>
+    <string name="clin_app_setting">ajuste de la app</string>
+    <string name="clin_avg_period_used">Periodo medio usado para las predicciones: %1$d días</string>
+    <string name="clin_symptoms_days_logged">Síntomas (días registrados): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="one">Dolor de cabeza en %1$d día</item>
+        <item quantity="many">Dolor de cabeza en %1$d de días</item>
+        <item quantity="other">Dolor de cabeza en %1$d días</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="one">Dolor de espalda en %1$d día</item>
+        <item quantity="many">Dolor de espalda en %1$d de días</item>
+        <item quantity="other">Dolor de espalda en %1$d días</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="one">Sensibilidad en los pechos en %1$d día</item>
+        <item quantity="many">Sensibilidad en los pechos en %1$d de días</item>
+        <item quantity="other">Sensibilidad en los pechos en %1$d días</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="one">Sueño medio: %1$s horas en %2$d día</item>
+        <item quantity="many">Sueño medio: %1$s horas en %2$d de días</item>
+        <item quantity="other">Sueño medio: %1$s horas en %2$d días</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="one">Ejercicio medio: %1$d minutos en %2$d día</item>
+        <item quantity="many">Ejercicio medio: %1$d minutos en %2$d de días</item>
+        <item quantity="other">Ejercicio medio: %1$d minutos en %2$d días</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">Signos de perimenopausia: %1$s</string>
+    <string name="clin_no_symptoms_in_range">No hay síntomas ni campos detallados en este rango.</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">No hay notas en este rango.</string>
+    <string name="clin_older_periods_not_shown">(periodos anteriores no mostrados)</string>
+    <string name="clin_title">Resumen clínico de Willow</string>
+    <string name="clin_subtitle">Para una cita con tu médico de cabecera o ginecólogo · %1$s a %2$s</string>
+    <string name="clin_footer_1">Las predicciones de Willow son estimaciones basadas en las fechas registradas. No son consejo médico y no deben usarse como método anticonceptivo.</string>
+    <string name="clin_footer_2">Este resumen se generó en el teléfono con Willow. No se envió ningún dato a ningún sitio.</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">A fecha de: %1$s</string>
+    <string name="clinic_goal_in_app">Objetivo en la app: %1$s</string>
+    <string name="clinic_last_period_started">Inicio del último periodo: %1$s</string>
+    <string name="clinic_avg_cycle">Ciclo medio: %1$d días (%2$s)</string>
+    <string name="clinic_learned_from_logged">aprendido de los ciclos registrados</string>
+    <string name="clinic_app_setting">ajuste de la app</string>
+    <string name="clinic_avg_period">Periodo medio: %1$d días</string>
+    <string name="clinic_variation">Variación del ciclo: %1$d días (mayor menos menor de los últimos %2$d ciclos registrados)</string>
+    <string name="clinic_variation_not_enough">Variación del ciclo: aún no hay suficientes ciclos registrados</string>
+    <string name="clinic_logged_cycles">Ciclos registrados: %1$d</string>
+    <string name="clinic_next_period_estimate">Próximo periodo estimado: %1$s (estimación central %2$s)</string>
+    <string name="clinic_fertile_estimate">Ventana fértil estimada: %1$s, ovulación estimada %2$s</string>
+    <string name="clinic_estimate_confidence">Confianza de la estimación: %1$s</string>
+    <string name="clinic_note_prefix">Nota: %1$s</string>
+    <string name="clinic_no_cycles">Aún no hay ciclos registrados.</string>
+    <string name="clinic_cycle_line">Empezó el %1$s · duración del ciclo %2$s · periodo %3$d días</string>
+    <string name="clinic_cycle_length_days">%1$d días</string>
+    <string name="clinic_ongoing">en curso</string>
+    <string name="clinic_older_cycles_not_shown">(ciclos anteriores no mostrados)</string>
+    <string name="clinic_no_symptoms">No hay síntomas ni estados de ánimo registrados.</string>
+    <string name="clinic_symptoms_days_logged">Síntomas (días registrados): %1$s</string>
+    <string name="clinic_moods_days_logged">Estados de ánimo (días registrados): %1$s</string>
+    <string name="clinic_discharge">Secreción: %1$s</string>
+    <string name="clinic_temperature">Temperatura registrada en %1$d días (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">Peso registrado en %1$d días (%2$s–%3$s kg)</string>
+    <string name="clinic_positive_ovulation">Tests de ovulación positivos: %1$d días</string>
+    <string name="clinic_sleep">Sueño registrado en %1$d días (promedio %2$s horas)</string>
+    <string name="clinic_exercise">Ejercicio registrado en %1$d días (promedio %2$d minutos)</string>
+    <string name="clinic_headache_logged">Dolor de cabeza registrado en %1$d días</string>
+    <string name="clinic_back_pain_logged">Dolor de espalda registrado en %1$d días</string>
+    <string name="clinic_tenderness_logged">Sensibilidad en los pechos registrada en %1$d días</string>
+    <string name="clinic_cravings">Antojos: %1$s</string>
+    <string name="clinic_perimenopause">Signos de perimenopausia (días registrados): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="one">Medicación registrada en %1$d día: %2$s</item>
+        <item quantity="many">Medicación registrada en %1$d de días: %2$s</item>
+        <item quantity="other">Medicación registrada en %1$d días: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">Próxima cita: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">No hay notas registradas.</string>
+    <string name="clinic_title">Resumen del ciclo de Willow</string>
+    <string name="clinic_subtitle">Para una cita con tu médico de cabecera o ginecólogo · preparado el %1$s</string>
+    <string name="clinic_section_summary">Resumen</string>
+    <string name="clinic_section_history">Historial de ciclos</string>
+    <string name="clinic_section_symptoms">Síntomas y estados de ánimo a lo largo del tiempo</string>
+    <string name="clinic_section_notes">Notas recientes</string>
+    <string name="clinic_footer_1">Las predicciones de Willow son estimaciones basadas en las fechas registradas. No son consejo médico y no deben usarse como método anticonceptivo.</string>
+    <string name="clinic_footer_2">Este resumen se generó en el teléfono con Willow. No se envió ningún dato a ningún sitio.</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">Tienes un recordatorio en Willow.</string>
+    <string name="notif_generic_title">Recordatorio de Willow</string>
+    <string name="notif_generic_text">Abre Willow para ver tu recordatorio.</string>
+    <string name="notif_daily_title">¿Cómo estás hoy?</string>
+    <string name="notif_daily_text">Dedica un momento a registrar tu flujo, estado de ánimo o síntomas en Willow.</string>
+    <string name="notif_period_partner_title">El periodo que sigues se espera %1$s</string>
+    <string name="notif_period_title">Tu periodo se espera %1$s</string>
+    <string name="notif_period_text">Estimado para el %1$s. Es una estimación, no un método anticonceptivo. Ten a mano una compresa, un tampón o una copa.</string>
+    <string name="notif_pill_title">Recordatorio de anticoncepción</string>
+    <string name="notif_pill_text">Toca tomar tu píldora o anticonceptivo. Willow solo recuerda y no te protege.</string>
+    <string name="notif_appointment_title">Cita %1$s</string>
+    <string name="notif_appointment_text">Abre Willow para ver los detalles que registraste de esta cita.</string>
+    <string name="notif_backup_title">Toca hacer una copia de seguridad</string>
+    <string name="notif_backup_text">Abre Willow y comparte la última copia cifrada, o guarda una copia simple desde Ajustes.</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">Recordatorio del registro diario</string>
+    <string name="chan_daily_desc">Un aviso suave para registrar cómo te sientes.</string>
+    <string name="chan_period_name">Periodo próximo</string>
+    <string name="chan_period_desc">Un aviso antes de tu periodo previsto.</string>
+    <string name="chan_pill_name">Recordatorio de píldora o anticoncepción</string>
+    <string name="chan_pill_desc">Un recordatorio a la hora que elijas.</string>
+    <string name="chan_appointment_name">Recordatorio de cita</string>
+    <string name="chan_appointment_desc">Un recordatorio sobre una cita que registraste.</string>
+    <string name="chan_backup_name">Recordatorio de copia de seguridad</string>
+    <string name="chan_backup_desc">Un recordatorio cuando toca hacer una copia de seguridad.</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">La versión %1$s está lista para descargar.</string>
+    <string name="vm_update_up_to_date">Tienes la última versión.</string>
+    <string name="vm_update_downloading">Descargando la actualización…</string>
+    <string name="vm_update_downloaded">Actualización descargada. Toca Instalar actualización para abrir el instalador de Android.</string>
+    <string name="vm_update_follow_installer">Sigue las indicaciones del instalador de Android para terminar la actualización.</string>
+    <string name="vm_install_permission_ready">El permiso de instalación está activado. Toca Instalar actualización para abrir el instalador de Android.</string>
+    <string name="vm_install_permission_on">El permiso de instalación está activado.</string>
+    <string name="vm_install_permission_off">El permiso de instalación sigue desactivado. Willow lo necesita para instalar una actualización.</string>
+    <string name="vm_hc_not_connected">No conectado. Willow necesita permiso para leer y escribir datos de salud. No se compartió nada.</string>
+    <string name="vm_hc_needs_permission">Health Connect necesita permiso otra vez. Desactiva y activa el interruptor para permitirlo.</string>
+    <string name="vm_hc_off">Health Connect está desactivado. Willow dejó de compartir datos.</string>
+    <plurals name="vm_hc_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d de días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Se importó %1$s desde Health Connect. No se pudieron compartir tus registros con Health Connect.</string>
+    <string name="vm_hc_connected_no_new">Conectado. Willow compartió %1$s con Health Connect. No hay registros nuevos para importar.</string>
+    <string name="vm_hc_connected_both">Conectado. Se importó %1$s desde Health Connect y se compartió %2$s.</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">下次经期</string>
+    <string name="today_days_late">晚 %1$s</string>
+    <string name="today_estimate_range">估计 %1$s – %2$s</string>
+    <string name="today_in_days">%1$d 天后</string>
+    <string name="today_tomorrow">明天</string>
+    <string name="today_today">今天</string>
+    <plurals name="today_days_ago">
+        <item quantity="other">%1$d 天前</item>
+    </plurals>
+    <string name="today_fertile">易孕期</string>
+    <string name="today_footer">Willow 的预测是根据你记录的日期做出的估计。它们不是医疗建议，Willow 也不是避孕工具。</string>
+    <string name="today_update_available">有可用更新</string>
+    <string name="today_update_ready">Willow %1$s 已准备好。</string>
+    <string name="today_update_hint">打开设置并点按\"检查更新\"以下载并安装。</string>
+    <string name="today_action_update">更新</string>
+    <string name="today_greeting_morning">早上好</string>
+    <string name="today_greeting_afternoon">下午好</string>
+    <string name="today_greeting_evening">晚上好</string>
+    <string name="today_header_date">%1$s %2$d 日</string>
+    <string name="today_chance_of_pregnancy">怀孕概率：%1$s</string>
+    <string name="today_ttc_fertile_now">今天在你的估计易孕期内。每 1–2 天同房一次机会最大。</string>
+    <string name="today_ttc_window">你的易孕期估计为 %1$s。</string>
+    <string name="today_phase_pill">%1$s期</string>
+    <string name="today_fertile_window_estimate">易孕期 · 估计</string>
+    <string name="today_most_likely">最可能 %1$s · 排卵估计在 %2$s 左右。</string>
+    <string name="today_chance_est">%1$s概率（估计）</string>
+    <string name="today_fertile_ttc_note">最易受孕的日子是排卵前三天和排卵日当天。这是估计，不是避孕。</string>
+    <string name="today_fertile_note">易孕日是根据你记录的日期做出的估计。它们从不完全确定，Willow 也不是避孕工具。</string>
+    <string name="today_daily_log_label">每日记录</string>
+    <string name="today_todays_log">今天的记录</string>
+    <string name="today_how_are_you">你今天好吗？</string>
+    <string name="today_tap_to_change">点按可更改你记录的任何内容。</string>
+    <string name="today_log_prompt_sub">不到一分钟即可记录经量、心情和症状。</string>
+    <string name="today_flow_chip">%1$s经量</string>
+    <string name="today_discharge_chip">%1$s分泌物</string>
+    <string name="today_sex_chip">性行为：%1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">已添加备注</string>
+    <string name="today_more_chips">还有 %1$d 项</string>
+    <string name="today_edit_todays_log">编辑今天的记录</string>
+    <string name="today_log_today">记录今天</string>
+    <string name="today_log_past_period">记录过去的经期</string>
+    <string name="today_daily_tip">每日小贴士 · %1$s期</string>
+    <string name="today_my_cycles">我的周期</string>
+    <string name="today_regular">规律</string>
+    <string name="today_varies">有变化</string>
+    <string name="today_getting_started">开始使用</string>
+    <string name="today_days_short">%1$d 天</string>
+    <string name="today_avg_cycle">平均周期</string>
+    <string name="today_avg_period">平均经期</string>
+    <string name="today_from_logs">来自记录</string>
+    <string name="today_your_setting">你的设置</string>
+    <string name="today_variation_value">±%1$d 天</string>
+    <string name="today_variation">变化幅度</string>
+    <string name="today_max_min">最长 − 最短</string>
+    <string name="today_needs_two_cycles">需要 2 个周期</string>
+    <string name="today_open_calendar">打开日历</string>
+    <string name="today_view_cycle_history">查看周期历史</string>
+    <string name="today_more_screens">更多屏幕</string>
+    <string name="today_more_sub">日历、周期、规律、Learn、帮助和诊断都在这里。</string>
+    <string name="today_open_more">打开\"更多\"</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">洞察</string>
+    <string name="insightcard_not_enough_history">历史记录不足</string>
+</resources>

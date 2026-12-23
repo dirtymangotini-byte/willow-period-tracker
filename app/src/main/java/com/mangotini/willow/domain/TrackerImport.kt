@@ -1,16 +1,20 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** Which tracker an imported CSV probably came from. Only a guess to pick default columns. */
-enum class ImportSource(val label: String) {
-    FLO("Flo"),
-    CLUE("Clue"),
-    APPLE_HEALTH("Apple Health"),
-    GOOGLE_HEALTH("Google Health History"),
-    GENERIC("Other CSV")
+enum class ImportSource(private val labelRes: Int) {
+    FLO(R.string.import_src_flo),
+    CLUE(R.string.import_src_clue),
+    APPLE_HEALTH(R.string.import_src_apple_health),
+    GOOGLE_HEALTH(R.string.import_src_google_health),
+    GENERIC(R.string.import_src_generic);
+
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 /** A pasted CSV split into a header row and data rows, all kept as text. */
@@ -71,17 +75,17 @@ object TrackerImport {
         return if (firstCellDate != null) {
             // No header row: make one up so every column can still be picked.
             val width = records.maxOf { it.size }
-            val headers = (1..width).map { "Column $it" }
+            val headers = (1..width).map { AppStrings.get(R.string.import_column, it) }
             ImportTable(headers, records, delimiter)
         } else {
-            val headers = first.mapIndexed { index, name -> name.trim().ifBlank { "Column ${index + 1}" } }
+            val headers = first.mapIndexed { index, name -> name.trim().ifBlank { AppStrings.get(R.string.import_column, index + 1) } }
             ImportTable(headers, records.drop(1), delimiter)
         }
     }
 
     /** Guesses which tracker the CSV came from, using the header words. */
     fun detectSource(table: ImportTable): ImportSource {
-        val header = table.headers.joinToString(" ").lowercase(Locale.UK)
+        val header = table.headers.joinToString(" ").lowercase(Locale.ROOT)
         return when {
             "clue" in header -> ImportSource.CLUE
             Regex("\\bflo\\b").containsMatchIn(header) -> ImportSource.FLO
@@ -97,7 +101,7 @@ object TrackerImport {
     /** Best guess for the date column, or null when none looks like dates. */
     fun guessDateColumn(table: ImportTable): Int? {
         val byName = table.headers.indexOfFirst { header ->
-            val h = header.lowercase(Locale.UK)
+            val h = header.lowercase(Locale.ROOT)
             "date" in h || "day" in h || "start" in h
         }
         if (byName >= 0) return byName
@@ -110,7 +114,7 @@ object TrackerImport {
     /** Best guess for the flow column, or null when none looks like flow. */
     fun guessFlowColumn(table: ImportTable): Int? {
         val byName = table.headers.indexOfFirst { header ->
-            val h = header.lowercase(Locale.UK)
+            val h = header.lowercase(Locale.ROOT)
             "flow" in h || "bleeding" in h || "menstruation" in h || "menstrual" in h || "period" in h
         }
         if (byName >= 0) return byName
@@ -123,7 +127,7 @@ object TrackerImport {
     /** Best guess for a note column, or null when there is none. */
     fun guessNoteColumn(table: ImportTable): Int? =
         table.headers.indexOfFirst { header ->
-            val h = header.lowercase(Locale.UK)
+            val h = header.lowercase(Locale.ROOT)
             "note" in h || "comment" in h || "memo" in h
         }.takeIf { it >= 0 }
 
@@ -145,7 +149,7 @@ object TrackerImport {
 
     /** Reads a flow word from another app. Unknown or empty values give null. */
     fun parseFlow(text: String): FlowLevel? {
-        val value = text.trim().lowercase(Locale.UK)
+        val value = text.trim().lowercase(Locale.ROOT)
         if (value.isEmpty()) return null
         if (value in setOf("none", "no", "n/a", "na", "-", "–", "0", "false", "no flow", "dry")) return null
         return when {

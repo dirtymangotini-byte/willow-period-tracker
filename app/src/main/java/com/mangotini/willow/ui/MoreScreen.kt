@@ -22,9 +22,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.ui.theme.WillowColors
 
 /** Simple-mode hub: every extra screen sits behind this one button. Touch targets are 48dp or more. */
@@ -50,31 +52,31 @@ fun MoreScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack, modifier = Modifier.width(48.dp).height(48.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = WillowColors.Ink)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back), tint = WillowColors.Ink)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Column {
                     Text(
-                        text = "More",
+                        text = stringResource(R.string.more_title),
                         style = MaterialTheme.typography.headlineMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.semantics { heading() }
                     )
                     Text(
-                        text = "Every extra screen in one place.",
+                        text = stringResource(R.string.more_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
                 }
             }
         }
-        item { MoreButton("Calendar", "See your month and tap any day to log.", onOpenCalendar) }
-        item { MoreButton("Cycles", "Cycle history, averages and past periods.", onOpenCycles) }
-        item { MoreButton("Patterns", "Trend charts and cycle insights.", onOpenPatterns) }
-        item { MoreButton("Clinician summary", "A timeline for your GP. Share as text or PDF.", onOpenClinician) }
-        item { MoreButton("Learn", "Offline health articles and the guide.", onOpenLearn) }
-        item { MoreButton("Help", "Answers to common questions.", onOpenHelp) }
-        item { MoreButton("Diagnostics", "App facts and a short error log.", onOpenDiagnostics) }
+        item { MoreButton(stringResource(R.string.more_calendar_title), stringResource(R.string.more_calendar_sub), onOpenCalendar) }
+        item { MoreButton(stringResource(R.string.more_cycles_title), stringResource(R.string.more_cycles_sub), onOpenCycles) }
+        item { MoreButton(stringResource(R.string.more_patterns_title), stringResource(R.string.more_patterns_sub), onOpenPatterns) }
+        item { MoreButton(stringResource(R.string.patterns_clinician_button), stringResource(R.string.more_clinician_sub), onOpenClinician) }
+        item { MoreButton(stringResource(R.string.more_learn_title), stringResource(R.string.more_learn_sub), onOpenLearn) }
+        item { MoreButton(stringResource(R.string.help_title), stringResource(R.string.more_help_sub), onOpenHelp) }
+        item { MoreButton(stringResource(R.string.diagnostics_title), stringResource(R.string.more_diagnostics_sub), onOpenDiagnostics) }
     }
 }
 

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Étape %1$d sur %2$d</string>
+    <string name="onboard_get_started">Commencer</string>
+    <string name="onboard_start_using">Utiliser Willow</string>
+    <string name="onboard_tagline">Comprenez votre cycle, sereinement.</string>
+    <string name="onboard_intro">Notez vos règles, votre humeur et vos symptômes. Anticipez vos jours féconds. Tout reste privé sur votre téléphone.</string>
+    <string name="onboard_promise_no_account">Sans compte</string>
+    <string name="onboard_promise_offline">Fonctionne hors ligne</string>
+    <string name="onboard_promise_no_ads">Sans publicités</string>
+    <string name="onboard_goal_question">Qu’est-ce qui vous amène ?</string>
+    <string name="onboard_last_period_title">Quand vos dernières règles ont-elles commencé ?</string>
+    <string name="onboard_last_period_body">Le jour 1 est le premier jour de saignement. Willow utilise cette date pour savoir où vous en êtes dans votre cycle aujourd’hui.</string>
+    <string name="onboard_selected">Sélectionné : %1$s</string>
+    <string name="onboard_usual_cycle">Votre cycle habituel</string>
+    <string name="onboard_usual_cycle_body">Nous commençons avec des valeurs typiques. Vous pouvez les modifier à tout moment dans les réglages.</string>
+    <string name="onboard_cycle_length">Durée du cycle</string>
+    <string name="onboard_cycle_length_sub">Du premier jour des règles au premier jour des suivantes.</string>
+    <string name="onboard_period_length">Durée des règles</string>
+    <string name="onboard_period_length_sub">Combien de jours durent généralement vos règles.</string>
+    <plurals name="onboard_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <string name="onboard_next_period_note">Avec ces valeurs, vos prochaines règles sont prévues vers le %1$s.</string>
+    <string name="onboard_all_set">Tout est prêt</string>
+    <string name="onboard_all_set_body">Voici ce que Willow va utiliser. Vous pourrez modifier tout cela plus tard dans les réglages.</string>
+    <string name="onboard_summary_goal">Objectif</string>
+    <string name="onboard_summary_last_start">Début des dernières règles</string>
+    <string name="onboard_summary_cycle_length">Durée du cycle</string>
+    <string name="onboard_summary_period_length">Durée des règles</string>
+    <string name="onboard_summary_next_period">Prochaines règles</string>
+    <string name="onboard_summary_ovulation">Ovulation</string>
+    <string name="onboard_summary_fertile">Fenêtre féconde</string>
+    <string name="onboard_disclaimer">Les prédictions sont des estimations à partir des dates que vous notez. Willow n’est pas un avis médical et n’est pas une méthode de contraception.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Vos cycles</string>
+    <string name="cycles_subtitle">Statistiques et historique à partir des jours de règles que vous notez.</string>
+    <string name="cycles_patterns">Tendances</string>
+    <string name="cycles_log_past_period">Noter des règles passées</string>
+    <string name="cycles_average_cycle">Cycle moyen</string>
+    <string name="cycles_average_period">Règles moyennes</string>
+    <string name="cycles_variation">Variation</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="one">%1$d dernier cycle</item>
+        <item quantity="many">%1$d derniers cycles</item>
+        <item quantity="other">%1$d derniers cycles</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">votre réglage</string>
+    <string name="cycles_caption_from_logs">d’après les notes</string>
+    <string name="cycles_caption_longest_shortest">le plus long − le plus court</string>
+    <string name="cycles_caption_needs_two">2 cycles nécessaires</string>
+    <string name="cycles_value_days">%1$d j</string>
+    <string name="cycles_value_variation">±%1$d j</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Cycle typique : 21 à 35 jours. Règles typiques : 2 à 7 jours. Un cycle régulier signifie généralement une variation de 7 jours ou moins.</string>
+    <string name="cycles_regular_title">Vos cycles semblent réguliers</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="one">Vos derniers cycles varient de %1$d jour. Une variation de 7 jours ou moins est généralement appelée régulière.</item>
+        <item quantity="many">Vos derniers cycles varient de %1$d jours. Une variation de 7 jours ou moins est généralement appelée régulière.</item>
+        <item quantity="other">Vos derniers cycles varient de %1$d jours. Une variation de 7 jours ou moins est généralement appelée régulière.</item>
+    </plurals>
+    <string name="cycles_vary_title">Vos cycles varient plus que d’habitude</string>
+    <string name="cycles_vary_body">Vos cycles récents varient de %1$d jours. Noter chaque début de règles améliore les prédictions. Parlez-en à un médecin si les cycles sont souvent plus courts que 21 jours, plus longs que 35 jours ou très irréguliers.</string>
+    <string name="cycles_keep_logging_title">Continuez à noter pour voir votre tendance</string>
+    <string name="cycles_keep_logging_body">Après deux périodes de règles notées, Willow affiche votre cycle moyen, vos règles moyennes et la variation de la durée de votre cycle.</string>
+    <string name="cycles_history_label">Historique des cycles</string>
+    <string name="cycles_none_logged">Aucune période de règles notée pour l’instant</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="one">%1$d cycle enregistré</item>
+        <item quantity="many">%1$d cycles enregistrés</item>
+        <item quantity="other">%1$d cycles enregistrés</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">Quand vos règles commencent, ouvrez ce jour dans le calendrier et indiquez votre flux. Ce premier jour devient le début d’un nouveau cycle.</string>
+    <string name="cycles_footer">L’historique des cycles est construit uniquement à partir de vos jours de règles notés. Les prédictions sont des estimations et ne sont pas un avis médical.</string>
+    <string name="cycles_delete_title">Supprimer ces règles ?</string>
+    <string name="cycles_delete_body">Cela retire de vos notes les règles commencées le %1$s. Les prédictions se mettent à jour tout de suite. C’est irréversible.</string>
+    <string name="cycles_delete_confirm">Supprimer les règles</string>
+    <string name="cycles_chart_label">Durée du cycle</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="one">Votre dernier cycle (%1$d)</item>
+        <item quantity="many">Vos %1$d derniers cycles</item>
+        <item quantity="other">Vos %1$d derniers cycles</item>
+    </plurals>
+    <string name="cycles_chart_empty">Un petit graphique apparaît ici dès que vous avez noté deux débuts de règles.</string>
+    <string name="cycles_chart_amber_note">Les barres orange sortent de la plage typique de 21 à 35 jours.</string>
+    <string name="cycles_started">Commencé le %1$s</string>
+    <string name="cycles_length_summary">Cycle de %1$d jours · Règles de %2$d jours</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="one">Cycle en cours · Règles : %1$d jour pour l’instant</item>
+        <item quantity="many">Cycle en cours · Règles : %1$d jours pour l’instant</item>
+        <item quantity="other">Cycle en cours · Règles : %1$d jours pour l’instant</item>
+    </plurals>
+    <string name="cycles_now">Maintenant</string>
+    <string name="cycles_delete">Supprimer</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Tendances</string>
+    <string name="patterns_subtitle">Tendances à partir des jours que vous notez. Calculées sur ce téléphone.</string>
+    <string name="patterns_no_data_title">Pas encore de tendances</string>
+    <string name="patterns_no_data_body">Ouvrez la note d’un jour et touchez Ajouter plus de détails. Notez le sommeil, l’exercice, la douleur, les envies ou d’autres champs, et de simples graphiques apparaissent ici.</string>
+    <string name="patterns_insights_title">Analyses du cycle</string>
+    <string name="patterns_insights_sub">Des cartes en langage clair tirées de vos cycles notés. Chaque carte indique sur combien de cycles elle se fonde.</string>
+    <string name="patterns_variation_label">Variation du cycle</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="one">Vos cycles récents varient de %1$d jour.</item>
+        <item quantity="many">Vos cycles récents varient de %1$d jours.</item>
+        <item quantity="other">Vos cycles récents varient de %1$d jours.</item>
+    </plurals>
+    <string name="patterns_variation_none">Notez deux cycles complets pour voir votre variation.</string>
+    <string name="patterns_predictions_tip">Fiabilité de la prédiction : %1$s.</string>
+    <string name="patterns_sleep_label">Heures de sommeil</string>
+    <string name="patterns_sleep_average">Moyenne de %1$s heures les jours notés</string>
+    <string name="patterns_sleep_none">Aucun sommeil noté pour l’instant</string>
+    <string name="patterns_sleep_hint">Ajoutez les heures de sommeil dans la note détaillée pour voir ce graphique.</string>
+    <string name="patterns_exercise_label">Minutes d’exercice</string>
+    <string name="patterns_exercise_average">Moyenne de %1$d minutes les jours notés</string>
+    <string name="patterns_exercise_none">Aucun exercice noté pour l’instant</string>
+    <string name="patterns_exercise_hint">Notez l’exercice dans la note détaillée pour voir ce graphique.</string>
+    <string name="patterns_pain_label">Douleur et sensibilité</string>
+    <string name="patterns_pain_title">Jours notés par intensité</string>
+    <string name="patterns_headache">Mal de tête</string>
+    <string name="patterns_back_pain">Mal de dos</string>
+    <string name="patterns_breast_tenderness">Seins sensibles</string>
+    <string name="patterns_cravings_appetite_label">Envies et appétit</string>
+    <string name="patterns_cravings">Envies</string>
+    <string name="patterns_cravings_empty">Aucune envie notée pour l’instant.</string>
+    <string name="patterns_appetite">Appétit</string>
+    <string name="patterns_appetite_empty">Aucun appétit noté pour l’instant.</string>
+    <string name="patterns_body_label">Peau, digestion et libido</string>
+    <string name="patterns_skin">Peau</string>
+    <string name="patterns_skin_empty">Aucune note de peau pour l’instant.</string>
+    <string name="patterns_digestion">Digestion</string>
+    <string name="patterns_digestion_empty">Aucune note de digestion pour l’instant.</string>
+    <string name="patterns_libido">Libido</string>
+    <string name="patterns_libido_empty">Aucune libido notée pour l’instant.</string>
+    <string name="patterns_signs_label">Signes de périménopause</string>
+    <string name="patterns_signs_title">Jours où chaque signe a été noté</string>
+    <string name="patterns_signs_empty">Aucun signe de périménopause noté pour l’instant.</string>
+    <string name="patterns_footer">Ces graphiques montrent ce que vous avez noté. Ils ne constituent ni un diagnostic ni un avis médical.</string>
+    <string name="patterns_showing_last">Affichage des %1$d derniers jours notés sur %2$d.</string>
+    <string name="patterns_severity_none">%1$s · aucun jour noté</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="one">%1$s · noté sur %2$d jour</item>
+        <item quantity="many">%1$s · noté sur %2$d jours</item>
+        <item quantity="other">%1$s · noté sur %2$d jours</item>
+    </plurals>
+</resources>

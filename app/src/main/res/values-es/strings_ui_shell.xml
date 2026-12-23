@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation tabs -->
+    <string name="root_tab_today">Hoy</string>
+    <string name="root_tab_calendar">Calendario</string>
+    <string name="root_tab_cycles">Ciclos</string>
+    <string name="root_tab_settings">Ajustes</string>
+    <!-- Diagnostics screen -->
+    <string name="diagui_subject">Diagnóstico de Willow</string>
+    <!-- Health Connect rationale screen -->
+    <string name="healthrat_title">Por qué Willow usa Health Connect</string>
+    <string name="healthrat_intro">Willow pide acceso a Health Connect solo cuando activas el interruptor en Ajustes. Estos son los tipos de datos que lee y escribe, y para qué sirve cada uno.</string>
+    <!-- Clinician summary screen -->
+    <string name="clinscreen_date_range">Rango de fechas</string>
+    <string name="clinscreen_from">Desde</string>
+    <string name="clinscreen_to">Hasta</string>
+    <string name="clinscreen_3_months">3 meses</string>
+    <string name="clinscreen_6_months">6 meses</string>
+    <string name="clinscreen_12_months">12 meses</string>
+    <string name="clinscreen_include_notes">Incluir mis notas</string>
+    <string name="clinscreen_include_notes_sub">Las notas solo se añaden cuando activas esta opción.</string>
+    <string name="clinscreen_not_enough_title">Aún no hay suficientes datos</string>
+    <string name="clinscreen_not_enough_body">Registra algunos días primero y vuelve después para hacer un resumen para tu médico.</string>
+    <string name="clinscreen_share">Compartir</string>
+    <string name="clinscreen_share_text_title">Compartir como texto</string>
+    <string name="clinscreen_share_text_sub">Envía el resumen como texto plano a través del menú de compartir.</string>
+    <string name="clinscreen_share_subject">Resumen para el médico de Willow</string>
+    <string name="clinscreen_share_chooser">Compartir resumen para el médico</string>
+    <string name="clinscreen_share_sheet_failed">No se pudo abrir el menú de compartir</string>
+    <string name="clinscreen_share_text_button">Compartir texto</string>
+    <string name="clinscreen_pdf_failed">No se pudo crear el PDF</string>
+    <string name="clinscreen_share_pdf_button">Compartir PDF</string>
+    <string name="clinscreen_preview">Vista previa</string>
+    <string name="clinscreen_picker_from">El resumen empieza el</string>
+    <string name="clinscreen_picker_to">El resumen termina el</string>
+    <string name="clinscreen_change_date">Cambiar fecha de %1$s</string>
+</resources>

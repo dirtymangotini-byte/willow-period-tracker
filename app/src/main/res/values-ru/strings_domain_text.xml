@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">дни не выбраны</string>
+    <string name="rplan_every_day">каждый день</string>
+    <string name="rplan_weekdays">по будням</string>
+    <string name="rplan_weekends">по выходным</string>
+    <string name="rplan_next_suffix">, далее %1$s в %2$s</string>
+    <string name="rplan_schedule">%1$s, %2$s%3$s</string>
+    <string name="rplan_silenced">Все напоминания отключены. Ничего не прозвучит, пока вы их снова не включите.</string>
+    <string name="rplan_quiet_range">с %1$s до %2$s</string>
+    <string name="rplan_period_line">Ожидаются месячные: %1$s, в %2$s (проверка каждое утро) · %3$s</string>
+    <string name="rplan_daily_line">Ежедневное напоминание: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · пропуск, если запись уже есть</string>
+    <string name="rplan_pill_line">Таблетка или контрацепция: %1$s</string>
+    <string name="rplan_appointment_line">Приём у врача: %1$s</string>
+    <string name="rplan_backup_line">Напоминание о копии: %1$s</string>
+    <string name="rplan_none_on">Напоминания выключены.</string>
+    <string name="rplan_quiet_line">Тихие часы: %1$s. Напоминания в тихие часы переносятся на конец этого промежутка.</string>
+    <string name="rplan_when_today">сегодня</string>
+    <string name="rplan_when_tomorrow">завтра</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="one">через %1$d день</item>
+        <item quantity="few">через %1$d дня</item>
+        <item quantity="many">через %1$d дней</item>
+        <item quantity="other">через %1$d дня</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="one">%1$d цикл</item>
+        <item quantity="few">%1$d цикла</item>
+        <item quantity="many">%1$d циклов</item>
+        <item quantity="other">%1$d цикла</item>
+    </plurals>
+    <string name="insight_trend_not_enough">недостаточно данных</string>
+    <string name="insight_trend_shorter">становится короче</string>
+    <string name="insight_trend_longer">становится длиннее</string>
+    <string name="insight_trend_steady">стабильная</string>
+    <string name="insight_phase_period">во время месячных</string>
+    <string name="insight_phase_before">в дни перед месячными</string>
+    <string name="insight_phase_ovulation">около овуляции</string>
+    <string name="insight_phase_middle">в середине цикла</string>
+    <string name="insight_basis_based_on">На основе: %1$s.</string>
+    <string name="insight_basis_last_cycles">На основе ваших последних: %1$s.</string>
+    <string name="insight_not_enough_title">Данных пока недостаточно</string>
+    <string name="insight_avg_title">Ваш средний цикл — %1$s дн.</string>
+    <string name="insight_avg_body">Ваши циклы длились от %1$d до %2$d дней. Самый короткий цикл начался %3$s. Самый длинный цикл начался %4$s.</string>
+    <string name="insight_avg_not_enough_body">Willow нужно не менее 2 полных циклов, чтобы показать вашу среднюю длину и разброс. Сейчас прогнозы используют вашу настройку в %1$d дней.</string>
+    <string name="insight_var_title">Ваши циклы: %1$s</string>
+    <string name="insight_var_very_steady">очень стабильные</string>
+    <string name="insight_var_fairly_steady">довольно стабильные</string>
+    <string name="insight_var_changeable">меняющиеся</string>
+    <string name="insight_var_quite_variable">сильно меняющиеся</string>
+    <plurals name="insight_var_body">
+        <item quantity="one">Самый длинный и самый короткий из ваших недавних циклов различаются на %1$d день.</item>
+        <item quantity="few">Самый длинный и самый короткий из ваших недавних циклов различаются на %1$d дня.</item>
+        <item quantity="many">Самый длинный и самый короткий из ваших недавних циклов различаются на %1$d дней.</item>
+        <item quantity="other">Самый длинный и самый короткий из ваших недавних циклов различаются на %1$d дня.</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">Запишите 2 полных цикла, чтобы увидеть, насколько меняется длина вашего цикла.</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="one">%1$d полный цикл</item>
+        <item quantity="few">%1$d полных цикла</item>
+        <item quantity="many">%1$d полных циклов</item>
+        <item quantity="other">%1$d полных цикла</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">Willow нужно не менее %1$s, чтобы что-то сказать. У вас пока %2$s.</string>
+    <string name="insight_trend_title_not_enough">%1$s: недостаточно истории</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">Тенденция за последние 6 циклов</string>
+    <string name="insight_trend_title12">Тенденция за последние 12 циклов</string>
+    <string name="insight_period_trend_title">Тенденция длительности месячных</string>
+    <string name="insight_unit_days">дней</string>
+    <string name="insight_trend_steady_cycle">Длина вашего цикла стабильна и составляет около %1$s %2$s.</string>
+    <string name="insight_trend_steady_period">Длительность ваших месячных стабильна и составляет около %1$s дней.</string>
+    <string name="insight_trend_body">Длина вашего цикла %1$s: около %2$s %3$s раньше и %4$s %5$s недавно.</string>
+    <string name="insight_symptom_pattern">%1$s чаще всего записывали %2$s (%3$d из %4$d записанных дней).</string>
+    <string name="insight_symptoms_title">Симптомы и их место в вашем цикле</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="one">На основе %1$d дня с симптомом в ваших записанных циклах.</item>
+        <item quantity="few">На основе %1$d дней с симптомом в ваших записанных циклах.</item>
+        <item quantity="many">На основе %1$d дней с симптомом в ваших записанных циклах.</item>
+        <item quantity="other">На основе %1$d дней с симптомом в ваших записанных циклах.</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">Закономерностей по симптомам пока нет</string>
+    <string name="insight_no_symptom_patterns_body">Запишите симптомы, головную боль, боль в спине или чувствительность груди за несколько дней. Симптомы сопоставляются с частью цикла, в которую они попали.</string>
+    <string name="insight_basis_zero_symptom_days">На основе 0 дней с симптомами.</string>
+    <string name="insight_no_clear_pattern_title">Явной закономерности по симптомам пока нет</string>
+    <string name="insight_no_clear_pattern_body">Ни один симптом ещё не записан достаточно часто в одной части цикла, чтобы назвать это закономерностью. Продолжайте записи или записывайте больше дней.</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="one">На основе %1$d дня с симптомом.</item>
+        <item quantity="few">На основе %1$d дней с симптомом.</item>
+        <item quantity="many">На основе %1$d дней с симптомом.</item>
+        <item quantity="other">На основе %1$d дней с симптомом.</item>
+    </plurals>
+    <string name="insight_symptom_headache">Головная боль</string>
+    <string name="insight_symptom_back_pain">Боль в спине</string>
+    <string name="insight_symptom_breast_tenderness">Чувствительность груди</string>
+    <string name="insight_range_early">%1$d раньше</string>
+    <string name="insight_range_late">%1$d позже</string>
+    <plurals name="insight_range_title">
+        <item quantity="one">Месячные пришли вне прогнозируемого диапазона в %1$d из %2$d цикла</item>
+        <item quantity="few">Месячные пришли вне прогнозируемого диапазона в %1$d из %2$d циклов</item>
+        <item quantity="many">Месячные пришли вне прогнозируемого диапазона в %1$d из %2$d циклов</item>
+        <item quantity="other">Месячные пришли вне прогнозируемого диапазона в %1$d из %2$d циклов</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">Все месячные в этой истории начались внутри диапазона прогноза, который Willow дал в то время.</string>
+    <string name="insight_range_body_outside">Они начались вне диапазона (%1$s). Диапазон — это оценка, поэтому случайный промах нормален. Если многие циклы выходят за его пределы, поговорите с врачом.</string>
+    <string name="insight_range_basis">На основе %1$s, для которых был доступен прогноз.</string>
+    <string name="insight_range_not_enough_body">Willow нужно не менее 2 полных циклов, чтобы проверить, попадают ли ваши месячные в прогнозируемый диапазон.</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">Первые недели. Многие ещё не знают, что беременны.</string>
+    <string name="preg_note_2">Ранние недели. Усталость и тошнота обычны. Отдыхайте, когда можете.</string>
+    <string name="preg_note_3">У многих сейчас первый приём у акушерки по беременности.</string>
+    <string name="preg_note_4">У некоторых начинает возвращаться энергия. Соблюдайте режим питания и отдыха.</string>
+    <string name="preg_note_5">Многие в это время впервые чувствуют шевеление ребёнка.</string>
+    <string name="preg_note_6">На приёмах акушерка проверяет ваше давление и рост ребёнка.</string>
+    <string name="preg_note_7">Отдыхать и спать может становиться труднее. Соблюдайте режим, который вам помогает.</string>
+    <string name="preg_note_8">Третий триместр. Приёмы становятся чаще.</string>
+    <string name="preg_note_9">Подумайте о плане родов и о том, где вы будете рожать.</string>
+    <string name="preg_note_10">Ребёнок скоро родится. Узнайте признаки родов и обращайтесь к акушерке с вопросами.</string>
+    <string name="preg_note_11">Срок беременности уже прошёл. Акушерка проверит вас и ребёнка. Обратитесь в роддом, если есть повод для беспокойства.</string>
+    <string name="preg_week_zero">Неделя 0</string>
+    <string name="preg_week_day">Неделя %1$d · день %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="one">остался %1$d день</item>
+        <item quantity="few">осталось %1$d дня</item>
+        <item quantity="many">осталось %1$d дней</item>
+        <item quantity="other">осталось %1$d дня</item>
+    </plurals>
+    <string name="preg_due_tomorrow">Роды завтра</string>
+    <string name="preg_due_today">Роды сегодня</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="one">%1$d день после предполагаемой даты родов</item>
+        <item quantity="few">%1$d дня после предполагаемой даты родов</item>
+        <item quantity="many">%1$d дней после предполагаемой даты родов</item>
+        <item quantity="other">%1$d дня после предполагаемой даты родов</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Диагностика Willow</string>
+    <string name="diag_report_app_version">Версия приложения: %1$s (сборка %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">Устройство: %1$s</string>
+    <string name="diag_report_db_version">Версия базы данных: %1$d</string>
+    <string name="diag_report_rows">Строк дневных записей: %1$d</string>
+    <string name="diag_report_period_days">Записано дней месячных: %1$d</string>
+    <string name="diag_report_simple_mode">Простой режим: %1$s</string>
+    <string name="diag_report_app_lock">Блокировка приложения: %1$s</string>
+    <string name="diag_report_auto_backup">Автоматическая зашифрованная копия: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">Переключатель: %1$s</string>
+    <string name="diag_report_available">Доступно: %1$s</string>
+    <string name="diag_report_permission">Разрешение выдано: %1$s</string>
+    <string name="diag_report_reminders">Напоминания</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">Недавние ошибки (хранятся только на этом телефоне)</string>
+    <string name="diag_report_none_recorded">Нет записей.</string>
+    <string name="diag_report_footer">В этом отчёте нет данных о цикле. Он создан на телефоне и отправлен только вами.</string>
+    <string name="diag_on">вкл</string>
+    <string name="diag_off">выкл</string>
+    <string name="diag_yes">да</string>
+    <string name="diag_no">нет</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow Period Tracker – сводка данных</string>
+    <string name="dsum_created">Создано: %1$s</string>
+    <string name="dsum_goal">Цель: %1$s</string>
+    <string name="dsum_last_period_start">Начало последних месячных: %1$s</string>
+    <string name="dsum_avg_cycle">Средняя длина цикла: %1$d дней</string>
+    <string name="dsum_avg_period">Средняя длительность месячных: %1$d дней</string>
+    <string name="dsum_next_period">Прогноз следующих месячных: %1$s</string>
+    <string name="dsum_ovulation">Прогноз овуляции: %1$s</string>
+    <string name="dsum_fertile_window">Прогноз фертильного окна: %1$s</string>
+    <string name="dsum_cycle_history">История циклов (записано: %1$d)</string>
+    <string name="dsum_no_cycles">- Циклы ещё не записаны</string>
+    <string name="dsum_cycle_line">- Начало %1$s · цикл %2$s · месячные %3$d дней</string>
+    <string name="dsum_cycle_length_days">%1$d дней</string>
+    <string name="dsum_ongoing">текущий</string>
+    <string name="dsum_daily_logs">Дневные записи (%1$d)</string>
+    <string name="dsum_no_days">- Дни ещё не записаны</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">выделения: %1$s</string>
+    <string name="dsum_part_symptoms">симптомы: %1$s</string>
+    <string name="dsum_part_mood">настроение: %1$s</string>
+    <string name="dsum_part_discharge">влагалищные выделения: %1$s</string>
+    <string name="dsum_part_sex">секс: %1$s</string>
+    <string name="dsum_part_ovulation_test">тест на овуляцию: %1$s</string>
+    <string name="dsum_part_water">вода: %1$s</string>
+    <string name="dsum_part_temperature">температура: %1$s °C</string>
+    <string name="dsum_part_weight">вес: %1$s кг</string>
+    <string name="dsum_part_sleep">сон: %1$s ч</string>
+    <string name="dsum_part_exercise">движение: %1$s</string>
+    <string name="dsum_part_cravings">тяга к еде: %1$s</string>
+    <string name="dsum_part_appetite">аппетит: %1$s</string>
+    <string name="dsum_part_headache">головная боль: %1$s</string>
+    <string name="dsum_part_back_pain">боль в спине: %1$s</string>
+    <string name="dsum_part_breast_tenderness">чувствительность груди: %1$s</string>
+    <string name="dsum_part_skin">кожа: %1$s</string>
+    <string name="dsum_part_digestion">пищеварение: %1$s</string>
+    <string name="dsum_part_libido">либидо: %1$s</string>
+    <string name="dsum_part_medication">лекарства: %1$s</string>
+    <string name="dsum_part_evening_temperature">вечерняя температура: %1$s °C</string>
+    <string name="dsum_part_perimenopause">признаки перименопаузы: %1$s</string>
+    <string name="dsum_part_appointment">приём: %1$s</string>
+    <string name="dsum_part_note">заметка: %1$s</string>
+    <string name="dsum_footer_1">Прогнозы — это оценки по записанным датам. Willow не является медицинской консультацией</string>
+    <string name="dsum_footer_2">и его нельзя использовать как контрацепцию.</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">Сводка</string>
+    <string name="clin_section_timeline">Хронология (P = день месячных, . = другой день)</string>
+    <string name="clin_section_symptoms">Закономерности симптомов</string>
+    <string name="clin_section_insights">Наблюдения о циклах</string>
+    <string name="clin_section_notes">Заметки, выбранные пользователем</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · длина цикла %1$d дней</string>
+    <string name="clin_timeline_next_not_in_range"> · следующие месячные вне периода</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="one">Месячные %1$s · %2$d день%3$s</item>
+        <item quantity="few">Месячные %1$s · %2$d дня%3$s</item>
+        <item quantity="many">Месячные %1$s · %2$d дней%3$s</item>
+        <item quantity="other">Месячные %1$s · %2$d дня%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">В этом периоде месячные не записаны.</string>
+    <plurals name="clin_date_range">
+        <item quantity="one">Период: с %1$s по %2$s (%3$d день)</item>
+        <item quantity="few">Период: с %1$s по %2$s (%3$d дня)</item>
+        <item quantity="many">Период: с %1$s по %2$s (%3$d дней)</item>
+        <item quantity="other">Период: с %1$s по %2$s (%3$d дня)</item>
+    </plurals>
+    <string name="clin_goal_in_app">Цель в приложении: %1$s</string>
+    <string name="clin_cycles_complete">Завершённых циклов в периоде: %1$d</string>
+    <string name="clin_average_cycle_range">Средний цикл в периоде: %1$s дней (самый короткий %2$d, самый длинный %3$d, разброс %4$d дней)</string>
+    <string name="clin_period_length_range">Длительность месячных в периоде: %1$s дней</string>
+    <string name="clin_not_enough_cycles">В этом периоде недостаточно завершённых циклов для среднего. Запишите не менее 2 периодов месячных.</string>
+    <string name="clin_avg_cycle_used">Средний цикл для прогнозов: %1$d дней (%2$s)</string>
+    <string name="clin_learned_from_logged">рассчитано по записанным циклам</string>
+    <string name="clin_app_setting">настройка приложения</string>
+    <string name="clin_avg_period_used">Средняя длительность месячных для прогнозов: %1$d дней</string>
+    <string name="clin_symptoms_days_logged">Симптомы (дней записи): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="one">Головная боль в %1$d день</item>
+        <item quantity="few">Головная боль в %1$d дня</item>
+        <item quantity="many">Головная боль в %1$d дней</item>
+        <item quantity="other">Головная боль в %1$d дня</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="one">Боль в спине в %1$d день</item>
+        <item quantity="few">Боль в спине в %1$d дня</item>
+        <item quantity="many">Боль в спине в %1$d дней</item>
+        <item quantity="other">Боль в спине в %1$d дня</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="one">Чувствительность груди в %1$d день</item>
+        <item quantity="few">Чувствительность груди в %1$d дня</item>
+        <item quantity="many">Чувствительность груди в %1$d дней</item>
+        <item quantity="other">Чувствительность груди в %1$d дня</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="one">Средний сон %1$s ч в %2$d день</item>
+        <item quantity="few">Средний сон %1$s ч в %2$d дня</item>
+        <item quantity="many">Средний сон %1$s ч в %2$d дней</item>
+        <item quantity="other">Средний сон %1$s ч в %2$d дня</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="one">Среднее движение %1$d мин в %2$d день</item>
+        <item quantity="few">Среднее движение %1$d мин в %2$d дня</item>
+        <item quantity="many">Среднее движение %1$d мин в %2$d дней</item>
+        <item quantity="other">Среднее движение %1$d мин в %2$d дня</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">Признаки перименопаузы: %1$s</string>
+    <string name="clin_no_symptoms_in_range">В этом периоде нет симптомов или подробных полей записи.</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">В этом периоде нет заметок.</string>
+    <string name="clin_older_periods_not_shown">(более ранние периоды не показаны)</string>
+    <string name="clin_title">Сводка Willow для врача</string>
+    <string name="clin_subtitle">Для приёма у врача или гинеколога · с %1$s по %2$s</string>
+    <string name="clin_footer_1">Прогнозы в Willow — это оценки по записанным датам. Они не являются медицинской консультацией и не должны использоваться как контрацепция.</string>
+    <string name="clin_footer_2">Эта сводка создана на телефоне приложением Willow. Данные никуда не отправлялись.</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">На дату: %1$s</string>
+    <string name="clinic_goal_in_app">Цель в приложении: %1$s</string>
+    <string name="clinic_last_period_started">Начало последних месячных: %1$s</string>
+    <string name="clinic_avg_cycle">Средний цикл: %1$d дней (%2$s)</string>
+    <string name="clinic_learned_from_logged">рассчитано по записанным циклам</string>
+    <string name="clinic_app_setting">настройка приложения</string>
+    <string name="clinic_avg_period">Средняя длительность месячных: %1$d дней</string>
+    <string name="clinic_variation">Разброс циклов: %1$d дней (самый длинный минус самый короткий из последних %2$d записанных циклов)</string>
+    <string name="clinic_variation_not_enough">Разброс циклов: записанных циклов пока недостаточно</string>
+    <string name="clinic_logged_cycles">Записано циклов: %1$d</string>
+    <string name="clinic_next_period_estimate">Прогноз следующих месячных: %1$s (средний прогноз %2$s)</string>
+    <string name="clinic_fertile_estimate">Прогноз фертильного окна: %1$s, прогноз овуляции %2$s</string>
+    <string name="clinic_estimate_confidence">Надёжность прогноза: %1$s</string>
+    <string name="clinic_note_prefix">Примечание: %1$s</string>
+    <string name="clinic_no_cycles">Циклы ещё не записаны.</string>
+    <string name="clinic_cycle_line">Начало %1$s · длина цикла %2$s · месячные %3$d дней</string>
+    <string name="clinic_cycle_length_days">%1$d дней</string>
+    <string name="clinic_ongoing">текущий</string>
+    <string name="clinic_older_cycles_not_shown">(более ранние циклы не показаны)</string>
+    <string name="clinic_no_symptoms">Симптомы и настроение не записаны.</string>
+    <string name="clinic_symptoms_days_logged">Симптомы (дней записи): %1$s</string>
+    <string name="clinic_moods_days_logged">Настроение (дней записи): %1$s</string>
+    <string name="clinic_discharge">Влагалищные выделения: %1$s</string>
+    <string name="clinic_temperature">Температура записана в %1$d дней (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">Вес записан в %1$d дней (%2$s–%3$s кг)</string>
+    <string name="clinic_positive_ovulation">Положительных тестов на овуляцию: %1$d дней</string>
+    <string name="clinic_sleep">Сон записан в %1$d дней (в среднем %2$s ч)</string>
+    <string name="clinic_exercise">Движение записано в %1$d дней (в среднем %2$d мин)</string>
+    <string name="clinic_headache_logged">Головная боль записана в %1$d дней</string>
+    <string name="clinic_back_pain_logged">Боль в спине записана в %1$d дней</string>
+    <string name="clinic_tenderness_logged">Чувствительность груди записана в %1$d дней</string>
+    <string name="clinic_cravings">Тяга к еде: %1$s</string>
+    <string name="clinic_perimenopause">Признаки перименопаузы (дней записи): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="one">Лекарства записаны в %1$d день: %2$s</item>
+        <item quantity="few">Лекарства записаны в %1$d дня: %2$s</item>
+        <item quantity="many">Лекарства записаны в %1$d дней: %2$s</item>
+        <item quantity="other">Лекарства записаны в %1$d дня: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">Следующий приём: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">Заметки не записаны.</string>
+    <string name="clinic_title">Сводка циклов Willow</string>
+    <string name="clinic_subtitle">Для приёма у врача или гинеколога · подготовлено %1$s</string>
+    <string name="clinic_section_summary">Сводка</string>
+    <string name="clinic_section_history">История циклов</string>
+    <string name="clinic_section_symptoms">Симптомы и настроение во времени</string>
+    <string name="clinic_section_notes">Недавние заметки</string>
+    <string name="clinic_footer_1">Прогнозы в Willow — это оценки по записанным датам. Они не являются медицинской консультацией и не должны использоваться как контрацепция.</string>
+    <string name="clinic_footer_2">Эта сводка создана на телефоне приложением Willow. Данные никуда не отправлялись.</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">У вас есть напоминание в Willow.</string>
+    <string name="notif_generic_title">Напоминание Willow</string>
+    <string name="notif_generic_text">Откройте Willow, чтобы увидеть напоминание.</string>
+    <string name="notif_daily_title">Как вы сегодня?</string>
+    <string name="notif_daily_text">Уделите минуту, чтобы записать выделения, настроение или симптомы в Willow.</string>
+    <string name="notif_period_partner_title">Месячные, которые вы отслеживаете, ожидаются %1$s</string>
+    <string name="notif_period_title">Ваши месячные ожидаются %1$s</string>
+    <string name="notif_period_text">Прогноз на %1$s. Это оценка, не контрацепция. Держите под рукой прокладку, тампон или менструальную чашу.</string>
+    <string name="notif_pill_title">Напоминание о контрацепции</string>
+    <string name="notif_pill_text">Пора принять таблетку или использовать контрацепцию. Willow только напоминает и не защищает вас.</string>
+    <string name="notif_appointment_title">Приём %1$s</string>
+    <string name="notif_appointment_text">Откройте Willow, чтобы увидеть подробности, записанные для этого приёма.</string>
+    <string name="notif_backup_title">Пора сделать резервную копию</string>
+    <string name="notif_backup_text">Откройте Willow и отправьте последнюю зашифрованную копию или сохраните обычную копию в настройках.</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">Ежедневное напоминание о записи</string>
+    <string name="chan_daily_desc">Мягкое напоминание записать, как вы себя чувствуете.</string>
+    <string name="chan_period_name">Месячные скоро начнутся</string>
+    <string name="chan_period_desc">Предупреждение перед ожидаемыми месячными.</string>
+    <string name="chan_pill_name">Напоминание о таблетке или контрацепции</string>
+    <string name="chan_pill_desc">Напоминание в выбранное вами время.</string>
+    <string name="chan_appointment_name">Напоминание о приёме</string>
+    <string name="chan_appointment_desc">Напоминание о записанном вами приёме.</string>
+    <string name="chan_backup_name">Напоминание о резервной копии</string>
+    <string name="chan_backup_desc">Напоминание, когда пора сделать резервную копию.</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">Версия %1$s готова к скачиванию.</string>
+    <string name="vm_update_up_to_date">У вас последняя версия.</string>
+    <string name="vm_update_downloading">Скачивание обновления…</string>
+    <string name="vm_update_downloaded">Обновление скачано. Нажмите «Установить обновление», чтобы открыть установщик Android.</string>
+    <string name="vm_update_follow_installer">Следуйте инструкциям установщика Android, чтобы завершить обновление.</string>
+    <string name="vm_install_permission_ready">Разрешение на установку включено. Нажмите «Установить обновление», чтобы открыть установщик Android.</string>
+    <string name="vm_install_permission_on">Разрешение на установку включено.</string>
+    <string name="vm_install_permission_off">Разрешение на установку всё ещё выключено. Оно нужно Willow, чтобы установить обновление.</string>
+    <string name="vm_hc_not_connected">Не подключено. Willow нужно разрешение на чтение и запись медицинских данных. Ничего не передано.</string>
+    <string name="vm_hc_needs_permission">Health Connect снова требует разрешение. Выключите и включите переключатель, чтобы разрешить доступ.</string>
+    <string name="vm_hc_off">Health Connect выключен. Willow перестал передавать данные.</string>
+    <plurals name="vm_hc_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Импортировано %1$s из Health Connect. Не удалось передать ваши записи в Health Connect.</string>
+    <string name="vm_hc_connected_no_new">Подключено. Willow передал %1$s в Health Connect. Новых записей для импорта нет.</string>
+    <string name="vm_hc_connected_both">Подключено. Импортировано %1$s из Health Connect и передано %2$s.</string>
+</resources>

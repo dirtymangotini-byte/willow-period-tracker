@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">今天</string>
+    <string name="datemath_yesterday">昨天</string>
+    <string name="datemath_tomorrow">明天</string>
+    <plurals name="datemath_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="other">%1$d 天后</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="other">推迟 %1$d 天</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="other">根据你最近 %1$d 个周期，平均 %2$d 天。</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">根据你的设置：%1$d 天周期。记录 2 个完整周期后，Willow 会学习你的平均值。</string>
+    <string name="predictor_explanation_settings">根据你的设置：%1$d 天周期，%2$d 天经期。记录经期可改进预测。</string>
+    <string name="predictor_irregular_variation">你最近的周期相差 %1$d 天，所以这个范围较宽。请仅作粗略参考，并记录每次经期开始日以帮助预测。</string>
+    <string name="predictor_irregular_unusual">你最近的周期超出了典型的 %1$d–%2$d 天范围，请将这些日期视为粗略参考。如果持续如此，请咨询医生。</string>
+    <string name="predictor_irregular_gap">有些间隔看起来像漏记，已从平均值中排除。</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">此文件太大，不是 Willow 备份。</string>
+    <string name="backup_empty">此文件为空，不是 Willow 备份。</string>
+    <string name="backup_not_backup">此文件不是 Willow 备份。请选择由 Willow 保存的文件。</string>
+    <string name="backup_no_version">此备份文件没有有效的版本号，Willow 无法读取。</string>
+    <string name="backup_newer_version">此备份来自更新版本的 Willow。请更新应用后重试。</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub 现在很忙，要求 Willow 稍后再试。请稍后再试。</string>
+    <string name="update_release_not_found">Willow 在 GitHub 上找不到更新发布。</string>
+    <string name="update_github_code">GitHub 现在无法回答更新检查（代码 %1$d）。请稍后再试。</string>
+    <string name="update_unreadable_details">Willow 无法读取最新更新详情。请稍后再试。</string>
+    <string name="update_unreachable">无法连接 GitHub。请检查网络连接后重试。</string>
+    <string name="update_download_failed">无法下载更新。请稍后再试。</string>
+    <string name="update_download_http_code">无法下载更新。GitHub 返回代码 %1$d。</string>
+    <string name="update_empty_file">下载的更新文件为空。请重试。</string>
+    <string name="update_not_willow">下载的文件不是 Willow 更新。未安装任何内容。</string>
+    <string name="update_save_failed">无法保存更新文件。请重试。</string>
+    <string name="update_download_connection">无法下载更新。请检查网络连接后重试。</string>
+    <string name="update_installer_failed">Android 无法打开安装程序。请重试。</string>
+    <string name="update_new_version_ready">Willow 新版本已准备好。</string>
+</resources>

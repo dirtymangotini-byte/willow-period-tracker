@@ -1,6 +1,9 @@
 package com.mangotini.willow.health
 
-/** One Health Connect data type that Willow reads or writes, with a plain-English reason. */
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
+
+/** One Health Connect data type that Willow reads or writes, with a plain-language reason. */
 data class HealthDataUse(
     val title: String,
     val dataType: String,
@@ -8,74 +11,38 @@ data class HealthDataUse(
 )
 
 /**
- * Plain-English explanation of every Health Connect permission Willow asks for.
+ * Plain-language explanation of every Health Connect permission Willow asks for.
  * Shown in Settings before the permission screen, and from Health Connect's permission links.
  */
 object HealthConnectRationale {
 
+    private fun item(titleRes: Int, typeRes: Int, purposeRes: Int): HealthDataUse =
+        HealthDataUse(AppStrings.get(titleRes), AppStrings.get(typeRes), AppStrings.get(purposeRes))
+
     /** One entry per Health Connect record type that Willow reads and writes. */
-    val items: List<HealthDataUse> = listOf(
-        HealthDataUse(
-            title = "Period flow and period days",
-            dataType = "Menstruation",
-            purpose = "Willow shares the period days and flow you log. It reads period records to fill days you have not logged yet. Willow uses these to predict your next period and fertile window."
-        ),
-        HealthDataUse(
-            title = "Spotting",
-            dataType = "Intermenstrual bleeding",
-            purpose = "Willow shares and reads spotting days, so a light bleed between periods shows up in your calendar."
-        ),
-        HealthDataUse(
-            title = "Discharge",
-            dataType = "Cervical mucus",
-            purpose = "Willow shares and reads the discharge you log to show your fertile days."
-        ),
-        HealthDataUse(
-            title = "Ovulation test",
-            dataType = "Ovulation test",
-            purpose = "Willow shares and reads negative and positive ovulation test results to check the ovulation date it predicts."
-        ),
-        HealthDataUse(
-            title = "Sex",
-            dataType = "Sexual activity",
-            purpose = "Willow shares and reads whether you had protected, unprotected or solo sex, so the day stays in one place."
-        ),
-        HealthDataUse(
-            title = "Temperature",
-            dataType = "Basal body temperature",
-            purpose = "Willow shares and reads the body temperature you log in degrees Celsius. A second reading on the same day (for example in the evening) is shared as its own record, so a re-sync replaces it instead of making a duplicate."
-        ),
-        HealthDataUse(
-            title = "Weight",
-            dataType = "Weight",
-            purpose = "Willow shares and reads the weight you log in kilograms."
-        ),
-        HealthDataUse(
-            title = "Water",
-            dataType = "Hydration",
-            purpose = "Willow shares and reads how much water you drink, in millilitres."
-        ),
-        HealthDataUse(
-            title = "Sleep",
-            dataType = "Sleep",
-            purpose = "Willow shares the hours you sleep as a sleep session, and reads sleep sessions from other apps to fill days you have not logged yet. Repeated records from the same day are counted once."
-        ),
-        HealthDataUse(
-            title = "Exercise",
-            dataType = "Exercise",
-            purpose = "Willow shares your exercise minutes as an exercise session, and reads exercise sessions from other apps to fill days you have not logged yet. Repeated records from the same day are counted once."
+    val items: List<HealthDataUse>
+        get() = listOf(
+            item(R.string.hc_item_menstruation_title, R.string.hc_item_menstruation_type, R.string.hc_item_menstruation_purpose),
+            item(R.string.hc_item_spotting_title, R.string.hc_item_spotting_type, R.string.hc_item_spotting_purpose),
+            item(R.string.hc_item_discharge_title, R.string.hc_item_discharge_type, R.string.hc_item_discharge_purpose),
+            item(R.string.hc_item_ovulation_title, R.string.hc_item_ovulation_type, R.string.hc_item_ovulation_purpose),
+            item(R.string.hc_item_sex_title, R.string.hc_item_sex_type, R.string.hc_item_sex_purpose),
+            item(R.string.hc_item_temperature_title, R.string.hc_item_temperature_type, R.string.hc_item_temperature_purpose),
+            item(R.string.hc_item_weight_title, R.string.hc_item_weight_type, R.string.hc_item_weight_purpose),
+            item(R.string.hc_item_water_title, R.string.hc_item_water_type, R.string.hc_item_water_purpose),
+            item(R.string.hc_item_sleep_title, R.string.hc_item_sleep_type, R.string.hc_item_sleep_purpose),
+            item(R.string.hc_item_exercise_title, R.string.hc_item_exercise_type, R.string.hc_item_exercise_purpose)
         )
-    )
 
     /** One line on the data that stays in Willow. */
-    const val NOT_SHARED =
-        "Symptoms, moods and your notes are not shared with Health Connect. They stay in Willow only."
+    val NOT_SHARED: String
+        get() = AppStrings.get(R.string.hc_not_shared)
 
     /** One line on where the data is. */
-    const val STAYS_ON_PHONE =
-        "Health Connect is a health store on this phone. Willow has no internet permission, so nothing is sent to a server or anywhere else."
+    val STAYS_ON_PHONE: String
+        get() = AppStrings.get(R.string.hc_stays_on_phone)
 
-    /** Permission suffixes that have a plain-English explanation above. */
+    /** Permission suffixes that have a plain-language explanation above. */
     val explainedPermissionSuffixes: Set<String> = setOf(
         "MENSTRUATION",
         "INTERMENSTRUAL_BLEEDING",

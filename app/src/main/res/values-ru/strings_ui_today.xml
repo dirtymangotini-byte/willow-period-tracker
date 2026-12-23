@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">Следующие месячные</string>
+    <string name="today_days_late">задержка %1$s</string>
+    <string name="today_estimate_range">Прогноз %1$s – %2$s</string>
+    <string name="today_in_days">через %1$d дн.</string>
+    <string name="today_tomorrow">завтра</string>
+    <string name="today_today">сегодня</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="many">%1$d дней назад</item>
+        <item quantity="other">%1$d дня назад</item>
+    </plurals>
+    <string name="today_fertile">Фертильные</string>
+    <string name="today_footer">Прогнозы Willow — это оценки по записанным вами датам. Они не являются медицинской консультацией, а Willow не является контрацепцией.</string>
+    <string name="today_update_available">Доступно обновление</string>
+    <string name="today_update_ready">Willow %1$s готово.</string>
+    <string name="today_update_hint">Откройте настройки и нажмите «Проверить обновления», чтобы скачать и установить его.</string>
+    <string name="today_action_update">Обновить</string>
+    <string name="today_greeting_morning">Доброе утро</string>
+    <string name="today_greeting_afternoon">Добрый день</string>
+    <string name="today_greeting_evening">Добрый вечер</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Вероятность беременности: %1$s</string>
+    <string name="today_ttc_fertile_now">Сегодня вы внутри расчётного фертильного окна. Секс каждые 1–2 дня даёт лучший шанс.</string>
+    <string name="today_ttc_window">Ваше фертильное окно рассчитано как %1$s.</string>
+    <string name="today_phase_pill">%1$s фаза</string>
+    <string name="today_fertile_window_estimate">Фертильное окно · прогноз</string>
+    <string name="today_most_likely">Скорее всего %1$s · овуляция примерно %2$s.</string>
+    <string name="today_chance_est">%1$s вероятность (оценка)</string>
+    <string name="today_fertile_ttc_note">Самые фертильные дни — три дня до овуляции и сам день овуляции. Это прогноз, а не контрацепция.</string>
+    <string name="today_fertile_note">Фертильные дни — это оценка по записанным вами датам. Она никогда не бывает точной, а Willow не является контрацепцией.</string>
+    <string name="today_daily_log_label">Запись дня</string>
+    <string name="today_todays_log">Запись на сегодня</string>
+    <string name="today_how_are_you">Как вы сегодня?</string>
+    <string name="today_tap_to_change">Нажмите, чтобы изменить любую запись.</string>
+    <string name="today_log_prompt_sub">Запишите выделения, настроение и симптомы меньше чем за минуту.</string>
+    <string name="today_flow_chip">%1$s выделения</string>
+    <string name="today_discharge_chip">%1$s выделения</string>
+    <string name="today_sex_chip">Секс: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s кг</string>
+    <string name="today_note_added">Заметка добавлена</string>
+    <string name="today_more_chips">+%1$d ещё</string>
+    <string name="today_edit_todays_log">Изменить запись на сегодня</string>
+    <string name="today_log_today">Записать сегодня</string>
+    <string name="today_log_past_period">Отметить прошедшие месячные</string>
+    <string name="today_daily_tip">Совет дня · фаза %1$s</string>
+    <string name="today_my_cycles">Мои циклы</string>
+    <string name="today_regular">Регулярный</string>
+    <string name="today_varies">Меняется</string>
+    <string name="today_getting_started">Начало работы</string>
+    <string name="today_days_short">%1$d дн.</string>
+    <string name="today_avg_cycle">Средний цикл</string>
+    <string name="today_avg_period">Средние месячные</string>
+    <string name="today_from_logs">по записям</string>
+    <string name="today_your_setting">ваша настройка</string>
+    <string name="today_variation_value">±%1$d дн.</string>
+    <string name="today_variation">Разброс</string>
+    <string name="today_max_min">макс. − мин.</string>
+    <string name="today_needs_two_cycles">нужно 2 цикла</string>
+    <string name="today_open_calendar">Открыть календарь</string>
+    <string name="today_view_cycle_history">Смотреть историю циклов</string>
+    <string name="today_more_screens">Другие экраны</string>
+    <string name="today_more_sub">Здесь календарь, циклы, закономерности, обучение, помощь и диагностика.</string>
+    <string name="today_open_more">Открыть «Ещё»</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">Наблюдение</string>
+    <string name="insightcard_not_enough_history">Недостаточно истории</string>
+</resources>

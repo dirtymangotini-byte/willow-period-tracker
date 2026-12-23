@@ -40,9 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
@@ -60,6 +63,7 @@ import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 import java.time.LocalTime
+import java.util.Locale
 
 @Composable
 fun TodayScreen(
@@ -134,25 +138,36 @@ fun TodayScreen(
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CountdownCard(
-                            label = "Next period",
-                            headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
-                            dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
-                                DateMath.formatDayMonth(prediction.nextPeriodLatest),
+                            label = stringResource(R.string.today_next_period),
+                            headline = if (prediction.isLate) {
+                                stringResource(R.string.today_days_late, DateMath.formatDays(prediction.lateDays))
+                            } else {
+                                DateMath.formatCountdown(prediction.daysUntilNextPeriod)
+                            },
+                            dateText = stringResource(
+                                R.string.today_estimate_range,
+                                DateMath.formatDayMonth(prediction.nextPeriodEarliest),
+                                DateMath.formatDayMonth(prediction.nextPeriodLatest)
+                            ),
                             accent = WillowColors.Rose,
                             modifier = Modifier.weight(1f)
                         )
                         if (goal.showsFertility) {
+                            val daysAgo = (-prediction.daysUntilOvulation).toInt()
                             val ovulationHeadline = when {
-                                prediction.daysUntilOvulation > 1L -> "in ${prediction.daysUntilOvulation} days"
-                                prediction.daysUntilOvulation == 1L -> "tomorrow"
-                                prediction.daysUntilOvulation == 0L -> "today"
-                                else -> "${-prediction.daysUntilOvulation} days ago"
+                                prediction.daysUntilOvulation > 1L -> stringResource(R.string.today_in_days, prediction.daysUntilOvulation.toInt())
+                                prediction.daysUntilOvulation == 1L -> stringResource(R.string.today_tomorrow)
+                                prediction.daysUntilOvulation == 0L -> stringResource(R.string.today_today)
+                                else -> pluralStringResource(R.plurals.today_days_ago, daysAgo, daysAgo)
                             }
                             CountdownCard(
-                                label = "Ovulation",
+                                label = stringResource(R.string.legend_ovulation),
                                 headline = ovulationHeadline,
-                                dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
-                                    DateMath.formatDayMonth(prediction.ovulationLatest),
+                                dateText = stringResource(
+                                    R.string.today_estimate_range,
+                                    DateMath.formatDayMonth(prediction.ovulationEarliest),
+                                    DateMath.formatDayMonth(prediction.ovulationLatest)
+                                ),
                                 accent = WillowColors.Sage,
                                 modifier = Modifier.weight(1f)
                             )
@@ -191,7 +206,7 @@ fun TodayScreen(
         }
         item {
             Text(
-                text = "Willow predictions are estimates based on the dates you log. They are not medical advice, and Willow is not contraception.",
+                text = stringResource(R.string.today_footer),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 textAlign = TextAlign.Center,
@@ -219,15 +234,15 @@ private fun UpdateBanner(
     onDismiss: () -> Unit
 ) {
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
-        SectionLabel(text = "Update available", color = WillowColors.Plum)
+        SectionLabel(text = stringResource(R.string.today_update_available), color = WillowColors.Plum)
         Text(
-            text = "Willow $versionName is ready.",
+            text = stringResource(R.string.today_update_ready, versionName),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 4.dp)
         )
         Text(
-            text = "Open Settings and tap Check for updates to download and install it.",
+            text = stringResource(R.string.today_update_hint),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 2.dp)
@@ -237,9 +252,9 @@ private fun UpdateBanner(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = onDismiss) { Text("Not now") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_not_now)) }
             Spacer(modifier = Modifier.width(8.dp))
-            Button(onClick = onUpdate, shape = CircleShape) { Text("Update") }
+            Button(onClick = onUpdate, shape = CircleShape) { Text(stringResource(R.string.today_action_update)) }
         }
     }
 }
@@ -248,9 +263,9 @@ private fun UpdateBanner(
 private fun TodayHeader(today: LocalDate) {
     val hour = LocalTime.now().hour
     val greeting = when {
-        hour < 12 -> "Good morning"
-        hour < 18 -> "Good afternoon"
-        else -> "Good evening"
+        hour < 12 -> stringResource(R.string.today_greeting_morning)
+        hour < 18 -> stringResource(R.string.today_greeting_afternoon)
+        else -> stringResource(R.string.today_greeting_evening)
     }
     Row(
         modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp),
@@ -259,7 +274,7 @@ private fun TodayHeader(today: LocalDate) {
         LogoMark(modifier = Modifier.size(38.dp))
         Spacer(modifier = Modifier.width(10.dp))
         Text(
-            text = "Willow",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineSmall,
             color = WillowColors.Ink,
             modifier = Modifier.weight(1f)
@@ -267,7 +282,7 @@ private fun TodayHeader(today: LocalDate) {
         Column(horizontalAlignment = Alignment.End) {
             Text(text = greeting, style = MaterialTheme.typography.labelLarge, color = WillowColors.Plum)
             Text(
-                text = "${DateMath.formatLong(today)} ${today.year}",
+                text = stringResource(R.string.today_header_date, DateMath.formatLong(today), today.year),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted
             )
@@ -299,7 +314,7 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
             Spacer(modifier = Modifier.weight(1f))
             if (goal.showsFertility) {
                 Text(
-                    text = "Chance of pregnancy: ${prediction.chance.label}",
+                    text = stringResource(R.string.today_chance_of_pregnancy, prediction.chance.label),
                     style = MaterialTheme.typography.labelMedium,
                     color = WillowColors.Muted
                 )
@@ -315,17 +330,17 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            RingLegendItem(WillowColors.Rose, filled = true, label = "Period")
+            RingLegendItem(WillowColors.Rose, filled = true, label = stringResource(R.string.legend_period))
             if (goal.showsFertility) {
-                RingLegendItem(WillowColors.SageSoft, filled = true, label = "Fertile")
-                RingLegendItem(WillowColors.Sage, filled = false, label = "Ovulation")
+                RingLegendItem(WillowColors.SageSoft, filled = true, label = stringResource(R.string.today_fertile))
+                RingLegendItem(WillowColors.Sage, filled = false, label = stringResource(R.string.legend_ovulation))
             }
         }
         if (goal == Goal.TRYING_TO_CONCEIVE) {
             val message = if (prediction.chance == PregnancyChance.HIGH) {
-                "Today is inside your estimated fertile window. Trying every 1–2 days gives the best chance."
+                stringResource(R.string.today_ttc_fertile_now)
             } else {
-                "Your fertile window is estimated as ${DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)}."
+                stringResource(R.string.today_ttc_window, DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest))
             }
             Surface(
                 color = WillowColors.SageSoft,
@@ -353,7 +368,7 @@ private fun PhasePill(phase: Phase) {
     }
     Surface(color = background, shape = CircleShape) {
         Text(
-            text = "${phase.label} phase",
+            text = stringResource(R.string.today_phase_pill, phase.label),
             style = MaterialTheme.typography.labelLarge,
             color = foreground,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
@@ -407,22 +422,25 @@ private fun FertileWindowCard(prediction: CyclePrediction, goal: Goal) {
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel(text = "Fertile window · estimate", color = WillowColors.Sage)
+                SectionLabel(text = stringResource(R.string.today_fertile_window_estimate), color = WillowColors.Sage)
                 Text(
                     text = DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink
                 )
                 Text(
-                    text = "Most likely ${DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)} · " +
-                        "ovulation estimated around ${DateMath.formatLong(prediction.ovulation)}.",
+                    text = stringResource(
+                        R.string.today_most_likely,
+                        DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd),
+                        DateMath.formatLong(prediction.ovulation)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
             }
             Surface(color = WillowColors.Sand, shape = CircleShape) {
                 Text(
-                    text = "${prediction.chance.label} chance (est.)",
+                    text = stringResource(R.string.today_chance_est, prediction.chance.label),
                     style = MaterialTheme.typography.labelMedium,
                     color = WillowColors.Plum,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -431,10 +449,9 @@ private fun FertileWindowCard(prediction: CyclePrediction, goal: Goal) {
         }
         Text(
             text = if (goal == Goal.TRYING_TO_CONCEIVE) {
-                "Most fertile days are the three days before ovulation and ovulation day itself. " +
-                    "This is an estimate, not contraception."
+                stringResource(R.string.today_fertile_ttc_note)
             } else {
-                "Fertile days are an estimate from your logged dates. They are never certain, and Willow is not contraception."
+                stringResource(R.string.today_fertile_note)
             },
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
@@ -457,14 +474,14 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit, onLogPa
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel(text = "Daily log")
+                SectionLabel(text = stringResource(R.string.today_daily_log_label))
                 Text(
-                    text = if (logged) "Today's log" else "How are you today?",
+                    text = if (logged) stringResource(R.string.today_todays_log) else stringResource(R.string.today_how_are_you),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink
                 )
                 Text(
-                    text = if (logged) "Tap to change anything you logged." else "Log your flow, mood and symptoms in under a minute.",
+                    text = if (logged) stringResource(R.string.today_tap_to_change) else stringResource(R.string.today_log_prompt_sub),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -476,16 +493,22 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit, onLogPa
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                val flowText = todayLog.flow?.let { stringResource(R.string.today_flow_chip, it.label) }
+                val dischargeText = todayLog.discharge?.let { stringResource(R.string.today_discharge_chip, LogOptions.dischargeLabel(it)) }
+                val sexText = todayLog.sex?.let { stringResource(R.string.today_sex_chip, LogOptions.sexLabel(it)) }
+                val temperatureText = todayLog.temperatureC?.let { stringResource(R.string.today_temperature, formatNumber(it)) }
+                val weightText = todayLog.weightKg?.let { stringResource(R.string.today_weight, formatNumber(it)) }
+                val noteText = stringResource(R.string.today_note_added)
                 val chips = buildList {
-                    todayLog.flow?.let { add(it.label + " flow") }
-                    todayLog.symptoms.forEach { add(it) }
-                    todayLog.moods.forEach { add(it) }
-                    todayLog.discharge?.let { add("$it discharge") }
-                    todayLog.sex?.let { add("Sex: $it") }
+                    flowText?.let { add(it) }
+                    todayLog.symptoms.forEach { add(LogOptions.symptomLabel(it)) }
+                    todayLog.moods.forEach { add(LogOptions.moodLabel(it)) }
+                    dischargeText?.let { add(it) }
+                    sexText?.let { add(it) }
                     (todayLog.waterMl ?: 0).takeIf { it > 0 }?.let { add(LogOptions.waterLitres(it)) }
-                    todayLog.temperatureC?.let { add("$it °C") }
-                    todayLog.weightKg?.let { add("$it kg") }
-                    if (todayLog.note.isNotBlank()) add("Note added")
+                    temperatureText?.let { add(it) }
+                    weightText?.let { add(it) }
+                    if (todayLog.note.isNotBlank()) add(noteText)
                 }
                 chips.take(8).forEach { chip ->
                     Surface(color = WillowColors.Sand, shape = CircleShape) {
@@ -500,7 +523,7 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit, onLogPa
                 if (chips.size > 8) {
                     Surface(color = WillowColors.Sand, shape = CircleShape) {
                         Text(
-                            text = "+${chips.size - 8} more",
+                            text = stringResource(R.string.today_more_chips, chips.size - 8),
                             style = MaterialTheme.typography.labelMedium,
                             color = WillowColors.Muted,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -518,21 +541,21 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit, onLogPa
                 shape = CircleShape,
                 modifier = Modifier.weight(1f).height(46.dp)
             ) {
-                Text(if (logged) "Edit today's log" else "Log today")
+                Text(if (logged) stringResource(R.string.today_edit_todays_log) else stringResource(R.string.today_log_today))
             }
             FilledTonalButton(
                 onClick = onOpenLog,
                 shape = CircleShape,
                 modifier = Modifier.weight(1f).height(46.dp)
             ) {
-                Text("Log period")
+                Text(stringResource(R.string.action_log_period))
             }
         }
         TextButton(
             onClick = onLogPastPeriod,
             modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
         ) {
-            Text("Log past period")
+            Text(stringResource(R.string.today_log_past_period))
         }
     }
 }
@@ -556,7 +579,7 @@ private fun TipCard(prediction: CyclePrediction) {
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel(text = "Daily tip · ${prediction.phase.label} phase")
+                SectionLabel(text = stringResource(R.string.today_daily_tip, prediction.phase.label))
                 Text(
                     text = tip.title,
                     style = MaterialTheme.typography.titleMedium,
@@ -583,7 +606,7 @@ private fun MyCyclesCard(
     WillowCard(modifier = Modifier.clickable(onClick = onOpenCycles)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "My cycles",
+                text = stringResource(R.string.today_my_cycles),
                 style = MaterialTheme.typography.titleLarge,
                 color = WillowColors.Ink,
                 modifier = Modifier.weight(1f)
@@ -598,9 +621,9 @@ private fun MyCyclesCard(
             ) {
                 Text(
                     text = when (insights.isRegular) {
-                        true -> "Regular"
-                        false -> "Varies"
-                        null -> "Getting started"
+                        true -> stringResource(R.string.today_regular)
+                        false -> stringResource(R.string.today_varies)
+                        null -> stringResource(R.string.today_getting_started)
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = when (insights.isRegular) {
@@ -617,19 +640,19 @@ private fun MyCyclesCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             CycleStat(
-                value = "${prediction.effectiveCycleLength} d",
-                label = "Avg cycle",
-                caption = if (prediction.usingHistory) "from logs" else "your setting"
+                value = stringResource(R.string.today_days_short, prediction.effectiveCycleLength),
+                label = stringResource(R.string.today_avg_cycle),
+                caption = stringResource(if (prediction.usingHistory) R.string.today_from_logs else R.string.today_your_setting)
             )
             CycleStat(
-                value = "${prediction.effectivePeriodLength} d",
-                label = "Avg period",
-                caption = if (prediction.usingHistory) "from logs" else "your setting"
+                value = stringResource(R.string.today_days_short, prediction.effectivePeriodLength),
+                label = stringResource(R.string.today_avg_period),
+                caption = stringResource(if (prediction.usingHistory) R.string.today_from_logs else R.string.today_your_setting)
             )
             CycleStat(
-                value = insights.variationDays?.let { "±$it d" } ?: "–",
-                label = "Variation",
-                caption = if (insights.variationDays != null) "max − min" else "needs 2 cycles"
+                value = insights.variationDays?.let { stringResource(R.string.today_variation_value, it) } ?: "–",
+                label = stringResource(R.string.today_variation),
+                caption = stringResource(if (insights.variationDays != null) R.string.today_max_min else R.string.today_needs_two_cycles)
             )
         }
         Row(
@@ -637,8 +660,8 @@ private fun MyCyclesCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = onOpenCalendar) { Text("Open calendar") }
-            TextButton(onClick = onOpenCycles) { Text("View cycle history") }
+            TextButton(onClick = onOpenCalendar) { Text(stringResource(R.string.today_open_calendar)) }
+            TextButton(onClick = onOpenCycles) { Text(stringResource(R.string.today_view_cycle_history)) }
         }
     }
 }
@@ -660,9 +683,9 @@ private fun CycleStat(value: String, label: String, caption: String) {
 @Composable
 private fun SimpleMoreCard(onOpenMore: () -> Unit) {
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
-        Text("More screens", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+        Text(stringResource(R.string.today_more_screens), style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
         Text(
-            text = "Calendar, Cycles, Patterns, Learn, Help and Diagnostics are here.",
+            text = stringResource(R.string.today_more_sub),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 2.dp)
@@ -672,10 +695,12 @@ private fun SimpleMoreCard(onOpenMore: () -> Unit) {
             shape = CircleShape,
             modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
         ) {
-            Text("Open More")
+            Text(stringResource(R.string.today_open_more))
         }
     }
 }
+
+private fun formatNumber(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
 
 /** Sober note about who is tracking or what changed (hormones, surgery, menopause). */
 @Composable

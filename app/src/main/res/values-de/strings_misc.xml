@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="datemath_today">Heute</string>
+    <string name="datemath_yesterday">Gestern</string>
+    <string name="datemath_tomorrow">Morgen</string>
+    <plurals name="datemath_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="one">in %1$d Tag</item>
+        <item quantity="other">in %1$d Tagen</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="one">%1$d Tag überfällig</item>
+        <item quantity="other">%1$d Tage überfällig</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <plurals name="predictor_explanation_history">
+        <item quantity="one">Basierend auf deinem letzten %1$d Zyklus, im Schnitt %2$d Tage.</item>
+        <item quantity="other">Basierend auf deinen letzten %1$d Zyklen, im Schnitt %2$d Tage.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">Basierend auf deinen Einstellungen: %1$d Tage Zyklus. Trage 2 vollständige Zyklen ein, und Willow lernt deinen Durchschnitt.</string>
+    <string name="predictor_explanation_settings">Basierend auf deinen Einstellungen: %1$d Tage Zyklus, %2$d Tage Periode. Trage deine Perioden ein, um dies zu verbessern.</string>
+    <string name="predictor_irregular_variation">Deine Zyklen schwankten zuletzt um %1$d Tage, daher ist dieser Bereich breit. Behandle ihn als grobe Orientierung und trage jeden Periodenbeginn ein, um zu helfen.</string>
+    <string name="predictor_irregular_unusual">Deine letzten Zyklen lagen außerhalb des typischen Bereichs von %1$d–%2$d Tagen. Behandle diese Daten daher als grobe Orientierung. Sprich mit einer Ärztin oder einem Arzt, wenn das anhält.</string>
+    <string name="predictor_irregular_gap">Einige Lücken sahen wie fehlende Einträge aus und wurden nicht in den Durchschnitt einbezogen.</string>
+
+    <string name="backup_too_large">Diese Datei ist zu groß, um eine Willow-Sicherung zu sein.</string>
+    <string name="backup_empty">Diese Datei ist leer und daher keine Willow-Sicherung.</string>
+    <string name="backup_not_backup">Diese Datei ist keine Willow-Sicherung. Wähle eine von Willow gespeicherte Datei.</string>
+    <string name="backup_no_version">Diese Sicherungsdatei hat keine gültige Versionsnummer, daher kann Willow sie nicht lesen.</string>
+    <string name="backup_newer_version">Diese Sicherung wurde mit einer neueren Version von Willow erstellt. Aktualisiere die App und versuche es dann noch einmal.</string>
+
+    <string name="update_github_busy">GitHub ist gerade ausgelastet und hat Willow gebeten zu warten. Versuche es später noch einmal.</string>
+    <string name="update_release_not_found">Willow konnte die Update-Version auf GitHub nicht finden.</string>
+    <string name="update_github_code">GitHub konnte die Update-Prüfung gerade nicht beantworten (Code %1$d). Versuche es später noch einmal.</string>
+    <string name="update_unreadable_details">Willow konnte die neuesten Update-Details nicht lesen. Versuche es später noch einmal.</string>
+    <string name="update_unreachable">GitHub war nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.</string>
+    <string name="update_download_failed">Das Update konnte nicht heruntergeladen werden. Versuche es später noch einmal.</string>
+    <string name="update_download_http_code">Das Update konnte nicht heruntergeladen werden. GitHub antwortete mit Code %1$d.</string>
+    <string name="update_empty_file">Die heruntergeladene Update-Datei war leer. Versuche es noch einmal.</string>
+    <string name="update_not_willow">Die heruntergeladene Datei ist kein Willow-Update. Es wurde nichts installiert.</string>
+    <string name="update_save_failed">Die Update-Datei konnte nicht gespeichert werden. Versuche es noch einmal.</string>
+    <string name="update_download_connection">Das Update konnte nicht heruntergeladen werden. Prüfe deine Internetverbindung und versuche es noch einmal.</string>
+    <string name="update_installer_failed">Android konnte den Installer nicht öffnen. Versuche es noch einmal.</string>
+    <string name="update_new_version_ready">Eine neue Version von Willow ist bereit.</string>
+</resources>

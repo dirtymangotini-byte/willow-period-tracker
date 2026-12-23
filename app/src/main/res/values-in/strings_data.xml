@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">Frasa sandi minimal harus %1$d karakter.</string>
+    <string name="backup_enc_too_large">Berkas ini terlalu besar untuk menjadi cadangan Willow.</string>
+    <string name="backup_enc_enter_passphrase">Masukkan frasa sandi untuk cadangan ini.</string>
+    <string name="backup_enc_not_encrypted">Berkas ini bukan cadangan Willow yang terenkripsi.</string>
+    <string name="backup_enc_no_version">Berkas cadangan ini tidak memiliki nomor versi yang valid.</string>
+    <string name="backup_enc_newer_version">Cadangan ini dibuat oleh versi Willow yang lebih baru. Perbarui aplikasi, lalu coba lagi.</string>
+    <string name="backup_enc_damaged">Berkas cadangan ini rusak dan tidak dapat dibuka.</string>
+    <string name="backup_enc_wrong_passphrase">Frasa sandi itu tidak membuka cadangan, atau berkasnya berubah. Periksa frasa sandi dan coba lagi.</string>
+</resources>

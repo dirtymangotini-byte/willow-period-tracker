@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -47,15 +49,19 @@ object ClinicianSummary {
             val daysText = if (run.first() == run.last()) {
                 DateMath.formatFull(runStart)
             } else {
-                "${DateMath.formatShort(runStart)} - ${DateMath.formatFull(runEnd)}"
+                AppStrings.get(
+                    R.string.clin_range_short_full,
+                    DateMath.formatShort(runStart),
+                    DateMath.formatFull(runEnd)
+                )
             }
             val cyclePart = if (nextStart != null) {
                 val length = ChronoUnit.DAYS.between(runStart, nextStart).toInt()
-                " \u00b7 cycle length $length days"
+                AppStrings.get(R.string.clin_timeline_cycle_length, length)
             } else {
-                " \u00b7 next period not in range"
+                AppStrings.get(R.string.clin_timeline_next_not_in_range)
             }
-            timeline += "Period $daysText \u00b7 ${run.size} ${if (run.size == 1) "day" else "days"}$cyclePart"
+            timeline += AppStrings.plural(R.plurals.clin_timeline_line, run.size, daysText, run.size, cyclePart)
             // Short text bar of the cycle: one letter per day, P for period, . for other.
             if (nextStart != null) {
                 val length = ChronoUnit.DAYS.between(runStart, nextStart).toInt().coerceAtMost(45)
@@ -65,10 +71,10 @@ object ClinicianSummary {
                     }
                     if (length > 45) append('+')
                 }
-                timeline += "  $bar"
+                timeline += AppStrings.get(R.string.clin_timeline_bar, bar)
             }
         }
-        if (timeline.isEmpty()) timeline += "No periods logged in this date range."
+        if (timeline.isEmpty()) timeline += AppStrings.get(R.string.clin_no_periods_in_range)
 
         // ---------------------------------------------------------------- averages
         val completeLengths = mutableListOf<Int>()
@@ -77,72 +83,117 @@ object ClinicianSummary {
             completeLengths += ChronoUnit.DAYS.between(run.first(), next.first()).toInt()
         }
         val averages = mutableListOf<String>()
-        averages += "Date range: ${DateMath.formatFull(start)} to ${DateMath.formatFull(end)} ($days ${if (days == 1) "day" else "days"})"
-        averages += "Goal in the app: ${goal.title}"
+        averages += AppStrings.plural(
+            R.plurals.clin_date_range,
+            days,
+            DateMath.formatFull(start),
+            DateMath.formatFull(end),
+            days
+        )
+        averages += AppStrings.get(R.string.clin_goal_in_app, goal.title)
         if (completeLengths.isNotEmpty()) {
             val avgCycle = completeLengths.average()
             val variation = completeLengths.max() - completeLengths.min()
-            averages += "Cycles complete in range: ${completeLengths.size}"
-            averages += "Average cycle in range: ${oneDecimal(avgCycle)} days (shortest ${completeLengths.min()}, longest ${completeLengths.max()}, variation $variation days)"
-            averages += "Period length in range: ${runs.joinToString(", ") { it.size.toString() }} days"
+            averages += AppStrings.get(R.string.clin_cycles_complete, completeLengths.size)
+            averages += AppStrings.get(
+                R.string.clin_average_cycle_range,
+                oneDecimal(avgCycle),
+                completeLengths.min(),
+                completeLengths.max(),
+                variation
+            )
+            averages += AppStrings.get(
+                R.string.clin_period_length_range,
+                runs.joinToString(", ") { it.size.toString() }
+            )
         } else {
-            averages += "Not enough completed cycles in this range to average. Log at least 2 periods."
+            averages += AppStrings.get(R.string.clin_not_enough_cycles)
         }
-        averages += "Average cycle used for predictions: ${prediction.effectiveCycleLength} days (" +
-            (if (prediction.usingHistory) "learned from logged cycles" else "app setting") + ")"
-        averages += "Average period used for predictions: ${prediction.effectivePeriodLength} days"
+        averages += AppStrings.get(
+            R.string.clin_avg_cycle_used,
+            prediction.effectiveCycleLength,
+            AppStrings.get(
+                if (prediction.usingHistory) R.string.clin_learned_from_logged else R.string.clin_app_setting
+            )
+        )
+        averages += AppStrings.get(R.string.clin_avg_period_used, prediction.effectivePeriodLength)
 
         // ---------------------------------------------------------------- symptom patterns
         val symptomLines = mutableListOf<String>()
         val counts = inRange.flatMap { it.symptoms }.groupingBy { it }.eachCount()
             .toList().sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
         if (counts.isNotEmpty()) {
-            symptomLines += "Symptoms (days logged): " + counts.take(12).joinToString(", ") { "${it.first} ${it.second}" }
+            symptomLines += AppStrings.get(
+                R.string.clin_symptoms_days_logged,
+                counts.take(12).joinToString(", ") { "${LogOptions.symptomLabel(it.first)} ${it.second}" }
+            )
         }
         val rich = buildList {
-            inRange.count { it.headache in 1..3 }.takeIf { it > 0 }?.let { add("Headache on $it days") }
-            inRange.count { it.backPain in 1..3 }.takeIf { it > 0 }?.let { add("Back pain on $it days") }
-            inRange.count { it.breastTenderness in 1..3 }.takeIf { it > 0 }?.let { add("Breast tenderness on $it days") }
+            inRange.count { it.headache in 1..3 }.takeIf { it > 0 }?.let {
+                add(AppStrings.plural(R.plurals.clin_headache_days, it, it))
+            }
+            inRange.count { it.backPain in 1..3 }.takeIf { it > 0 }?.let {
+                add(AppStrings.plural(R.plurals.clin_back_pain_days, it, it))
+            }
+            inRange.count { it.breastTenderness in 1..3 }.takeIf { it > 0 }?.let {
+                add(AppStrings.plural(R.plurals.clin_breast_tenderness_days, it, it))
+            }
             inRange.mapNotNull { it.sleepHours }.takeIf { it.isNotEmpty() }?.let {
-                add("Sleep average ${oneDecimal(it.average())} hours on ${it.size} days")
+                add(AppStrings.plural(R.plurals.clin_sleep_average, it.size, oneDecimal(it.average()), it.size))
             }
             inRange.mapNotNull { it.exerciseMinutes }.takeIf { it.isNotEmpty() }?.let {
-                add("Exercise average ${it.average().toInt()} minutes on ${it.size} days")
+                add(AppStrings.plural(R.plurals.clin_exercise_average, it.size, it.average().toInt(), it.size))
             }
             inRange.flatMap { it.menopauseSigns }.groupingBy { it }.eachCount().takeIf { it.isNotEmpty() }?.let { map ->
-                add("Perimenopause signs: " + map.entries.joinToString(", ") { "${it.key} ${it.value}" })
+                add(
+                    AppStrings.get(
+                        R.string.clin_perimenopause_signs,
+                        map.entries.joinToString(", ") { "${LogOptions.menopauseSignLabel(it.key)} ${it.value}" }
+                    )
+                )
             }
         }
         symptomLines += rich
-        if (symptomLines.isEmpty()) symptomLines += "No symptoms or rich log fields in this range."
+        if (symptomLines.isEmpty()) symptomLines += AppStrings.get(R.string.clin_no_symptoms_in_range)
 
         // ---------------------------------------------------------------- insights
-        val insightLines = cards.map { card -> "${card.title}. ${card.body} (${card.basis})" }
+        val insightLines = cards.map { card ->
+            AppStrings.get(R.string.clin_insight_line, card.title, card.body, card.basis)
+        }
 
         // ---------------------------------------------------------------- notes
         val noteLines = if (includeNotes) {
             inRange.filter { it.note.isNotBlank() }.takeLast(MAX_NOTES).map { log ->
                 val note = log.note.trim().replace('\n', ' ')
                 val clipped = if (note.length > MAX_NOTE_CHARS) note.take(MAX_NOTE_CHARS) + "\u2026" else note
-                "${DateMath.formatShortWithYear(log.date)}: $clipped"
-            }.ifEmpty { listOf("No notes in this range.") }
+                AppStrings.get(R.string.clin_note_line, DateMath.formatShortWithYear(log.date), clipped)
+            }.ifEmpty { listOf(AppStrings.get(R.string.clin_no_notes_in_range)) }
         } else {
             emptyList()
         }
 
         val sections = buildList {
-            add(ClinicSection("Summary", averages))
-            add(ClinicSection("Timeline (P = period day, . = other day)", timeline + if (runs.size > MAX_TIMELINE) listOf("(older periods not shown)") else emptyList()))
-            add(ClinicSection("Symptom patterns", symptomLines))
-            add(ClinicSection("Cycle insights", insightLines))
-            if (includeNotes) add(ClinicSection("Notes chosen by the user", noteLines))
+            add(ClinicSection(AppStrings.get(R.string.clin_section_summary), averages))
+            add(
+                ClinicSection(
+                    AppStrings.get(R.string.clin_section_timeline),
+                    timeline + if (runs.size > MAX_TIMELINE) listOf(AppStrings.get(R.string.clin_older_periods_not_shown)) else emptyList()
+                )
+            )
+            add(ClinicSection(AppStrings.get(R.string.clin_section_symptoms), symptomLines))
+            add(ClinicSection(AppStrings.get(R.string.clin_section_insights), insightLines))
+            if (includeNotes) add(ClinicSection(AppStrings.get(R.string.clin_section_notes), noteLines))
         }
 
-        val title = "Willow clinician summary"
-        val subtitle = "For a GP or gynaecologist appointment \u00b7 ${DateMath.formatFull(start)} to ${DateMath.formatFull(end)}"
+        val title = AppStrings.get(R.string.clin_title)
+        val subtitle = AppStrings.get(
+            R.string.clin_subtitle,
+            DateMath.formatFull(start),
+            DateMath.formatFull(end)
+        )
         val footer = listOf(
-            "Predictions in Willow are estimates based on logged dates. They are not medical advice and must not be used as contraception.",
-            "This summary was generated on the phone by Willow. No data was sent anywhere."
+            AppStrings.get(R.string.clin_footer_1),
+            AppStrings.get(R.string.clin_footer_2)
         )
         val report = ClinicReport(title = title, subtitle = subtitle, sections = sections, footer = footer)
         val text = buildString {
@@ -159,5 +210,5 @@ object ClinicianSummary {
         return ClinicianSummaryData(from = start, to = end, report = report, text = text)
     }
 
-    private fun oneDecimal(value: Double): String = String.format(java.util.Locale.getDefault(), "%.1f", value)
+    private fun oneDecimal(value: Double): String = DateMath.formatOneDecimal(value)
 }

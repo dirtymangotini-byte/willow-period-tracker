@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -39,9 +40,11 @@ import com.mangotini.willow.domain.CycleInsightEngine
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.TrendCount
 import com.mangotini.willow.domain.TrendPoint
 import com.mangotini.willow.domain.Trends
+import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
@@ -70,18 +73,22 @@ fun PatternsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = WillowColors.Ink)
+                    Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.action_back),
+                        tint = WillowColors.Ink
+                    )
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Column {
                     Text(
-                        "Patterns",
+                        stringResource(R.string.patterns_title),
                         style = MaterialTheme.typography.headlineMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.semantics { heading() }
                     )
                     Text(
-                        "Trends from the days you log. Made on this phone.",
+                        stringResource(R.string.patterns_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
@@ -93,12 +100,12 @@ fun PatternsScreen(
             item {
                 WillowCard {
                     Text(
-                        text = "No trend data yet",
+                        text = stringResource(R.string.patterns_no_data_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = WillowColors.Ink
                     )
                     Text(
-                        text = "Open a day's log and tap Add more details. Log sleep, exercise, pain, cravings or other fields, and simple charts appear here.",
+                        text = stringResource(R.string.patterns_no_data_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 6.dp)
@@ -119,13 +126,13 @@ fun PatternsScreen(
         }
         item {
             Text(
-                text = "Cycle insights",
+                text = stringResource(R.string.patterns_insights_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() }
             )
             Text(
-                text = "Plain-English cards from your logged cycles. Each card says how many cycles it is based on.",
+                text = stringResource(R.string.patterns_insights_sub),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
@@ -139,11 +146,12 @@ fun PatternsScreen(
         item {
             val insights = prediction.insights
             WillowCard {
-                SectionLabel(text = "Cycle variation", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.patterns_variation_label), color = WillowColors.Plum)
                 Text(
                     text = when {
-                        insights.variationDays != null -> "Your recent cycles vary by ${insights.variationDays} ${if (insights.variationDays == 1) "day" else "days"}."
-                        else -> "Log two complete cycles to see your variation."
+                        insights.variationDays != null ->
+                            pluralStringResource(R.plurals.patterns_variation_body, insights.variationDays, insights.variationDays)
+                        else -> stringResource(R.string.patterns_variation_none)
                     },
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
@@ -164,9 +172,11 @@ fun PatternsScreen(
         val sleepPoints = Trends.sleepPoints(logs)
         item {
             WillowCard {
-                SectionLabel(text = "Sleep hours", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.patterns_sleep_label), color = WillowColors.Plum)
                 Text(
-                    text = Trends.averageSleep(logs)?.let { "Average ${formatOne(it)} hours on logged days" } ?: "No sleep logged yet",
+                    text = Trends.averageSleep(logs)?.let {
+                        stringResource(R.string.patterns_sleep_average, formatOne(it))
+                    } ?: stringResource(R.string.patterns_sleep_none),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
@@ -175,7 +185,7 @@ fun PatternsScreen(
                     BarChart(points = sleepPoints, maxValue = 12f, color = WillowColors.Plum, valueLabel = { formatOne(it.toDouble()) })
                 } else {
                     Text(
-                        "Add sleep hours in the detailed log to see this chart.",
+                        stringResource(R.string.patterns_sleep_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 6.dp)
@@ -188,9 +198,11 @@ fun PatternsScreen(
         val exercisePoints = Trends.exercisePoints(logs)
         item {
             WillowCard {
-                SectionLabel(text = "Exercise minutes", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.patterns_exercise_label), color = WillowColors.Plum)
                 Text(
-                    text = Trends.averageExercise(logs)?.let { "Average $it minutes on logged days" } ?: "No exercise logged yet",
+                    text = Trends.averageExercise(logs)?.let {
+                        stringResource(R.string.patterns_exercise_average, it)
+                    } ?: stringResource(R.string.patterns_exercise_none),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
@@ -199,7 +211,7 @@ fun PatternsScreen(
                     BarChart(points = exercisePoints, maxValue = 120f, color = WillowColors.Sage, valueLabel = { it.toInt().toString() })
                 } else {
                     Text(
-                        "Log exercise in the detailed log to see this chart.",
+                        stringResource(R.string.patterns_exercise_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 6.dp)
@@ -214,55 +226,82 @@ fun PatternsScreen(
         val tenderness = Trends.severityCounts(logs) { it.breastTenderness }
         item {
             WillowCard {
-                SectionLabel(text = "Pain and tenderness", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.patterns_pain_label), color = WillowColors.Plum)
                 Text(
-                    text = "Days logged by severity",
+                    text = stringResource(R.string.patterns_pain_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
                 )
-                SeverityBlock("Headache", headache, Trends.severityDays(logs) { it.headache })
-                SeverityBlock("Back pain", backPain, Trends.severityDays(logs) { it.backPain })
-                SeverityBlock("Breast tenderness", tenderness, Trends.severityDays(logs) { it.breastTenderness })
+                SeverityBlock(stringResource(R.string.patterns_headache), headache, Trends.severityDays(logs) { it.headache })
+                SeverityBlock(stringResource(R.string.patterns_back_pain), backPain, Trends.severityDays(logs) { it.backPain })
+                SeverityBlock(stringResource(R.string.patterns_breast_tenderness), tenderness, Trends.severityDays(logs) { it.breastTenderness })
             }
         }
 
         // ------------------------------------------------------------------ Cravings and appetite
-        val cravings = Trends.countOptions(logs) { it.cravings }
-        val appetite = Trends.countOptions(logs) { it.appetite }
+        val cravings = Trends.countOptions(logs) { it.cravings }.map { TrendCount(LogOptions.cravingsLabel(it.label), it.count) }
+        val appetite = Trends.countOptions(logs) { it.appetite }.map { TrendCount(LogOptions.appetiteLabel(it.label), it.count) }
         item {
             WillowCard {
-                SectionLabel(text = "Cravings and appetite", color = WillowColors.Plum)
-                CountBlock(title = "Cravings", items = cravings, emptyText = "No cravings logged yet.")
-                CountBlock(title = "Appetite", items = appetite, emptyText = "No appetite logged yet.", modifier = Modifier.padding(top = 12.dp))
+                SectionLabel(text = stringResource(R.string.patterns_cravings_appetite_label), color = WillowColors.Plum)
+                CountBlock(
+                    title = stringResource(R.string.patterns_cravings),
+                    items = cravings,
+                    emptyText = stringResource(R.string.patterns_cravings_empty)
+                )
+                CountBlock(
+                    title = stringResource(R.string.patterns_appetite),
+                    items = appetite,
+                    emptyText = stringResource(R.string.patterns_appetite_empty),
+                    modifier = Modifier.padding(top = 12.dp)
+                )
             }
         }
 
         // ------------------------------------------------------------------ Body
-        val skin = Trends.countOptions(logs) { it.skin }
-        val digestion = Trends.countOptions(logs) { it.digestion }
-        val libido = Trends.countOptions(logs) { it.libido }
+        val skin = Trends.countOptions(logs) { it.skin }.map { TrendCount(LogOptions.skinLabel(it.label), it.count) }
+        val digestion = Trends.countOptions(logs) { it.digestion }.map { TrendCount(LogOptions.digestionLabel(it.label), it.count) }
+        val libido = Trends.countOptions(logs) { it.libido }.map { TrendCount(LogOptions.libidoLabel(it.label), it.count) }
         item {
             WillowCard {
-                SectionLabel(text = "Skin, digestion and libido", color = WillowColors.Plum)
-                CountBlock(title = "Skin", items = skin, emptyText = "No skin notes logged yet.")
-                CountBlock(title = "Digestion", items = digestion, emptyText = "No digestion notes logged yet.", modifier = Modifier.padding(top = 12.dp))
-                CountBlock(title = "Libido", items = libido, emptyText = "No libido logged yet.", modifier = Modifier.padding(top = 12.dp))
+                SectionLabel(text = stringResource(R.string.patterns_body_label), color = WillowColors.Plum)
+                CountBlock(
+                    title = stringResource(R.string.patterns_skin),
+                    items = skin,
+                    emptyText = stringResource(R.string.patterns_skin_empty)
+                )
+                CountBlock(
+                    title = stringResource(R.string.patterns_digestion),
+                    items = digestion,
+                    emptyText = stringResource(R.string.patterns_digestion_empty),
+                    modifier = Modifier.padding(top = 12.dp)
+                )
+                CountBlock(
+                    title = stringResource(R.string.patterns_libido),
+                    items = libido,
+                    emptyText = stringResource(R.string.patterns_libido_empty),
+                    modifier = Modifier.padding(top = 12.dp)
+                )
             }
         }
 
         // ------------------------------------------------------------------ Perimenopause signs
-        val signs = Trends.menopauseSignCounts(logs)
+        val signs = Trends.menopauseSignCounts(logs).map { TrendCount(LogOptions.menopauseSignLabel(it.label), it.count) }
         item {
             WillowCard {
-                SectionLabel(text = "Perimenopause signs", color = WillowColors.Plum)
-                CountBlock(title = "Days each sign was logged", items = signs, emptyText = "No perimenopause signs logged yet.")
+                SectionLabel(text = stringResource(R.string.patterns_signs_label), color = WillowColors.Plum)
+                CountBlock(
+                    title = stringResource(R.string.patterns_signs_title),
+                    items = signs,
+                    emptyText = stringResource(R.string.patterns_signs_empty)
+                )
             }
         }
 
         item {
             Text(
-                text = "These charts show what you logged. They are not a diagnosis and not medical advice.",
+                text = stringResource(R.string.patterns_footer),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(horizontal = 6.dp)
@@ -274,12 +313,13 @@ fun PatternsScreen(
 private fun predictionsTip(prediction: CyclePrediction): String? {
     prediction.irregularNote?.let { return it }
     return when {
-        prediction.certainty.label.isNotBlank() -> "Prediction confidence: ${prediction.certainty.label.lowercase()}."
+        prediction.certainty.label.isNotBlank() ->
+            AppStrings.get(R.string.patterns_predictions_tip, prediction.certainty.label.lowercase(Locale.getDefault()))
         else -> null
     }
 }
 
-private fun formatOne(value: Double): String = String.format(Locale.UK, "%.1f", value)
+private fun formatOne(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
 
 @Composable
 private fun BarChart(
@@ -334,7 +374,7 @@ private fun BarChart(
         }
         if (points.size > shown.size) {
             Text(
-                text = "Showing the last ${shown.size} of ${points.size} logged days.",
+                text = stringResource(R.string.patterns_showing_last, shown.size, points.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 2.dp)
@@ -347,13 +387,17 @@ private fun BarChart(
 private fun SeverityBlock(title: String, counts: List<TrendCount>, days: Int) {
     Column(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
         Text(
-            text = if (days == 0) "$title · none logged" else "$title · logged on $days ${if (days == 1) "day" else "days"}",
+            text = if (days == 0) {
+                stringResource(R.string.patterns_severity_none, title)
+            } else {
+                pluralStringResource(R.plurals.patterns_severity_days, days, title, days)
+            },
             style = MaterialTheme.typography.titleSmall,
             color = WillowColors.Ink
         )
         counts.forEachIndexed { index, item ->
             CountRow(
-                label = item.label,
+                label = LogOptions.severityLabel(index + 1),
                 count = item.count,
                 maxCount = counts.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1,
                 color = when (index) {
@@ -419,7 +463,7 @@ private fun CountRow(label: String, count: Int, maxCount: Int, color: Color) {
             )
         }
         Text(
-            text = "$count",
+            text = count.toString(),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(start = 8.dp).width(24.dp)

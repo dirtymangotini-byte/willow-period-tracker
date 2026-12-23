@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -25,7 +27,12 @@ object DateMath {
     private fun formatter(pattern: String, locale: Locale): DateTimeFormatter =
         DateTimeFormatter.ofPattern(pattern, activeLocale(locale))
 
-    val weekdays: List<String> = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    /** Short weekday names, Monday first, in the current locale. */
+    val weekdays: List<String>
+        get() = listOf(
+            DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY,
+            DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY
+        ).map { it.getDisplayName(java.time.format.TextStyle.SHORT, activeLocale()) }
 
     /** Monday-first weekday initials for column headers, in the current locale. */
     val weekdayInitials: List<String>
@@ -84,26 +91,29 @@ object DateMath {
 
     /** "Today", "Yesterday", "Tomorrow", "Wed 6 Jan" or "Wed 6 Jan 2025" for another year. */
     fun formatRelative(date: LocalDate, today: LocalDate): String = when (date) {
-        today -> "Today"
-        today.minusDays(1) -> "Yesterday"
-        today.plusDays(1) -> "Tomorrow"
+        today -> AppStrings.get(R.string.datemath_today)
+        today.minusDays(1) -> AppStrings.get(R.string.datemath_yesterday)
+        today.plusDays(1) -> AppStrings.get(R.string.datemath_tomorrow)
         else -> if (date.year == today.year) formatShort(date) else formatShortWithYear(date)
     }
 
     /** "in 5 days", "tomorrow", "today", "5 days late", "1 day late". */
     fun formatCountdown(days: Long): String = when {
-        days > 1 -> "in $days days"
-        days == 1L -> "tomorrow"
-        days == 0L -> "today"
-        days == -1L -> "1 day late"
-        else -> "${-days} days late"
+        days > 1 -> AppStrings.plural(R.plurals.datemath_in_days, days.toInt(), days)
+        days == 1L -> AppStrings.get(R.string.datemath_tomorrow).lowercase(activeLocale())
+        days == 0L -> AppStrings.get(R.string.datemath_today).lowercase(activeLocale())
+        else -> AppStrings.plural(R.plurals.datemath_days_late, (-days).toInt(), -days)
     }
 
     /** "5 days" or "1 day". */
-    fun formatDays(days: Int): String = if (days == 1) "1 day" else "$days days"
+    fun formatDays(days: Int): String = AppStrings.plural(R.plurals.datemath_days, days, days)
 
     fun formatRange(start: LocalDate, endInclusive: LocalDate): String =
-        if (start == endInclusive) formatShort(start) else "${formatShort(start)} – ${formatShort(endInclusive)}"
+        if (start == endInclusive) {
+            formatShort(start)
+        } else {
+            AppStrings.get(R.string.datemath_range, formatShort(start), formatShort(endInclusive))
+        }
 
     fun formatTime(minutesOfDay: Int, locale: Locale = Locale.getDefault()): String {
         val time = LocalTime.of((minutesOfDay / 60).coerceIn(0, 23), (minutesOfDay % 60).coerceIn(0, 59))

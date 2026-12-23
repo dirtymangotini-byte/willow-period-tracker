@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">The passphrase needs at least %1$d characters.</string>
+    <string name="backup_enc_too_large">This file is too large to be a Willow backup.</string>
+    <string name="backup_enc_enter_passphrase">Enter the passphrase for this backup.</string>
+    <string name="backup_enc_not_encrypted">This file is not an encrypted Willow backup.</string>
+    <string name="backup_enc_no_version">This backup file has no valid version number.</string>
+    <string name="backup_enc_newer_version">This backup was made by a newer version of Willow. Update the app, then try again.</string>
+    <string name="backup_enc_damaged">This backup file is damaged and cannot be opened.</string>
+    <string name="backup_enc_wrong_passphrase">That passphrase did not open the backup, or the file was changed. Check the passphrase and try again.</string>
+</resources>

@@ -20,6 +20,7 @@ import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.ReminderPlan
+import com.mangotini.willow.text.AppStrings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -67,11 +68,31 @@ object Reminders {
             NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT).apply { this.description = description }
         manager.createNotificationChannels(
             listOf(
-                channel(CHANNEL_DAILY, "Daily log reminder", "A gentle nudge to log how you feel."),
-                channel(CHANNEL_PERIOD, "Period coming soon", "A heads-up before your predicted period."),
-                channel(CHANNEL_PILL, "Pill or contraception reminder", "A reminder at the time you set."),
-                channel(CHANNEL_APPOINTMENT, "Appointment reminder", "A reminder about an appointment you logged."),
-                channel(CHANNEL_BACKUP, "Backup reminder", "A reminder when a backup is due.")
+                channel(
+                    CHANNEL_DAILY,
+                    AppStrings.get(R.string.chan_daily_name),
+                    AppStrings.get(R.string.chan_daily_desc)
+                ),
+                channel(
+                    CHANNEL_PERIOD,
+                    AppStrings.get(R.string.chan_period_name),
+                    AppStrings.get(R.string.chan_period_desc)
+                ),
+                channel(
+                    CHANNEL_PILL,
+                    AppStrings.get(R.string.chan_pill_name),
+                    AppStrings.get(R.string.chan_pill_desc)
+                ),
+                channel(
+                    CHANNEL_APPOINTMENT,
+                    AppStrings.get(R.string.chan_appointment_name),
+                    AppStrings.get(R.string.chan_appointment_desc)
+                ),
+                channel(
+                    CHANNEL_BACKUP,
+                    AppStrings.get(R.string.chan_backup_name),
+                    AppStrings.get(R.string.chan_backup_desc)
+                )
             )
         )
     }
@@ -235,9 +256,9 @@ object Reminders {
                                 val days = prediction.daysUntilNextPeriod
                                 if (!prediction.isLate && days in 0..settings.periodDaysBefore.toLong()) {
                                     val whenText = when (days) {
-                                        0L -> "today"
-                                        1L -> "tomorrow"
-                                        else -> "in $days days"
+                                        0L -> AppStrings.get(R.string.rplan_when_today)
+                                        1L -> AppStrings.get(R.string.rplan_when_tomorrow)
+                                        else -> AppStrings.plural(R.plurals.rplan_when_in_days, days.toInt(), days.toInt())
                                     }
                                     notify(
                                         context, CHANNEL_PERIOD, NOTIFICATION_PERIOD,
@@ -269,7 +290,10 @@ object Reminders {
                                     }
                                     notify(
                                         context, CHANNEL_APPOINTMENT, NOTIFICATION_APPOINTMENT,
-                                        NotificationText.appointment(style, if (appointmentToday) "today" else "tomorrow")
+                                        NotificationText.appointment(
+                                            style,
+                                            AppStrings.get(if (appointmentToday) R.string.rplan_when_today else R.string.rplan_when_tomorrow)
+                                        )
                                     )
                                 }
                             }

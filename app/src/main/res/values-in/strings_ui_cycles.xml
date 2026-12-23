@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Langkah %1$d dari %2$d</string>
+    <string name="onboard_get_started">Mulai</string>
+    <string name="onboard_start_using">Mulai pakai Willow</string>
+    <string name="onboard_tagline">Pahami siklus Anda dengan tenang.</string>
+    <string name="onboard_intro">Catat haid, suasana hati, dan gejala Anda. Lihat hari subur Anda mendatang. Semuanya tetap pribadi di ponsel Anda.</string>
+    <string name="onboard_promise_no_account">Tanpa akun</string>
+    <string name="onboard_promise_offline">Bekerja tanpa internet</string>
+    <string name="onboard_promise_no_ads">Tanpa iklan</string>
+    <string name="onboard_goal_question">Apa yang membawa Anda ke sini?</string>
+    <string name="onboard_last_period_title">Kapan haid terakhir Anda dimulai?</string>
+    <string name="onboard_last_period_body">Hari 1 adalah hari pertama pendarahan. Willow memakai tanggal ini untuk menghitung posisi Anda dalam siklus hari ini.</string>
+    <string name="onboard_selected">Dipilih: %1$s</string>
+    <string name="onboard_usual_cycle">Siklus biasanya Anda</string>
+    <string name="onboard_usual_cycle_body">Kami mulai dengan angka umum. Anda dapat mengubahnya kapan saja di Pengaturan.</string>
+    <string name="onboard_cycle_length">Panjang siklus</string>
+    <string name="onboard_cycle_length_sub">Hari pertama haid sampai hari pertama haid berikutnya.</string>
+    <string name="onboard_period_length">Panjang haid</string>
+    <string name="onboard_period_length_sub">Berapa hari haid Anda biasanya berlangsung.</string>
+    <plurals name="onboard_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="onboard_next_period_note">Dengan angka ini, haid berikutnya diperkirakan sekitar %1$s.</string>
+    <string name="onboard_all_set">Semua sudah siap</string>
+    <string name="onboard_all_set_body">Berikut yang akan dipakai Willow. Anda dapat mengubah semuanya nanti di Pengaturan.</string>
+    <string name="onboard_summary_goal">Tujuan</string>
+    <string name="onboard_summary_last_start">Awal haid terakhir</string>
+    <string name="onboard_summary_cycle_length">Panjang siklus</string>
+    <string name="onboard_summary_period_length">Panjang haid</string>
+    <string name="onboard_summary_next_period">Haid berikutnya</string>
+    <string name="onboard_summary_ovulation">Ovulasi</string>
+    <string name="onboard_summary_fertile">Jendela subur</string>
+    <string name="onboard_disclaimer">Perkiraan berasal dari tanggal yang Anda catat. Willow bukan saran medis dan bukan cara mencegah kehamilan.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Siklus Anda</string>
+    <string name="cycles_subtitle">Statistik dan riwayat dari hari haid yang Anda catat.</string>
+    <string name="cycles_patterns">Pola</string>
+    <string name="cycles_log_past_period">Catat haid yang lewat</string>
+    <string name="cycles_average_cycle">Rata-rata siklus</string>
+    <string name="cycles_average_period">Rata-rata haid</string>
+    <string name="cycles_variation">Variasi</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="other">%1$d siklus terakhir</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">pengaturan Anda</string>
+    <string name="cycles_caption_from_logs">dari catatan</string>
+    <string name="cycles_caption_longest_shortest">terpanjang − terpendek</string>
+    <string name="cycles_caption_needs_two">perlu 2 siklus</string>
+    <string name="cycles_value_days">%1$d hr</string>
+    <string name="cycles_value_variation">±%1$d hr</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Siklus umum: 21–35 hari. Haid umum: 2–7 hari. Teratur biasanya berarti variasi 7 hari atau kurang.</string>
+    <string name="cycles_regular_title">Siklus Anda tampak teratur</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="other">Siklus terakhir Anda bervariasi %1$d hari. Variasi 7 hari atau kurang biasanya disebut teratur.</item>
+    </plurals>
+    <string name="cycles_vary_title">Siklus Anda lebih bervariasi dari biasanya</string>
+    <string name="cycles_vary_body">Siklus terakhir Anda bervariasi %1$d hari. Mencatat setiap haid membuat perkiraan lebih baik. Bicarakan dengan dokter jika siklus sering kurang dari 21 hari, lebih dari 35 hari, atau sangat tidak teratur.</string>
+    <string name="cycles_keep_logging_title">Terus catat untuk melihat pola Anda</string>
+    <string name="cycles_keep_logging_body">Setelah dua haid tercatat, Willow menampilkan rata-rata siklus, rata-rata haid, dan seberapa besar panjang siklus Anda bervariasi.</string>
+    <string name="cycles_history_label">Riwayat siklus</string>
+    <string name="cycles_none_logged">Belum ada haid yang dicatat</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="other">%1$d siklus tercatat</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">Saat haid Anda mulai, buka hari itu di kalender dan atur aliran Anda. Hari pertama itu menjadi awal siklus baru.</string>
+    <string name="cycles_footer">Riwayat siklus hanya dibangun dari hari haid yang Anda catat. Perkiraan bukan saran medis.</string>
+    <string name="cycles_delete_title">Hapus haid ini?</string>
+    <string name="cycles_delete_body">Tindakan ini menghapus haid yang dimulai pada %1$s dari catatan Anda. Perkiraan langsung diperbarui. Tidak dapat dibatalkan.</string>
+    <string name="cycles_delete_confirm">Hapus haid</string>
+    <string name="cycles_chart_label">Panjang siklus</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="other">%1$d siklus terakhir Anda</item>
+    </plurals>
+    <string name="cycles_chart_empty">Grafik kecil akan muncul di sini setelah Anda mencatat dua awal haid.</string>
+    <string name="cycles_chart_amber_note">Batang kuning berarti di luar rentang umum 21–35 hari.</string>
+    <string name="cycles_started">Dimulai %1$s</string>
+    <string name="cycles_length_summary">Siklus %1$d hari · Haid %2$d hari</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="other">Siklus saat ini · Haid %1$d hari sejauh ini</item>
+    </plurals>
+    <string name="cycles_now">Sekarang</string>
+    <string name="cycles_delete">Hapus</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Pola</string>
+    <string name="patterns_subtitle">Tren dari hari yang Anda catat. Dibuat di ponsel ini.</string>
+    <string name="patterns_no_data_title">Belum ada data tren</string>
+    <string name="patterns_no_data_body">Buka catatan suatu hari dan ketuk Tambah lebih banyak detail. Catat tidur, olahraga, nyeri, ngidam, atau kolom lain, dan grafik sederhana akan muncul di sini.</string>
+    <string name="patterns_insights_title">Wawasan siklus</string>
+    <string name="patterns_insights_sub">Kartu berbahasa sederhana dari siklus yang Anda catat. Setiap kartu menyebut berapa siklus yang menjadi dasarnya.</string>
+    <string name="patterns_variation_label">Variasi siklus</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="other">Siklus terakhir Anda bervariasi %1$d hari.</item>
+    </plurals>
+    <string name="patterns_variation_none">Catat dua siklus lengkap untuk melihat variasi Anda.</string>
+    <string name="patterns_predictions_tip">Keyakinan perkiraan: %1$s.</string>
+    <string name="patterns_sleep_label">Jam tidur</string>
+    <string name="patterns_sleep_average">Rata-rata %1$s jam pada hari yang dicatat</string>
+    <string name="patterns_sleep_none">Belum ada tidur yang dicatat</string>
+    <string name="patterns_sleep_hint">Tambahkan jam tidur di catatan terperinci untuk melihat grafik ini.</string>
+    <string name="patterns_exercise_label">Menit olahraga</string>
+    <string name="patterns_exercise_average">Rata-rata %1$d menit pada hari yang dicatat</string>
+    <string name="patterns_exercise_none">Belum ada olahraga yang dicatat</string>
+    <string name="patterns_exercise_hint">Catat olahraga di catatan terperinci untuk melihat grafik ini.</string>
+    <string name="patterns_pain_label">Nyeri dan sensitivitas</string>
+    <string name="patterns_pain_title">Hari dicatat menurut tingkat keparahan</string>
+    <string name="patterns_headache">Sakit kepala</string>
+    <string name="patterns_back_pain">Sakit punggung</string>
+    <string name="patterns_breast_tenderness">Payudara sensitif</string>
+    <string name="patterns_cravings_appetite_label">Ngidam dan nafsu makan</string>
+    <string name="patterns_cravings">Ngidam</string>
+    <string name="patterns_cravings_empty">Belum ada ngidam yang dicatat.</string>
+    <string name="patterns_appetite">Nafsu makan</string>
+    <string name="patterns_appetite_empty">Belum ada nafsu makan yang dicatat.</string>
+    <string name="patterns_body_label">Kulit, pencernaan, dan libido</string>
+    <string name="patterns_skin">Kulit</string>
+    <string name="patterns_skin_empty">Belum ada catatan kulit.</string>
+    <string name="patterns_digestion">Pencernaan</string>
+    <string name="patterns_digestion_empty">Belum ada catatan pencernaan.</string>
+    <string name="patterns_libido">Libido</string>
+    <string name="patterns_libido_empty">Belum ada libido yang dicatat.</string>
+    <string name="patterns_signs_label">Tanda perimenopause</string>
+    <string name="patterns_signs_title">Hari setiap tanda dicatat</string>
+    <string name="patterns_signs_empty">Belum ada tanda perimenopause yang dicatat.</string>
+    <string name="patterns_footer">Grafik ini menunjukkan apa yang Anda catat. Bukan diagnosis dan bukan saran medis.</string>
+    <string name="patterns_showing_last">Menampilkan %1$d terakhir dari %2$d hari yang dicatat.</string>
+    <string name="patterns_severity_none">%1$s · tidak ada yang dicatat</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="other">%1$s · dicatat pada %2$d hari</item>
+    </plurals>
+</resources>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Шаг %1$d из %2$d</string>
+    <string name="onboard_get_started">Начать</string>
+    <string name="onboard_start_using">Начать пользоваться Willow</string>
+    <string name="onboard_tagline">Понимайте свой цикл спокойно.</string>
+    <string name="onboard_intro">Отслеживайте месячные, настроение и симптомы. Заранее видьте фертильные дни. Всё остаётся в тайне на вашем телефоне.</string>
+    <string name="onboard_promise_no_account">Без аккаунта</string>
+    <string name="onboard_promise_offline">Работает без интернета</string>
+    <string name="onboard_promise_no_ads">Без рекламы</string>
+    <string name="onboard_goal_question">Что привело вас сюда?</string>
+    <string name="onboard_last_period_title">Когда начались последние месячные?</string>
+    <string name="onboard_last_period_body">День 1 — первый день кровотечения. Willow использует эту дату, чтобы определить, где вы сейчас в цикле.</string>
+    <string name="onboard_selected">Выбрано: %1$s</string>
+    <string name="onboard_usual_cycle">Ваш обычный цикл</string>
+    <string name="onboard_usual_cycle_body">Мы начинаем с типичных значений. Их можно изменить в любой момент в настройках.</string>
+    <string name="onboard_cycle_length">Длина цикла</string>
+    <string name="onboard_cycle_length_sub">От первого дня месячных до первого дня следующих.</string>
+    <string name="onboard_period_length">Длительность месячных</string>
+    <string name="onboard_period_length_sub">Сколько дней обычно длятся ваши месячные.</string>
+    <plurals name="onboard_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="onboard_next_period_note">С этими значениями следующие месячные ожидаются примерно %1$s.</string>
+    <string name="onboard_all_set">Всё готово</string>
+    <string name="onboard_all_set_body">Вот что будет использовать Willow. Всё это можно позже изменить в настройках.</string>
+    <string name="onboard_summary_goal">Цель</string>
+    <string name="onboard_summary_last_start">Начало последних месячных</string>
+    <string name="onboard_summary_cycle_length">Длина цикла</string>
+    <string name="onboard_summary_period_length">Длительность месячных</string>
+    <string name="onboard_summary_next_period">Следующие месячные</string>
+    <string name="onboard_summary_ovulation">Овуляция</string>
+    <string name="onboard_summary_fertile">Фертильное окно</string>
+    <string name="onboard_disclaimer">Прогнозы — это оценки по записанным вами датам. Willow не является медицинской консультацией и не является способом контрацепции.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Ваши циклы</string>
+    <string name="cycles_subtitle">Статистика и история по записанным дням месячных.</string>
+    <string name="cycles_patterns">Закономерности</string>
+    <string name="cycles_log_past_period">Отметить прошедшие месячные</string>
+    <string name="cycles_average_cycle">Средний цикл</string>
+    <string name="cycles_average_period">Средние месячные</string>
+    <string name="cycles_variation">Разброс</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="one">последний %1$d цикл</item>
+        <item quantity="few">последние %1$d цикла</item>
+        <item quantity="many">последние %1$d циклов</item>
+        <item quantity="other">последние %1$d цикла</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">ваша настройка</string>
+    <string name="cycles_caption_from_logs">по записям</string>
+    <string name="cycles_caption_longest_shortest">самый длинный − самый короткий</string>
+    <string name="cycles_caption_needs_two">нужно 2 цикла</string>
+    <string name="cycles_value_days">%1$d дн.</string>
+    <string name="cycles_value_variation">±%1$d дн.</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Обычный цикл: 21–35 дней. Обычные месячные: 2–7 дней. Регулярным обычно считают разброс 7 дней и меньше.</string>
+    <string name="cycles_regular_title">Ваши циклы выглядят регулярными</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="one">Ваши последние циклы различаются на %1$d день. Разброс 7 дней и меньше обычно называют регулярным.</item>
+        <item quantity="few">Ваши последние циклы различаются на %1$d дня. Разброс 7 дней и меньше обычно называют регулярным.</item>
+        <item quantity="many">Ваши последние циклы различаются на %1$d дней. Разброс 7 дней и меньше обычно называют регулярным.</item>
+        <item quantity="other">Ваши последние циклы различаются на %1$d дня. Разброс 7 дней и меньше обычно называют регулярным.</item>
+    </plurals>
+    <string name="cycles_vary_title">Ваши циклы меняются сильнее обычного</string>
+    <string name="cycles_vary_body">Ваши недавние циклы различаются на %1$d дней. Если записывать каждые месячные, прогнозы станут точнее. Поговорите с врачом, если цикл часто короче 21 дня, длиннее 35 дней или сильно нерегулярен.</string>
+    <string name="cycles_keep_logging_title">Продолжайте записи, чтобы увидеть закономерность</string>
+    <string name="cycles_keep_logging_body">После двух записанных периодов Willow покажет средний цикл, среднюю длительность месячных и то, насколько меняется длина цикла.</string>
+    <string name="cycles_history_label">История циклов</string>
+    <string name="cycles_none_logged">Месячные ещё не записаны</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="one">Записан %1$d цикл</item>
+        <item quantity="few">Записано %1$d цикла</item>
+        <item quantity="many">Записано %1$d циклов</item>
+        <item quantity="other">Записано %1$d цикла</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">Когда начнутся месячные, откройте этот день в календаре и укажите выделения. Этот первый день станет началом нового цикла.</string>
+    <string name="cycles_footer">История циклов строится только по записанным дням месячных. Прогнозы — это оценки, а не медицинская консультация.</string>
+    <string name="cycles_delete_title">Удалить эти месячные?</string>
+    <string name="cycles_delete_body">Это удалит месячные, начавшиеся %1$s, из ваших записей. Прогнозы обновятся сразу. Отменить действие нельзя.</string>
+    <string name="cycles_delete_confirm">Удалить месячные</string>
+    <string name="cycles_chart_label">Длина цикла</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="one">Ваш последний %1$d цикл</item>
+        <item quantity="few">Ваши последние %1$d цикла</item>
+        <item quantity="many">Ваши последние %1$d циклов</item>
+        <item quantity="other">Ваши последние %1$d цикла</item>
+    </plurals>
+    <string name="cycles_chart_empty">Небольшой график появится здесь, когда вы запишете два начала месячных.</string>
+    <string name="cycles_chart_amber_note">Янтарные столбцы выходят за обычный диапазон 21–35 дней.</string>
+    <string name="cycles_started">Начало %1$s</string>
+    <string name="cycles_length_summary">Цикл %1$d дн. · месячные %2$d дн.</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="one">Текущий цикл · месячные идут %1$d день</item>
+        <item quantity="few">Текущий цикл · месячные идут %1$d дня</item>
+        <item quantity="many">Текущий цикл · месячные идут %1$d дней</item>
+        <item quantity="other">Текущий цикл · месячные идут %1$d дня</item>
+    </plurals>
+    <string name="cycles_now">Сейчас</string>
+    <string name="cycles_delete">Удалить</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Закономерности</string>
+    <string name="patterns_subtitle">Тенденции по вашим записям. Сделано на этом телефоне.</string>
+    <string name="patterns_no_data_title">Данных о тенденциях пока нет</string>
+    <string name="patterns_no_data_body">Откройте запись за день и нажмите «Добавить подробности». Запишите сон, движение, боль, тягу к еде или другие поля, и здесь появятся простые графики.</string>
+    <string name="patterns_insights_title">Наблюдения о циклах</string>
+    <string name="patterns_insights_sub">Простые карточки по вашим записанным циклам. В каждой карточке указано, на скольких циклах она основана.</string>
+    <string name="patterns_variation_label">Разброс циклов</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="one">Ваши недавние циклы различаются на %1$d день.</item>
+        <item quantity="few">Ваши недавние циклы различаются на %1$d дня.</item>
+        <item quantity="many">Ваши недавние циклы различаются на %1$d дней.</item>
+        <item quantity="other">Ваши недавние циклы различаются на %1$d дня.</item>
+    </plurals>
+    <string name="patterns_variation_none">Запишите два полных цикла, чтобы увидеть разброс.</string>
+    <string name="patterns_predictions_tip">Надёжность прогноза: %1$s.</string>
+    <string name="patterns_sleep_label">Часы сна</string>
+    <string name="patterns_sleep_average">В среднем %1$s ч в записанные дни</string>
+    <string name="patterns_sleep_none">Сон ещё не записан</string>
+    <string name="patterns_sleep_hint">Добавьте часы сна в подробной записи, чтобы увидеть этот график.</string>
+    <string name="patterns_exercise_label">Минуты движения</string>
+    <string name="patterns_exercise_average">В среднем %1$d мин в записанные дни</string>
+    <string name="patterns_exercise_none">Движение ещё не записано</string>
+    <string name="patterns_exercise_hint">Запишите движение в подробной записи, чтобы увидеть этот график.</string>
+    <string name="patterns_pain_label">Боль и чувствительность</string>
+    <string name="patterns_pain_title">Записанные дни по тяжести</string>
+    <string name="patterns_headache">Головная боль</string>
+    <string name="patterns_back_pain">Боль в спине</string>
+    <string name="patterns_breast_tenderness">Чувствительность груди</string>
+    <string name="patterns_cravings_appetite_label">Тяга к еде и аппетит</string>
+    <string name="patterns_cravings">Тяга к еде</string>
+    <string name="patterns_cravings_empty">Тяга к еде ещё не записана.</string>
+    <string name="patterns_appetite">Аппетит</string>
+    <string name="patterns_appetite_empty">Аппетит ещё не записан.</string>
+    <string name="patterns_body_label">Кожа, пищеварение и либидо</string>
+    <string name="patterns_skin">Кожа</string>
+    <string name="patterns_skin_empty">Заметок о коже ещё нет.</string>
+    <string name="patterns_digestion">Пищеварение</string>
+    <string name="patterns_digestion_empty">Заметок о пищеварении ещё нет.</string>
+    <string name="patterns_libido">Либидо</string>
+    <string name="patterns_libido_empty">Либидо ещё не записано.</string>
+    <string name="patterns_signs_label">Признаки перименопаузы</string>
+    <string name="patterns_signs_title">Дни, когда был записан каждый признак</string>
+    <string name="patterns_signs_empty">Признаки перименопаузы ещё не записаны.</string>
+    <string name="patterns_footer">Эти графики показывают то, что вы записали. Это не диагноз и не медицинская консультация.</string>
+    <string name="patterns_showing_last">Показаны последние %1$d из %2$d записанных дней.</string>
+    <string name="patterns_severity_none">%1$s · не записано</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="one">%1$s · записано в %2$d день</item>
+        <item quantity="few">%1$s · записано в %2$d дня</item>
+        <item quantity="many">%1$s · записано в %2$d дней</item>
+        <item quantity="other">%1$s · записано в %2$d дня</item>
+    </plurals>
+</resources>

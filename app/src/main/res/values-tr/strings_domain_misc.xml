@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">Bugün</string>
+    <string name="datemath_yesterday">Dün</string>
+    <string name="datemath_tomorrow">Yarın</string>
+    <plurals name="datemath_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="one">%1$d gün içinde</item>
+        <item quantity="other">%1$d gün içinde</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="one">%1$d gün gecikme</item>
+        <item quantity="other">%1$d gün gecikme</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="one">Son %1$d döngünüze göre, ortalama %2$d gün.</item>
+        <item quantity="other">Son %1$d döngünüze göre, ortalama %2$d gün.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">Ayarlarınıza göre: %1$d günlük döngü. 2 tam döngü kaydedin, Willow ortalamanızı öğrensin.</string>
+    <string name="predictor_explanation_settings">Ayarlarınıza göre: %1$d günlük döngü, %2$d günlük adet. İyileştirmek için adetlerinizi kaydedin.</string>
+    <string name="predictor_irregular_variation">Son döngüleriniz %1$d gün değişti, bu nedenle bu aralık geniş. Bunu kaba bir kılavuz olarak kullanın ve yardımcı olması için her adet başlangıcını kaydedin.</string>
+    <string name="predictor_irregular_unusual">Son döngüleriniz tipik %1$d–%2$d gün aralığının dışındaydı, bu nedenle bu tarihleri kaba bir kılavuz olarak kullanın. Bu devam ederse bir doktora danışın.</string>
+    <string name="predictor_irregular_gap">Bazı boşluklar kaçırılmış kayıt gibi göründü ve ortalamaya dahil edilmedi.</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">Bu dosya bir Willow yedeği için çok büyük.</string>
+    <string name="backup_empty">Bu dosya boş, bu nedenle bir Willow yedeği değil.</string>
+    <string name="backup_not_backup">Bu dosya bir Willow yedeği değil. Willow tarafından kaydedilmiş bir dosya seçin.</string>
+    <string name="backup_no_version">Bu yedek dosyasında geçerli bir sürüm numarası yok, bu nedenle Willow onu okuyamıyor.</string>
+    <string name="backup_newer_version">Bu yedek Willow\'un daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar deneyin.</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub şu anda meşgul ve Willow\'dan beklemesini istedi. Daha sonra tekrar deneyin.</string>
+    <string name="update_release_not_found">Willow GitHub\'da güncelleme sürümünü bulamadı.</string>
+    <string name="update_github_code">GitHub şu anda güncelleme denetimini yanıtlayamadı (kod %1$d). Daha sonra tekrar deneyin.</string>
+    <string name="update_unreadable_details">Willow en son güncelleme ayrıntılarını okuyamadı. Daha sonra tekrar deneyin.</string>
+    <string name="update_unreachable">GitHub\'a ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="update_download_failed">Güncelleme indirilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="update_download_http_code">Güncelleme indirilemedi. GitHub %1$d koduyla yanıt verdi.</string>
+    <string name="update_empty_file">İndirilen güncelleme dosyası boştu. Tekrar deneyin.</string>
+    <string name="update_not_willow">İndirilen dosya bir Willow güncellemesi değil. Hiçbir şey yüklenmedi.</string>
+    <string name="update_save_failed">Güncelleme dosyası kaydedilemedi. Tekrar deneyin.</string>
+    <string name="update_download_connection">Güncelleme indirilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="update_installer_failed">Android yükleyiciyi açamadı. Tekrar deneyin.</string>
+    <string name="update_new_version_ready">Willow\'un yeni bir sürümü hazır.</string>
+</resources>

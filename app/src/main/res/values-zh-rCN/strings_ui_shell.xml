@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation tabs -->
+    <string name="root_tab_today">今天</string>
+    <string name="root_tab_calendar">日历</string>
+    <string name="root_tab_cycles">周期</string>
+    <string name="root_tab_settings">设置</string>
+    <!-- Diagnostics screen -->
+    <string name="diagui_subject">Willow 诊断</string>
+    <!-- Health Connect rationale screen -->
+    <string name="healthrat_title">Willow 为何使用 Health Connect</string>
+    <string name="healthrat_intro">只有你在设置中打开开关时，Willow 才会请求 Health Connect 访问权限。以下是它读写的 数据类型及其用途。</string>
+    <!-- Clinician summary screen -->
+    <string name="clinscreen_date_range">日期范围</string>
+    <string name="clinscreen_from">开始</string>
+    <string name="clinscreen_to">结束</string>
+    <string name="clinscreen_3_months">3 个月</string>
+    <string name="clinscreen_6_months">6 个月</string>
+    <string name="clinscreen_12_months">12 个月</string>
+    <string name="clinscreen_include_notes">包含我的备注</string>
+    <string name="clinscreen_include_notes_sub">只有打开此选项时才会添加备注。</string>
+    <string name="clinscreen_not_enough_title">数据还不够</string>
+    <string name="clinscreen_not_enough_body">请先记录几天，然后回来为你的全科医生制作摘要。</string>
+    <string name="clinscreen_share">分享</string>
+    <string name="clinscreen_share_text_title">以文本分享</string>
+    <string name="clinscreen_share_text_sub">通过分享面板以纯文本发送摘要。</string>
+    <string name="clinscreen_share_subject">Willow 就诊摘要</string>
+    <string name="clinscreen_share_chooser">分享就诊摘要</string>
+    <string name="clinscreen_share_sheet_failed">无法打开分享面板</string>
+    <string name="clinscreen_share_text_button">分享文本</string>
+    <string name="clinscreen_pdf_failed">无法生成 PDF</string>
+    <string name="clinscreen_share_pdf_button">分享 PDF</string>
+    <string name="clinscreen_preview">预览</string>
+    <string name="clinscreen_picker_from">摘要开始日期</string>
+    <string name="clinscreen_picker_to">摘要结束日期</string>
+    <string name="clinscreen_change_date">更改%1$s日期</string>
+</resources>

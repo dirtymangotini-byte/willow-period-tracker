@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">Next period</string>
+    <string name="today_days_late">%1$s late</string>
+    <string name="today_estimate_range">Estimate %1$s – %2$s</string>
+    <string name="today_in_days">in %1$d days</string>
+    <string name="today_tomorrow">tomorrow</string>
+    <string name="today_today">today</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <string name="today_fertile">Fertile</string>
+    <string name="today_footer">Willow predictions are estimates based on the dates you log. They are not medical advice, and Willow is not contraception.</string>
+    <string name="today_update_available">Update available</string>
+    <string name="today_update_ready">Willow %1$s is ready.</string>
+    <string name="today_update_hint">Open Settings and tap Check for updates to download and install it.</string>
+    <string name="today_action_update">Update</string>
+    <string name="today_greeting_morning">Good morning</string>
+    <string name="today_greeting_afternoon">Good afternoon</string>
+    <string name="today_greeting_evening">Good evening</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Chance of pregnancy: %1$s</string>
+    <string name="today_ttc_fertile_now">Today is inside your estimated fertile window. Trying every 1–2 days gives the best chance.</string>
+    <string name="today_ttc_window">Your fertile window is estimated as %1$s.</string>
+    <string name="today_phase_pill">%1$s phase</string>
+    <string name="today_fertile_window_estimate">Fertile window · estimate</string>
+    <string name="today_most_likely">Most likely %1$s · ovulation estimated around %2$s.</string>
+    <string name="today_chance_est">%1$s chance (est.)</string>
+    <string name="today_fertile_ttc_note">Most fertile days are the three days before ovulation and ovulation day itself. This is an estimate, not contraception.</string>
+    <string name="today_fertile_note">Fertile days are an estimate from your logged dates. They are never certain, and Willow is not contraception.</string>
+    <string name="today_daily_log_label">Daily log</string>
+    <string name="today_todays_log">Today\'s log</string>
+    <string name="today_how_are_you">How are you today?</string>
+    <string name="today_tap_to_change">Tap to change anything you logged.</string>
+    <string name="today_log_prompt_sub">Log your flow, mood and symptoms in under a minute.</string>
+    <string name="today_flow_chip">%1$s flow</string>
+    <string name="today_discharge_chip">%1$s discharge</string>
+    <string name="today_sex_chip">Sex: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">Note added</string>
+    <string name="today_more_chips">+%1$d more</string>
+    <string name="today_edit_todays_log">Edit today\'s log</string>
+    <string name="today_log_today">Log today</string>
+    <string name="today_log_past_period">Log past period</string>
+    <string name="today_daily_tip">Daily tip · %1$s phase</string>
+    <string name="today_my_cycles">My cycles</string>
+    <string name="today_regular">Regular</string>
+    <string name="today_varies">Varies</string>
+    <string name="today_getting_started">Getting started</string>
+    <string name="today_days_short">%1$d d</string>
+    <string name="today_avg_cycle">Avg cycle</string>
+    <string name="today_avg_period">Avg period</string>
+    <string name="today_from_logs">from logs</string>
+    <string name="today_your_setting">your setting</string>
+    <string name="today_variation_value">±%1$d d</string>
+    <string name="today_variation">Variation</string>
+    <string name="today_max_min">max − min</string>
+    <string name="today_needs_two_cycles">needs 2 cycles</string>
+    <string name="today_open_calendar">Open calendar</string>
+    <string name="today_view_cycle_history">View cycle history</string>
+    <string name="today_more_screens">More screens</string>
+    <string name="today_more_sub">Calendar, Cycles, Patterns, Learn, Help and Diagnostics are here.</string>
+    <string name="today_open_more">Open More</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">Insight</string>
+    <string name="insightcard_not_enough_history">Not enough history</string>
+</resources>

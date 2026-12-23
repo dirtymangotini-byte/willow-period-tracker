@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Paso %1$d de %2$d</string>
+    <string name="onboard_get_started">Empezar</string>
+    <string name="onboard_start_using">Empezar a usar Willow</string>
+    <string name="onboard_tagline">Entiende tu ciclo con calma.</string>
+    <string name="onboard_intro">Registra tu periodo, tu estado de ánimo y tus síntomas. Anticipa tus días fértiles. Todo se queda en privado en tu teléfono.</string>
+    <string name="onboard_promise_no_account">Sin cuenta</string>
+    <string name="onboard_promise_offline">Funciona sin conexión</string>
+    <string name="onboard_promise_no_ads">Sin anuncios</string>
+    <string name="onboard_goal_question">¿Qué te trae aquí?</string>
+    <string name="onboard_last_period_title">¿Cuándo empezó tu último periodo?</string>
+    <string name="onboard_last_period_body">El día 1 es el primer día de sangrado. Willow usa esta fecha para calcular dónde estás hoy en tu ciclo.</string>
+    <string name="onboard_selected">Seleccionado: %1$s</string>
+    <string name="onboard_usual_cycle">Tu ciclo habitual</string>
+    <string name="onboard_usual_cycle_body">Empezamos con cifras típicas. Puedes cambiarlas cuando quieras en Ajustes.</string>
+    <string name="onboard_cycle_length">Duración del ciclo</string>
+    <string name="onboard_cycle_length_sub">Del primer día de un periodo al primer día del siguiente.</string>
+    <string name="onboard_period_length">Duración del periodo</string>
+    <string name="onboard_period_length_sub">Cuántos días suele durar tu periodo.</string>
+    <plurals name="onboard_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d de días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="onboard_next_period_note">Con estas cifras, tu próximo periodo se espera alrededor del %1$s.</string>
+    <string name="onboard_all_set">Todo listo</string>
+    <string name="onboard_all_set_body">Esto es lo que usará Willow. Puedes cambiar cualquiera de estos datos más tarde en Ajustes.</string>
+    <string name="onboard_summary_goal">Objetivo</string>
+    <string name="onboard_summary_last_start">Inicio del último periodo</string>
+    <string name="onboard_summary_cycle_length">Duración del ciclo</string>
+    <string name="onboard_summary_period_length">Duración del periodo</string>
+    <string name="onboard_summary_next_period">Próximo periodo</string>
+    <string name="onboard_summary_ovulation">Ovulación</string>
+    <string name="onboard_summary_fertile">Ventana fértil</string>
+    <string name="onboard_disclaimer">Las predicciones son estimaciones basadas en las fechas que registras. Willow no es consejo médico y no es un método anticonceptivo.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Tus ciclos</string>
+    <string name="cycles_subtitle">Estadísticas e historial de los días de periodo que registras.</string>
+    <string name="cycles_patterns">Patrones</string>
+    <string name="cycles_log_past_period">Registrar periodo pasado</string>
+    <string name="cycles_average_cycle">Ciclo medio</string>
+    <string name="cycles_average_period">Periodo medio</string>
+    <string name="cycles_variation">Variación</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="one">último %1$d ciclo</item>
+        <item quantity="many">últimos %1$d de ciclos</item>
+        <item quantity="other">últimos %1$d ciclos</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">tu ajuste</string>
+    <string name="cycles_caption_from_logs">según registros</string>
+    <string name="cycles_caption_longest_shortest">mayor − menor</string>
+    <string name="cycles_caption_needs_two">necesita 2 ciclos</string>
+    <string name="cycles_value_days">%1$d d</string>
+    <string name="cycles_value_variation">±%1$d d</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Ciclo típico: 21–35 días. Periodo típico: 2–7 días. Regular suele significar una variación de 7 días o menos.</string>
+    <string name="cycles_regular_title">Tus ciclos parecen regulares</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="one">Tus últimos ciclos varían %1$d día. Una variación de 7 días o menos se suele llamar regular.</item>
+        <item quantity="many">Tus últimos ciclos varían %1$d de días. Una variación de 7 días o menos se suele llamar regular.</item>
+        <item quantity="other">Tus últimos ciclos varían %1$d días. Una variación de 7 días o menos se suele llamar regular.</item>
+    </plurals>
+    <string name="cycles_vary_title">Tus ciclos varían más de lo habitual</string>
+    <string name="cycles_vary_body">Tus ciclos recientes varían %1$d días. Registrar cada periodo mejora las predicciones. Habla con un médico si los ciclos suelen durar menos de 21 días o más de 35 días, o si son muy irregulares.</string>
+    <string name="cycles_keep_logging_title">Sigue registrando para ver tu patrón</string>
+    <string name="cycles_keep_logging_body">Después de dos periodos registrados, Willow muestra tu ciclo medio, tu periodo medio y cuánto varía la duración de tu ciclo.</string>
+    <string name="cycles_history_label">Historial de ciclos</string>
+    <string name="cycles_none_logged">Aún no hay periodos registrados</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="one">%1$d ciclo registrado</item>
+        <item quantity="many">%1$d de ciclos registrados</item>
+        <item quantity="other">%1$d ciclos registrados</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">Cuando empiece tu periodo, abre ese día en el calendario y elige tu flujo. Ese primer día será el inicio de un nuevo ciclo.</string>
+    <string name="cycles_footer">El historial de ciclos se crea solo a partir de los días de periodo que registras. Las predicciones son estimaciones y no son consejo médico.</string>
+    <string name="cycles_delete_title">¿Borrar este periodo?</string>
+    <string name="cycles_delete_body">Esto quita de tus registros el periodo que empezó el %1$s. Las predicciones se actualizan al momento. No se puede deshacer.</string>
+    <string name="cycles_delete_confirm">Borrar periodo</string>
+    <string name="cycles_chart_label">Duración del ciclo</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="one">Tu último ciclo (%1$d)</item>
+        <item quantity="many">Tus últimos %1$d de ciclos</item>
+        <item quantity="other">Tus últimos %1$d ciclos</item>
+    </plurals>
+    <string name="cycles_chart_empty">Aquí aparecerá un gráfico pequeño cuando hayas registrado dos inicios de periodo.</string>
+    <string name="cycles_chart_amber_note">Las barras ámbar están fuera del rango típico de 21–35 días.</string>
+    <string name="cycles_started">Empezó el %1$s</string>
+    <string name="cycles_length_summary">Ciclo %1$d días · Periodo %2$d días</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="one">Ciclo actual · Periodo de %1$d día hasta ahora</item>
+        <item quantity="many">Ciclo actual · Periodo de %1$d de días hasta ahora</item>
+        <item quantity="other">Ciclo actual · Periodo de %1$d días hasta ahora</item>
+    </plurals>
+    <string name="cycles_now">Ahora</string>
+    <string name="cycles_delete">Borrar</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Patrones</string>
+    <string name="patterns_subtitle">Tendencias de los días que registras. Hecho en este teléfono.</string>
+    <string name="patterns_no_data_title">Aún no hay datos de tendencias</string>
+    <string name="patterns_no_data_body">Abre el registro de un día y toca Añadir más detalles. Registra sueño, ejercicio, dolor, antojos u otros campos, y aquí aparecerán gráficos sencillos.</string>
+    <string name="patterns_insights_title">Claves del ciclo</string>
+    <string name="patterns_insights_sub">Tarjetas en lenguaje sencillo de tus ciclos registrados. Cada tarjeta dice en cuántos ciclos se basa.</string>
+    <string name="patterns_variation_label">Variación del ciclo</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="one">Tus ciclos recientes varían %1$d día.</item>
+        <item quantity="many">Tus ciclos recientes varían %1$d de días.</item>
+        <item quantity="other">Tus ciclos recientes varían %1$d días.</item>
+    </plurals>
+    <string name="patterns_variation_none">Registra dos ciclos completos para ver tu variación.</string>
+    <string name="patterns_predictions_tip">Confianza de la predicción: %1$s.</string>
+    <string name="patterns_sleep_label">Horas de sueño</string>
+    <string name="patterns_sleep_average">Promedio de %1$s horas en los días registrados</string>
+    <string name="patterns_sleep_none">Aún no hay sueño registrado</string>
+    <string name="patterns_sleep_hint">Añade las horas de sueño en el registro detallado para ver este gráfico.</string>
+    <string name="patterns_exercise_label">Minutos de ejercicio</string>
+    <string name="patterns_exercise_average">Promedio de %1$d minutos en los días registrados</string>
+    <string name="patterns_exercise_none">Aún no hay ejercicio registrado</string>
+    <string name="patterns_exercise_hint">Registra ejercicio en el registro detallado para ver este gráfico.</string>
+    <string name="patterns_pain_label">Dolor y sensibilidad</string>
+    <string name="patterns_pain_title">Días registrados por intensidad</string>
+    <string name="patterns_headache">Dolor de cabeza</string>
+    <string name="patterns_back_pain">Dolor de espalda</string>
+    <string name="patterns_breast_tenderness">Sensibilidad en los pechos</string>
+    <string name="patterns_cravings_appetite_label">Antojos y apetito</string>
+    <string name="patterns_cravings">Antojos</string>
+    <string name="patterns_cravings_empty">Aún no hay antojos registrados.</string>
+    <string name="patterns_appetite">Apetito</string>
+    <string name="patterns_appetite_empty">Aún no hay apetito registrado.</string>
+    <string name="patterns_body_label">Piel, digestión y libido</string>
+    <string name="patterns_skin">Piel</string>
+    <string name="patterns_skin_empty">Aún no hay notas de piel registradas.</string>
+    <string name="patterns_digestion">Digestión</string>
+    <string name="patterns_digestion_empty">Aún no hay notas de digestión registradas.</string>
+    <string name="patterns_libido">Libido</string>
+    <string name="patterns_libido_empty">Aún no hay libido registrada.</string>
+    <string name="patterns_signs_label">Signos de perimenopausia</string>
+    <string name="patterns_signs_title">Días que se registró cada signo</string>
+    <string name="patterns_signs_empty">Aún no hay signos de perimenopausia registrados.</string>
+    <string name="patterns_footer">Estos gráficos muestran lo que registras. No son un diagnóstico ni consejo médico.</string>
+    <string name="patterns_showing_last">Mostrando los últimos %1$d de %2$d días registrados.</string>
+    <string name="patterns_severity_none">%1$s · ninguno registrado</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="one">%1$s · registrado %2$d día</item>
+        <item quantity="many">%1$s · registrado %2$d de días</item>
+        <item quantity="other">%1$s · registrado %2$d días</item>
+    </plurals>
+</resources>

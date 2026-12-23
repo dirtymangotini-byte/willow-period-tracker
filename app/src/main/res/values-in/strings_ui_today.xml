@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">Haid berikutnya</string>
+    <string name="today_days_late">terlambat %1$s</string>
+    <string name="today_estimate_range">Perkiraan %1$s – %2$s</string>
+    <string name="today_in_days">dalam %1$d hari</string>
+    <string name="today_tomorrow">besok</string>
+    <string name="today_today">hari ini</string>
+    <plurals name="today_days_ago">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+    <string name="today_fertile">Subur</string>
+    <string name="today_footer">Perkiraan Willow berdasarkan tanggal yang Anda catat. Bukan saran medis, dan Willow bukan alat kontrasepsi.</string>
+    <string name="today_update_available">Pembaruan tersedia</string>
+    <string name="today_update_ready">Willow %1$s sudah siap.</string>
+    <string name="today_update_hint">Buka Pengaturan dan ketuk Periksa pembaruan untuk mengunduh dan memasangnya.</string>
+    <string name="today_action_update">Perbarui</string>
+    <string name="today_greeting_morning">Selamat pagi</string>
+    <string name="today_greeting_afternoon">Selamat siang</string>
+    <string name="today_greeting_evening">Selamat malam</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Peluang kehamilan: %1$s</string>
+    <string name="today_ttc_fertile_now">Hari ini berada di dalam perkiraan jendela subur Anda. Berhubungan setiap 1–2 hari memberi peluang terbaik.</string>
+    <string name="today_ttc_window">Perkiraan jendela subur Anda adalah %1$s.</string>
+    <string name="today_phase_pill">Fase %1$s</string>
+    <string name="today_fertile_window_estimate">Jendela subur · perkiraan</string>
+    <string name="today_most_likely">Paling mungkin %1$s · perkiraan ovulasi sekitar %2$s.</string>
+    <string name="today_chance_est">Peluang %1$s (perkiraan)</string>
+    <string name="today_fertile_ttc_note">Hari paling subur adalah tiga hari sebelum ovulasi dan hari ovulasi itu sendiri. Ini perkiraan, bukan alat kontrasepsi.</string>
+    <string name="today_fertile_note">Hari subur adalah perkiraan dari tanggal yang Anda catat. Tidak pernah pasti, dan Willow bukan alat kontrasepsi.</string>
+    <string name="today_daily_log_label">Catatan harian</string>
+    <string name="today_todays_log">Catatan hari ini</string>
+    <string name="today_how_are_you">Bagaimana perasaan Anda hari ini?</string>
+    <string name="today_tap_to_change">Ketuk untuk mengubah apa pun yang sudah Anda catat.</string>
+    <string name="today_log_prompt_sub">Catat aliran, suasana hati, dan gejala Anda dalam waktu kurang dari satu menit.</string>
+    <string name="today_flow_chip">aliran %1$s</string>
+    <string name="today_discharge_chip">lendir %1$s</string>
+    <string name="today_sex_chip">Seks: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">Catatan ditambahkan</string>
+    <string name="today_more_chips">+%1$d lainnya</string>
+    <string name="today_edit_todays_log">Ubah catatan hari ini</string>
+    <string name="today_log_today">Catat hari ini</string>
+    <string name="today_log_past_period">Catat haid yang lewat</string>
+    <string name="today_daily_tip">Tips harian · fase %1$s</string>
+    <string name="today_my_cycles">Siklus saya</string>
+    <string name="today_regular">Teratur</string>
+    <string name="today_varies">Bervariasi</string>
+    <string name="today_getting_started">Memulai</string>
+    <string name="today_days_short">%1$d hr</string>
+    <string name="today_avg_cycle">Rata-rata siklus</string>
+    <string name="today_avg_period">Rata-rata haid</string>
+    <string name="today_from_logs">dari catatan</string>
+    <string name="today_your_setting">pengaturan Anda</string>
+    <string name="today_variation_value">±%1$d hr</string>
+    <string name="today_variation">Variasi</string>
+    <string name="today_max_min">maks − min</string>
+    <string name="today_needs_two_cycles">perlu 2 siklus</string>
+    <string name="today_open_calendar">Buka kalender</string>
+    <string name="today_view_cycle_history">Lihat riwayat siklus</string>
+    <string name="today_more_screens">Layar lainnya</string>
+    <string name="today_more_sub">Kalender, Siklus, Pola, Belajar, Bantuan, dan Diagnostik ada di sini.</string>
+    <string name="today_open_more">Buka Lainnya</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">Wawasan</string>
+    <string name="insightcard_not_enough_history">Riwayat belum cukup</string>
+</resources>

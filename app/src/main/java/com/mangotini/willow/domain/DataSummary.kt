@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 
 /** Builds a plain-text summary of the user's data. Used by "Share summary" and by tests. */
@@ -10,72 +12,122 @@ object DataSummary {
         prediction: CyclePrediction,
         logs: List<DayLog>
     ): String = buildString {
-        appendLine("Willow Period Tracker – data summary")
-        appendLine("Created: ${DateMath.formatFull(prediction.today)}")
+        appendLine(AppStrings.get(R.string.dsum_title))
+        appendLine(AppStrings.get(R.string.dsum_created, DateMath.formatFull(prediction.today)))
         appendLine()
-        appendLine("Goal: ${goal.title}")
-        appendLine("Last period start: ${DateMath.formatFull(prediction.cycleStart)}")
-        appendLine("Average cycle length: ${prediction.effectiveCycleLength} days")
-        appendLine("Average period length: ${prediction.effectivePeriodLength} days")
-        appendLine("Predicted next period: ${DateMath.formatFull(prediction.nextPeriodStart)}")
-        appendLine("Predicted ovulation: ${DateMath.formatFull(prediction.ovulation)}")
+        appendLine(AppStrings.get(R.string.dsum_goal, goal.title))
+        appendLine(AppStrings.get(R.string.dsum_last_period_start, DateMath.formatFull(prediction.cycleStart)))
+        appendLine(AppStrings.get(R.string.dsum_avg_cycle, prediction.effectiveCycleLength))
+        appendLine(AppStrings.get(R.string.dsum_avg_period, prediction.effectivePeriodLength))
+        appendLine(AppStrings.get(R.string.dsum_next_period, DateMath.formatFull(prediction.nextPeriodStart)))
+        appendLine(AppStrings.get(R.string.dsum_ovulation, DateMath.formatFull(prediction.ovulation)))
         appendLine(
-            "Predicted fertile window: " +
+            AppStrings.get(
+                R.string.dsum_fertile_window,
                 DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)
+            )
         )
         appendLine()
         val insights = prediction.insights
-        appendLine("Cycle history (${insights.cycleCount} recorded)")
+        appendLine(AppStrings.get(R.string.dsum_cycle_history, insights.cycleCount))
         val cycles = prediction.cycles
         if (cycles.isEmpty()) {
-            appendLine("- No cycles recorded yet")
+            appendLine(AppStrings.get(R.string.dsum_no_cycles))
         } else {
             for (cycle in cycles) {
-                val length = cycle.cycleLengthDays?.let { "$it days" } ?: "ongoing"
+                val length = cycle.cycleLengthDays?.let { AppStrings.get(R.string.dsum_cycle_length_days, it) }
+                    ?: AppStrings.get(R.string.dsum_ongoing)
                 appendLine(
-                    "- Start ${DateMath.formatFull(cycle.start)} · cycle $length · " +
-                        "period ${cycle.periodLengthDays} days"
+                    AppStrings.get(
+                        R.string.dsum_cycle_line,
+                        DateMath.formatFull(cycle.start),
+                        length,
+                        cycle.periodLengthDays
+                    )
                 )
             }
         }
         appendLine()
-        appendLine("Daily logs (${logs.size})")
+        appendLine(AppStrings.get(R.string.dsum_daily_logs, logs.size))
         val sorted = logs.sortedBy { it.date }
         if (sorted.isEmpty()) {
-            appendLine("- No days logged yet")
+            appendLine(AppStrings.get(R.string.dsum_no_days))
         } else {
             for (log in sorted) {
                 val parts = mutableListOf<String>()
-                log.flow?.let { parts += "flow: ${it.label}" }
-                if (log.symptoms.isNotEmpty()) parts += "symptoms: ${log.symptoms.joinToString(", ")}"
-                if (log.moods.isNotEmpty()) parts += "mood: ${log.moods.joinToString(", ")}"
-                log.discharge?.let { parts += "discharge: $it" }
-                log.sex?.let { parts += "sex: $it" }
-                log.ovulationTest?.let { parts += "ovulation test: $it" }
-                log.waterMl?.takeIf { it > 0 }?.let { parts += "water: ${LogOptions.waterLitres(it)}" }
-                log.temperatureC?.let { parts += "temperature: $it °C" }
-                log.weightKg?.let { parts += "weight: $it kg" }
-                log.sleepHours?.let { parts += "sleep: $it h" }
-                log.exerciseMinutes?.let { parts += "exercise: ${LogOptions.exerciseLabel(it)}" }
-                log.cravings?.let { parts += "cravings: $it" }
-                log.appetite?.let { parts += "appetite: $it" }
-                log.headache?.let { parts += "headache: ${LogOptions.severityLabel(it)}" }
-                log.backPain?.let { parts += "back pain: ${LogOptions.severityLabel(it)}" }
-                log.breastTenderness?.let { parts += "breast tenderness: ${LogOptions.severityLabel(it)}" }
-                log.skin?.let { parts += "skin: $it" }
-                log.digestion?.let { parts += "digestion: $it" }
-                log.libido?.let { parts += "libido: $it" }
-                log.medication?.let { parts += "medication: $it" }
-                log.temperatureEveningC?.let { parts += "evening temperature: $it °C" }
-                if (log.menopauseSigns.isNotEmpty()) parts += "perimenopause signs: ${log.menopauseSigns.joinToString(", ")}"
-                log.appointment?.let { parts += "appointment: $it" }
-                if (log.note.isNotBlank()) parts += "note: ${log.note.trim()}"
-                appendLine("- ${DateMath.formatFull(log.date)}: ${parts.joinToString(" · ")}")
+                log.flow?.let { parts += AppStrings.get(R.string.dsum_part_flow, it.label) }
+                if (log.symptoms.isNotEmpty()) {
+                    parts += AppStrings.get(
+                        R.string.dsum_part_symptoms,
+                        log.symptoms.joinToString(", ") { LogOptions.symptomLabel(it) }
+                    )
+                }
+                if (log.moods.isNotEmpty()) {
+                    parts += AppStrings.get(
+                        R.string.dsum_part_mood,
+                        log.moods.joinToString(", ") { LogOptions.moodLabel(it) }
+                    )
+                }
+                log.discharge?.let { parts += AppStrings.get(R.string.dsum_part_discharge, LogOptions.dischargeLabel(it)) }
+                log.sex?.let { parts += AppStrings.get(R.string.dsum_part_sex, LogOptions.sexLabel(it)) }
+                log.ovulationTest?.let {
+                    parts += AppStrings.get(R.string.dsum_part_ovulation_test, LogOptions.ovulationTestLabel(it))
+                }
+                log.waterMl?.takeIf { it > 0 }?.let {
+                    parts += AppStrings.get(R.string.dsum_part_water, LogOptions.waterLitres(it))
+                }
+                log.temperatureC?.let {
+                    parts += AppStrings.get(R.string.dsum_part_temperature, DateMath.formatOneDecimal(it))
+                }
+                log.weightKg?.let {
+                    parts += AppStrings.get(R.string.dsum_part_weight, DateMath.formatOneDecimal(it))
+                }
+                log.sleepHours?.let {
+                    parts += AppStrings.get(R.string.dsum_part_sleep, DateMath.formatOneDecimal(it))
+                }
+                log.exerciseMinutes?.let {
+                    parts += AppStrings.get(R.string.dsum_part_exercise, LogOptions.exerciseLabel(it))
+                }
+                log.cravings?.let {
+                    parts += AppStrings.get(R.string.dsum_part_cravings, LogOptions.cravingsLabel(it))
+                }
+                log.appetite?.let {
+                    parts += AppStrings.get(R.string.dsum_part_appetite, LogOptions.appetiteLabel(it))
+                }
+                log.headache?.let {
+                    parts += AppStrings.get(R.string.dsum_part_headache, LogOptions.severityLabel(it))
+                }
+                log.backPain?.let {
+                    parts += AppStrings.get(R.string.dsum_part_back_pain, LogOptions.severityLabel(it))
+                }
+                log.breastTenderness?.let {
+                    parts += AppStrings.get(R.string.dsum_part_breast_tenderness, LogOptions.severityLabel(it))
+                }
+                log.skin?.let { parts += AppStrings.get(R.string.dsum_part_skin, LogOptions.skinLabel(it)) }
+                log.digestion?.let {
+                    parts += AppStrings.get(R.string.dsum_part_digestion, LogOptions.digestionLabel(it))
+                }
+                log.libido?.let { parts += AppStrings.get(R.string.dsum_part_libido, LogOptions.libidoLabel(it)) }
+                log.medication?.let { parts += AppStrings.get(R.string.dsum_part_medication, it) }
+                log.temperatureEveningC?.let {
+                    parts += AppStrings.get(R.string.dsum_part_evening_temperature, DateMath.formatOneDecimal(it))
+                }
+                if (log.menopauseSigns.isNotEmpty()) {
+                    parts += AppStrings.get(
+                        R.string.dsum_part_perimenopause,
+                        log.menopauseSigns.joinToString(", ") { LogOptions.menopauseSignLabel(it) }
+                    )
+                }
+                log.appointment?.let { parts += AppStrings.get(R.string.dsum_part_appointment, it) }
+                if (log.note.isNotBlank()) parts += AppStrings.get(R.string.dsum_part_note, log.note.trim())
+                appendLine(
+                    AppStrings.get(R.string.dsum_log_line, DateMath.formatFull(log.date), parts.joinToString(" · "))
+                )
             }
         }
         appendLine()
-        appendLine("Predictions are estimates based on logged dates. Willow is not medical advice")
-        appendLine("and must not be used as contraception.")
+        appendLine(AppStrings.get(R.string.dsum_footer_1))
+        appendLine(AppStrings.get(R.string.dsum_footer_2))
     }
 
     /** Returns true if stats should be shown as a period count for the given date. */

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">Sonraki adet</string>
+    <string name="today_days_late">%1$s gecikti</string>
+    <string name="today_estimate_range">Tahmin %1$s – %2$s</string>
+    <string name="today_in_days">%1$d gün içinde</string>
+    <string name="today_tomorrow">yarın</string>
+    <string name="today_today">bugün</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <string name="today_fertile">Doğurgan</string>
+    <string name="today_footer">Willow tahminleri kaydettiğiniz tarihlere dayalı tahminlerdir. Tıbbi tavsiye değildir ve Willow doğum kontrol yöntemi değildir.</string>
+    <string name="today_update_available">Güncelleme var</string>
+    <string name="today_update_ready">Willow %1$s hazır.</string>
+    <string name="today_update_hint">İndirip yüklemek için Ayarlar\'ı açın ve Güncellemeleri denetle\'ye dokunun.</string>
+    <string name="today_action_update">Güncelle</string>
+    <string name="today_greeting_morning">Günaydın</string>
+    <string name="today_greeting_afternoon">İyi günler</string>
+    <string name="today_greeting_evening">İyi akşamlar</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Gebelik olasılığı: %1$s</string>
+    <string name="today_ttc_fertile_now">Bugün tahmini doğurgan pencerenizin içinde. Her 1–2 günde bir denemek en iyi şansı verir.</string>
+    <string name="today_ttc_window">Doğurgan pencereniz tahmini olarak %1$s.</string>
+    <string name="today_phase_pill">%1$s evresi</string>
+    <string name="today_fertile_window_estimate">Doğurgan pencere · tahmini</string>
+    <string name="today_most_likely">En olası %1$s · yumurtlama yaklaşık %2$s civarında tahmin ediliyor.</string>
+    <string name="today_chance_est">%1$s olasılık (tahmini)</string>
+    <string name="today_fertile_ttc_note">En doğurgan günler yumurtlamadan önceki üç gün ve yumurtlama günüdür. Bu bir tahmindir, doğum kontrolü değildir.</string>
+    <string name="today_fertile_note">Doğurgan günler kaydettiğiniz tarihlerden yapılan bir tahmindir. Hiçbir zaman kesin değildir ve Willow doğum kontrol yöntemi değildir.</string>
+    <string name="today_daily_log_label">Günlük kayıt</string>
+    <string name="today_todays_log">Bugünün kaydı</string>
+    <string name="today_how_are_you">Bugün nasılsınız?</string>
+    <string name="today_tap_to_change">Kaydettiğiniz her şeyi değiştirmek için dokunun.</string>
+    <string name="today_log_prompt_sub">Adet akışınızı, ruh halinizi ve belirtilerinizi bir dakikadan kısa sürede kaydedin.</string>
+    <string name="today_flow_chip">%1$s akış</string>
+    <string name="today_discharge_chip">%1$s akıntı</string>
+    <string name="today_sex_chip">Cinsellik: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">Not eklendi</string>
+    <string name="today_more_chips">+%1$d daha</string>
+    <string name="today_edit_todays_log">Bugünün kaydını düzenle</string>
+    <string name="today_log_today">Bugünü kaydet</string>
+    <string name="today_log_past_period">Geçmiş adet kaydet</string>
+    <string name="today_daily_tip">Günün ipucu · %1$s evresi</string>
+    <string name="today_my_cycles">Döngülerim</string>
+    <string name="today_regular">Düzenli</string>
+    <string name="today_varies">Değişken</string>
+    <string name="today_getting_started">Başlarken</string>
+    <string name="today_days_short">%1$d g</string>
+    <string name="today_avg_cycle">Ort. döngü</string>
+    <string name="today_avg_period">Ort. adet</string>
+    <string name="today_from_logs">kayıtlardan</string>
+    <string name="today_your_setting">ayarınız</string>
+    <string name="today_variation_value">±%1$d g</string>
+    <string name="today_variation">Değişim</string>
+    <string name="today_max_min">en çok − en az</string>
+    <string name="today_needs_two_cycles">2 döngü gerekir</string>
+    <string name="today_open_calendar">Takvimi aç</string>
+    <string name="today_view_cycle_history">Döngü geçmişini gör</string>
+    <string name="today_more_screens">Diğer ekranlar</string>
+    <string name="today_more_sub">Takvim, Döngüler, Örüntüler, Öğren, Yardım ve Tanılar burada.</string>
+    <string name="today_open_more">Diğerlerini aç</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">İçgörü</string>
+    <string name="insightcard_not_enough_history">Yeterli geçmiş yok</string>
+</resources>

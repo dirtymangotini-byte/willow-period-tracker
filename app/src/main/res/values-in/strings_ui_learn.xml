@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">Belajar</string>
+    <string name="learn_subtitle">Artikel kesehatan singkat dan panduan sederhana. Bekerja tanpa internet.</string>
+    <string name="learn_ask_guide">Tanya panduan</string>
+    <string name="learn_ask_guide_subtitle">Pilih satu pertanyaan. Panduan mengajukan 3 pertanyaan singkat dan memberi satu jawaban. Tanpa AI, tanpa internet.</string>
+    <string name="learn_cd_open">Buka</string>
+    <string name="learn_cd_read">Baca</string>
+    <string name="learn_health_library">Perpustakaan kesehatan</string>
+    <plurals name="learn_article_count">
+        <item quantity="other">%1$d artikel singkat, ditulis dengan bahasa sederhana.</item>
+    </plurals>
+    <string name="learn_sources_line">Sumber: %1$s. Tautan terbuka di peramban Anda.</string>
+    <string name="learn_sources_for_page">Sumber untuk halaman ini</string>
+    <string name="learn_back_to_learn">Kembali ke Belajar</string>
+    <string name="learn_guide_title">Panduan</string>
+    <string name="learn_question_progress">Pertanyaan %1$d dari %2$d</string>
+    <string name="learn_see_answer">Lihat jawaban</string>
+    <string name="learn_answer_first">Jawab pertanyaannya dulu</string>
+    <string name="learn_what_this_can_mean">Apa artinya ini</string>
+    <string name="learn_what_to_watch">Yang perlu diperhatikan</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">Kapan ke dokter umum</string>
+    <string name="learn_read_on_web">Baca %1$s di web</string>
+    <string name="learn_start_again">Mulai lagi</string>
+    <string name="learn_rules_note">Jawaban Anda dicocokkan dengan aturan tetap di ponsel ini. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="learn_source_links_note">Tautan terbuka di peramban Anda. Willow sendiri tidak pernah membuka internet untuk halaman ini.</string>
+    <string name="learn_no_browser">Tidak ada peramban untuk membuka %1$s</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">Sembunyikan jawaban</string>
+    <string name="helpscreen_show_answer">Tampilkan jawaban</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Privasi</string>
+    <string name="privacy_subtitle">Apa yang tetap di ponsel Anda, dan satu hal yang memakai internet.</string>
+    <string name="privacy_intro">Willow tidak punya akun, iklan, pelacakan, atau analitik. Catatan Anda hanya disimpan di aplikasi ini pada ponsel ini.</string>
+    <string name="privacy_card_phone_heading">Yang tetap di ponsel</string>
+    <string name="privacy_card_phone_line1">Setiap catatan harian: aliran, gejala, suasana hati, lendir, seks, air, suhu, berat badan, tes ovulasi, dan catatan.</string>
+    <string name="privacy_card_phone_line2">Pengaturan siklus, pengingat, hash PIN kunci aplikasi, dan pengaturan cadangan Anda.</string>
+    <string name="privacy_card_phone_line3">Riwayat siklus dan perkiraan Anda, yang dihitung di ponsel.</string>
+    <string name="privacy_card_phone_line4">Log kesalahan singkat yang hanya disimpan di ponsel ini. Isinya versi dan baris kesalahan, tanpa detail siklus.</string>
+    <string name="privacy_card_phone_line5">Tidak ada yang diunggah, dijual, atau dibagikan. Tidak ada server untuk Willow.</string>
+    <string name="privacy_card_internet_heading">Satu-satunya hal yang memakai internet</string>
+    <string name="privacy_card_internet_line1">Pemeriksaan pembaruan. Willow menanyakan GitHub Releases untuk versi Willow terbaru sekali sehari saat aplikasi dibuka, dan saat Anda mengetuk Periksa pembaruan.</string>
+    <string name="privacy_card_internet_line2">Tidak ada yang dikirim tentang Anda atau siklus Anda. GitHub hanya melihat permintaan aplikasi biasa, seperti kunjungan halaman web.</string>
+    <string name="privacy_card_internet_line3">Jika Anda mengetuk Perbarui, Willow mengunduh APK baru dari GitHub. Tidak ada yang dipasang kecuali Anda mengetuk Pasang pembaruan.</string>
+    <string name="privacy_card_internet_line4">Tidak ada fitur lain yang memakai internet. Pencatatan, perkiraan, pengingat, cadangan, impor, PDF klinik, dan Health Connect semuanya bekerja tanpa jaringan.</string>
+    <string name="privacy_open_updates">Buka pembaruan aplikasi</string>
+    <string name="privacy_card_hc_heading">Health Connect (mati secara bawaan)</string>
+    <string name="privacy_card_hc_line1">Saat Anda menyalakan Health Connect dan mengizinkannya, Willow hanya membaca dan menulis jenis berikut di Health Connect di ponsel ini: aliran haid dan hari haid, bercak, lendir, tes ovulasi, seks, suhu basal tubuh (kedua pembacaan suhu hari itu), berat badan, air, tidur, dan sesi olahraga.</string>
+    <string name="privacy_card_hc_line2">Masuk: aliran haid dan haid, bercak, lendir, tes ovulasi, seks, suhu, berat badan, air, tidur, dan sesi olahraga yang disimpan aplikasi lain di Health Connect.</string>
+    <string name="privacy_card_hc_line3">Keluar: jenis yang sama dari catatan Willow Anda. Setiap hari dan jenis diganti, bukan ditambah dua kali, jadi sinkron ulang tidak membuat duplikat.</string>
+    <string name="privacy_card_hc_line4">Gejala, suasana hati, dan catatan tetap hanya di Willow.</string>
+    <string name="privacy_card_hc_line5">Health Connect adalah penyimpanan kesehatan di ponsel ini, bukan server. Willow tidak mengirim apa pun ke internet melaluinya.</string>
+    <string name="privacy_card_hc_line6">Matikan sakelarnya di Pengaturan untuk berhenti berbagi dan mencabut akses Willow di Health Connect.</string>
+    <string name="privacy_card_notif_heading">Notifikasi</string>
+    <string name="privacy_card_notif_line1">Pengingat tidak menampilkan detail siklus di layar kunci secara bawaan. Pengingat hanya menyebut bahwa ada pengingat Willow.</string>
+    <string name="privacy_card_notif_line2">Anda dapat mengubah yang ditampilkan di Pengaturan → Pengingat → Detail notifikasi.</string>
+    <string name="privacy_card_notif_line3">Pengingat adalah notifikasi lokal dari ponsel ini. Tidak ada server push yang terlibat.</string>
+    <string name="privacy_card_lock_heading">Kunci aplikasi</string>
+    <string name="privacy_card_lock_line1">Kunci aplikasi bersifat opsional. Saat menyala, Willow meminta PIN, atau sidik jari atau wajah jika Anda menyalakannya.</string>
+    <string name="privacy_card_lock_line2">Willow hanya menyimpan hash bergaram dari PIN, tidak pernah PIN-nya sendiri. Pemeriksaan sidik jari dan wajah dilakukan oleh Android.</string>
+    <string name="privacy_card_lock_line3">Jika Anda lupa PIN, Willow tidak dapat memulihkannya. Anda dapat menghapus data aplikasi di pengaturan Android untuk memulai dari awal.</string>
+    <string name="privacy_card_backup_heading">Cadangan dan ekspor</string>
+    <string name="privacy_card_backup_line1">Cadangan JSON biasa atau berkas CSV hanya dibuat saat Anda mengetuk tombolnya. Berkas itu hanya pergi ke tempat yang Anda kirim melalui lembar berbagi.</string>
+    <string name="privacy_card_backup_line2">Cadangan terenkripsi dikunci dengan frasa sandi Anda. Willow menyimpan frasa sandi tersegel di ponsel ini agar cadangan terjadwal dapat berjalan. Jika Anda kehilangan frasa sandi, cadangan tidak dapat dibuka.</string>
+    <string name="privacy_card_backup_line3">PDF ringkasan klinik dibuat di ponsel dan hanya dibagikan saat Anda mengetuk tombol bagikan.</string>
+    <string name="privacy_card_backup_line4">Impor dari pelacak lain ditempel atau dibuka oleh Anda dan dibaca di ponsel. Tidak ada yang diunggah.</string>
+    <string name="privacy_updates_heading">Pembaruan dalam satu baris</string>
+    <string name="privacy_updates_line">Internet hanya dipakai untuk memeriksa GitHub Releases guna versi Willow baru dan untuk mengunduh pembaruan saat Anda memintanya.</string>
+    <string name="privacy_back_to_settings">Kembali ke pengaturan</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">Impor dari pelacak lain</string>
+    <string name="importui_subtitle">Ditempel di ponsel ini. Tidak ada yang diunggah.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="other">%1$d hari diimpor</item>
+    </plurals>
+    <string name="importui_import_days">Impor hari</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="other">Impor %1$d hari</item>
+    </plurals>
+    <string name="importui_step1_label">Langkah 1 · Tempel CSV</string>
+    <string name="importui_step1_help">Ekspor riwayat Anda dari Flo, Clue, Apple Health, atau Google Health History, buka berkasnya, salin semuanya, lalu tempel di sini. Berkas dengan kolom tanggal dan kolom aliran juga bisa.</string>
+    <string name="importui_placeholder">Tanggal,Aliran\n2026-11-28,Sedang\n…</string>
+    <string name="importui_clear">Bersihkan</string>
+    <string name="importui_privacy_note">Baris yang Anda tempel tetap di ponsel ini. Willow membacanya dan menampilkan pratinjau sebelum apa pun disimpan.</string>
+    <string name="importui_step2_label">Langkah 2 · Periksa kolom</string>
+    <plurals name="importui_looks_like">
+        <item quantity="other">Tampak seperti %1$s · %2$d baris · pemisah %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">tab</string>
+    <string name="importui_separator_semicolon">titik koma</string>
+    <string name="importui_separator_comma">koma</string>
+    <string name="importui_no_app_name">Nama aplikasi tidak ada di baris judul. Tidak masalah: pilih kolomnya sendiri di bawah.</string>
+    <string name="importui_date_column">Kolom tanggal</string>
+    <string name="importui_flow_column">Kolom aliran</string>
+    <string name="importui_note_column">Kolom catatan (opsional)</string>
+    <string name="importui_none">Tidak ada</string>
+    <string name="importui_step3_label">Langkah 3 · Pratinjau</string>
+    <string name="importui_pick_date">Pilih kolom tanggal untuk melihat pratinjau.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="other">%1$d hari akan diimpor</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="other"> · %1$d baris dilewati</item>
+    </plurals>
+    <string name="importui_skipped_note">Baris yang dilewati tidak punya tanggal yang dapat dibaca, berada di masa depan, atau tidak punya aliran maupun catatan. Hari yang sudah Anda catat tetap mempertahankan detailnya; aliran yang diimpor hanya mengisi hari yang belum punya aliran.</string>
+    <string name="importui_flow_entry">aliran %1$s</string>
+    <string name="importui_note_entry">catatan</string>
+    <string name="importui_more">… dan %1$d lainnya</string>
+</resources>

@@ -56,6 +56,8 @@ fun DiagnosticsScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val shareSubject = stringResource(R.string.diagui_subject)
+    val shareChooserTitle = stringResource(R.string.diagnostics_share)
     // Recompute when the visible state changes.
     val text = remember(
         state.logs.size, state.reminders, state.healthConnect, state.privacy.simpleMode, state.privacy.lockEnabled
@@ -108,10 +110,10 @@ fun DiagnosticsScreen(
                 onClick = {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, "Willow diagnostics")
+                        putExtra(Intent.EXTRA_SUBJECT, shareSubject)
                         putExtra(Intent.EXTRA_TEXT, text)
                     }
-                    runCatching { context.startActivity(Intent.createChooser(intent, "Share diagnostics")) }
+                    runCatching { context.startActivity(Intent.createChooser(intent, shareChooserTitle)) }
                 },
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp)

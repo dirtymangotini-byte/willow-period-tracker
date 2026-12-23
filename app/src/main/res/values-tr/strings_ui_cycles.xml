@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Adım %1$d / %2$d</string>
+    <string name="onboard_get_started">Başlayın</string>
+    <string name="onboard_start_using">Willow\'u kullanmaya başla</string>
+    <string name="onboard_tagline">Döngünüzü sakin bir şekilde anlayın.</string>
+    <string name="onboard_intro">Adetinizi, ruh halinizi ve belirtilerinizi takip edin. Doğurgan günlerinizi önceden görün. Hepsi telefonunuzda gizli kalır.</string>
+    <string name="onboard_promise_no_account">Hesap yok</string>
+    <string name="onboard_promise_offline">Çevrimdışı çalışır</string>
+    <string name="onboard_promise_no_ads">Reklam yok</string>
+    <string name="onboard_goal_question">Sizi buraya ne getirdi?</string>
+    <string name="onboard_last_period_title">Son adetiniz ne zaman başladı?</string>
+    <string name="onboard_last_period_body">1. gün kanamanın ilk günüdür. Willow bugün döngünüzün neresinde olduğunuzu hesaplamak için bu tarihi kullanır.</string>
+    <string name="onboard_selected">Seçilen: %1$s</string>
+    <string name="onboard_usual_cycle">Alışılmış döngünüz</string>
+    <string name="onboard_usual_cycle_body">Tipik sayılarla başlıyoruz. Bunları Ayarlar\'da istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="onboard_cycle_length">Döngü uzunluğu</string>
+    <string name="onboard_cycle_length_sub">Bir adetin ilk gününden sonraki adetin ilk gününe kadar.</string>
+    <string name="onboard_period_length">Adet uzunluğu</string>
+    <string name="onboard_period_length_sub">Adetiniz genellikle kaç gün sürer?</string>
+    <plurals name="onboard_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="onboard_next_period_note">Bu sayılarla sonraki adetinizin yaklaşık %1$s civarında başlaması bekleniyor.</string>
+    <string name="onboard_all_set">Her şey hazır</string>
+    <string name="onboard_all_set_body">Willow\'un kullanacağı bilgiler aşağıdadır. Bunların herhangi birini daha sonra Ayarlar\'da değiştirebilirsiniz.</string>
+    <string name="onboard_summary_goal">Hedef</string>
+    <string name="onboard_summary_last_start">Son adet başlangıcı</string>
+    <string name="onboard_summary_cycle_length">Döngü uzunluğu</string>
+    <string name="onboard_summary_period_length">Adet uzunluğu</string>
+    <string name="onboard_summary_next_period">Sonraki adet</string>
+    <string name="onboard_summary_ovulation">Yumurtlama</string>
+    <string name="onboard_summary_fertile">Doğurgan pencere</string>
+    <string name="onboard_disclaimer">Tahminler kaydettiğiniz tarihlere dayalı tahminlerdir. Willow tıbbi tavsiye değildir ve bir doğum kontrol yöntemi değildir.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Döngüleriniz</string>
+    <string name="cycles_subtitle">Kaydettiğiniz adet günlerinden istatistikler ve geçmiş.</string>
+    <string name="cycles_patterns">Örüntüler</string>
+    <string name="cycles_log_past_period">Geçmiş adet kaydet</string>
+    <string name="cycles_average_cycle">Ortalama döngü</string>
+    <string name="cycles_average_period">Ortalama adet</string>
+    <string name="cycles_variation">Değişim</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="one">son %1$d döngü</item>
+        <item quantity="other">son %1$d döngü</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">ayarınız</string>
+    <string name="cycles_caption_from_logs">kayıtlardan</string>
+    <string name="cycles_caption_longest_shortest">en uzun − en kısa</string>
+    <string name="cycles_caption_needs_two">2 döngü gerekir</string>
+    <string name="cycles_value_days">%1$d g</string>
+    <string name="cycles_value_variation">±%1$d g</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Tipik döngü: 21–35 gün. Tipik adet: 2–7 gün. Düzenli genellikle 7 gün veya daha az değişim demektir.</string>
+    <string name="cycles_regular_title">Döngüleriniz düzenli görünüyor</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="one">Son döngüleriniz %1$d gün değişiyor. 7 gün veya daha az bir değişim genellikle düzenli sayılır.</item>
+        <item quantity="other">Son döngüleriniz %1$d gün değişiyor. 7 gün veya daha az bir değişim genellikle düzenli sayılır.</item>
+    </plurals>
+    <string name="cycles_vary_title">Döngüleriniz normalden fazla değişiyor</string>
+    <string name="cycles_vary_body">Son döngüleriniz %1$d gün değişiyor. Her adeti kaydetmek tahminleri iyileştirir. Döngüler sık sık 21 günden kısa, 35 günden uzun veya çok düzensizse bir doktora danışın.</string>
+    <string name="cycles_keep_logging_title">Örüntünüzü görmek için kaydetmeye devam edin</string>
+    <string name="cycles_keep_logging_body">İki adet kaydedildikten sonra Willow ortalama döngünüzü, ortalama adetinizi ve döngü uzunluğunuzun ne kadar değiştiğini gösterir.</string>
+    <string name="cycles_history_label">Döngü geçmişi</string>
+    <string name="cycles_none_logged">Henüz adet kaydedilmedi</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="one">%1$d döngü kaydedildi</item>
+        <item quantity="other">%1$d döngü kaydedildi</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">Adetiniz başladığında takvimde o günü açın ve akışınızı ayarlayın. O ilk gün yeni bir döngünün başlangıcı olur.</string>
+    <string name="cycles_footer">Döngü geçmişi yalnızca kaydettiğiniz adet günlerinden oluşturulur. Tahminler tahmindir ve tıbbi tavsiye değildir.</string>
+    <string name="cycles_delete_title">Bu adet silinsin mi?</string>
+    <string name="cycles_delete_body">Bu, %1$s tarihinde başlayan adeti kayıtlarınızdan kaldırır. Tahminler hemen güncellenir. Geri alınamaz.</string>
+    <string name="cycles_delete_confirm">Adeti sil</string>
+    <string name="cycles_chart_label">Döngü uzunluğu</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="one">Son %1$d döngünüz</item>
+        <item quantity="other">Son %1$d döngünüz</item>
+    </plurals>
+    <string name="cycles_chart_empty">İki adet başlangıcı kaydettiğinizde burada küçük bir grafik görünür.</string>
+    <string name="cycles_chart_amber_note">Kehribar renkli çubuklar tipik 21–35 gün aralığının dışındadır.</string>
+    <string name="cycles_started">Başlangıç %1$s</string>
+    <string name="cycles_length_summary">Döngü %1$d gün · Adet %2$d gün</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="one">Güncel döngü · Şimdiye kadar %1$d günlük adet</item>
+        <item quantity="other">Güncel döngü · Şimdiye kadar %1$d günlük adet</item>
+    </plurals>
+    <string name="cycles_now">Şimdi</string>
+    <string name="cycles_delete">Sil</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Örüntüler</string>
+    <string name="patterns_subtitle">Kaydettiğiniz günlerden eğilimler. Bu telefonda oluşturulur.</string>
+    <string name="patterns_no_data_title">Henüz eğilim verisi yok</string>
+    <string name="patterns_no_data_body">Bir günün kaydını açın ve Daha fazla ayrıntı ekle\'ye dokunun. Uyku, egzersiz, ağrı, aşerme veya diğer alanları kaydedin; burada basit grafikler görünsün.</string>
+    <string name="patterns_insights_title">Döngü içgörüleri</string>
+    <string name="patterns_insights_sub">Kayıtlı döngülerinizden sade dille kartlar. Her kart kaç döngüye dayandığını söyler.</string>
+    <string name="patterns_variation_label">Döngü değişimi</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="one">Son döngüleriniz %1$d gün değişiyor.</item>
+        <item quantity="other">Son döngüleriniz %1$d gün değişiyor.</item>
+    </plurals>
+    <string name="patterns_variation_none">Değişiminizi görmek için iki tam döngü kaydedin.</string>
+    <string name="patterns_predictions_tip">Tahmin güveni: %1$s.</string>
+    <string name="patterns_sleep_label">Uyku saatleri</string>
+    <string name="patterns_sleep_average">Kayıtlı günlerde ortalama %1$s saat</string>
+    <string name="patterns_sleep_none">Henüz uyku kaydedilmedi</string>
+    <string name="patterns_sleep_hint">Bu grafiği görmek için ayrıntılı kayıtta uyku saatleri ekleyin.</string>
+    <string name="patterns_exercise_label">Egzersiz dakikaları</string>
+    <string name="patterns_exercise_average">Kayıtlı günlerde ortalama %1$d dakika</string>
+    <string name="patterns_exercise_none">Henüz egzersiz kaydedilmedi</string>
+    <string name="patterns_exercise_hint">Bu grafiği görmek için ayrıntılı kayıtta egzersiz kaydedin.</string>
+    <string name="patterns_pain_label">Ağrı ve hassasiyet</string>
+    <string name="patterns_pain_title">Şiddete göre kayıtlı günler</string>
+    <string name="patterns_headache">Baş ağrısı</string>
+    <string name="patterns_back_pain">Sırt ağrısı</string>
+    <string name="patterns_breast_tenderness">Meme hassasiyeti</string>
+    <string name="patterns_cravings_appetite_label">Aşerme ve iştah</string>
+    <string name="patterns_cravings">Aşerme</string>
+    <string name="patterns_cravings_empty">Henüz aşerme kaydedilmedi.</string>
+    <string name="patterns_appetite">İştah</string>
+    <string name="patterns_appetite_empty">Henüz iştah kaydedilmedi.</string>
+    <string name="patterns_body_label">Cilt, sindirim ve libido</string>
+    <string name="patterns_skin">Cilt</string>
+    <string name="patterns_skin_empty">Henüz cilt notu kaydedilmedi.</string>
+    <string name="patterns_digestion">Sindirim</string>
+    <string name="patterns_digestion_empty">Henüz sindirim notu kaydedilmedi.</string>
+    <string name="patterns_libido">Libido</string>
+    <string name="patterns_libido_empty">Henüz libido kaydedilmedi.</string>
+    <string name="patterns_signs_label">Perimenopoz belirtileri</string>
+    <string name="patterns_signs_title">Her belirtinin kaydedildiği gün sayısı</string>
+    <string name="patterns_signs_empty">Henüz perimenopoz belirtisi kaydedilmedi.</string>
+    <string name="patterns_footer">Bu grafikler kaydettiklerinizi gösterir. Tanı değildir ve tıbbi tavsiye değildir.</string>
+    <string name="patterns_showing_last">%2$d kayıtlı günden son %1$d gün gösteriliyor.</string>
+    <string name="patterns_severity_none">%1$s · kayıt yok</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="one">%1$s · %2$d gün kaydedildi</item>
+        <item quantity="other">%1$s · %2$d gün kaydedildi</item>
+    </plurals>
+</resources>

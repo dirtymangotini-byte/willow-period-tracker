@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">密码短语至少需要 %1$d 个字符。</string>
+    <string name="backup_enc_too_large">此文件太大，不是 Willow 备份。</string>
+    <string name="backup_enc_enter_passphrase">请输入此备份的密码短语。</string>
+    <string name="backup_enc_not_encrypted">此文件不是加密的 Willow 备份。</string>
+    <string name="backup_enc_no_version">此备份文件没有有效的版本号。</string>
+    <string name="backup_enc_newer_version">此备份来自更新版本的 Willow。请更新应用后重试。</string>
+    <string name="backup_enc_damaged">此备份文件已损坏，无法打开。</string>
+    <string name="backup_enc_wrong_passphrase">密码短语无法打开此备份，或文件已被更改。请检查密码短语后重试。</string>
+</resources>

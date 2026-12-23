@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_not_now">अभी नहीं</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_set_time">समय सेट करें</string>
+    <string name="action_log_period">पीरियड लॉग करें</string>
+    <string name="action_open_settings">सेटिंग्स खोलें</string>
+    <string name="action_see_patterns">पैटर्न देखें</string>
+    <string name="action_today">आज</string>
+    <!-- Help -->
+    <string name="help_title">मदद</string>
+    <string name="help_subtitle">जवाब ऑफ़लाइन काम करते हैं। कुछ भी कहीं नहीं भेजा जाता।</string>
+    <string name="help_search_label">मदद खोजें</string>
+    <string name="help_count_all">%1$d जवाब</string>
+    <string name="help_count_results">%1$d मिलते जवाब</string>
+    <string name="help_no_results">कोई जवाब नहीं मिला</string>
+    <string name="help_no_results_hint">कोई आसान शब्द आज़माएँ, जैसे बैकअप, रिमाइंडर, इम्पोर्ट या Health Connect।</string>
+    <string name="help_storage_label">Willow क्या सहेजता है</string>
+    <string name="help_storage_short">कुछ भी इस फ़ोन से बाहर नहीं जाता।</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">डायग्नोस्टिक्स</string>
+    <string name="diagnostics_subtitle">इस इंस्टॉल के बारे में तथ्य। सिर्फ़ इस फ़ोन पर रखे जाते हैं।</string>
+    <string name="diagnostics_report_label">डायग्नोस्टिक्स रिपोर्ट</string>
+    <string name="diagnostics_share">डायग्नोस्टिक्स शेयर करें</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">नई शुरुआत</string>
+    <string name="start_fresh_explainer">इस फ़ोन पर हर लॉग, साइकिल रिकॉर्ड और सेटिंग मिटा देता है। पुष्टि के लिए एक शब्द टाइप करना ज़रूरी है।</string>
+    <string name="start_fresh_button">नई शुरुआत…</string>
+    <string name="start_fresh_title">नई शुरुआत करें?</string>
+    <string name="start_fresh_dialog_text">यह इस फ़ोन पर हर लॉग, साइकिल रिकॉर्ड, रिमाइंडर और सेटिंग हटा देता है। इसे वापस नहीं किया जा सकता। पुष्टि के लिए %1$s टाइप करें।</string>
+    <string name="start_fresh_confirm">सब कुछ मिटाएँ</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">क्लिनिशियन सारांश</string>
+    <string name="clinician_subtitle">तारीख़ की सीमा चुनें, फिर टेक्स्ट या PDF के रूप में शेयर करें।</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">क्लिनिशियन सारांश</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">रिमाइंडर</string>
+    <string name="settings_reminders_title">शांत, लचीले रिमाइंडर</string>
+    <string name="settings_identity_label">पहचान</string>
+    <string name="settings_identity_title">Willow आपको कैसे संबोधित करे</string>
+    <string name="settings_identity_explainer">सर्वनाम या सादा \'आप\' चुनें, लिंगी शब्द छिपाएँ, और बताएँ कि ट्रैक कौन कर रहा है।</string>
+    <string name="settings_identity_how">Willow आपको कैसे संबोधित करे</string>
+    <string name="settings_identity_hide_title">लिंगी शब्द छिपाएँ</string>
+    <string name="settings_identity_hide_desc">महिला या स्त्री के बजाय \\"व्यक्ति\\" और \\"लोग\\" का इस्तेमाल करता है।</string>
+    <string name="settings_identity_example">उदाहरण: %1$s</string>
+    <string name="settings_identity_who">ट्रैक कौन कर रहा है</string>
+    <string name="settings_identity_note">आज स्क्रीन, जानें और क्लिनिक सारांश में शब्द बदल जाते हैं। आपने जो लॉग किया है, वह नहीं बदलता।</string>
+    <string name="settings_simple_label">सुलभता</string>
+    <string name="settings_simple_title">सरल मोड</string>
+    <string name="settings_simple_explainer">बड़ा टेक्स्ट, कम कार्ड, और अतिरिक्त स्क्रीन एक ही बटन के पीछे।</string>
+    <string name="settings_simple_note">दोनों मोड में टेक्स्ट का आकार आपके फ़ोन की फ़ॉन्ट सेटिंग का पालन करता है, सबसे बड़े आकार तक।</string>
+    <string name="settings_help_label">मदद और डायग्नोस्टिक्स</string>
+    <string name="settings_help_title">मदद और डायग्नोस्टिक्स</string>
+    <string name="settings_help_note">मदद आम सवालों के जवाब ऑफ़लाइन देती है। डायग्नोस्टिक्स ऐप के तथ्य और इस फ़ोन पर रखा छोटा एरर लॉग दिखाता है।</string>
+    <string name="action_open_help">मदद खोलें</string>
+    <string name="action_open_diagnostics">डायग्नोस्टिक्स खोलें</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">जब तक आप चालू न करें, सभी रिमाइंडर बंद रहते हैं। डिफ़ॉल्ट रूप से नोटिफ़िकेशन लॉक स्क्रीन पर साइकिल की कोई जानकारी नहीं दिखाते।</string>
+    <string name="reminders_turn_on">रिमाइंडर फिर चालू करें</string>
+    <string name="reminders_silence_all">सभी रिमाइंडर शांत करें</string>
+    <string name="reminder_period_title">पीरियड की संभावना</string>
+    <string name="reminder_period_sub">हर सुबह जाँचा जाता है। बताता है कि पीरियड जल्द आने वाला है। सिर्फ़ एक अनुमान।</string>
+    <string name="reminder_daily_title">दैनिक लॉग का याद दिलाना</string>
+    <string name="reminder_daily_sub">अपना मन कैसा है, यह लॉग करने की हल्की याद।</string>
+    <string name="reminder_skip_title">जब मैंने पहले ही लॉग कर लिया हो तो छोड़ दें</string>
+    <string name="reminder_skip_sub">जिस दिन लॉग पहले से है, उस दिन याद नहीं दिलाएगा।</string>
+    <string name="reminder_pill_title">गोली या गर्भनिरोधक</string>
+    <string name="reminder_pill_sub">आपके सेट किए समय पर एक रिमाइंडर। Willow सिर्फ़ रिमाइंडर है, गर्भनिरोधक नहीं।</string>
+    <string name="reminder_appointment_title">अपॉइंटमेंट</string>
+    <string name="reminder_appointment_sub">आपके लॉग किए अपॉइंटमेंट से एक दिन पहले और उस दिन बजता है।</string>
+    <string name="reminder_backup_title">बैकअप रिमाइंडर</string>
+    <string name="reminder_backup_sub">जब आपका स्वचालित एन्क्रिप्टेड बैकअप देय होता है, तब बजता है। एन्क्रिप्टेड स्थानीय बैकअप चालू होना चाहिए।</string>
+    <string name="reminder_quiet_title">शांत समय</string>
+    <string name="reminder_quiet_sub">शांत समय के अंदर आने वाला रिमाइंडर अवधि के अंत तक खिसक जाता है।</string>
+    <string name="reminder_from">से %1$s</string>
+    <string name="reminder_to">तक %1$s</string>
+    <string name="reminder_time_button">समय: %1$s</string>
+    <string name="reminder_no_days">कोई दिन नहीं चुना</string>
+    <string name="reminder_every_day">हर दिन</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <string name="reminder_time_period">पीरियड रिमाइंडर का समय</string>
+    <string name="reminder_time_daily">दैनिक लॉग रिमाइंडर का समय</string>
+    <string name="reminder_time_pill">गोली रिमाइंडर का समय</string>
+    <string name="reminder_time_appointment">अपॉइंटमेंट रिमाइंडर का समय</string>
+    <string name="reminder_time_backup">बैकअप रिमाइंडर का समय</string>
+    <string name="reminder_time_quiet_start">शांत समय की शुरुआत</string>
+    <string name="reminder_time_quiet_end">शांत समय का अंत</string>
+    <string name="reminder_day_mon">सो</string>
+    <string name="reminder_day_tue">मं</string>
+    <string name="reminder_day_wed">बु</string>
+    <string name="reminder_day_thu">गु</string>
+    <string name="reminder_day_fri">शु</string>
+    <string name="reminder_day_sat">श</string>
+    <string name="reminder_day_sun">र</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow लॉक है</string>
+    <string name="lock_subtitle">अपने लॉग देखने के लिए PIN डालें। अनलॉक करने तक कुछ नहीं दिखता।</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">अनलॉक करें</string>
+    <string name="lock_unlock_biometric">फ़िंगरप्रिंट या चेहरे से अनलॉक करें</string>
+    <string name="lock_wrong_pin">PIN सही नहीं है। फिर कोशिश करें।</string>
+    <string name="lock_forgot">PIN भूल गईं? Willow इसे वापस नहीं ला सकता। नई शुरुआत के लिए Android सेटिंग्स में ऐप डेटा मिटाएँ।</string>
+    <string name="lock_biometric_title">Willow अनलॉक करें</string>
+    <string name="lock_biometric_subtitle">अपना फ़िंगरप्रिंट या चेहरा इस्तेमाल करें</string>
+    <string name="lock_biometric_negative">PIN इस्तेमाल करें</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">पिछला पीरियड लॉग करें</string>
+    <string name="log_past_explainer">पीरियड का पहला दिन चुनें। Willow उस दिन और उसके बाद आपकी पीरियड अवधि तक के दिनों को पीरियड दिन के रूप में चिह्नित करता है। आप उन्हें बाद में बदल या हटा सकती हैं।</string>
+    <string name="log_past_one_month">1 महीना पहले</string>
+    <string name="log_past_one_year">1 साल पहले</string>
+    <string name="log_past_start_date">शुरुआत की तारीख़: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">यह अनुमान कैसे लगाया गया</string>
+    <string name="prediction_basis_ranges">अगले पीरियड का अनुमान: %1$s। उर्वरता अवधि का अनुमान: %2$s।</string>
+    <string name="prediction_basis_late">आज मध्य अनुमान से आगे है। साइकिल बदलने पर यह आम है। नया पीरियड तब शुरू होता है जब आप उसे लॉग करती हैं।</string>
+    <string name="prediction_basis_footer">ये तारीख़ें अनुमान हैं, तथ्य नहीं। Willow गर्भनिरोधक नहीं है।</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">साइकिल की लंबाई</string>
+    <string name="cycle_source_history">आपके इतिहास से: %1$d दिन की साइकिल, %2$d दिन का पीरियड</string>
+    <string name="cycle_source_history_note">आपके आख़िरी पूरे लॉग किए पीरियड से सीखा गया। छूटे हुए लॉग जैसे दिखने वाले अंतराल छोड़ दिए जाते हैं।</string>
+    <string name="cycle_source_use_settings">इसके बजाय मेरी सेटिंग्स इस्तेमाल करें</string>
+    <string name="cycle_source_settings">आपकी सेटिंग्स से: %1$d दिन की साइकिल, %2$d दिन का पीरियड</string>
+    <string name="cycle_source_logs_average">आपके लॉग का औसत %1$d दिन की साइकिल और %2$d दिन का पीरियड है।</string>
+    <string name="cycle_source_use_history">मेरा इतिहास इस्तेमाल करें</string>
+    <string name="cycle_source_needs_two">2 पूरी लॉग की गई साइकिलों के बाद, Willow यहाँ आपकी साइकिल और पीरियड की लंबाई सीख लेगा।</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">प्रेग्नेंसी · तिमाही %1$d</string>
+    <string name="pregnancy_due">नियत तारीख़ %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">यह नियत तारीख़ आपके आख़िरी पीरियड की शुरुआत (%1$s) से निकाली गई है। आप इसे सेटिंग्स में सेट या बदल सकती हैं।</string>
+    <string name="pregnancy_disclaimer">सामान्य जानकारी, चिकित्सीय सलाह नहीं। आपकी देखभाल के लिए आपकी मिडवाइफ़ या डॉक्टर सबसे अच्छा स्रोत हैं।</string>
+    <string name="appointments_label">अपॉइंटमेंट</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">अपॉइंटमेंट जोड़ने या बदलने के लिए, कैलेंडर में वह दिन खोलें और विस्तृत लॉग में अपॉइंटमेंट फ़ील्ड इस्तेमाल करें।</string>
+    <string name="appointment_none">अभी कोई अपॉइंटमेंट लॉग नहीं हुआ।</string>
+    <string name="appointment_add_hint">किसी भविष्य का दिन लॉग करें, उसका विस्तृत लॉग खोलें और अपॉइंटमेंट नोट जोड़ें (जैसे \\"मिडवाइफ़, 10:30\\")। वह यहाँ दिखेगा।</string>
+    <string name="perimenopause_label">पेरिमेनोपॉज़</string>
+    <string name="perimenopause_vary_many">आपकी साइकिलें %1$d दिन तक बदलती हैं। पेरिमेनोपॉज़ में साइकिल की लंबाई बदलना आम है।</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">आपकी हाल की साइकिलें %1$d दिन बदलती हैं।</item>
+        <item quantity="other">आपकी हाल की साइकिलें %1$d दिन बदलती हैं।</item>
+    </plurals>
+    <string name="perimenopause_vary_none">अपनी साइकिल में बदलाव देखने के लिए दो पूरी साइकिलें लॉग करें।</string>
+    <string name="perimenopause_no_signs">अभी पेरिमेनोपॉज़ के कोई संकेत लॉग नहीं हुए। किसी दिन के विस्तृत लॉग में इन्हें जोड़ें: गर्म चमक, रात का पसीना, नींद, मनोदशा और बहुत कुछ।</string>
+    <string name="perimenopause_most_signs">सबसे ज़्यादा लॉग किए संकेत: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d दिन)</item>
+        <item quantity="other">%1$s (%2$d दिन)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">अनुमान आपकी लॉग की गई तारीख़ों से बनते हैं और साइकिल बदलने पर कम स्थिर होते हैं। यह अपेक्षित है, गलती नहीं।</string>
+    <string name="contraception_label">गर्भनिरोधक मोड</string>
+    <string name="contraception_body">यह मोड सिर्फ़ आपके पीरियड और रिमाइंडर ट्रैक करता है। यह कोई उर्वरता अवधि या गर्भधारण की संभावना का अनुमान नहीं दिखाता।</string>
+    <string name="contraception_note">Willow गर्भनिरोधक नहीं है। अपने लिए उपयुक्त गर्भनिरोधक के बारे में डॉक्टर, यौन स्वास्थ्य क्लिनिक या फ़ार्मेसी से बात करें।</string>
+    <!-- Calendar -->
+    <string name="calendar_title">कैलेंडर</string>
+    <string name="calendar_subtitle">बीते या आज के किसी भी दिन का लॉग खोलने के लिए उस पर टैप करें।</string>
+    <string name="legend_period">पीरियड</string>
+    <string name="legend_predicted">अनुमानित</string>
+    <string name="legend_fertile">उर्वर (अनुमान)</string>
+    <string name="legend_range">अनुमान की सीमा</string>
+    <string name="legend_ovulation">ओव्युलेशन</string>
+    <string name="calendar_day_status_period">पीरियड का दिन</string>
+    <string name="calendar_day_status_predicted">अनुमानित पीरियड</string>
+    <string name="calendar_day_status_fertile">उर्वर दिन, अनुमान</string>
+    <string name="calendar_day_status_ovulation">अनुमानित ओव्युलेशन</string>
+    <string name="calendar_day_status_logged">लॉग है</string>
+    <string name="calendar_day_status_today">आज</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">इस महीने</string>
+    <string name="calendar_month_summary">%3$s में %1$d अनुमानित पीरियड दिन और %2$d उर्वर दिन।</string>
+    <string name="calendar_month_empty">%1$s में कोई अनुमानित पीरियड या उर्वर दिन नहीं। आज के करीब का महीना देखें।</string>
+    <string name="calendar_coming_up">आने वाला</string>
+    <string name="calendar_next_periods">अगले अनुमानित पीरियड</string>
+    <string name="calendar_estimate_fertility">अनुमान %1$s · ओव्युलेशन लगभग %2$s</string>
+    <string name="calendar_estimate">अनुमान %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">पिछला महीना</string>
+    <string name="cd_next_month">अगला महीना</string>
+    <string name="cd_decrease">घटाएँ</string>
+    <string name="cd_increase">बढ़ाएँ</string>
+    <string name="cd_date_selected">चयनित</string>
+    <string name="ring_label">साइकिल दिन</string>
+    <string name="ring_day">दिन %1$d</string>
+    <string name="ring_late">पीरियड देर से है</string>
+    <string name="ring_late_sub">अनुमान से %1$s आगे</string>
+    <string name="ring_ovulation_in">ओव्युलेशन %1$d दिन में</string>
+    <string name="ring_ovulation_tomorrow">ओव्युलेशन कल</string>
+    <string name="ring_ovulation_today">ओव्युलेशन आज</string>
+    <string name="ring_ovulation_peak">उर्वरता अवधि का शिखर</string>
+    <string name="ring_period_today">पीरियड आज अपेक्षित</string>
+    <string name="ring_period_today_sub">आराम से रहें</string>
+    <string name="ring_period_in">पीरियड %1$d दिन में</string>
+</resources>

@@ -1,10 +1,12 @@
 package com.mangotini.willow.data
 
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.text.AppStrings
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -113,26 +115,26 @@ object BackupCodec {
      */
     fun decode(text: String): BackupParseResult {
         if (text.length > MAX_CHARS) {
-            return BackupParseResult.Error("This file is too large to be a Willow backup.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_too_large))
         }
         val trimmed = text.trim().removePrefix("\uFEFF")
         if (trimmed.isEmpty()) {
-            return BackupParseResult.Error("This file is empty, so it is not a Willow backup.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_empty))
         }
         val root = try {
             JSONObject(trimmed)
         } catch (e: Exception) {
-            return BackupParseResult.Error("This file is not a Willow backup. Choose a file saved by Willow.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_not_backup))
         }
         if (root.optString("format") != FORMAT) {
-            return BackupParseResult.Error("This file is not a Willow backup. Choose a file saved by Willow.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_not_backup))
         }
         val version = root.optInt("version", 0)
         if (version < 1) {
-            return BackupParseResult.Error("This backup file has no valid version number, so Willow cannot read it.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_no_version))
         }
         if (version > VERSION) {
-            return BackupParseResult.Error("This backup was made by a newer version of Willow. Update the app, then try again.")
+            return BackupParseResult.Error(AppStrings.get(R.string.backup_newer_version))
         }
 
         val profileObj = root.optJSONObject("profile")

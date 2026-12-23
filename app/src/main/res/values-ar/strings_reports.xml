@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">لم تُختر أيام</string>
+    <string name="rplan_every_day">كل يوم</string>
+    <string name="rplan_weekdays">أيام الأسبوع</string>
+    <string name="rplan_weekends">عطلة الأسبوع</string>
+    <string name="rplan_next_suffix">، التالي %1$s في %2$s</string>
+    <string name="rplan_schedule">%1$s، %2$s%3$s</string>
+    <string name="rplan_silenced">كل التذكيرات مكتومة. لن يرن شيء حتى تعيد تشغيلها.</string>
+    <string name="rplan_quiet_range">من %1$s إلى %2$s</string>
+    <string name="rplan_period_line">الدورة متوقعة: %1$s، في %2$s (يُفحص كل صباح) · %3$s</string>
+    <string name="rplan_daily_line">تنبيه السجل اليومي: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · يُتخطى عندما سجّلت بالفعل</string>
+    <string name="rplan_pill_line">الحبة أو وسيلة منع الحمل: %1$s</string>
+    <string name="rplan_appointment_line">الموعد: %1$s</string>
+    <string name="rplan_backup_line">تذكير النسخ الاحتياطي: %1$s</string>
+    <string name="rplan_none_on">لا توجد تذكيرات مفعّلة.</string>
+    <string name="rplan_quiet_line">ساعات الهدوء: %1$s. تنتقل التذكيرات خلال ساعات الهدوء إلى نهاية النافذة.</string>
+    <string name="rplan_when_today">اليوم</string>
+    <string name="rplan_when_tomorrow">غدًا</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="zero">خلال %1$d يوم</item>
+        <item quantity="one">خلال %1$d يوم</item>
+        <item quantity="two">خلال %1$d يومين</item>
+        <item quantity="few">خلال %1$d أيام</item>
+        <item quantity="many">خلال %1$d يومًا</item>
+        <item quantity="other">خلال %1$d يوم</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="zero">%1$d دورة</item>
+        <item quantity="one">%1$d دورة</item>
+        <item quantity="two">%1$d دورتين</item>
+        <item quantity="few">%1$d دورات</item>
+        <item quantity="many">%1$d دورة</item>
+        <item quantity="other">%1$d دورة</item>
+    </plurals>
+    <string name="insight_trend_not_enough">بيانات غير كافية</string>
+    <string name="insight_trend_shorter">تقصر</string>
+    <string name="insight_trend_longer">تطول</string>
+    <string name="insight_trend_steady">ثابتة</string>
+    <string name="insight_phase_period">في دورتك</string>
+    <string name="insight_phase_before">في الأيام التي تسبق دورتك</string>
+    <string name="insight_phase_ovulation">حول الإباضة</string>
+    <string name="insight_phase_middle">في منتصف دورتك</string>
+    <string name="insight_basis_based_on">استنادًا إلى %1$s.</string>
+    <string name="insight_basis_last_cycles">استنادًا إلى آخر %1$s لك.</string>
+    <string name="insight_not_enough_title">السجل غير كافٍ بعد</string>
+    <string name="insight_avg_title">متوسط دورتك %1$s يومًا</string>
+    <string name="insight_avg_body">تتراوح دوراتك من %1$d يومًا إلى %2$d يومًا. بدأت أقصر دورة في %3$s. وبدأت أطول دورة في %4$s.</string>
+    <string name="insight_avg_not_enough_body">تحتاج Willow إلى دورتين كاملتين على الأقل لعرض متوسطك ونطاقك. تستخدم التوقعات الآن إعدادك البالغ %1$d يومًا.</string>
+    <string name="insight_var_title">دوراتك %1$s</string>
+    <string name="insight_var_very_steady">ثابتة جدًا</string>
+    <string name="insight_var_fairly_steady">ثابتة نسبيًا</string>
+    <string name="insight_var_changeable">متغيرة</string>
+    <string name="insight_var_quite_variable">شديدة التغير</string>
+    <plurals name="insight_var_body">
+        <item quantity="zero">يختلف أطول وآخر دوراتك بمقدار %1$d يوم.</item>
+        <item quantity="one">يختلف أطول وآخر دوراتك بمقدار %1$d يوم.</item>
+        <item quantity="two">يختلف أطول وآخر دوراتك بمقدار %1$d يومين.</item>
+        <item quantity="few">يختلف أطول وآخر دوراتك بمقدار %1$d أيام.</item>
+        <item quantity="many">يختلف أطول وآخر دوراتك بمقدار %1$d يومًا.</item>
+        <item quantity="other">يختلف أطول وآخر دوراتك بمقدار %1$d يوم.</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">سجّل دورتين كاملتين لمعرفة مدى تغير طول دورتك.</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="zero">%1$d دورة كاملة</item>
+        <item quantity="one">%1$d دورة كاملة</item>
+        <item quantity="two">%1$d دورتين كاملتين</item>
+        <item quantity="few">%1$d دورات كاملة</item>
+        <item quantity="many">%1$d دورة كاملة</item>
+        <item quantity="other">%1$d دورة كاملة</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">تحتاج Willow إلى %1$s على الأقل لتقول شيئًا. لديك %2$s حتى الآن.</string>
+    <string name="insight_trend_title_not_enough">%1$s: السجل غير كافٍ</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">الاتجاه في آخر 6 دورات لك</string>
+    <string name="insight_trend_title12">الاتجاه في آخر 12 دورة لك</string>
+    <string name="insight_period_trend_title">اتجاه طول الدورة الشهرية</string>
+    <string name="insight_unit_days">أيام</string>
+    <string name="insight_trend_steady_cycle">طول دورتك ثابت عند حوالي %1$s %2$s.</string>
+    <string name="insight_trend_steady_period">طول دورتك الشهرية ثابت عند حوالي %1$s أيام.</string>
+    <string name="insight_trend_body">طول دورتك %1$s: حوالي %2$s %3$s سابقًا و%4$s %5$s مؤخرًا.</string>
+    <string name="insight_symptom_pattern">كان %1$s يُسجّل غالبًا %2$s (%3$d من %4$d يومًا مسجلًا).</string>
+    <string name="insight_symptoms_title">الأعراض وموقعها في دورتك</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="zero">استنادًا إلى %1$d يوم به عرض في دوراتك المسجلة.</item>
+        <item quantity="one">استنادًا إلى %1$d يوم به عرض في دوراتك المسجلة.</item>
+        <item quantity="two">استنادًا إلى %1$d يومين بهما عرض في دوراتك المسجلة.</item>
+        <item quantity="few">استنادًا إلى %1$d أيام بها عرض في دوراتك المسجلة.</item>
+        <item quantity="many">استنادًا إلى %1$d يومًا به عرض في دوراتك المسجلة.</item>
+        <item quantity="other">استنادًا إلى %1$d يوم به عرض في دوراتك المسجلة.</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">لا توجد أنماط أعراض بعد</string>
+    <string name="insight_no_symptom_patterns_body">سجّل الأعراض أو الصداع أو ألم الظهر أو حساسية الثديين في بضعة أيام. تُربط الأعراض بالجزء من دورتك الذي حدثت فيه.</string>
+    <string name="insight_basis_zero_symptom_days">استنادًا إلى 0 يوم أعراض.</string>
+    <string name="insight_no_clear_pattern_title">لا يوجد نمط أعراض واضح بعد</string>
+    <string name="insight_no_clear_pattern_body">لم يُسجّل أي عرض واحد غالبًا بما يكفي في جزء واحد من دورتك لاعتباره نمطًا بعد. استمر في التسجيل، أو سجّل في أيام أكثر.</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="zero">استنادًا إلى %1$d يوم به عرض.</item>
+        <item quantity="one">استنادًا إلى %1$d يوم به عرض.</item>
+        <item quantity="two">استنادًا إلى %1$d يومين بهما عرض.</item>
+        <item quantity="few">استنادًا إلى %1$d أيام بها عرض.</item>
+        <item quantity="many">استنادًا إلى %1$d يومًا به عرض.</item>
+        <item quantity="other">استنادًا إلى %1$d يوم به عرض.</item>
+    </plurals>
+    <string name="insight_symptom_headache">صداع</string>
+    <string name="insight_symptom_back_pain">ألم الظهر</string>
+    <string name="insight_symptom_breast_tenderness">حساسية الثديين</string>
+    <string name="insight_range_early">%1$d مبكرًا</string>
+    <string name="insight_range_late">%1$d متأخرًا</string>
+    <plurals name="insight_range_title">
+        <item quantity="zero">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورة</item>
+        <item quantity="one">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورة</item>
+        <item quantity="two">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورتين</item>
+        <item quantity="few">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورات</item>
+        <item quantity="many">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورة</item>
+        <item quantity="other">وصلت دورتك خارج النطاق المتوقع في %1$d من %2$d دورة</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">بدأت كل دورة في هذا السجل داخل نطاق التقدير الذي أعطته Willow وقتها.</string>
+    <string name="insight_range_body_outside">بدأت خارج النطاق (%1$s). النطاق تقدير، لذا فإن الخطأ العرضي طبيعي. إذا وقعت دورات كثيرة خارج النطاق، تحدث إلى طبيب.</string>
+    <string name="insight_range_basis">استنادًا إلى %1$s حيث توفر توقع.</string>
+    <string name="insight_range_not_enough_body">تحتاج Willow إلى دورتين كاملتين على الأقل للتحقق مما إذا كانت دورتك تصل داخل النطاق المتوقع.</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">الأسابيع الأولى. كثير من الأشخاص لا يعرفون أنهم حوامل بعد.</string>
+    <string name="preg_note_2">الأسابيع المبكرة. التعب والغثيان شائعان. استرح عندما تستطيع.</string>
+    <string name="preg_note_3">كثير من الأشخاص لديهم أول موعد لرعاية الحمل حوالي الآن.</string>
+    <string name="preg_note_4">غالبًا ما تبدأ الطاقة في العودة لدى بعض الأشخاص. حافظ على انتظام الوجبات والراحة.</string>
+    <string name="preg_note_5">كثير من الأشخاص يشعرون بحركة الجنين لأول مرة حوالي هذا الوقت.</string>
+    <string name="preg_note_6">تفحص القابلة ضغط دمك ونمو الجنين في المواعيد.</string>
+    <string name="preg_note_7">قد يصبح الراحة والنوم أصعب. التزم بروتين يساعدك.</string>
+    <string name="preg_note_8">الثلث الثالث. تصبح المواعيد أكثر تكرارًا.</string>
+    <string name="preg_note_9">فكّر في خطة الولادة ومكان الولادة.</string>
+    <string name="preg_note_10">الولادة قريبة. تعرّف على علامات المخاض وتواصل مع القابلة إذا كانت لديك أسئلة.</string>
+    <string name="preg_note_11">بعد موعد الولادة. ستفحص القابلة حالتك وحالة الطفل. تواصل مع وحدة الولادة إذا كانت لديك مخاوف.</string>
+    <string name="preg_week_zero">الأسبوع 0</string>
+    <string name="preg_week_day">الأسبوع %1$d · اليوم %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="zero">بقي %1$d يوم</item>
+        <item quantity="one">بقي %1$d يوم</item>
+        <item quantity="two">بقي %1$d يومين</item>
+        <item quantity="few">بقيت %1$d أيام</item>
+        <item quantity="many">بقي %1$d يومًا</item>
+        <item quantity="other">بقي %1$d يوم</item>
+    </plurals>
+    <string name="preg_due_tomorrow">الولادة غدًا</string>
+    <string name="preg_due_today">الولادة اليوم</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="zero">مضى %1$d يوم على موعد الولادة</item>
+        <item quantity="one">مضى %1$d يوم على موعد الولادة</item>
+        <item quantity="two">مضى %1$d يومين على موعد الولادة</item>
+        <item quantity="few">مضت %1$d أيام على موعد الولادة</item>
+        <item quantity="many">مضى %1$d يومًا على موعد الولادة</item>
+        <item quantity="other">مضى %1$d يوم على موعد الولادة</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">تشخيص Willow</string>
+    <string name="diag_report_app_version">إصدار التطبيق: %1$s (بناء %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">الجهاز: %1$s</string>
+    <string name="diag_report_db_version">إصدار قاعدة البيانات: %1$d</string>
+    <string name="diag_report_rows">صفوف السجل اليومي: %1$d</string>
+    <string name="diag_report_period_days">أيام الدورة المسجلة: %1$d</string>
+    <string name="diag_report_simple_mode">الوضع البسيط: %1$s</string>
+    <string name="diag_report_app_lock">قفل التطبيق: %1$s</string>
+    <string name="diag_report_auto_backup">النسخ الاحتياطي المشفر التلقائي: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">المفتاح: %1$s</string>
+    <string name="diag_report_available">متاح: %1$s</string>
+    <string name="diag_report_permission">الصلاحية ممنوحة: %1$s</string>
+    <string name="diag_report_reminders">التذكيرات</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">الأخطاء الأخيرة (تبقى على هذا الهاتف فقط)</string>
+    <string name="diag_report_none_recorded">لم يُسجّل شيء.</string>
+    <string name="diag_report_footer">لا يحتوي هذا التقرير على تفاصيل الدورة. أُنشئ على الهاتف وشاركته أنت فقط.</string>
+    <string name="diag_on">مفعّل</string>
+    <string name="diag_off">متوقف</string>
+    <string name="diag_yes">نعم</string>
+    <string name="diag_no">لا</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow متتبع الدورة – ملخص البيانات</string>
+    <string name="dsum_created">أُنشئ: %1$s</string>
+    <string name="dsum_goal">الهدف: %1$s</string>
+    <string name="dsum_last_period_start">بداية آخر دورة: %1$s</string>
+    <string name="dsum_avg_cycle">متوسط طول الدورة: %1$d يومًا</string>
+    <string name="dsum_avg_period">متوسط طول الدورة الشهرية: %1$d يومًا</string>
+    <string name="dsum_next_period">الدورة القادمة المتوقعة: %1$s</string>
+    <string name="dsum_ovulation">الإباضة المتوقعة: %1$s</string>
+    <string name="dsum_fertile_window">فترة الخصوبة المتوقعة: %1$s</string>
+    <string name="dsum_cycle_history">تاريخ الدورات (%1$d مسجلة)</string>
+    <string name="dsum_no_cycles">- لم تُسجّل أي دورة بعد</string>
+    <string name="dsum_cycle_line">- البداية %1$s · الدورة %2$s · الدورة الشهرية %3$d أيام</string>
+    <string name="dsum_cycle_length_days">%1$d أيام</string>
+    <string name="dsum_ongoing">مستمرة</string>
+    <string name="dsum_daily_logs">السجلات اليومية (%1$d)</string>
+    <string name="dsum_no_days">- لم تُسجّل أي أيام بعد</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">التدفق: %1$s</string>
+    <string name="dsum_part_symptoms">الأعراض: %1$s</string>
+    <string name="dsum_part_mood">المزاج: %1$s</string>
+    <string name="dsum_part_discharge">الإفرازات: %1$s</string>
+    <string name="dsum_part_sex">الجنس: %1$s</string>
+    <string name="dsum_part_ovulation_test">اختبار الإباضة: %1$s</string>
+    <string name="dsum_part_water">الماء: %1$s</string>
+    <string name="dsum_part_temperature">درجة الحرارة: %1$s °C</string>
+    <string name="dsum_part_weight">الوزن: %1$s kg</string>
+    <string name="dsum_part_sleep">النوم: %1$s ساعة</string>
+    <string name="dsum_part_exercise">الرياضة: %1$s</string>
+    <string name="dsum_part_cravings">الشهوة: %1$s</string>
+    <string name="dsum_part_appetite">الشهية: %1$s</string>
+    <string name="dsum_part_headache">الصداع: %1$s</string>
+    <string name="dsum_part_back_pain">ألم الظهر: %1$s</string>
+    <string name="dsum_part_breast_tenderness">حساسية الثديين: %1$s</string>
+    <string name="dsum_part_skin">البشرة: %1$s</string>
+    <string name="dsum_part_digestion">الهضم: %1$s</string>
+    <string name="dsum_part_libido">الرغبة الجنسية: %1$s</string>
+    <string name="dsum_part_medication">الأدوية: %1$s</string>
+    <string name="dsum_part_evening_temperature">حرارة المساء: %1$s °C</string>
+    <string name="dsum_part_perimenopause">علامات ما حول انقطاع الطمث: %1$s</string>
+    <string name="dsum_part_appointment">الموعد: %1$s</string>
+    <string name="dsum_part_note">ملاحظة: %1$s</string>
+    <string name="dsum_footer_1">التوقعات تقديرات مبنية على التواريخ المسجلة. Willow ليست نصيحة طبية</string>
+    <string name="dsum_footer_2">ولا يجب استخدامها كوسيلة منع حمل.</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">الملخص</string>
+    <string name="clin_section_timeline">الخط الزمني (P = يوم دورة، . = يوم آخر)</string>
+    <string name="clin_section_symptoms">أنماط الأعراض</string>
+    <string name="clin_section_insights">رؤى الدورات</string>
+    <string name="clin_section_notes">ملاحظات اختارها المستخدم</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · طول الدورة %1$d أيام</string>
+    <string name="clin_timeline_next_not_in_range"> · الدورة التالية خارج النطاق</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="zero">الدورة %1$s · %2$d يوم%3$s</item>
+        <item quantity="one">الدورة %1$s · %2$d يوم%3$s</item>
+        <item quantity="two">الدورة %1$s · %2$d يومين%3$s</item>
+        <item quantity="few">الدورة %1$s · %2$d أيام%3$s</item>
+        <item quantity="many">الدورة %1$s · %2$d يومًا%3$s</item>
+        <item quantity="other">الدورة %1$s · %2$d يوم%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">لا توجد دورات مسجلة في نطاق التاريخ هذا.</string>
+    <plurals name="clin_date_range">
+        <item quantity="zero">نطاق التاريخ: %1$s إلى %2$s (%3$d يوم)</item>
+        <item quantity="one">نطاق التاريخ: %1$s إلى %2$s (%3$d يوم)</item>
+        <item quantity="two">نطاق التاريخ: %1$s إلى %2$s (%3$d يومين)</item>
+        <item quantity="few">نطاق التاريخ: %1$s إلى %2$s (%3$d أيام)</item>
+        <item quantity="many">نطاق التاريخ: %1$s إلى %2$s (%3$d يومًا)</item>
+        <item quantity="other">نطاق التاريخ: %1$s إلى %2$s (%3$d يوم)</item>
+    </plurals>
+    <string name="clin_goal_in_app">الهدف في التطبيق: %1$s</string>
+    <string name="clin_cycles_complete">الدورات المكتملة في النطاق: %1$d</string>
+    <string name="clin_average_cycle_range">متوسط الدورة في النطاق: %1$s يومًا (الأقصر %2$d، الأطول %3$d، التباين %4$d أيام)</string>
+    <string name="clin_period_length_range">طول الدورة الشهرية في النطاق: %1$s أيام</string>
+    <string name="clin_not_enough_cycles">لا توجد دورات مكتملة كافية في هذا النطاق لحساب المتوسط. سجّل دورتين على الأقل.</string>
+    <string name="clin_avg_cycle_used">متوسط الدورة المستخدم للتوقعات: %1$d أيام (%2$s)</string>
+    <string name="clin_learned_from_logged">متعلّم من الدورات المسجلة</string>
+    <string name="clin_app_setting">إعداد التطبيق</string>
+    <string name="clin_avg_period_used">متوسط الدورة الشهرية المستخدم للتوقعات: %1$d أيام</string>
+    <string name="clin_symptoms_days_logged">الأعراض (الأيام المسجلة): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="zero">صداع في %1$d يوم</item>
+        <item quantity="one">صداع في %1$d يوم</item>
+        <item quantity="two">صداع في %1$d يومين</item>
+        <item quantity="few">صداع في %1$d أيام</item>
+        <item quantity="many">صداع في %1$d يومًا</item>
+        <item quantity="other">صداع في %1$d يوم</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="zero">ألم الظهر في %1$d يوم</item>
+        <item quantity="one">ألم الظهر في %1$d يوم</item>
+        <item quantity="two">ألم الظهر في %1$d يومين</item>
+        <item quantity="few">ألم الظهر في %1$d أيام</item>
+        <item quantity="many">ألم الظهر في %1$d يومًا</item>
+        <item quantity="other">ألم الظهر في %1$d يوم</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="zero">حساسية الثديين في %1$d يوم</item>
+        <item quantity="one">حساسية الثديين في %1$d يوم</item>
+        <item quantity="two">حساسية الثديين في %1$d يومين</item>
+        <item quantity="few">حساسية الثديين في %1$d أيام</item>
+        <item quantity="many">حساسية الثديين في %1$d يومًا</item>
+        <item quantity="other">حساسية الثديين في %1$d يوم</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="zero">متوسط النوم %1$s ساعة في %2$d يوم</item>
+        <item quantity="one">متوسط النوم %1$s ساعة في %2$d يوم</item>
+        <item quantity="two">متوسط النوم %1$s ساعة في %2$d يومين</item>
+        <item quantity="few">متوسط النوم %1$s ساعة في %2$d أيام</item>
+        <item quantity="many">متوسط النوم %1$s ساعة في %2$d يومًا</item>
+        <item quantity="other">متوسط النوم %1$s ساعة في %2$d يوم</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="zero">متوسط الرياضة %1$d دقيقة في %2$d يوم</item>
+        <item quantity="one">متوسط الرياضة %1$d دقيقة في %2$d يوم</item>
+        <item quantity="two">متوسط الرياضة %1$d دقيقة في %2$d يومين</item>
+        <item quantity="few">متوسط الرياضة %1$d دقيقة في %2$d أيام</item>
+        <item quantity="many">متوسط الرياضة %1$d دقيقة في %2$d يومًا</item>
+        <item quantity="other">متوسط الرياضة %1$d دقيقة في %2$d يوم</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">علامات ما حول انقطاع الطمث: %1$s</string>
+    <string name="clin_no_symptoms_in_range">لا توجد أعراض أو حقول سجل مفصلة في هذا النطاق.</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">لا توجد ملاحظات في هذا النطاق.</string>
+    <string name="clin_older_periods_not_shown">(الدورات الأقدم غير معروضة)</string>
+    <string name="clin_title">ملخص Willow للطبيب</string>
+    <string name="clin_subtitle">لموعد مع طبيب أو طبيب نساء · من %1$s إلى %2$s</string>
+    <string name="clin_footer_1">التوقعات في Willow تقديرات مبنية على التواريخ المسجلة. ليست نصيحة طبية ولا يجب استخدامها كوسيلة منع حمل.</string>
+    <string name="clin_footer_2">أُنشئ هذا الملخص على الهاتف بواسطة Willow. لم تُرسل أي بيانات إلى أي مكان.</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">حتى تاريخ: %1$s</string>
+    <string name="clinic_goal_in_app">الهدف في التطبيق: %1$s</string>
+    <string name="clinic_last_period_started">بدأت آخر دورة: %1$s</string>
+    <string name="clinic_avg_cycle">متوسط الدورة: %1$d أيام (%2$s)</string>
+    <string name="clinic_learned_from_logged">متعلّم من الدورات المسجلة</string>
+    <string name="clinic_app_setting">إعداد التطبيق</string>
+    <string name="clinic_avg_period">متوسط الدورة الشهرية: %1$d أيام</string>
+    <string name="clinic_variation">تباين الدورة: %1$d أيام (الأطول ناقص الأقصر من آخر %2$d دورة مسجلة)</string>
+    <string name="clinic_variation_not_enough">تباين الدورة: لا توجد دورات مسجلة كافية بعد</string>
+    <string name="clinic_logged_cycles">الدورات المسجلة: %1$d</string>
+    <string name="clinic_next_period_estimate">تقدير الدورة القادمة: %1$s (التقدير الأوسط %2$s)</string>
+    <string name="clinic_fertile_estimate">فترة الخصوبة التقديرية: %1$s، الإباضة التقديرية %2$s</string>
+    <string name="clinic_estimate_confidence">ثقة التقدير: %1$s</string>
+    <string name="clinic_note_prefix">ملاحظة: %1$s</string>
+    <string name="clinic_no_cycles">لم تُسجّل أي دورة بعد.</string>
+    <string name="clinic_cycle_line">بدأت %1$s · طول الدورة %2$s · الدورة الشهرية %3$d أيام</string>
+    <string name="clinic_cycle_length_days">%1$d أيام</string>
+    <string name="clinic_ongoing">مستمرة</string>
+    <string name="clinic_older_cycles_not_shown">(الدورات الأقدم غير معروضة)</string>
+    <string name="clinic_no_symptoms">لا توجد أعراض أو حالات مزاجية مسجلة.</string>
+    <string name="clinic_symptoms_days_logged">الأعراض (الأيام المسجلة): %1$s</string>
+    <string name="clinic_moods_days_logged">المزاج (الأيام المسجلة): %1$s</string>
+    <string name="clinic_discharge">الإفرازات: %1$s</string>
+    <string name="clinic_temperature">سُجلت درجة الحرارة في %1$d يوم (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">سُجل الوزن في %1$d يوم (%2$s–%3$s kg)</string>
+    <string name="clinic_positive_ovulation">اختبارات إباضة إيجابية: %1$d أيام</string>
+    <string name="clinic_sleep">سُجل النوم في %1$d يوم (متوسط %2$s ساعة)</string>
+    <string name="clinic_exercise">سُجلت الرياضة في %1$d يوم (متوسط %2$d دقيقة)</string>
+    <string name="clinic_headache_logged">سُجل الصداع في %1$d أيام</string>
+    <string name="clinic_back_pain_logged">سُجل ألم الظهر في %1$d أيام</string>
+    <string name="clinic_tenderness_logged">سُجلت حساسية الثديين في %1$d أيام</string>
+    <string name="clinic_cravings">الشهوة: %1$s</string>
+    <string name="clinic_perimenopause">علامات ما حول انقطاع الطمث (الأيام المسجلة): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="zero">سُجلت الأدوية في %1$d يوم: %2$s</item>
+        <item quantity="one">سُجلت الأدوية في %1$d يوم: %2$s</item>
+        <item quantity="two">سُجلت الأدوية في %1$d يومين: %2$s</item>
+        <item quantity="few">سُجلت الأدوية في %1$d أيام: %2$s</item>
+        <item quantity="many">سُجلت الأدوية في %1$d يومًا: %2$s</item>
+        <item quantity="other">سُجلت الأدوية في %1$d يوم: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">الموعد القادم: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">لا توجد ملاحظات مسجلة.</string>
+    <string name="clinic_title">ملخص دورة Willow</string>
+    <string name="clinic_subtitle">لموعد مع طبيب أو طبيب نساء · أُعد في %1$s</string>
+    <string name="clinic_section_summary">الملخص</string>
+    <string name="clinic_section_history">تاريخ الدورات</string>
+    <string name="clinic_section_symptoms">الأعراض والمزاج مع الوقت</string>
+    <string name="clinic_section_notes">الملاحظات الأخيرة</string>
+    <string name="clinic_footer_1">التوقعات في Willow تقديرات مبنية على التواريخ المسجلة. ليست نصيحة طبية ولا يجب استخدامها كوسيلة منع حمل.</string>
+    <string name="clinic_footer_2">أُنشئ هذا الملخص على الهاتف بواسطة Willow. لم تُرسل أي بيانات إلى أي مكان.</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">لديك تذكير في Willow.</string>
+    <string name="notif_generic_title">تذكير Willow</string>
+    <string name="notif_generic_text">افتح Willow لرؤية تذكيرك.</string>
+    <string name="notif_daily_title">كيف حالك اليوم؟</string>
+    <string name="notif_daily_text">خذ لحظة لتسجيل تدفقك أو مزاجك أو أعراضك في Willow.</string>
+    <string name="notif_period_partner_title">الدورة التي تتابعها متوقعة %1$s</string>
+    <string name="notif_period_title">دورتك متوقعة %1$s</string>
+    <string name="notif_period_text">مقدّرة في %1$s. هذا تقدير وليس وسيلة منع حمل. احتفظ بفوطتك أو السدادة أو الكوب معك.</string>
+    <string name="notif_pill_title">تذكير بمنع الحمل</string>
+    <string name="notif_pill_text">حان وقت حبتك أو وسيلة منع الحمل. Willow تذكير فقط ولا تحميك.</string>
+    <string name="notif_appointment_title">موعد %1$s</string>
+    <string name="notif_appointment_text">افتح Willow لرؤية التفاصيل التي سجلتها لهذا الموعد.</string>
+    <string name="notif_backup_title">حان وقت النسخ الاحتياطي</string>
+    <string name="notif_backup_text">افتح Willow وشارك أحدث نسخة احتياطية مشفرة، أو احفظ نسخة عادية من الإعدادات.</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">تذكير السجل اليومي</string>
+    <string name="chan_daily_desc">تنبيه لطيف لتسجيل شعورك.</string>
+    <string name="chan_period_name">الدورة قادمة قريبًا</string>
+    <string name="chan_period_desc">تنبيه قبل دورتك المتوقعة.</string>
+    <string name="chan_pill_name">تذكير بالحبة أو وسيلة منع الحمل</string>
+    <string name="chan_pill_desc">تذكير في الوقت الذي تحدده.</string>
+    <string name="chan_appointment_name">تذكير بموعد</string>
+    <string name="chan_appointment_desc">تذكير بموعد سجلته.</string>
+    <string name="chan_backup_name">تذكير بالنسخ الاحتياطي</string>
+    <string name="chan_backup_desc">تذكير عند موعد النسخ الاحتياطي.</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">الإصدار %1$s جاهز للتنزيل.</string>
+    <string name="vm_update_up_to_date">أنت على أحدث إصدار.</string>
+    <string name="vm_update_downloading">ينزّل التحديث…</string>
+    <string name="vm_update_downloaded">تم تنزيل التحديث. اضغط على «تثبيت التحديث» لفتح مثبّت Android.</string>
+    <string name="vm_update_follow_installer">اتبع مثبّت Android لإكمال التحديث.</string>
+    <string name="vm_install_permission_ready">صلاحية التثبيت مفعّلة. اضغط على «تثبيت التحديث» لفتح مثبّت Android.</string>
+    <string name="vm_install_permission_on">صلاحية التثبيت مفعّلة.</string>
+    <string name="vm_install_permission_off">صلاحية التثبيت ما زالت متوقفة. تحتاجها Willow لتثبيت تحديث.</string>
+    <string name="vm_hc_not_connected">غير متصل. تحتاج Willow إلى صلاحية لقراءة وكتابة البيانات الصحية. لم تُشارك أي بيانات.</string>
+    <string name="vm_hc_needs_permission">يحتاج Health Connect إلى الصلاحية مجددًا. أطفئ المفتاح وشغّله للسماح.</string>
+    <string name="vm_hc_off">Health Connect متوقف. أوقفت Willow مشاركة البيانات.</string>
+    <plurals name="vm_hc_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">%1$d يوم</item>
+        <item quantity="two">%1$d يومين</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">استُورد %1$s من Health Connect. تعذر مشاركة سجلاتك مع Health Connect.</string>
+    <string name="vm_hc_connected_no_new">متصل. شاركت Willow %1$s مع Health Connect. لا توجد سجلات جديدة للاستيراد.</string>
+    <string name="vm_hc_connected_both">متصل. استُورد %1$s من Health Connect وتمت مشاركة %2$s.</string>
+</resources>

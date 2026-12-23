@@ -1,7 +1,9 @@
 package com.mangotini.willow.ui
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -67,6 +69,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -77,6 +81,7 @@ import androidx.core.content.FileProvider
 import androidx.health.connect.client.PermissionController
 import com.mangotini.willow.BuildConfig
 import com.mangotini.willow.MainViewModel
+import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.BackupCodec
@@ -93,6 +98,8 @@ import com.mangotini.willow.domain.Pregnancy
 import com.mangotini.willow.health.HealthConnectAvailability
 import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.security.PinLock
+import com.mangotini.willow.text.AppLanguage
+import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.PickerCalendar
@@ -169,7 +176,7 @@ fun SettingsScreen(
             }.isSuccess
             Toast.makeText(
                 context,
-                if (ok) "Backup saved" else "Could not save the backup",
+                context.getString(if (ok) R.string.set_backup_saved else R.string.set_backup_save_failed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -224,7 +231,7 @@ fun SettingsScreen(
             }
             context.startActivity(Intent.createChooser(intent, title))
         }.isSuccess
-        if (!ok) Toast.makeText(context, "Could not share the file", Toast.LENGTH_SHORT).show()
+        if (!ok) Toast.makeText(context, context.getString(R.string.set_share_failed), Toast.LENGTH_SHORT).show()
     }
 
     fun shareLatestAutoBackup() {
@@ -232,11 +239,11 @@ fun SettingsScreen(
         if (file == null) {
             Toast.makeText(
                 context,
-                "No automatic backup exists yet. Turn the backup on, or wait for the next scheduled one.",
+                context.getString(R.string.set_no_auto_backup),
                 Toast.LENGTH_LONG
             ).show()
         } else {
-            shareFile(file, "application/octet-stream", "Save encrypted backup")
+            shareFile(file, "application/octet-stream", context.getString(R.string.set_share_encrypted_backup_title))
         }
     }
 
@@ -244,9 +251,9 @@ fun SettingsScreen(
         val report = viewModel.clinicReport()
         val file = report?.let { ClinicPdf.write(context, it, today) }
         if (file == null) {
-            Toast.makeText(context, "Could not make the clinic summary", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.set_clinic_pdf_failed), Toast.LENGTH_SHORT).show()
         } else {
-            shareFile(file, "application/pdf", "Share clinic summary")
+            shareFile(file, "application/pdf", context.getString(R.string.set_share_clinic_summary_title))
         }
     }
 
@@ -262,9 +269,9 @@ fun SettingsScreen(
                 putExtra(Intent.EXTRA_SUBJECT, fileName)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(intent, "Export $fileName"))
+            context.startActivity(Intent.createChooser(intent, context.getString(R.string.set_export_title, fileName)))
         }.isSuccess
-        if (!ok) Toast.makeText(context, "Could not share the file", Toast.LENGTH_SHORT).show()
+        if (!ok) Toast.makeText(context, context.getString(R.string.set_share_failed), Toast.LENGTH_SHORT).show()
     }
 
     fun askNotificationPermissionIfNeeded() {
@@ -283,24 +290,76 @@ fun SettingsScreen(
         item {
             Column(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp)) {
                 Text(
-                    text = "Settings",
+                    text = stringResource(R.string.set_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = WillowColors.Ink
                 )
                 Text(
-                    text = "Private by design. Everything stays on this phone.",
+                    text = stringResource(R.string.set_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
             }
         }
 
+        // ------------------------------------------------------------------ Language
+        item {
+            WillowCard {
+                SectionLabel(text = stringResource(R.string.set_language_label), color = WillowColors.Plum)
+                Text(
+                    text = stringResource(R.string.set_language_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Text(
+                    text = stringResource(R.string.set_language_explainer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val currentTag = AppLanguage.savedTag(context)
+                    val languageOptions = listOf(
+                        "" to R.string.set_language_system,
+                        "es" to R.string.set_language_name_es,
+                        "fr" to R.string.set_language_name_fr,
+                        "de" to R.string.set_language_name_de,
+                        "pt-BR" to R.string.set_language_name_pt_br,
+                        "hi" to R.string.set_language_name_hi,
+                        "ar" to R.string.set_language_name_ar,
+                        "in" to R.string.set_language_name_in,
+                        "zh-CN" to R.string.set_language_name_zh_cn,
+                        "ja" to R.string.set_language_name_ja,
+                        "ru" to R.string.set_language_name_ru,
+                        "tr" to R.string.set_language_name_tr,
+                        "it" to R.string.set_language_name_it
+                    )
+                    languageOptions.forEach { (tag, labelRes) ->
+                        ChoiceChip(
+                            label = stringResource(labelRes),
+                            selected = currentTag == tag,
+                            onClick = {
+                                AppLanguage.setTag(context, tag)
+                                AppLanguage.applyDefaultLocale(tag)
+                                AppStrings.useAndroid(context)
+                                context.findActivity()?.recreate()
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
         // ------------------------------------------------------------------ Cycle info
         item {
             WillowCard {
-                SectionLabel(text = "Cycle & goal", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.set_cycle_goal_label), color = WillowColors.Plum)
                 Text(
-                    text = "Your goal",
+                    text = stringResource(R.string.set_your_goal),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 8.dp)
@@ -328,9 +387,9 @@ fun SettingsScreen(
                 SettingDivider()
 
                 SettingStepper(
-                    title = "Cycle length",
-                    subtitle = "First day of a period to the first day of the next.",
-                    value = "${profile.averageCycleLength} days",
+                    title = stringResource(R.string.set_cycle_length_title),
+                    subtitle = stringResource(R.string.set_cycle_length_subtitle),
+                    value = pluralStringResource(R.plurals.set_days, profile.averageCycleLength, profile.averageCycleLength),
                     onDecrease = { viewModel.setCycleLength(profile.averageCycleLength - 1) },
                     onIncrease = { viewModel.setCycleLength(profile.averageCycleLength + 1) },
                     canDecrease = profile.averageCycleLength > CyclePredictor.MIN_CYCLE_LENGTH,
@@ -340,9 +399,9 @@ fun SettingsScreen(
                 SettingDivider()
 
                 SettingStepper(
-                    title = "Period length",
-                    subtitle = "How many days your period usually lasts.",
-                    value = "${profile.periodLength} days",
+                    title = stringResource(R.string.set_period_length_title),
+                    subtitle = stringResource(R.string.set_period_length_subtitle),
+                    value = pluralStringResource(R.plurals.set_days, profile.periodLength, profile.periodLength),
                     onDecrease = { viewModel.setPeriodLength(profile.periodLength - 1) },
                     onIncrease = { viewModel.setPeriodLength(profile.periodLength + 1) },
                     canDecrease = profile.periodLength > CyclePredictor.MIN_PERIOD_LENGTH,
@@ -352,8 +411,8 @@ fun SettingsScreen(
                 SettingDivider()
 
                 SwitchRow(
-                    title = "Learn from my history",
-                    subtitle = "Once you have 2 complete logged cycles, use your own average cycle and period length for predictions.",
+                    title = stringResource(R.string.set_learn_history_title),
+                    subtitle = stringResource(R.string.set_learn_history_subtitle),
                     checked = profile.learnFromHistory,
                     onCheckedChange = { viewModel.setLearnFromHistory(it) }
                 )
@@ -361,9 +420,9 @@ fun SettingsScreen(
                 SettingDivider()
 
                 SettingStepper(
-                    title = "Luteal phase",
-                    subtitle = "Days from ovulation to your next period. Usually 14.",
-                    value = "${profile.lutealPhase} days",
+                    title = stringResource(R.string.set_luteal_title),
+                    subtitle = stringResource(R.string.set_luteal_subtitle),
+                    value = pluralStringResource(R.plurals.set_days, profile.lutealPhase, profile.lutealPhase),
                     onDecrease = { viewModel.setLutealPhase(profile.lutealPhase - 1) },
                     onIncrease = { viewModel.setLutealPhase(profile.lutealPhase + 1) },
                     canDecrease = profile.lutealPhase > CyclePredictor.MIN_LUTEAL_PHASE,
@@ -386,7 +445,7 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Last period started",
+                            text = stringResource(R.string.set_last_period_started),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink
                         )
@@ -397,7 +456,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                     }
-                    Icon(Icons.Rounded.Edit, contentDescription = "Change date", tint = WillowColors.Plum)
+                    Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.set_cd_change_date), tint = WillowColors.Plum)
                 }
 
                 if (profile.goal == Goal.PREGNANCY) {
@@ -416,21 +475,25 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Due date",
+                                text = stringResource(R.string.set_due_date),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = WillowColors.Ink
                             )
                             Text(
-                                text = DateMath.formatFull(shownDueDate) + if (profile.pregnancyDueDate == null) " (from last period)" else "",
+                                text = if (profile.pregnancyDueDate == null) {
+                                    stringResource(R.string.set_due_date_from_last_period, DateMath.formatFull(shownDueDate))
+                                } else {
+                                    DateMath.formatFull(shownDueDate)
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = WillowColors.Plum,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
-                        Icon(Icons.Rounded.Edit, contentDescription = "Change due date", tint = WillowColors.Plum)
+                        Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.set_cd_change_due_date), tint = WillowColors.Plum)
                     }
                     Text(
-                        text = "Pregnancy mode shows your week and days to go on Today. If no due date is set, Willow uses 280 days from your last period start.",
+                        text = stringResource(R.string.set_pregnancy_mode_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -438,7 +501,7 @@ fun SettingsScreen(
                 }
 
                 Text(
-                    text = "Your logs stay the same when you switch mode. Predictions use your logged cycles when two or more are available. Otherwise they use these numbers.",
+                    text = stringResource(R.string.set_mode_logs_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -514,7 +577,7 @@ fun SettingsScreen(
             Surface(shape = MaterialTheme.shapes.extraLarge, color = androidx.compose.ui.graphics.Color.White) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "When did your last period start?",
+                        text = stringResource(R.string.set_pick_last_period_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = WillowColors.Ink
                     )
@@ -530,7 +593,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        TextButton(onClick = { showDateDialog = false }) { Text("Cancel") }
+                        TextButton(onClick = { showDateDialog = false }) { Text(stringResource(R.string.action_cancel)) }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
@@ -538,9 +601,7 @@ fun SettingsScreen(
                                 showDateDialog = false
                             },
                             shape = CircleShape
-                        ) {
-                            Text("Save")
-                        }
+                        ) { Text(stringResource(R.string.action_save)) }
                     }
                 }
             }
@@ -552,7 +613,7 @@ fun SettingsScreen(
             Surface(shape = MaterialTheme.shapes.extraLarge, color = androidx.compose.ui.graphics.Color.White) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "When is your due date?",
+                        text = stringResource(R.string.set_pick_due_date_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = WillowColors.Ink
                     )
@@ -567,7 +628,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        TextButton(onClick = { showDueDialog = false }) { Text("Cancel") }
+                        TextButton(onClick = { showDueDialog = false }) { Text(stringResource(R.string.action_cancel)) }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
@@ -575,9 +636,7 @@ fun SettingsScreen(
                                 showDueDialog = false
                             },
                             shape = CircleShape
-                        ) {
-                            Text("Save")
-                        }
+                        ) { Text(stringResource(R.string.action_save)) }
                     }
                 }
             }
@@ -597,7 +656,7 @@ fun SettingsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Daily reminder time",
+                        text = stringResource(R.string.set_daily_reminder_time_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = WillowColors.Ink,
                         modifier = Modifier.fillMaxWidth()
@@ -608,7 +667,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        TextButton(onClick = { showTimeDialog = false }) { Text("Cancel") }
+                        TextButton(onClick = { showTimeDialog = false }) { Text(stringResource(R.string.action_cancel)) }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
@@ -616,9 +675,7 @@ fun SettingsScreen(
                                 showTimeDialog = false
                             },
                             shape = CircleShape
-                        ) {
-                            Text("Set time")
-                        }
+                        ) { Text(stringResource(R.string.action_set_time)) }
                     }
                 }
             }
@@ -628,18 +685,18 @@ fun SettingsScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
-            title = { Text("Erase all data?") },
-            text = { Text("This deletes every log, cycle record and setting on this phone. It cannot be undone.") },
+            title = { Text(stringResource(R.string.set_erase_all_title)) },
+            text = { Text(stringResource(R.string.set_erase_all_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     showResetDialog = false
                     viewModel.resetAllData()
                 }) {
-                    Text("Erase everything", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.start_fresh_confirm), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showResetDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -657,12 +714,12 @@ fun SettingsScreen(
                         .padding(20.dp)
                 ) {
                     Text(
-                        text = "Before you connect Health Connect",
+                        text = stringResource(R.string.set_health_before_connect),
                         style = MaterialTheme.typography.titleLarge,
                         color = WillowColors.Ink
                     )
                     Text(
-                        text = "Willow will ask for read and write access to these Health Connect data types. It uses each one only for the purpose below.",
+                        text = stringResource(R.string.set_health_before_connect_text),
                         style = MaterialTheme.typography.bodyMedium,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp, bottom = 12.dp)
@@ -673,7 +730,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TextButton(onClick = { showHealthRationale = false }) { Text("Not now") }
+                        TextButton(onClick = { showHealthRationale = false }) { Text(stringResource(R.string.action_not_now)) }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
@@ -682,7 +739,7 @@ fun SettingsScreen(
                             },
                             shape = CircleShape
                         ) {
-                            Text("Continue")
+                            Text(stringResource(R.string.action_continue))
                         }
                     }
                 }
@@ -693,22 +750,18 @@ fun SettingsScreen(
     if (showInstallPermissionDialog) {
         AlertDialog(
             onDismissRequest = { showInstallPermissionDialog = false },
-            title = { Text("Allow Willow to install updates") },
+            title = { Text(stringResource(R.string.set_install_title)) },
             text = {
-                Text(
-                    "Android needs your permission before Willow can open the update installer. " +
-                        "This lets Willow install its own updates only. Willow never installs anything unless you tap Install update. " +
-                        "You can turn this off again later in Android settings."
-                )
+                Text(stringResource(R.string.set_install_text))
             },
             confirmButton = {
                 TextButton(onClick = {
                     showInstallPermissionDialog = false
                     runCatching { installPermissionLauncher.launch(viewModel.installPermissionSettingsIntent()) }
-                }) { Text("Open settings") }
+                }) { Text(stringResource(R.string.action_open_settings)) }
             },
             dismissButton = {
-                TextButton(onClick = { showInstallPermissionDialog = false }) { Text("Not now") }
+                TextButton(onClick = { showInstallPermissionDialog = false }) { Text(stringResource(R.string.action_not_now)) }
             }
         )
     }
@@ -717,24 +770,18 @@ fun SettingsScreen(
         val updateNeeded = viewModel.healthConnectAvailability() == HealthConnectAvailability.UPDATE_REQUIRED
         AlertDialog(
             onDismissRequest = { showHealthDialog = false },
-            title = { Text(if (updateNeeded) "Update Health Connect" else "Health Connect is not installed") },
+            title = { Text(stringResource(if (updateNeeded) R.string.set_hc_update_title else R.string.set_hc_missing_title)) },
             text = {
-                Text(
-                    if (updateNeeded) {
-                        "The Health Connect app on this phone needs an update before Willow can use it. Update it from the Play Store, then turn the switch on again. Willow keeps working without it."
-                    } else {
-                        "Health Connect is built in on Android 14 and newer. On Android 8 to 13, install Health Connect from the Play Store, then turn the switch on again. Willow keeps working without it."
-                    }
-                )
+                Text(stringResource(if (updateNeeded) R.string.set_hc_update_text else R.string.set_hc_missing_text))
             },
             confirmButton = {
                 TextButton(onClick = {
                     showHealthDialog = false
                     openHealthConnectStore(context)
-                }) { Text("Open Play Store") }
+                }) { Text(stringResource(R.string.set_hc_open_store)) }
             },
             dismissButton = {
-                TextButton(onClick = { showHealthDialog = false }) { Text("Close") }
+                TextButton(onClick = { showHealthDialog = false }) { Text(stringResource(R.string.action_close)) }
             }
         )
     }
@@ -742,17 +789,17 @@ fun SettingsScreen(
     if (pendingEncryptedText != null) {
         AlertDialog(
             onDismissRequest = { pendingEncryptedText = null },
-            title = { Text("Enter the backup passphrase") },
+            title = { Text(stringResource(R.string.set_enter_passphrase_title)) },
             text = {
                 Column {
-                    Text("This is an encrypted Willow backup. Enter the passphrase you set when you turned on the encrypted backup.")
+                    Text(stringResource(R.string.set_enter_passphrase_text))
                     OutlinedTextField(
                         value = passphraseInput,
                         onValueChange = {
                             passphraseInput = it
                             passphraseError = null
                         },
-                        label = { Text("Passphrase") },
+                        label = { Text(stringResource(R.string.set_passphrase_label)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         isError = passphraseError != null,
@@ -786,10 +833,10 @@ fun SettingsScreen(
                             is EncryptedBackup.OpenResult.Error -> passphraseError = opened.message
                         }
                     }
-                }) { Text("Open backup") }
+                }) { Text(stringResource(R.string.set_open_backup)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingEncryptedText = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingEncryptedText = null }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -797,17 +844,17 @@ fun SettingsScreen(
     if (showLockDialog) {
         AlertDialog(
             onDismissRequest = { showLockDialog = false },
-            title = { Text(if (state.privacy.lockEnabled) "Change app-lock PIN" else "Set app-lock PIN") },
+            title = { Text(stringResource(if (state.privacy.lockEnabled) R.string.set_change_pin_title else R.string.set_set_pin_title)) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Text("Use 4 to 8 digits. You will type it when Willow opens.")
+                    Text(stringResource(R.string.set_pin_hint))
                     OutlinedTextField(
                         value = lockPin1,
                         onValueChange = {
                             lockPin1 = it.filter { ch -> ch.isDigit() }.take(PinLock.MAX_PIN_LENGTH)
                             lockError = null
                         },
-                        label = { Text("New PIN") },
+                        label = { Text(stringResource(R.string.set_new_pin)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
@@ -819,14 +866,14 @@ fun SettingsScreen(
                             lockPin2 = it.filter { ch -> ch.isDigit() }.take(PinLock.MAX_PIN_LENGTH)
                             lockError = null
                         },
-                        label = { Text("Repeat PIN") },
+                        label = { Text(stringResource(R.string.set_repeat_pin)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
                     Text(
-                        text = "Lock again after",
+                        text = stringResource(R.string.set_lock_again_after),
                         style = MaterialTheme.typography.titleSmall,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 12.dp)
@@ -838,7 +885,7 @@ fun SettingsScreen(
                     ) {
                         PinLock.IDLE_CHOICES.forEach { minutes ->
                             ChoiceChip(
-                                label = if (minutes == 1) "1 min away" else "$minutes min away",
+                                label = pluralStringResource(R.plurals.set_minutes_away, minutes, minutes),
                                 selected = lockIdle == minutes,
                                 onClick = { lockIdle = minutes }
                             )
@@ -850,8 +897,8 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Fingerprint or face", style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
-                                Text("Use the phone's own biometric prompt to unlock.", style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+                                Text(stringResource(R.string.set_biometric_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                                Text(stringResource(R.string.set_biometric_subtitle), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
                             }
                             Switch(checked = lockBiometric, onCheckedChange = { lockBiometric = it })
                         }
@@ -865,7 +912,7 @@ fun SettingsScreen(
                         )
                     }
                     Text(
-                        text = "If you forget the PIN, Willow cannot recover it.",
+                        text = stringResource(R.string.set_pin_forget_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -875,8 +922,8 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     when {
-                        !PinLock.isValidPinFormat(lockPin1) -> lockError = "Use 4 to 8 digits."
-                        lockPin1 != lockPin2 -> lockError = "The two PINs do not match."
+                        !PinLock.isValidPinFormat(lockPin1) -> lockError = context.getString(R.string.set_pin_error_format)
+                        lockPin1 != lockPin2 -> lockError = context.getString(R.string.set_pin_error_mismatch)
                         else -> {
                             if (viewModel.setAppLock(lockPin1, lockBiometric, lockIdle)) {
                                 lockPin1 = ""
@@ -884,14 +931,14 @@ fun SettingsScreen(
                                 lockError = null
                                 showLockDialog = false
                             } else {
-                                lockError = "Could not save the PIN. Try again."
+                                lockError = context.getString(R.string.set_pin_error_save)
                             }
                         }
                     }
-                }) { Text("Save PIN") }
+                }) { Text(stringResource(R.string.set_save_pin)) }
             },
             dismissButton = {
-                TextButton(onClick = { showLockDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showLockDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -899,17 +946,17 @@ fun SettingsScreen(
     if (showBackupDialog) {
         AlertDialog(
             onDismissRequest = { showBackupDialog = false },
-            title = { Text("Set a backup passphrase") },
+            title = { Text(stringResource(R.string.set_set_passphrase_title)) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Text("The backup file is locked with this passphrase. If you lose the passphrase, the backup cannot be opened. Willow cannot recover it.")
+                    Text(stringResource(R.string.set_set_passphrase_text))
                     OutlinedTextField(
                         value = backupPass1,
                         onValueChange = {
                             backupPass1 = it
                             backupError = null
                         },
-                        label = { Text("Passphrase (at least ${EncryptedBackup.MIN_PASSPHRASE_LENGTH} characters)") },
+                        label = { Text(stringResource(R.string.set_passphrase_min_label, EncryptedBackup.MIN_PASSPHRASE_LENGTH)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         isError = backupError != null,
@@ -921,13 +968,13 @@ fun SettingsScreen(
                             backupPass2 = it
                             backupError = null
                         },
-                        label = { Text("Repeat passphrase") },
+                        label = { Text(stringResource(R.string.set_repeat_passphrase)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
                     Text(
-                        text = "How often",
+                        text = stringResource(R.string.set_how_often),
                         style = MaterialTheme.typography.titleSmall,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 12.dp)
@@ -939,7 +986,7 @@ fun SettingsScreen(
                     ) {
                         AutoBackup.INTERVAL_CHOICES.forEach { days ->
                             ChoiceChip(
-                                label = if (days == 1) "Every day" else "Every $days days",
+                                label = pluralStringResource(R.plurals.set_every_days, days, days),
                                 selected = backupInterval == days,
                                 onClick = { backupInterval = days }
                             )
@@ -954,7 +1001,7 @@ fun SettingsScreen(
                         )
                     }
                     Text(
-                        text = "Willow keeps the passphrase sealed on this phone so the automatic backup can run. On another phone you must type it to restore. Write it down somewhere safe.",
+                        text = stringResource(R.string.settail_backup_note_sealed),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -965,10 +1012,10 @@ fun SettingsScreen(
                 TextButton(onClick = {
                     when {
                         backupPass1.length < EncryptedBackup.MIN_PASSPHRASE_LENGTH ->
-                            backupError = "Use at least ${EncryptedBackup.MIN_PASSPHRASE_LENGTH} characters."
-                        backupPass1 != backupPass2 -> backupError = "The two passphrases do not match."
+                            backupError = context.getString(R.string.set_passphrase_error_short, EncryptedBackup.MIN_PASSPHRASE_LENGTH)
+                        backupPass1 != backupPass2 -> backupError = context.getString(R.string.set_passphrase_error_mismatch)
                         !viewModel.enableAutoBackup(backupPass1, backupInterval) ->
-                            backupError = "Could not secure the passphrase on this phone."
+                            backupError = context.getString(R.string.set_passphrase_error_secure)
                         else -> {
                             backupPass1 = ""
                             backupPass2 = ""
@@ -976,10 +1023,10 @@ fun SettingsScreen(
                             showBackupDialog = false
                         }
                     }
-                }) { Text("Turn on backup") }
+                }) { Text(stringResource(R.string.set_turn_on_backup)) }
             },
             dismissButton = {
-                TextButton(onClick = { showBackupDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showBackupDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -989,35 +1036,41 @@ fun SettingsScreen(
         val first = backup.logs.firstOrNull()?.date
         val last = backup.logs.lastOrNull()?.date
         val range = if (first != null && last != null) {
-            if (first == last) " (${DateMath.formatShort(first)})" else " (${DateMath.formatShort(first)} – ${DateMath.formatShort(last)})"
+            if (first == last) context.getString(R.string.set_restore_date_single, DateMath.formatShort(first))
+            else context.getString(R.string.set_restore_date_range, DateMath.formatShort(first), DateMath.formatShort(last))
         } else {
             ""
         }
+        val fileLogs = pluralStringResource(R.plurals.set_daily_logs_count, backup.logs.size, backup.logs.size)
+        val currentLogs = pluralStringResource(R.plurals.set_daily_logs_count, currentCount, currentCount)
         AlertDialog(
             onDismissRequest = { pendingBackup = null },
-            title = { Text("Restore this backup?") },
+            title = { Text(stringResource(R.string.set_restore_title)) },
             text = {
-                Text(
-                    "The file holds ${backup.logs.size} daily ${if (backup.logs.size == 1) "log" else "logs"}$range, plus your cycle settings and reminder settings.\n\n" +
-                        "Restoring replaces ALL data on this phone: the $currentCount daily ${if (currentCount == 1) "log" else "logs"} saved now, " +
-                        "your goal, cycle and period settings, and your reminder settings. This cannot be undone."
-                )
+                Text(stringResource(R.string.set_restore_text, fileLogs + range, currentLogs))
             },
             confirmButton = {
                 TextButton(onClick = {
                     val data = backup
                     pendingBackup = null
                     viewModel.restoreBackup(data)
-                    Toast.makeText(context, "Backup restored", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.set_backup_restored), Toast.LENGTH_SHORT).show()
                 }) {
-                    Text("Replace my data", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.set_replace_data), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingBackup = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingBackup = null }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
+}
+
+/** Finds the Activity behind a wrapped Compose context, so the screen can restart on a language change. */
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 /** Opens the Health Connect listing in the Play Store, with a web fallback. */
@@ -1087,8 +1140,8 @@ internal fun SettingStepper(
             onIncrease = onIncrease,
             canDecrease = canDecrease,
             canIncrease = canIncrease,
-            decreaseDescription = "Decrease $title",
-            increaseDescription = "Increase $title"
+            decreaseDescription = stringResource(R.string.set_cd_decrease_item, title),
+            increaseDescription = stringResource(R.string.set_cd_increase_item, title)
         )
     }
 }

@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">tidak ada hari dipilih</string>
+    <string name="rplan_every_day">setiap hari</string>
+    <string name="rplan_weekdays">hari kerja</string>
+    <string name="rplan_weekends">akhir pekan</string>
+    <string name="rplan_next_suffix">, berikutnya %1$s pukul %2$s</string>
+    <string name="rplan_schedule">%1$s, %2$s%3$s</string>
+    <string name="rplan_silenced">Semua pengingat dibisukan. Tidak ada yang akan berbunyi sampai Anda menyalakannya lagi.</string>
+    <string name="rplan_quiet_range">%1$s sampai %2$s</string>
+    <string name="rplan_period_line">Perkiraan haid: %1$s, pukul %2$s (diperiksa setiap pagi) · %3$s</string>
+    <string name="rplan_daily_line">Pengingat catat harian: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · dilewati jika Anda sudah mencatat</string>
+    <string name="rplan_pill_line">Pil atau kontrasepsi: %1$s</string>
+    <string name="rplan_appointment_line">Janji temu: %1$s</string>
+    <string name="rplan_backup_line">Pengingat cadangan: %1$s</string>
+    <string name="rplan_none_on">Tidak ada pengingat yang menyala.</string>
+    <string name="rplan_quiet_line">Jam tenang: %1$s. Pengingat di dalam jam tenang dipindahkan ke akhir rentang waktu.</string>
+    <string name="rplan_when_today">hari ini</string>
+    <string name="rplan_when_tomorrow">besok</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="other">dalam %1$d hari</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="other">%1$d siklus</item>
+    </plurals>
+    <string name="insight_trend_not_enough">data belum cukup</string>
+    <string name="insight_trend_shorter">semakin pendek</string>
+    <string name="insight_trend_longer">semakin panjang</string>
+    <string name="insight_trend_steady">stabil</string>
+    <string name="insight_phase_period">saat Anda haid</string>
+    <string name="insight_phase_before">pada hari-hari sebelum haid</string>
+    <string name="insight_phase_ovulation">sekitar ovulasi</string>
+    <string name="insight_phase_middle">di tengah siklus Anda</string>
+    <string name="insight_basis_based_on">Berdasarkan %1$s.</string>
+    <string name="insight_basis_last_cycles">Berdasarkan %1$s terakhir Anda.</string>
+    <string name="insight_not_enough_title">Riwayat belum cukup</string>
+    <string name="insight_avg_title">Rata-rata siklus Anda %1$s hari</string>
+    <string name="insight_avg_body">Siklus Anda berkisar dari %1$d hari sampai %2$d hari. Siklus terpendek dimulai %3$s. Siklus terpanjang dimulai %4$s.</string>
+    <string name="insight_avg_not_enough_body">Willow memerlukan minimal 2 siklus lengkap untuk menampilkan rata-rata dan rentang Anda. Saat ini perkiraan memakai pengaturan Anda, yaitu %1$d hari.</string>
+    <string name="insight_var_title">Siklus Anda %1$s</string>
+    <string name="insight_var_very_steady">sangat stabil</string>
+    <string name="insight_var_fairly_steady">cukup stabil</string>
+    <string name="insight_var_changeable">berubah-ubah</string>
+    <string name="insight_var_quite_variable">cukup bervariasi</string>
+    <plurals name="insight_var_body">
+        <item quantity="other">Siklus terpanjang dan terpendek Anda belakangan ini berselisih %1$d hari.</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">Catat 2 siklus lengkap untuk melihat seberapa besar panjang siklus Anda bervariasi.</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="other">%1$d siklus lengkap</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">Willow memerlukan minimal %1$s untuk dapat berkata apa pun. Anda baru punya %2$s.</string>
+    <string name="insight_trend_title_not_enough">%1$s: riwayat belum cukup</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">Tren 6 siklus terakhir Anda</string>
+    <string name="insight_trend_title12">Tren 12 siklus terakhir Anda</string>
+    <string name="insight_period_trend_title">Tren panjang haid</string>
+    <string name="insight_unit_days">hari</string>
+    <string name="insight_trend_steady_cycle">Panjang siklus Anda stabil di sekitar %1$s %2$s.</string>
+    <string name="insight_trend_steady_period">Panjang haid Anda stabil di sekitar %1$s hari.</string>
+    <string name="insight_trend_body">Panjang siklus Anda %1$s: sekitar %2$s %3$s sebelumnya dan %4$s %5$s belakangan ini.</string>
+    <string name="insight_symptom_pattern">%1$s paling sering dicatat %2$s (%3$d dari %4$d hari tercatat).</string>
+    <string name="insight_symptoms_title">Gejala dan posisinya dalam siklus Anda</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="other">Berdasarkan %1$d hari dengan gejala dalam siklus yang Anda catat.</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">Belum ada pola gejala</string>
+    <string name="insight_no_symptom_patterns_body">Catat gejala, sakit kepala, sakit punggung, atau payudara sensitif pada beberapa hari. Gejala dicocokkan dengan bagian siklus saat gejala itu muncul.</string>
+    <string name="insight_basis_zero_symptom_days">Berdasarkan 0 hari bergejala.</string>
+    <string name="insight_no_clear_pattern_title">Belum ada pola gejala yang jelas</string>
+    <string name="insight_no_clear_pattern_body">Belum ada satu gejala pun yang cukup sering dicatat di satu bagian siklus untuk disebut pola. Terus catat, atau catat lebih banyak hari.</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="other">Berdasarkan %1$d hari dengan gejala.</item>
+    </plurals>
+    <string name="insight_symptom_headache">Sakit kepala</string>
+    <string name="insight_symptom_back_pain">Sakit punggung</string>
+    <string name="insight_symptom_breast_tenderness">Payudara sensitif</string>
+    <string name="insight_range_early">%1$d lebih awal</string>
+    <string name="insight_range_late">%1$d terlambat</string>
+    <plurals name="insight_range_title">
+        <item quantity="other">Haid Anda datang di luar rentang perkiraan pada %1$d dari %2$d siklus</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">Setiap haid dalam riwayat ini dimulai di dalam rentang perkiraan yang diberikan Willow saat itu.</string>
+    <string name="insight_range_body_outside">Haid dimulai di luar rentang (%1$s). Rentang hanyalah perkiraan, jadi sesekali meleset itu wajar. Jika banyak siklus di luar rentang, bicarakan dengan dokter umum.</string>
+    <string name="insight_range_basis">Berdasarkan %1$s yang memiliki perkiraan.</string>
+    <string name="insight_range_not_enough_body">Willow memerlukan minimal 2 siklus lengkap untuk memeriksa apakah haid Anda datang di dalam rentang perkiraan.</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">Minggu-minggu pertama. Banyak orang belum tahu bahwa mereka hamil.</string>
+    <string name="preg_note_2">Minggu-minggu awal. Rasa lelah dan mual umum terjadi. Istirahat saat Anda bisa.</string>
+    <string name="preg_note_3">Banyak orang menjalani pemeriksaan kehamilan pertama sekitar waktu ini.</string>
+    <string name="preg_note_4">Energi beberapa orang mulai kembali. Jaga pola makan dan istirahat tetap teratur.</string>
+    <string name="preg_note_5">Banyak orang mulai merasakan gerakan bayi untuk pertama kalinya sekitar waktu ini.</string>
+    <string name="preg_note_6">Bidan Anda memeriksa tekanan darah Anda dan pertumbuhan bayi saat pemeriksaan.</string>
+    <string name="preg_note_7">Istirahat dan tidur bisa jadi lebih sulit. Pertahankan rutinitas yang membantu Anda.</string>
+    <string name="preg_note_8">Trimester ketiga. Pemeriksaan menjadi lebih sering.</string>
+    <string name="preg_note_9">Pikirkan rencana persalinan dan tempat Anda akan melahirkan.</string>
+    <string name="preg_note_10">Bayi akan segera lahir. Pelajari tanda-tanda persalinan dan hubungi bidan jika ada pertanyaan.</string>
+    <string name="preg_note_11">Sudah melewati perkiraan tanggal lahir. Bidan akan memeriksa Anda dan bayi. Hubungi unit bersalin jika Anda khawatir.</string>
+    <string name="preg_week_zero">Minggu 0</string>
+    <string name="preg_week_day">Minggu %1$d · hari %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="other">%1$d hari lagi</item>
+    </plurals>
+    <string name="preg_due_tomorrow">Perkiraan lahir besok</string>
+    <string name="preg_due_today">Perkiraan lahir hari ini</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="other">%1$d hari lewat perkiraan lahir</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Diagnostik Willow</string>
+    <string name="diag_report_app_version">Versi aplikasi: %1$s (build %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">Perangkat: %1$s</string>
+    <string name="diag_report_db_version">Versi basis data: %1$d</string>
+    <string name="diag_report_rows">Baris catatan harian: %1$d</string>
+    <string name="diag_report_period_days">Hari haid tercatat: %1$d</string>
+    <string name="diag_report_simple_mode">Mode sederhana: %1$s</string>
+    <string name="diag_report_app_lock">Kunci aplikasi: %1$s</string>
+    <string name="diag_report_auto_backup">Cadangan terenkripsi otomatis: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">Sakelar: %1$s</string>
+    <string name="diag_report_available">Tersedia: %1$s</string>
+    <string name="diag_report_permission">Izin diberikan: %1$s</string>
+    <string name="diag_report_reminders">Pengingat</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">Kesalahan terbaru (hanya disimpan di ponsel ini)</string>
+    <string name="diag_report_none_recorded">Tidak ada yang tercatat.</string>
+    <string name="diag_report_footer">Laporan ini tidak memuat detail siklus. Dibuat di ponsel dan hanya dibagikan oleh Anda.</string>
+    <string name="diag_on">nyala</string>
+    <string name="diag_off">mati</string>
+    <string name="diag_yes">ya</string>
+    <string name="diag_no">tidak</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow Period Tracker – ringkasan data</string>
+    <string name="dsum_created">Dibuat: %1$s</string>
+    <string name="dsum_goal">Tujuan: %1$s</string>
+    <string name="dsum_last_period_start">Awal haid terakhir: %1$s</string>
+    <string name="dsum_avg_cycle">Rata-rata panjang siklus: %1$d hari</string>
+    <string name="dsum_avg_period">Rata-rata panjang haid: %1$d hari</string>
+    <string name="dsum_next_period">Perkiraan haid berikutnya: %1$s</string>
+    <string name="dsum_ovulation">Perkiraan ovulasi: %1$s</string>
+    <string name="dsum_fertile_window">Perkiraan jendela subur: %1$s</string>
+    <string name="dsum_cycle_history">Riwayat siklus (%1$d tercatat)</string>
+    <string name="dsum_no_cycles">- Belum ada siklus yang dicatat</string>
+    <string name="dsum_cycle_line">- Mulai %1$s · siklus %2$s · haid %3$d hari</string>
+    <string name="dsum_cycle_length_days">%1$d hari</string>
+    <string name="dsum_ongoing">berlangsung</string>
+    <string name="dsum_daily_logs">Catatan harian (%1$d)</string>
+    <string name="dsum_no_days">- Belum ada hari yang dicatat</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">aliran: %1$s</string>
+    <string name="dsum_part_symptoms">gejala: %1$s</string>
+    <string name="dsum_part_mood">suasana hati: %1$s</string>
+    <string name="dsum_part_discharge">lendir: %1$s</string>
+    <string name="dsum_part_sex">seks: %1$s</string>
+    <string name="dsum_part_ovulation_test">tes ovulasi: %1$s</string>
+    <string name="dsum_part_water">air: %1$s</string>
+    <string name="dsum_part_temperature">suhu: %1$s °C</string>
+    <string name="dsum_part_weight">berat badan: %1$s kg</string>
+    <string name="dsum_part_sleep">tidur: %1$s jam</string>
+    <string name="dsum_part_exercise">olahraga: %1$s</string>
+    <string name="dsum_part_cravings">ngidam: %1$s</string>
+    <string name="dsum_part_appetite">nafsu makan: %1$s</string>
+    <string name="dsum_part_headache">sakit kepala: %1$s</string>
+    <string name="dsum_part_back_pain">sakit punggung: %1$s</string>
+    <string name="dsum_part_breast_tenderness">payudara sensitif: %1$s</string>
+    <string name="dsum_part_skin">kulit: %1$s</string>
+    <string name="dsum_part_digestion">pencernaan: %1$s</string>
+    <string name="dsum_part_libido">libido: %1$s</string>
+    <string name="dsum_part_medication">obat: %1$s</string>
+    <string name="dsum_part_evening_temperature">suhu malam: %1$s °C</string>
+    <string name="dsum_part_perimenopause">tanda perimenopause: %1$s</string>
+    <string name="dsum_part_appointment">janji temu: %1$s</string>
+    <string name="dsum_part_note">catatan: %1$s</string>
+    <string name="dsum_footer_1">Perkiraan berdasarkan tanggal yang dicatat. Willow bukan saran medis</string>
+    <string name="dsum_footer_2">dan tidak boleh dipakai sebagai alat kontrasepsi.</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">Ringkasan</string>
+    <string name="clin_section_timeline">Linimasa (P = hari haid, . = hari lain)</string>
+    <string name="clin_section_symptoms">Pola gejala</string>
+    <string name="clin_section_insights">Wawasan siklus</string>
+    <string name="clin_section_notes">Catatan pilihan pengguna</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · panjang siklus %1$d hari</string>
+    <string name="clin_timeline_next_not_in_range"> · haid berikutnya di luar rentang</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="other">Haid %1$s · %2$d hari%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">Tidak ada haid yang dicatat dalam rentang tanggal ini.</string>
+    <plurals name="clin_date_range">
+        <item quantity="other">Rentang tanggal: %1$s sampai %2$s (%3$d hari)</item>
+    </plurals>
+    <string name="clin_goal_in_app">Tujuan di aplikasi: %1$s</string>
+    <string name="clin_cycles_complete">Siklus lengkap dalam rentang: %1$d</string>
+    <string name="clin_average_cycle_range">Rata-rata siklus dalam rentang: %1$s hari (terpendek %2$d, terpanjang %3$d, variasi %4$d hari)</string>
+    <string name="clin_period_length_range">Panjang haid dalam rentang: %1$s hari</string>
+    <string name="clin_not_enough_cycles">Siklus lengkap dalam rentang ini belum cukup untuk dirata-rata. Catat minimal 2 haid.</string>
+    <string name="clin_avg_cycle_used">Rata-rata siklus untuk perkiraan: %1$d hari (%2$s)</string>
+    <string name="clin_learned_from_logged">dipelajari dari siklus yang dicatat</string>
+    <string name="clin_app_setting">pengaturan aplikasi</string>
+    <string name="clin_avg_period_used">Rata-rata haid untuk perkiraan: %1$d hari</string>
+    <string name="clin_symptoms_days_logged">Gejala (hari dicatat): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="other">Sakit kepala pada %1$d hari</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="other">Sakit punggung pada %1$d hari</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="other">Payudara sensitif pada %1$d hari</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="other">Rata-rata tidur %1$s jam pada %2$d hari</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="other">Rata-rata olahraga %1$d menit pada %2$d hari</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">Tanda perimenopause: %1$s</string>
+    <string name="clin_no_symptoms_in_range">Tidak ada gejala atau kolom catatan tambahan dalam rentang ini.</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">Tidak ada catatan dalam rentang ini.</string>
+    <string name="clin_older_periods_not_shown">(haid lama tidak ditampilkan)</string>
+    <string name="clin_title">Ringkasan dokter Willow</string>
+    <string name="clin_subtitle">Untuk janji temu dokter umum atau dokter kandungan · %1$s sampai %2$s</string>
+    <string name="clin_footer_1">Perkiraan di Willow berdasarkan tanggal yang dicatat. Bukan saran medis dan tidak boleh dipakai sebagai alat kontrasepsi.</string>
+    <string name="clin_footer_2">Ringkasan ini dibuat di ponsel oleh Willow. Tidak ada data yang dikirim ke mana pun.</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">Per: %1$s</string>
+    <string name="clinic_goal_in_app">Tujuan di aplikasi: %1$s</string>
+    <string name="clinic_last_period_started">Awal haid terakhir: %1$s</string>
+    <string name="clinic_avg_cycle">Rata-rata siklus: %1$d hari (%2$s)</string>
+    <string name="clinic_learned_from_logged">dipelajari dari siklus yang dicatat</string>
+    <string name="clinic_app_setting">pengaturan aplikasi</string>
+    <string name="clinic_avg_period">Rata-rata haid: %1$d hari</string>
+    <string name="clinic_variation">Variasi siklus: %1$d hari (terpanjang dikurangi terpendek dari %2$d siklus terakhir yang dicatat)</string>
+    <string name="clinic_variation_not_enough">Variasi siklus: siklus yang dicatat belum cukup</string>
+    <string name="clinic_logged_cycles">Siklus tercatat: %1$d</string>
+    <string name="clinic_next_period_estimate">Perkiraan haid berikutnya: %1$s (perkiraan tengah %2$s)</string>
+    <string name="clinic_fertile_estimate">Perkiraan jendela subur: %1$s, perkiraan ovulasi %2$s</string>
+    <string name="clinic_estimate_confidence">Keyakinan perkiraan: %1$s</string>
+    <string name="clinic_note_prefix">Catatan: %1$s</string>
+    <string name="clinic_no_cycles">Belum ada siklus yang dicatat.</string>
+    <string name="clinic_cycle_line">Dimulai %1$s · panjang siklus %2$s · haid %3$d hari</string>
+    <string name="clinic_cycle_length_days">%1$d hari</string>
+    <string name="clinic_ongoing">berlangsung</string>
+    <string name="clinic_older_cycles_not_shown">(siklus lama tidak ditampilkan)</string>
+    <string name="clinic_no_symptoms">Tidak ada gejala atau suasana hati yang dicatat.</string>
+    <string name="clinic_symptoms_days_logged">Gejala (hari dicatat): %1$s</string>
+    <string name="clinic_moods_days_logged">Suasana hati (hari dicatat): %1$s</string>
+    <string name="clinic_discharge">Lendir: %1$s</string>
+    <string name="clinic_temperature">Suhu dicatat pada %1$d hari (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">Berat badan dicatat pada %1$d hari (%2$s–%3$s kg)</string>
+    <string name="clinic_positive_ovulation">Tes ovulasi positif: %1$d hari</string>
+    <string name="clinic_sleep">Tidur dicatat pada %1$d hari (rata-rata %2$s jam)</string>
+    <string name="clinic_exercise">Olahraga dicatat pada %1$d hari (rata-rata %2$d menit)</string>
+    <string name="clinic_headache_logged">Sakit kepala dicatat pada %1$d hari</string>
+    <string name="clinic_back_pain_logged">Sakit punggung dicatat pada %1$d hari</string>
+    <string name="clinic_tenderness_logged">Payudara sensitif dicatat pada %1$d hari</string>
+    <string name="clinic_cravings">Ngidam: %1$s</string>
+    <string name="clinic_perimenopause">Tanda perimenopause (hari dicatat): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="other">Obat dicatat pada %1$d hari: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">Janji temu berikutnya: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">Tidak ada catatan yang dicatat.</string>
+    <string name="clinic_title">Ringkasan siklus Willow</string>
+    <string name="clinic_subtitle">Untuk janji temu dokter umum atau dokter kandungan · disiapkan %1$s</string>
+    <string name="clinic_section_summary">Ringkasan</string>
+    <string name="clinic_section_history">Riwayat siklus</string>
+    <string name="clinic_section_symptoms">Gejala dan suasana hati dari waktu ke waktu</string>
+    <string name="clinic_section_notes">Catatan terbaru</string>
+    <string name="clinic_footer_1">Perkiraan di Willow berdasarkan tanggal yang dicatat. Bukan saran medis dan tidak boleh dipakai sebagai alat kontrasepsi.</string>
+    <string name="clinic_footer_2">Ringkasan ini dibuat di ponsel oleh Willow. Tidak ada data yang dikirim ke mana pun.</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">Anda punya pengingat di Willow.</string>
+    <string name="notif_generic_title">Pengingat Willow</string>
+    <string name="notif_generic_text">Buka Willow untuk melihat pengingat Anda.</string>
+    <string name="notif_daily_title">Bagaimana perasaan Anda hari ini?</string>
+    <string name="notif_daily_text">Luangkan waktu sejenak untuk mencatat aliran, suasana hati, atau gejala Anda di Willow.</string>
+    <string name="notif_period_partner_title">Haid yang Anda catat diperkirakan %1$s</string>
+    <string name="notif_period_title">Haid Anda diperkirakan %1$s</string>
+    <string name="notif_period_text">Perkiraan untuk %1$s. Ini perkiraan, bukan alat kontrasepsi. Siapkan pembalut, tampon, atau cangkir haid.</string>
+    <string name="notif_pill_title">Pengingat kontrasepsi</string>
+    <string name="notif_pill_text">Waktunya pil atau kontrasepsi Anda. Willow hanya pengingat dan tidak melindungi Anda.</string>
+    <string name="notif_appointment_title">Janji temu %1$s</string>
+    <string name="notif_appointment_text">Buka Willow untuk melihat detail yang Anda catat untuk janji temu ini.</string>
+    <string name="notif_backup_title">Waktunya membuat cadangan</string>
+    <string name="notif_backup_text">Buka Willow dan bagikan cadangan terenkripsi terbaru, atau simpan cadangan biasa dari Pengaturan.</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">Pengingat catat harian</string>
+    <string name="chan_daily_desc">Pengingat lembut untuk mencatat bagaimana perasaan Anda.</string>
+    <string name="chan_period_name">Haid akan segera datang</string>
+    <string name="chan_period_desc">Pemberitahuan sebelum perkiraan haid Anda.</string>
+    <string name="chan_pill_name">Pengingat pil atau kontrasepsi</string>
+    <string name="chan_pill_desc">Pengingat pada waktu yang Anda atur.</string>
+    <string name="chan_appointment_name">Pengingat janji temu</string>
+    <string name="chan_appointment_desc">Pengingat tentang janji temu yang Anda catat.</string>
+    <string name="chan_backup_name">Pengingat cadangan</string>
+    <string name="chan_backup_desc">Pengingat saat cadangan sudah waktunya.</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">Versi %1$s siap diunduh.</string>
+    <string name="vm_update_up_to_date">Anda sudah memakai versi terbaru.</string>
+    <string name="vm_update_downloading">Mengunduh pembaruan…</string>
+    <string name="vm_update_downloaded">Pembaruan terunduh. Ketuk Pasang pembaruan untuk membuka pemasang Android.</string>
+    <string name="vm_update_follow_installer">Ikuti pemasang Android untuk menyelesaikan pembaruan.</string>
+    <string name="vm_install_permission_ready">Izin pemasangan menyala. Ketuk Pasang pembaruan untuk membuka pemasang Android.</string>
+    <string name="vm_install_permission_on">Izin pemasangan menyala.</string>
+    <string name="vm_install_permission_off">Izin pemasangan masih mati. Willow memerlukannya untuk memasang pembaruan.</string>
+    <string name="vm_hc_not_connected">Belum terhubung. Willow memerlukan izin untuk membaca dan menulis data kesehatan. Tidak ada yang dibagikan.</string>
+    <string name="vm_hc_needs_permission">Health Connect memerlukan izin lagi. Matikan lalu nyalakan sakelarnya untuk mengizinkan.</string>
+    <string name="vm_hc_off">Health Connect mati. Willow berhenti berbagi data.</string>
+    <plurals name="vm_hc_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Mengimpor %1$s dari Health Connect. Tidak dapat membagikan catatan Anda ke Health Connect.</string>
+    <string name="vm_hc_connected_no_new">Terhubung. Willow membagikan %1$s ke Health Connect. Tidak ada catatan baru untuk diimpor.</string>
+    <string name="vm_hc_connected_both">Terhubung. Mengimpor %1$s dari Health Connect dan membagikan %2$s.</string>
+</resources>

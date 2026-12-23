@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Geri</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_continue">Devam</string>
+    <string name="action_not_now">Şimdi değil</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_set_time">Saati ayarla</string>
+    <string name="action_log_period">Adet kaydet</string>
+    <string name="action_open_settings">Ayarları aç</string>
+    <string name="action_see_patterns">Örüntüleri gör</string>
+    <string name="action_today">Bugün</string>
+    <!-- Help -->
+    <string name="help_title">Yardım</string>
+    <string name="help_subtitle">Yanıtlar çevrimdışı çalışır. Hiçbir yere gönderilmez.</string>
+    <string name="help_search_label">Yardımda ara</string>
+    <string name="help_count_all">%1$d yanıt</string>
+    <string name="help_count_results">%1$d eşleşen yanıt</string>
+    <string name="help_no_results">Yanıt bulunamadı</string>
+    <string name="help_no_results_hint">Daha basit bir kelime deneyin; örneğin yedek, hatırlatıcı, içe aktarma veya Health Connect.</string>
+    <string name="help_storage_label">Willow neyi saklar</string>
+    <string name="help_storage_short">Hiçbir şey bu telefondan çıkmaz.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Tanılar</string>
+    <string name="diagnostics_subtitle">Bu kurulumla ilgili bilgiler. Yalnızca bu telefonda tutulur.</string>
+    <string name="diagnostics_report_label">Tanı raporu</string>
+    <string name="diagnostics_share">Tanıları paylaş</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Sıfırdan başla</string>
+    <string name="start_fresh_explainer">Bu telefondaki tüm kayıtları, döngü kayıtlarını ve ayarları siler. Onaylamak için bir kelime yazmanız gerekir.</string>
+    <string name="start_fresh_button">Sıfırdan başla…</string>
+    <string name="start_fresh_title">Sıfırdan başlansın mı?</string>
+    <string name="start_fresh_dialog_text">Bu işlem bu telefondaki tüm kayıtları, döngü kayıtlarını, hatırlatıcıları ve ayarları siler. Geri alınamaz. Onaylamak için %1$s yazın.</string>
+    <string name="start_fresh_confirm">Her şeyi sil</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Klinisyen özeti</string>
+    <string name="clinician_subtitle">Bir tarih aralığı seçin, sonra metin veya PDF olarak paylaşın.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Klinisyen özeti</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Hatırlatıcılar</string>
+    <string name="settings_reminders_title">Sessiz, esnek hatırlatıcılar</string>
+    <string name="settings_identity_label">Kimlik</string>
+    <string name="settings_identity_title">Willow size nasıl hitap eder</string>
+    <string name="settings_identity_explainer">Zamirleri veya sade \"siz\" üslubunu seçin, cinsiyetli kelimeleri gizleyin ve kimin takip ettiğini belirtin.</string>
+    <string name="settings_identity_how">Willow size nasıl hitap eder</string>
+    <string name="settings_identity_hide_title">Cinsiyetli kelimeleri gizle</string>
+    <string name="settings_identity_hide_desc">Kadın, kadınlar veya dişil yerine \"kişi\" ve \"kişiler\" kullanır.</string>
+    <string name="settings_identity_example">Örnek: %1$s</string>
+    <string name="settings_identity_who">Kim takip ediyor</string>
+    <string name="settings_identity_note">İfadeler Bugün ekranında, Öğren\'de ve klinik özetinde değişir. Kaydettiğiniz hiçbir şey değişmez.</string>
+    <string name="settings_simple_label">Erişilebilirlik</string>
+    <string name="settings_simple_title">Basit mod</string>
+    <string name="settings_simple_explainer">Daha büyük yazı, daha az kart ve ekstra ekranlar tek bir düğmenin arkasında.</string>
+    <string name="settings_simple_note">Yazı boyutları her iki modda da telefonunuzun yazı tipi boyutu ayarına uyar, en büyük boyuta kadar.</string>
+    <string name="settings_help_label">Yardım ve tanılar</string>
+    <string name="settings_help_title">Yardım ve tanılar</string>
+    <string name="settings_help_note">Yardım, sık sorulan soruları çevrimdışı yanıtlar. Tanılar uygulama bilgilerini ve yalnızca bu telefonda tutulan kısa bir hata günlüğünü gösterir.</string>
+    <string name="action_open_help">Yardımı aç</string>
+    <string name="action_open_diagnostics">Tanıları aç</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">Siz açana kadar tüm hatırlatıcılar kapalıdır. Bildirimler varsayılan olarak kilit ekranında döngü ayrıntıları göstermez.</string>
+    <string name="reminders_turn_on">Hatırlatıcıları yeniden aç</string>
+    <string name="reminders_silence_all">Tüm hatırlatıcıları sustur</string>
+    <string name="reminder_period_title">Adet bekleniyor</string>
+    <string name="reminder_period_sub">Her sabah kontrol edilir. Adetin yakında başlayacağını söyler. Yalnızca bir tahmin.</string>
+    <string name="reminder_daily_title">Günlük kayıt hatırlatması</string>
+    <string name="reminder_daily_sub">Nasıl hissettiğinizi kaydetmeniz için nazik bir hatırlatma.</string>
+    <string name="reminder_skip_title">Zaten kaydettiysem atla</string>
+    <string name="reminder_skip_sub">Günlüğü olan bir gün için hatırlatma yapılmaz.</string>
+    <string name="reminder_pill_title">Hap veya doğum kontrolü</string>
+    <string name="reminder_pill_sub">Ayarladığınız saatte hatırlatma. Willow yalnızca bir hatırlatıcıdır, doğum kontrol yöntemi değildir.</string>
+    <string name="reminder_appointment_title">Randevu</string>
+    <string name="reminder_appointment_sub">Kaydettiğiniz bir randevunun bir gün öncesi ve randevu günü çalar.</string>
+    <string name="reminder_backup_title">Yedek hatırlatması</string>
+    <string name="reminder_backup_sub">Otomatik şifreli yedeğinizin zamanı geldiğinde çalar. Şifreli yerel yedeğin açık olması gerekir.</string>
+    <string name="reminder_quiet_title">Sessiz saatler</string>
+    <string name="reminder_quiet_sub">Sessiz saatlere denk gelen bir hatırlatma, aralığın sonuna taşınır.</string>
+    <string name="reminder_from">Başlangıç: %1$s</string>
+    <string name="reminder_to">Bitiş: %1$s</string>
+    <string name="reminder_time_button">Saat: %1$s</string>
+    <string name="reminder_no_days">Gün seçilmedi</string>
+    <string name="reminder_every_day">Her gün</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <string name="reminder_time_period">Adet hatırlatma saati</string>
+    <string name="reminder_time_daily">Günlük kayıt hatırlatma saati</string>
+    <string name="reminder_time_pill">Hap hatırlatma saati</string>
+    <string name="reminder_time_appointment">Randevu hatırlatma saati</string>
+    <string name="reminder_time_backup">Yedek hatırlatma saati</string>
+    <string name="reminder_time_quiet_start">Sessiz saat başlangıcı</string>
+    <string name="reminder_time_quiet_end">Sessiz saat bitişi</string>
+    <string name="reminder_day_mon">P</string>
+    <string name="reminder_day_tue">S</string>
+    <string name="reminder_day_wed">Ç</string>
+    <string name="reminder_day_thu">P</string>
+    <string name="reminder_day_fri">C</string>
+    <string name="reminder_day_sat">C</string>
+    <string name="reminder_day_sun">P</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow kilitli</string>
+    <string name="lock_subtitle">Kayıtlarınızı görmek için PIN girin. Kilidi açana kadar hiçbir şey gösterilmez.</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">Kilidi aç</string>
+    <string name="lock_unlock_biometric">Parmak izi veya yüzle aç</string>
+    <string name="lock_wrong_pin">Bu PIN yanlış. Tekrar deneyin.</string>
+    <string name="lock_forgot">PIN\'inizi mi unuttunuz? Willow bunu kurtaramaz. Baştan başlamak için Android ayarlarından uygulama verilerini silin.</string>
+    <string name="lock_biometric_title">Willow\'u aç</string>
+    <string name="lock_biometric_subtitle">Parmak izinizi veya yüzünüzü kullanın</string>
+    <string name="lock_biometric_negative">PIN kullan</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Geçmiş bir adet kaydet</string>
+    <string name="log_past_explainer">Adetin ilk gününü seçin. Willow o günü ve adet uzunluğunuza kadar sonraki günleri adet günü olarak işaretler. Daha sonra değiştirebilir veya silebilirsiniz.</string>
+    <string name="log_past_one_month">1 ay önce</string>
+    <string name="log_past_one_year">1 yıl önce</string>
+    <string name="log_past_start_date">Başlangıç tarihi: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">Bu nasıl tahmin ediliyor</string>
+    <string name="prediction_basis_ranges">Sonraki adet tahmini: %1$s. Doğurgan pencere tahmini: %2$s.</string>
+    <string name="prediction_basis_late">Bugün orta tahminin geçti. Döngüler değiştiğinde bu yaygındır. Yeni bir adet, siz kaydettiğinizde başlar.</string>
+    <string name="prediction_basis_footer">Bu tarihler tahmindir, kesin bilgi değildir. Willow doğum kontrol yöntemi değildir.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Döngü uzunlukları</string>
+    <string name="cycle_source_history">Geçmişiniz kullanılıyor: %1$d günlük döngü, %2$d günlük adet</string>
+    <string name="cycle_source_history_note">Son tamamlanmış kayıtlı adetlerinizden öğrenildi. Kaçırılmış kayda benzeyen boşluklar yok sayılır.</string>
+    <string name="cycle_source_use_settings">Bunun yerine ayarlarımı kullan</string>
+    <string name="cycle_source_settings">Ayarlarınız kullanılıyor: %1$d günlük döngü, %2$d günlük adet</string>
+    <string name="cycle_source_logs_average">Kayıtlarınız ortalama %1$d günlük bir döngü ve %2$d günlük bir adet gösteriyor.</string>
+    <string name="cycle_source_use_history">Geçmişimi kullan</string>
+    <string name="cycle_source_needs_two">2 tam kayıtlı döngüden sonra Willow döngü ve adet uzunluklarınızı burada öğrenir.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Gebelik · %1$d. trimester</string>
+    <string name="pregnancy_due">Tahmini doğum %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">Bu tahmini doğum tarihi son adetinizin başlangıcından (%1$s) hesaplanır. Ayarlarda belirleyebilir veya değiştirebilirsiniz.</string>
+    <string name="pregnancy_disclaimer">Genel bilgi, tıbbi tavsiye değildir. Bakımınız için en iyi kaynak ebe veya aile hekiminizdir.</string>
+    <string name="appointments_label">Randevular</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">Randevu eklemek veya değiştirmek için takvimde o günü açın ve ayrıntılı kayıtta Randevu alanını kullanın.</string>
+    <string name="appointment_none">Henüz randevu kaydedilmedi.</string>
+    <string name="appointment_add_hint">Gelecekte bir günü kaydedin, ayrıntılı kaydını açın ve bir randevu notu ekleyin (örneğin \"Ebe, 10.30\"). Burada görünür.</string>
+    <string name="perimenopause_label">Perimenopoz</string>
+    <string name="perimenopause_vary_many">Döngüleriniz %1$d gün değişiyor. Döngü uzunluğunun değişmesi perimenopozda yaygındır.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">Son döngüleriniz %1$d gün değişiyor.</item>
+        <item quantity="other">Son döngüleriniz %1$d gün değişiyor.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Döngünüzün ne kadar değiştiğini görmek için iki tam döngü kaydedin.</string>
+    <string name="perimenopause_no_signs">Henüz perimenopoz belirtisi kaydedilmedi. Ayrıntılı kayıtta bir güne ekleyin: sıcak basmaları, gece terlemeleri, uyku, ruh hali ve daha fazlası.</string>
+    <string name="perimenopause_most_signs">En çok kaydedilen belirtiler: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d gün)</item>
+        <item quantity="other">%1$s (%2$d gün)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Tahminler kaydettiğiniz tarihleri kullanır ve döngüler değiştiğinde daha az sabit olur. Bu beklenen bir durumdur, hata değildir.</string>
+    <string name="contraception_label">Doğum kontrolü modu</string>
+    <string name="contraception_body">Bu mod yalnızca adetlerinizi ve hatırlatıcılarınızı takip eder. Doğurgan pencere ve gebelik olasılığı tahmini göstermez.</string>
+    <string name="contraception_note">Willow doğum kontrol yöntemi değildir. Size uygun doğum kontrolü için bir hekime, cinsel sağlık kliniğine veya eczaneye danışın.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Takvim</string>
+    <string name="calendar_subtitle">Kaydını açmak için geçmiş veya bugünkü herhangi bir güne dokunun.</string>
+    <string name="legend_period">Adet</string>
+    <string name="legend_predicted">Tahmini</string>
+    <string name="legend_fertile">Doğurgan (tahmini)</string>
+    <string name="legend_range">Tahmin aralığı</string>
+    <string name="legend_ovulation">Yumurtlama</string>
+    <string name="calendar_day_status_period">adet günü</string>
+    <string name="calendar_day_status_predicted">tahmini adet</string>
+    <string name="calendar_day_status_fertile">doğurgan gün, tahmini</string>
+    <string name="calendar_day_status_ovulation">tahmini yumurtlama</string>
+    <string name="calendar_day_status_logged">kaydı var</string>
+    <string name="calendar_day_status_today">bugün</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">Bu ay</string>
+    <string name="calendar_month_summary">%3$s ayında %1$d tahmini adet günü ve %2$d doğurgan gün.</string>
+    <string name="calendar_month_empty">%1$s ayında tahmini adet veya doğurgan gün yok. Bugüne daha yakın bir aya bakın.</string>
+    <string name="calendar_coming_up">Yaklaşanlar</string>
+    <string name="calendar_next_periods">Sonraki tahmini adetler</string>
+    <string name="calendar_estimate_fertility">Tahmin %1$s · yumurtlama yaklaşık %2$s</string>
+    <string name="calendar_estimate">Tahmin %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Önceki ay</string>
+    <string name="cd_next_month">Sonraki ay</string>
+    <string name="cd_decrease">Azalt</string>
+    <string name="cd_increase">Artır</string>
+    <string name="cd_date_selected">seçili</string>
+    <string name="ring_label">Döngü günü</string>
+    <string name="ring_day">Gün %1$d</string>
+    <string name="ring_late">Adet gecikti</string>
+    <string name="ring_late_sub">Tahmini tarihten %1$s geçti</string>
+    <string name="ring_ovulation_in">Yumurtlamaya %1$d gün</string>
+    <string name="ring_ovulation_tomorrow">Yarın yumurtlama</string>
+    <string name="ring_ovulation_today">Bugün yumurtlama</string>
+    <string name="ring_ovulation_peak">Doğurgan pencerenin zirvesi</string>
+    <string name="ring_period_today">Adetin bugün bekleniyor</string>
+    <string name="ring_period_today_sub">Kendinize iyi bakın</string>
+    <string name="ring_period_in">Adete %1$d gün</string>
+</resources>

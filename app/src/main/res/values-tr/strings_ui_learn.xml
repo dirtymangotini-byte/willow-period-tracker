@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">Öğren</string>
+    <string name="learn_subtitle">Kısa sağlık yazıları ve basit bir rehber. Çevrimdışı çalışır.</string>
+    <string name="learn_ask_guide">Rehbere sor</string>
+    <string name="learn_ask_guide_subtitle">Bir soru seçin. Rehber 3 kısa soru sorar ve tek bir yanıt verir. Yapay zeka yok, internet yok.</string>
+    <string name="learn_cd_open">Aç</string>
+    <string name="learn_cd_read">Oku</string>
+    <string name="learn_health_library">Sağlık kütüphanesi</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">Sade dille yazılmış %1$d kısa yazı.</item>
+        <item quantity="other">Sade dille yazılmış %1$d kısa yazı.</item>
+    </plurals>
+    <string name="learn_sources_line">Kaynaklar: %1$s. Bağlantılar tarayıcınızda açılır.</string>
+    <string name="learn_sources_for_page">Bu sayfanın kaynakları</string>
+    <string name="learn_back_to_learn">Öğren\'e dön</string>
+    <string name="learn_guide_title">Rehber</string>
+    <string name="learn_question_progress">Soru %1$d / %2$d</string>
+    <string name="learn_see_answer">Yanıtı gör</string>
+    <string name="learn_answer_first">Önce soruları yanıtlayın</string>
+    <string name="learn_what_this_can_mean">Bu ne anlama gelebilir</string>
+    <string name="learn_what_to_watch">Dikkat etmeniz gerekenler</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">Ne zaman bir hekime görünmeli</string>
+    <string name="learn_read_on_web">%1$s kaynağını web\'de oku</string>
+    <string name="learn_start_again">Baştan başla</string>
+    <string name="learn_rules_note">Yanıtlarınız bu telefondaki sabit kurallara göre değerlendirilir. Hiçbir yere gönderilmez.</string>
+    <string name="learn_source_links_note">Bağlantılar tarayıcınızda açılır. Willow bu sayfalar için kendisi hiç internete bağlanmaz.</string>
+    <string name="learn_no_browser">%1$s açmak için tarayıcı bulunamadı</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">Yanıtı gizle</string>
+    <string name="helpscreen_show_answer">Yanıtı göster</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Gizlilik</string>
+    <string name="privacy_subtitle">Telefonunuzda ne kaldığı ve internete çıkan tek şey.</string>
+    <string name="privacy_intro">Willow\'un hesabı, reklamı, izlemesi veya analizi yok. Kayıtlarınız yalnızca bu telefondaki bu uygulamada saklanır.</string>
+    <string name="privacy_card_phone_heading">Telefonda kalanlar</string>
+    <string name="privacy_card_phone_line1">Her günlük kayıt: akış, belirtiler, ruh halleri, akıntı, cinsellik, su, sıcaklık, kilo, yumurtlama testleri ve notlar.</string>
+    <string name="privacy_card_phone_line2">Döngü ayarlarınız, hatırlatıcılar, uygulama kilidi PIN özeti ve yedek ayarları.</string>
+    <string name="privacy_card_phone_line3">Telefonda hesaplanan döngü geçmişiniz ve tahminleriniz.</string>
+    <string name="privacy_card_phone_line4">Yalnızca bu telefonda tutulan kısa bir son hata günlüğü. Sürüm ve hata satırlarını içerir, döngü ayrıntısı içermez.</string>
+    <string name="privacy_card_phone_line5">Buradaki hiçbir şey yüklenmez, satılmaz veya paylaşılmaz. Willow için bir sunucu yoktur.</string>
+    <string name="privacy_card_internet_heading">İnterneti kullanan tek şey</string>
+    <string name="privacy_card_internet_line1">Güncelleme denetimi. Willow, uygulama açıldığında günde bir kez ve Güncellemeleri denetle\'ye dokunduğunuzda GitHub Releases\'ten en son Willow sürümünü ister.</string>
+    <string name="privacy_card_internet_line2">Sizinle veya döngünüzle ilgili hiçbir şey göndermez. GitHub normal bir uygulama isteği görür, bir web sayfası ziyareti gibi.</string>
+    <string name="privacy_card_internet_line3">Güncelle\'ye dokunursanız Willow yeni APK\'yı GitHub\'dan indirir. Güncellemeyi yükle\'ye dokunmadıkça hiçbir şey yüklenmez.</string>
+    <string name="privacy_card_internet_line4">Başka hiçbir özellik interneti kullanmaz. Kayıt, tahminler, hatırlatıcılar, yedekler, içe aktarmalar, klinik PDF ve Health Connect ağ olmadan çalışır.</string>
+    <string name="privacy_open_updates">Uygulama güncellemelerini aç</string>
+    <string name="privacy_card_hc_heading">Health Connect (varsayılan olarak kapalı)</string>
+    <string name="privacy_card_hc_line1">Health Connect\'i açıp izin verdiğinizde Willow bu telefondaki Health Connect\'te yalnızca şu türleri okur ve yazar: adet akışı ve adet günleri, lekelenme, akıntı, yumurtlama testleri, cinsellik, bazal vücut sıcaklığı (günün iki sıcaklık ölçümü), kilo, su, uyku ve egzersiz oturumları.</string>
+    <string name="privacy_card_hc_line2">Gelen: başka uygulamaların Health Connect\'e kaydettiği adet akışı ve adetler, lekelenme, akıntı, yumurtlama testleri, cinsellik, sıcaklık, kilo, su, uyku ve egzersiz oturumları.</string>
+    <string name="privacy_card_hc_line3">Giden: Willow kayıtlarınızdaki aynı türler. Her gün ve tür eklenmez, değiştirilir; böylece yeniden eşitleme asla kopya oluşturmaz.</string>
+    <string name="privacy_card_hc_line4">Belirtiler, ruh halleri ve notlar yalnızca Willow\'da kalır.</string>
+    <string name="privacy_card_hc_line5">Health Connect bu telefonda bulunan bir sağlık deposudur, sunucu değildir. Willow onun üzerinden internete hiçbir şey göndermez.</string>
+    <string name="privacy_card_hc_line6">Paylaşımı durdurmak ve Willow\'un Health Connect erişimini kaldırmak için Ayarlar\'da anahtarı kapatın.</string>
+    <string name="privacy_card_notif_heading">Bildirimler</string>
+    <string name="privacy_card_notif_line1">Hatırlatıcılar varsayılan olarak kilit ekranında döngü ayrıntısı göstermez. Yalnızca bir Willow hatırlatıcısı olduğunu söyler.</string>
+    <string name="privacy_card_notif_line2">Neyin gösterileceğini Ayarlar → Hatırlatıcılar → Bildirim ayrıntısı bölümünden değiştirebilirsiniz.</string>
+    <string name="privacy_card_notif_line3">Hatırlatıcılar bu telefondan gelen yerel bildirimlerdir. Push sunucusu kullanılmaz.</string>
+    <string name="privacy_card_lock_heading">Uygulama kilidi</string>
+    <string name="privacy_card_lock_line1">Uygulama kilidi isteğe bağlıdır. Açıkken Willow bir PIN ister; bunu açarsanız parmak izinizi veya yüzünüzü de ister.</string>
+    <string name="privacy_card_lock_line2">Willow PIN\'in yalnızca tuzlanmış özetini saklar, PIN\'in kendisini asla. Parmak izi ve yüz kontrolleri Android tarafından yapılır.</string>
+    <string name="privacy_card_lock_line3">PIN\'i unutursanız Willow bunu kurtaramaz. Baştan başlamak için Android ayarlarından uygulama verilerini silebilirsiniz.</string>
+    <string name="privacy_card_backup_heading">Yedekler ve dışa aktarmalar</string>
+    <string name="privacy_card_backup_line1">Düz JSON yedeği veya CSV dosyası yalnızca düğmeye dokunduğunuzda oluşturulur. Yalnızca paylaşım sayfasıyla gönderdiğiniz yere gider.</string>
+    <string name="privacy_card_backup_line2">Şifreli yedek parolanızla kilitlenir. Planlanan yedeğin çalışabilmesi için Willow parolayı bu telefonda mühürlü tutar. Parolayı kaybederseniz yedek açılamaz.</string>
+    <string name="privacy_card_backup_line3">Klinik özet PDF\'i telefonda oluşturulur ve yalnızca paylaş düğmesine dokunduğunuzda paylaşılır.</string>
+    <string name="privacy_card_backup_line4">Başka takip uygulamalarından içe aktarmalar sizin yapıştırdığınız veya açtığınız verilerdir ve telefonda okunur. Hiçbir şey yüklenmez.</string>
+    <string name="privacy_updates_heading">Güncellemeler tek satırda</string>
+    <string name="privacy_updates_line">İnternet yalnızca GitHub Releases\'te yeni bir Willow sürümü olup olmadığını denetlemek ve istediğinizde güncellemeyi indirmek için kullanılır.</string>
+    <string name="privacy_back_to_settings">Ayarlara dön</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">Başka bir takip uygulamasından içe aktar</string>
+    <string name="importui_subtitle">Bu telefonda yapıştırılır. Hiçbir şey yüklenmez.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">%1$d gün içe aktarıldı</item>
+        <item quantity="other">%1$d gün içe aktarıldı</item>
+    </plurals>
+    <string name="importui_import_days">Günleri içe aktar</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">%1$d günü içe aktar</item>
+        <item quantity="other">%1$d günü içe aktar</item>
+    </plurals>
+    <string name="importui_step1_label">Adım 1 · CSV\'yi yapıştırın</string>
+    <string name="importui_step1_help">Geçmişinizi Flo, Clue, Apple Health veya Google Health History\'den dışa aktarın, dosyayı açın, tamamını kopyalayın ve buraya yapıştırın. Tarih ve akış sütunu olan bir dosya da olur.</string>
+    <string name="importui_placeholder">Tarih,Akış\n2026-11-28,Orta\n…</string>
+    <string name="importui_clear">Temizle</string>
+    <string name="importui_privacy_note">Yapıştırdığınız satırlar bu telefonda kalır. Willow onları okur ve herhangi bir şey kaydedilmeden önce bir önizleme gösterir.</string>
+    <string name="importui_step2_label">Adım 2 · Sütunları kontrol edin</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">%1$s gibi görünüyor · %2$d satır · ayırıcı %3$s</item>
+        <item quantity="other">%1$s gibi görünüyor · %2$d satır · ayırıcı %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">sekme</string>
+    <string name="importui_separator_semicolon">noktalı virgül</string>
+    <string name="importui_separator_comma">virgül</string>
+    <string name="importui_no_app_name">Uygulama adı başlıkta yoktu. Sorun değil: aşağıdaki sütunları kendiniz seçin.</string>
+    <string name="importui_date_column">Tarih sütunu</string>
+    <string name="importui_flow_column">Akış sütunu</string>
+    <string name="importui_note_column">Not sütunu (isteğe bağlı)</string>
+    <string name="importui_none">Yok</string>
+    <string name="importui_step3_label">Adım 3 · Önizleme</string>
+    <string name="importui_pick_date">Önizlemeyi görmek için bir tarih sütunu seçin.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">%1$d gün içe aktarılacak</item>
+        <item quantity="other">%1$d gün içe aktarılacak</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · %1$d satır atlandı</item>
+        <item quantity="other"> · %1$d satır atlandı</item>
+    </plurals>
+    <string name="importui_skipped_note">Atlanan satırların okunabilir tarihi yoktur, gelecektektedir veya akış ya da not içermez. Zaten kaydettiğiniz günler ayrıntılarını korur; içe aktarılan akış yalnızca henüz akışı olmayan bir günü doldurur.</string>
+    <string name="importui_flow_entry">%1$s akış</string>
+    <string name="importui_note_entry">not</string>
+    <string name="importui_more">… ve %1$d tane daha</string>
+</resources>

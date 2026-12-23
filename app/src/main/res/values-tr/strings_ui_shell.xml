@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation tabs -->
+    <string name="root_tab_today">Bugün</string>
+    <string name="root_tab_calendar">Takvim</string>
+    <string name="root_tab_cycles">Döngüler</string>
+    <string name="root_tab_settings">Ayarlar</string>
+    <!-- Diagnostics screen -->
+    <string name="diagui_subject">Willow tanıları</string>
+    <!-- Health Connect rationale screen -->
+    <string name="healthrat_title">Willow neden Health Connect kullanır</string>
+    <string name="healthrat_intro">Willow, Health Connect erişimini yalnızca Ayarlar\'da anahtarı açtığınızda ister. Okuduğu ve yazdığı veri türleri ve her birinin ne için kullanıldığı aşağıdadır.</string>
+    <!-- Clinician summary screen -->
+    <string name="clinscreen_date_range">Tarih aralığı</string>
+    <string name="clinscreen_from">Başlangıç</string>
+    <string name="clinscreen_to">Bitiş</string>
+    <string name="clinscreen_3_months">3 ay</string>
+    <string name="clinscreen_6_months">6 ay</string>
+    <string name="clinscreen_12_months">12 ay</string>
+    <string name="clinscreen_include_notes">Notlarımı ekle</string>
+    <string name="clinscreen_include_notes_sub">Notlar yalnızca bunu açtığınızda eklenir.</string>
+    <string name="clinscreen_not_enough_title">Henüz yeterli veri yok</string>
+    <string name="clinscreen_not_enough_body">Önce birkaç gün kaydedin, sonra hekiminiz için özet oluşturmaya geri dönün.</string>
+    <string name="clinscreen_share">Paylaş</string>
+    <string name="clinscreen_share_text_title">Metin olarak paylaş</string>
+    <string name="clinscreen_share_text_sub">Özeti paylaşım sayfası üzerinden düz metin olarak gönderir.</string>
+    <string name="clinscreen_share_subject">Willow klinisyen özeti</string>
+    <string name="clinscreen_share_chooser">Klinisyen özetini paylaş</string>
+    <string name="clinscreen_share_sheet_failed">Paylaşım sayfası açılamadı</string>
+    <string name="clinscreen_share_text_button">Metni paylaş</string>
+    <string name="clinscreen_pdf_failed">PDF oluşturulamadı</string>
+    <string name="clinscreen_share_pdf_button">PDF paylaş</string>
+    <string name="clinscreen_preview">Önizleme</string>
+    <string name="clinscreen_picker_from">Özet başlangıcı</string>
+    <string name="clinscreen_picker_to">Özet bitişi</string>
+    <string name="clinscreen_change_date">%1$s tarihini değiştir</string>
+</resources>

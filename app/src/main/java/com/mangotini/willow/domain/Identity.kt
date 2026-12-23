@@ -1,19 +1,17 @@
 package com.mangotini.willow.domain
 
-/** How Willow refers to the user in sentences that need a pronoun. */
-enum class Pronouns(val label: String) {
-    NEUTRAL("Use \"you\" only"),
-    SHE_HER("She / her"),
-    HE_HIM("He / him"),
-    THEY_THEM("They / them");
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 
-    val sample: String
-        get() = when (this) {
-            NEUTRAL -> "You logged your period today."
-            SHE_HER -> "She logged her period today."
-            HE_HIM -> "He logged his period today."
-            THEY_THEM -> "They logged their period today."
-        }
+/** How Willow refers to the user in sentences that need a pronoun. */
+enum class Pronouns(private val labelRes: Int, private val sampleRes: Int) {
+    NEUTRAL(R.string.identity_pronouns_neutral_label, R.string.identity_pronouns_neutral_sample),
+    SHE_HER(R.string.identity_pronouns_she_label, R.string.identity_pronouns_she_sample),
+    HE_HIM(R.string.identity_pronouns_he_label, R.string.identity_pronouns_he_sample),
+    THEY_THEM(R.string.identity_pronouns_they_label, R.string.identity_pronouns_they_sample);
+
+    val label: String get() = AppStrings.get(labelRes)
+    val sample: String get() = AppStrings.get(sampleRes)
 
     companion object {
         fun fromName(name: String?): Pronouns = entries.firstOrNull { it.name == name } ?: NEUTRAL
@@ -21,27 +19,35 @@ enum class Pronouns(val label: String) {
 }
 
 /** Who is tracking, so wording on Today and in Learn can fit without assumptions. */
-enum class TrackingFor(val label: String, val description: String, val todayNote: String) {
+enum class TrackingFor(
+    private val labelRes: Int,
+    private val descriptionRes: Int,
+    private val todayNoteRes: Int
+) {
     MYSELF(
-        "My own cycle",
-        "You track your own periods, symptoms and moods.",
-        ""
+        R.string.identity_tracking_myself_label,
+        R.string.identity_tracking_myself_desc,
+        0
     ),
     PARTNER(
-        "A partner or someone I care for",
-        "You keep the log for someone else. You can say so in the clinic summary.",
-        "You are tracking for someone else. The log and predictions are for them."
+        R.string.identity_tracking_partner_label,
+        R.string.identity_tracking_partner_desc,
+        R.string.identity_tracking_partner_note
     ),
     AFTER_HORMONES(
-        "After starting hormones",
-        "Hormones can change bleeding, so predictions may be less sure.",
-        "Hormones can change bleeding and cycle length, so treat predictions as rough."
+        R.string.identity_tracking_hormones_label,
+        R.string.identity_tracking_hormones_desc,
+        R.string.identity_tracking_hormones_note
     ),
     AFTER_SURGERY_OR_MENOPAUSE(
-        "After surgery or menopause",
-        "You may have no periods, or irregular bleeding. Cycles can still be logged.",
-        "After surgery or menopause the cycle pattern can change. Log what you notice."
+        R.string.identity_tracking_surgery_label,
+        R.string.identity_tracking_surgery_desc,
+        R.string.identity_tracking_surgery_note
     );
+
+    val label: String get() = AppStrings.get(labelRes)
+    val description: String get() = AppStrings.get(descriptionRes)
+    val todayNote: String get() = if (todayNoteRes == 0) "" else AppStrings.get(todayNoteRes)
 
     companion object {
         fun fromName(name: String?): TrackingFor = entries.firstOrNull { it.name == name } ?: MYSELF

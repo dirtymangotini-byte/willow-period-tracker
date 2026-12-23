@@ -45,8 +45,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.DateMath
@@ -107,7 +110,7 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
                     IconButton(onClick = { page-- }) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.action_back),
                             tint = WillowColors.Ink
                         )
                     }
@@ -116,7 +119,7 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = "Step ${page + 1} of $PAGE_COUNT",
+                    text = stringResource(R.string.onboard_step_of, page + 1, PAGE_COUNT),
                     style = MaterialTheme.typography.labelLarge,
                     color = WillowColors.Muted
                 )
@@ -165,9 +168,9 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
             ) {
                 Text(
                     when (page) {
-                        0 -> "Get started"
-                        3 -> "Start using Willow"
-                        else -> "Continue"
+                        0 -> stringResource(R.string.onboard_get_started)
+                        3 -> stringResource(R.string.onboard_start_using)
+                        else -> stringResource(R.string.action_continue)
                     }
                 )
             }
@@ -186,18 +189,18 @@ private fun GoalPage(goal: Goal, onGoal: (Goal) -> Unit) {
         LogoMark(modifier = Modifier.size(64.dp))
         Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = "Willow",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.displayLarge,
             color = WillowColors.Plum
         )
         Text(
-            text = "Understand your cycle, calmly.",
+            text = stringResource(R.string.onboard_tagline),
             style = MaterialTheme.typography.headlineSmall,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 4.dp)
         )
         Text(
-            text = "Track your period, mood and symptoms. See your fertile days coming. It all stays private on your phone.",
+            text = stringResource(R.string.onboard_intro),
             style = MaterialTheme.typography.bodyLarge,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
@@ -207,13 +210,13 @@ private fun GoalPage(goal: Goal, onGoal: (Goal) -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            PromiseChip("No account")
-            PromiseChip("Works offline")
-            PromiseChip("No ads")
+            PromiseChip(stringResource(R.string.onboard_promise_no_account))
+            PromiseChip(stringResource(R.string.onboard_promise_offline))
+            PromiseChip(stringResource(R.string.onboard_promise_no_ads))
         }
 
         SectionLabel(
-            text = "What brings you here?",
+            text = stringResource(R.string.onboard_goal_question),
             modifier = Modifier.padding(top = 26.dp, bottom = 8.dp),
             color = WillowColors.Plum
         )
@@ -277,12 +280,12 @@ private fun DatePage(
             .padding(horizontal = 20.dp, vertical = 14.dp)
     ) {
         Text(
-            text = "When did your last period start?",
+            text = stringResource(R.string.onboard_last_period_title),
             style = MaterialTheme.typography.headlineMedium,
             color = WillowColors.Ink
         )
         Text(
-            text = "Day 1 is the first day of bleeding. Willow uses this date to work out where you are in your cycle today.",
+            text = stringResource(R.string.onboard_last_period_body),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 6.dp)
@@ -303,7 +306,7 @@ private fun DatePage(
             modifier = Modifier.padding(top = 14.dp)
         ) {
             Text(
-                text = "Selected: ${DateMath.formatFull(selected)}",
+                text = stringResource(R.string.onboard_selected, DateMath.formatFull(selected)),
                 style = MaterialTheme.typography.labelLarge,
                 color = WillowColors.PlumDark,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp)
@@ -327,12 +330,12 @@ private fun LengthPage(
             .padding(horizontal = 20.dp, vertical = 14.dp)
     ) {
         Text(
-            text = "Your usual cycle",
+            text = stringResource(R.string.onboard_usual_cycle),
             style = MaterialTheme.typography.headlineMedium,
             color = WillowColors.Ink
         )
         Text(
-            text = "We start with typical numbers. You can change them any time in Settings.",
+            text = stringResource(R.string.onboard_usual_cycle_body),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 6.dp)
@@ -341,15 +344,19 @@ private fun LengthPage(
         WillowCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Cycle length", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
                     Text(
-                        text = "First day of a period to the first day of the next.",
+                        text = stringResource(R.string.onboard_cycle_length),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = stringResource(R.string.onboard_cycle_length_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
                 }
                 Stepper(
-                    value = "$cycleLength days",
+                    value = pluralStringResource(R.plurals.onboard_days, cycleLength, cycleLength),
                     onDecrease = { onCycleLength((cycleLength - 1).coerceAtLeast(CyclePredictor.MIN_CYCLE_LENGTH)) },
                     onIncrease = { onCycleLength((cycleLength + 1).coerceAtMost(CyclePredictor.MAX_CYCLE_LENGTH)) },
                     canDecrease = cycleLength > CyclePredictor.MIN_CYCLE_LENGTH,
@@ -361,15 +368,19 @@ private fun LengthPage(
         WillowCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Period length", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
                     Text(
-                        text = "How many days your period usually lasts.",
+                        text = stringResource(R.string.onboard_period_length),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = stringResource(R.string.onboard_period_length_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
                 }
                 Stepper(
-                    value = "$periodLength days",
+                    value = pluralStringResource(R.plurals.onboard_days, periodLength, periodLength),
                     onDecrease = { onPeriodLength((periodLength - 1).coerceAtLeast(CyclePredictor.MIN_PERIOD_LENGTH)) },
                     onIncrease = { onPeriodLength((periodLength + 1).coerceAtMost(CyclePredictor.MAX_PERIOD_LENGTH)) },
                     canDecrease = periodLength > CyclePredictor.MIN_PERIOD_LENGTH,
@@ -383,7 +394,7 @@ private fun LengthPage(
             modifier = Modifier.fillMaxWidth().padding(top = 14.dp)
         ) {
             Text(
-                text = "With these numbers, your next period is expected around ${DateMath.formatFull(nextPeriod)}.",
+                text = stringResource(R.string.onboard_next_period_note, DateMath.formatFull(nextPeriod)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF0E3B31),
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
@@ -403,26 +414,32 @@ private fun SummaryPage(goal: Goal, preview: com.mangotini.willow.domain.CyclePr
     ) {
         LogoMark(modifier = Modifier.size(56.dp))
         Text(
-            text = "You're all set",
+            text = stringResource(R.string.onboard_all_set),
             style = MaterialTheme.typography.headlineLarge,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 8.dp)
         )
         Text(
-            text = "Here is what Willow will use. You can change any of this later in Settings.",
+            text = stringResource(R.string.onboard_all_set_body),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Muted,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)
         )
         WillowCard {
-            SummaryRow("Goal", goal.title)
-            SummaryRow("Last period started", DateMath.formatFull(lastStart))
-            SummaryRow("Cycle length", "${preview.effectiveCycleLength} days")
-            SummaryRow("Period length", "${preview.effectivePeriodLength} days")
-            SummaryRow("Next period", DateMath.formatFull(preview.nextPeriodStart))
-            SummaryRow("Ovulation", DateMath.formatFull(preview.ovulation))
-            SummaryRow("Fertile window", DateMath.formatRange(preview.fertileStart, preview.fertileEnd))
+            SummaryRow(stringResource(R.string.onboard_summary_goal), goal.title)
+            SummaryRow(stringResource(R.string.onboard_summary_last_start), DateMath.formatFull(lastStart))
+            SummaryRow(
+                stringResource(R.string.onboard_summary_cycle_length),
+                pluralStringResource(R.plurals.onboard_days, preview.effectiveCycleLength, preview.effectiveCycleLength)
+            )
+            SummaryRow(
+                stringResource(R.string.onboard_summary_period_length),
+                pluralStringResource(R.plurals.onboard_days, preview.effectivePeriodLength, preview.effectivePeriodLength)
+            )
+            SummaryRow(stringResource(R.string.onboard_summary_next_period), DateMath.formatFull(preview.nextPeriodStart))
+            SummaryRow(stringResource(R.string.onboard_summary_ovulation), DateMath.formatFull(preview.ovulation))
+            SummaryRow(stringResource(R.string.onboard_summary_fertile), DateMath.formatRange(preview.fertileStart, preview.fertileEnd))
         }
         Surface(
             color = WillowColors.AmberSoft,
@@ -430,7 +447,7 @@ private fun SummaryPage(goal: Goal, preview: com.mangotini.willow.domain.CyclePr
             modifier = Modifier.fillMaxWidth().padding(top = 14.dp)
         ) {
             Text(
-                text = "Predictions are estimates from the dates you log. Willow is not medical advice and is not a method of contraception.",
+                text = stringResource(R.string.onboard_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)

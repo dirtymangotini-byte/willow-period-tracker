@@ -5,9 +5,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.InsightCard
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
@@ -25,7 +27,7 @@ fun InsightCardItem(card: InsightCard, modifier: Modifier = Modifier) {
         containerColor = if (card.hasEnough) MaterialTheme.colorScheme.surface else WillowColors.Sand
     ) {
         SectionLabel(
-            text = if (card.hasEnough) "Insight" else "Not enough history",
+            text = stringResource(if (card.hasEnough) R.string.insightcard_label else R.string.insightcard_not_enough_history),
             color = if (card.hasEnough) WillowColors.Plum else WillowColors.Muted
         )
         Text(

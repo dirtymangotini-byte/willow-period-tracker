@@ -76,6 +76,10 @@ fun ClinicianSummaryScreen(
     var draft by remember { mutableStateOf(today) }
 
     val data = viewModel.clinicianSummary(from, to, includeNotes)
+    val shareSubject = stringResource(R.string.clinscreen_share_subject)
+    val shareChooser = stringResource(R.string.clinscreen_share_chooser)
+    val shareSheetFailed = stringResource(R.string.clinscreen_share_sheet_failed)
+    val pdfFailed = stringResource(R.string.clinscreen_pdf_failed)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -110,13 +114,13 @@ fun ClinicianSummaryScreen(
         // ---------------------------------------------------------------- Date range
         item {
             WillowCard {
-                SectionLabel(text = "Date range", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.clinscreen_date_range), color = WillowColors.Plum)
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     RangeDateBox(
-                        label = "From",
+                        label = stringResource(R.string.clinscreen_from),
                         date = from,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -126,7 +130,7 @@ fun ClinicianSummaryScreen(
                         }
                     )
                     RangeDateBox(
-                        label = "To",
+                        label = stringResource(R.string.clinscreen_to),
                         date = to,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -140,13 +144,13 @@ fun ClinicianSummaryScreen(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ChoiceChip(label = "3 months", selected = from == today.minusMonths(3) && to == today, onClick = {
+                    ChoiceChip(label = stringResource(R.string.clinscreen_3_months), selected = from == today.minusMonths(3) && to == today, onClick = {
                         from = today.minusMonths(3); to = today
                     })
-                    ChoiceChip(label = "6 months", selected = from == today.minusMonths(6) && to == today, onClick = {
+                    ChoiceChip(label = stringResource(R.string.clinscreen_6_months), selected = from == today.minusMonths(6) && to == today, onClick = {
                         from = today.minusMonths(6); to = today
                     })
-                    ChoiceChip(label = "12 months", selected = from == today.minusMonths(12) && to == today, onClick = {
+                    ChoiceChip(label = stringResource(R.string.clinscreen_12_months), selected = from == today.minusMonths(12) && to == today, onClick = {
                         from = today.minusMonths(12); to = today
                     })
                 }
@@ -155,9 +159,9 @@ fun ClinicianSummaryScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Include my notes", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+                        Text(stringResource(R.string.clinscreen_include_notes), style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
                         Text(
-                            text = "Notes are only added when you turn this on.",
+                            text = stringResource(R.string.clinscreen_include_notes_sub),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
@@ -170,9 +174,9 @@ fun ClinicianSummaryScreen(
         if (data == null) {
             item {
                 WillowCard {
-                    Text("Not enough data yet", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+                    Text(stringResource(R.string.clinscreen_not_enough_title), style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
                     Text(
-                        "Log a few days first, then come back to make a summary for your GP.",
+                        stringResource(R.string.clinscreen_not_enough_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 6.dp)
@@ -182,15 +186,15 @@ fun ClinicianSummaryScreen(
         } else {
             item {
                 WillowCard {
-                    SectionLabel(text = "Share", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.clinscreen_share), color = WillowColors.Plum)
                     Text(
-                        text = "Share as text",
+                        text = stringResource(R.string.clinscreen_share_text_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 6.dp)
                     )
                     Text(
-                        text = "Sends the summary as plain text through the share sheet.",
+                        text = stringResource(R.string.clinscreen_share_text_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
@@ -198,16 +202,16 @@ fun ClinicianSummaryScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "Willow clinician summary")
+                                putExtra(Intent.EXTRA_SUBJECT, shareSubject)
                                 putExtra(Intent.EXTRA_TEXT, data.text)
                             }
-                            runCatching { context.startActivity(Intent.createChooser(intent, "Share clinician summary")) }
-                                .onFailure { Toast.makeText(context, "Could not open the share sheet", Toast.LENGTH_SHORT).show() }
+                            runCatching { context.startActivity(Intent.createChooser(intent, shareChooser)) }
+                                .onFailure { Toast.makeText(context, shareSheetFailed, Toast.LENGTH_SHORT).show() }
                         },
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
                     ) {
-                        Text("Share text")
+                        Text(stringResource(R.string.clinscreen_share_text_button))
                     }
                     OutlinedButton(
                         onClick = {
@@ -222,21 +226,21 @@ fun ClinicianSummaryScreen(
                                         putExtra(Intent.EXTRA_STREAM, uri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    context.startActivity(Intent.createChooser(intent, "Share clinician summary"))
+                                    context.startActivity(Intent.createChooser(intent, shareChooser))
                                 }.isSuccess
                             }
-                            if (!shared) Toast.makeText(context, "Could not make the PDF", Toast.LENGTH_SHORT).show()
+                            if (!shared) Toast.makeText(context, pdfFailed, Toast.LENGTH_SHORT).show()
                         },
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
                     ) {
-                        Text("Share PDF")
+                        Text(stringResource(R.string.clinscreen_share_pdf_button))
                     }
                 }
             }
             item {
                 WillowCard {
-                    SectionLabel(text = "Preview", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.clinscreen_preview), color = WillowColors.Plum)
                     data.report.sections.forEach { section ->
                         Text(
                             text = section.heading,
@@ -271,7 +275,7 @@ fun ClinicianSummaryScreen(
             Surface(shape = MaterialTheme.shapes.extraLarge, color = androidx.compose.ui.graphics.Color.White) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = if (pickerTarget == "from") "Summary starts on" else "Summary ends on",
+                        text = if (pickerTarget == "from") stringResource(R.string.clinscreen_picker_from) else stringResource(R.string.clinscreen_picker_to),
                         style = MaterialTheme.typography.titleLarge,
                         color = WillowColors.Ink
                     )
@@ -287,7 +291,7 @@ fun ClinicianSummaryScreen(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        TextButton(onClick = { pickerTarget = null }) { Text("Cancel") }
+                        TextButton(onClick = { pickerTarget = null }) { Text(stringResource(R.string.action_cancel)) }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
@@ -302,7 +306,7 @@ fun ClinicianSummaryScreen(
                             },
                             shape = CircleShape
                         ) {
-                            Text("Save")
+                            Text(stringResource(R.string.action_save))
                         }
                     }
                 }
@@ -327,7 +331,7 @@ private fun RangeDateBox(label: String, date: LocalDate, modifier: Modifier = Mo
                     color = WillowColors.Ink,
                     modifier = Modifier.weight(1f)
                 )
-                Icon(Icons.Rounded.Edit, contentDescription = "Change $label date", tint = WillowColors.Plum)
+                Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.clinscreen_change_date, label), tint = WillowColors.Plum)
             }
         }
     }

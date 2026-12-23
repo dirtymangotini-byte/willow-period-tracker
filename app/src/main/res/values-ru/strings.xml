@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Назад</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="action_not_now">Не сейчас</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_set_time">Установить время</string>
+    <string name="action_log_period">Отметить месячные</string>
+    <string name="action_open_settings">Открыть настройки</string>
+    <string name="action_see_patterns">Смотреть закономерности</string>
+    <string name="action_today">Сегодня</string>
+    <!-- Help -->
+    <string name="help_title">Помощь</string>
+    <string name="help_subtitle">Ответы работают без интернета. Ничего никуда не отправляется.</string>
+    <string name="help_search_label">Поиск по вопросам</string>
+    <string name="help_count_all">Ответов: %1$d</string>
+    <string name="help_count_results">Подходящих ответов: %1$d</string>
+    <string name="help_no_results">Ответ не найден</string>
+    <string name="help_no_results_hint">Попробуйте более простое слово, например «резервная копия», «напоминания», «импорт» или Health Connect.</string>
+    <string name="help_storage_label">Что хранит Willow</string>
+    <string name="help_storage_short">Ничего не покидает этот телефон.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Диагностика</string>
+    <string name="diagnostics_subtitle">Данные об этой установке. Хранятся только на этом телефоне.</string>
+    <string name="diagnostics_report_label">Отчёт диагностики</string>
+    <string name="diagnostics_share">Поделиться диагностикой</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Начать заново</string>
+    <string name="start_fresh_explainer">Стирает все записи, данные о циклах и настройки на этом телефоне. Для подтверждения нужно ввести слово.</string>
+    <string name="start_fresh_button">Начать заново…</string>
+    <string name="start_fresh_title">Начать заново?</string>
+    <string name="start_fresh_dialog_text">Это удалит все записи, данные о циклах, напоминания и настройки на этом телефоне. Отменить действие нельзя. Введите %1$s для подтверждения.</string>
+    <string name="start_fresh_confirm">Стереть всё</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Сводка для врача</string>
+    <string name="clinician_subtitle">Выберите период, затем отправьте его текстом или в PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Сводка для врача</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Напоминания</string>
+    <string name="settings_reminders_title">Тихие и гибкие напоминания</string>
+    <string name="settings_identity_label">Как к вам обращаться</string>
+    <string name="settings_identity_title">Как Willow к вам обращается</string>
+    <string name="settings_identity_explainer">Выберите местоимения или простое обращение на «вы», скройте слова с указанием пола и укажите, для кого вы ведёте записи.</string>
+    <string name="settings_identity_how">Как Willow к вам обращается</string>
+    <string name="settings_identity_hide_title">Скрывать слова с указанием пола</string>
+    <string name="settings_identity_hide_desc">Использует слова «человек» и «люди» вместо «женщина», «женщины» или «женский».</string>
+    <string name="settings_identity_example">Пример: %1$s</string>
+    <string name="settings_identity_who">Кого вы отслеживаете</string>
+    <string name="settings_identity_note">Текст меняется на экране «Сегодня», в разделе «Обучение» и в сводке для врача. Ваши записи не меняются.</string>
+    <string name="settings_simple_label">Специальные возможности</string>
+    <string name="settings_simple_title">Простой режим</string>
+    <string name="settings_simple_explainer">Крупнее текст, меньше карточек, а дополнительные экраны — за одной кнопкой.</string>
+    <string name="settings_simple_note">Размер текста следует настройке шрифта вашего телефона в обоих режимах, вплоть до самого крупного.</string>
+    <string name="settings_help_label">Помощь и диагностика</string>
+    <string name="settings_help_title">Помощь и диагностика</string>
+    <string name="settings_help_note">В разделе «Помощь» есть ответы на частые вопросы без интернета. «Диагностика» показывает данные приложения и короткий журнал ошибок, который хранится только на этом телефоне.</string>
+    <string name="action_open_help">Открыть помощь</string>
+    <string name="action_open_diagnostics">Открыть диагностику</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">Все напоминания выключены, пока вы их не включите. По умолчанию уведомления не показывают данные о цикле на экране блокировки.</string>
+    <string name="reminders_turn_on">Снова включить напоминания</string>
+    <string name="reminders_silence_all">Отключить все напоминания</string>
+    <string name="reminder_period_title">Ожидаются месячные</string>
+    <string name="reminder_period_sub">Проверяется каждое утро. Сообщает, что месячные скоро начнутся. Только прогноз.</string>
+    <string name="reminder_daily_title">Ежедневное напоминание о записи</string>
+    <string name="reminder_daily_sub">Мягкое напоминание записать, как вы себя чувствуете.</string>
+    <string name="reminder_skip_title">Пропускать, если я уже записал(а)</string>
+    <string name="reminder_skip_sub">Не напоминать в день, за который уже есть запись.</string>
+    <string name="reminder_pill_title">Таблетка или контрацепция</string>
+    <string name="reminder_pill_sub">Напоминание в выбранное вами время. Willow только напоминает, это не контрацепция.</string>
+    <string name="reminder_appointment_title">Приём у врача</string>
+    <string name="reminder_appointment_sub">Звенит за день до и в день записанного вами приёма.</string>
+    <string name="reminder_backup_title">Напоминание о резервной копии</string>
+    <string name="reminder_backup_sub">Звенит, когда пора сделать автоматическую зашифрованную копию. Нужно включить «Зашифрованную локальную копию».</string>
+    <string name="reminder_quiet_title">Тихие часы</string>
+    <string name="reminder_quiet_sub">Напоминание в тихие часы переносится на конец этого промежутка.</string>
+    <string name="reminder_from">С %1$s</string>
+    <string name="reminder_to">До %1$s</string>
+    <string name="reminder_time_button">Время: %1$s</string>
+    <string name="reminder_no_days">Дни не выбраны</string>
+    <string name="reminder_every_day">Каждый день</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">за %1$d день</item>
+        <item quantity="few">за %1$d дня</item>
+        <item quantity="many">за %1$d дней</item>
+        <item quantity="other">за %1$d дня</item>
+    </plurals>
+    <string name="reminder_time_period">Время напоминания о месячных</string>
+    <string name="reminder_time_daily">Время ежедневного напоминания</string>
+    <string name="reminder_time_pill">Время напоминания о таблетке</string>
+    <string name="reminder_time_appointment">Время напоминания о приёме</string>
+    <string name="reminder_time_backup">Время напоминания о копии</string>
+    <string name="reminder_time_quiet_start">Начало тихих часов</string>
+    <string name="reminder_time_quiet_end">Конец тихих часов</string>
+    <string name="reminder_day_mon">П</string>
+    <string name="reminder_day_tue">В</string>
+    <string name="reminder_day_wed">С</string>
+    <string name="reminder_day_thu">Ч</string>
+    <string name="reminder_day_fri">П</string>
+    <string name="reminder_day_sat">С</string>
+    <string name="reminder_day_sun">В</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow заблокирован</string>
+    <string name="lock_subtitle">Введите PIN, чтобы увидеть записи. До разблокировки ничего не показывается.</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">Разблокировать</string>
+    <string name="lock_unlock_biometric">Разблокировать по отпечатку или лицу</string>
+    <string name="lock_wrong_pin">Неверный PIN. Попробуйте снова.</string>
+    <string name="lock_forgot">Забыли PIN? Willow не может его восстановить. Сотрите данные приложения в настройках Android, чтобы начать заново.</string>
+    <string name="lock_biometric_title">Разблокировать Willow</string>
+    <string name="lock_biometric_subtitle">Используйте отпечаток пальца или лицо</string>
+    <string name="lock_biometric_negative">Ввести PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Отметить прошедшие месячные</string>
+    <string name="log_past_explainer">Выберите первый день месячных. Willow отметит этот день и следующие дни до вашей обычной длительности месячных как дни месячных. Позже их можно изменить или удалить.</string>
+    <string name="log_past_one_month">1 месяц назад</string>
+    <string name="log_past_one_year">1 год назад</string>
+    <string name="log_past_start_date">Дата начала: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">Как сделан этот прогноз</string>
+    <string name="prediction_basis_ranges">Прогноз следующих месячных: %1$s. Прогноз фертильного окна: %2$s.</string>
+    <string name="prediction_basis_late">Сегодня уже после среднего прогноза. Это часто бывает, когда цикл меняется. Новые месячные начинаются, когда вы их отметите.</string>
+    <string name="prediction_basis_footer">Эти даты — прогноз, а не факт. Willow не является контрацепцией.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Длительность цикла</string>
+    <string name="cycle_source_history">По вашей истории: цикл %1$d дн., месячные %2$d дн.</string>
+    <string name="cycle_source_history_note">Рассчитано по последним полным записанным месячным. Пропуски, похожие на забытые записи, не учитываются.</string>
+    <string name="cycle_source_use_settings">Использовать мои настройки</string>
+    <string name="cycle_source_settings">По вашим настройкам: цикл %1$d дн., месячные %2$d дн.</string>
+    <string name="cycle_source_logs_average">По вашим записям в среднем цикл %1$d дн. и месячные %2$d дн.</string>
+    <string name="cycle_source_use_history">Использовать мою историю</string>
+    <string name="cycle_source_needs_two">После 2 полных записанных циклов Willow рассчитает здесь длину вашего цикла и месячных.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Беременность · триместр %1$d</string>
+    <string name="pregnancy_due">Срок %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">Эта предполагаемая дата родов рассчитана от начала последних месячных (%1$s). Её можно задать или изменить в настройках.</string>
+    <string name="pregnancy_disclaimer">Общая информация, а не медицинская консультация. Лучший источник по вашему ведению беременности — ваша акушерка или врач.</string>
+    <string name="appointments_label">Приёмы</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">Чтобы добавить или изменить приём, откройте этот день в календаре и заполните поле «Приём» в подробной записи.</string>
+    <string name="appointment_none">Приёмы ещё не записаны.</string>
+    <string name="appointment_add_hint">Запишите будущий день, откройте подробную запись и добавьте заметку о приёме (например, «Акушерка, 10:30»). Она появится здесь.</string>
+    <string name="perimenopause_label">Перименопауза</string>
+    <string name="perimenopause_vary_many">Ваши циклы различаются на %1$d дней. Изменение длины цикла часто бывает при перименопаузе.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">Ваши недавние циклы различаются на %1$d день.</item>
+        <item quantity="few">Ваши недавние циклы различаются на %1$d дня.</item>
+        <item quantity="many">Ваши недавние циклы различаются на %1$d дней.</item>
+        <item quantity="other">Ваши недавние циклы различаются на %1$d дня.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Запишите два полных цикла, чтобы увидеть, насколько меняется ваш цикл.</string>
+    <string name="perimenopause_no_signs">Признаки перименопаузы ещё не записаны. Добавьте их в подробной записи за день: приливы, ночную потливость, сон, настроение и другое.</string>
+    <string name="perimenopause_most_signs">Чаще всего записаны: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d день)</item>
+        <item quantity="few">%1$s (%2$d дня)</item>
+        <item quantity="many">%1$s (%2$d дней)</item>
+        <item quantity="other">%1$s (%2$d дня)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Прогнозы основаны на записанных вами датах и становятся менее точными, когда цикл меняется. Это ожидаемо, а не ошибка.</string>
+    <string name="contraception_label">Режим контрацепции</string>
+    <string name="contraception_body">В этом режиме отслеживаются только месячные и напоминания. Фертильное окно и оценка вероятности беременности не показываются.</string>
+    <string name="contraception_note">Willow не является контрацепцией. Поговорите с врачом, в клинике сексуального здоровья или в аптеке о подходящем для вас способе контрацепции.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Календарь</string>
+    <string name="calendar_subtitle">Нажмите на любой прошедший или текущий день, чтобы открыть запись.</string>
+    <string name="legend_period">Месячные</string>
+    <string name="legend_predicted">Прогноз</string>
+    <string name="legend_fertile">Фертильные (прогноз)</string>
+    <string name="legend_range">Диапазон прогноза</string>
+    <string name="legend_ovulation">Овуляция</string>
+    <string name="calendar_day_status_period">день месячных</string>
+    <string name="calendar_day_status_predicted">ожидаемые месячные</string>
+    <string name="calendar_day_status_fertile">фертильный день, прогноз</string>
+    <string name="calendar_day_status_ovulation">ожидаемая овуляция</string>
+    <string name="calendar_day_status_logged">есть запись</string>
+    <string name="calendar_day_status_today">сегодня</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">В этом месяце</string>
+    <string name="calendar_month_summary">%1$d дней ожидаемых месячных и %2$d фертильных дней в %3$s.</string>
+    <string name="calendar_month_empty">В %1$s нет дней ожидаемых месячных или фертильных дней. Посмотрите месяц ближе к сегодняшнему дню.</string>
+    <string name="calendar_coming_up">Скоро</string>
+    <string name="calendar_next_periods">Следующие ожидаемые месячные</string>
+    <string name="calendar_estimate_fertility">Прогноз %1$s · овуляция около %2$s</string>
+    <string name="calendar_estimate">Прогноз %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Предыдущий месяц</string>
+    <string name="cd_next_month">Следующий месяц</string>
+    <string name="cd_decrease">Уменьшить</string>
+    <string name="cd_increase">Увеличить</string>
+    <string name="cd_date_selected">выбрано</string>
+    <string name="ring_label">День цикла</string>
+    <string name="ring_day">День %1$d</string>
+    <string name="ring_late">Месячные задерживаются</string>
+    <string name="ring_late_sub">%1$s после прогноза</string>
+    <string name="ring_ovulation_in">Овуляция через %1$d дн.</string>
+    <string name="ring_ovulation_tomorrow">Овуляция завтра</string>
+    <string name="ring_ovulation_today">Овуляция сегодня</string>
+    <string name="ring_ovulation_peak">Пик фертильного окна</string>
+    <string name="ring_period_today">Месячные ожидаются сегодня</string>
+    <string name="ring_period_today_sub">Поберегите себя</string>
+    <string name="ring_period_in">Месячные через %1$d дн.</string>
+</resources>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Kembali</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_not_now">Nanti saja</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_set_time">Atur waktu</string>
+    <string name="action_log_period">Catat haid</string>
+    <string name="action_open_settings">Buka pengaturan</string>
+    <string name="action_see_patterns">Lihat pola</string>
+    <string name="action_today">Hari ini</string>
+    <!-- Help -->
+    <string name="help_title">Bantuan</string>
+    <string name="help_subtitle">Jawaban tersedia tanpa internet. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="help_search_label">Cari bantuan</string>
+    <string name="help_count_all">%1$d jawaban</string>
+    <string name="help_count_results">%1$d jawaban yang cocok</string>
+    <string name="help_no_results">Jawaban tidak ditemukan</string>
+    <string name="help_no_results_hint">Coba kata yang lebih sederhana, misalnya cadangan, pengingat, impor, atau Health Connect.</string>
+    <string name="help_storage_label">Yang disimpan Willow</string>
+    <string name="help_storage_short">Tidak ada yang keluar dari ponsel ini.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Diagnostik</string>
+    <string name="diagnostics_subtitle">Fakta tentang pemasangan ini. Hanya disimpan di ponsel ini.</string>
+    <string name="diagnostics_report_label">Laporan diagnostik</string>
+    <string name="diagnostics_share">Bagikan diagnostik</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Mulai dari awal</string>
+    <string name="start_fresh_explainer">Menghapus semua catatan, riwayat siklus, dan pengaturan di ponsel ini. Anda harus mengetik sebuah kata untuk konfirmasi.</string>
+    <string name="start_fresh_button">Mulai dari awal…</string>
+    <string name="start_fresh_title">Mulai dari awal?</string>
+    <string name="start_fresh_dialog_text">Tindakan ini menghapus semua catatan, riwayat siklus, pengingat, dan pengaturan di ponsel ini. Tidak dapat dibatalkan. Ketik %1$s untuk konfirmasi.</string>
+    <string name="start_fresh_confirm">Hapus semuanya</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Ringkasan untuk dokter</string>
+    <string name="clinician_subtitle">Pilih rentang tanggal, lalu bagikan sebagai teks atau PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Ringkasan untuk dokter</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Pengingat</string>
+    <string name="settings_reminders_title">Pengingat yang tenang dan fleksibel</string>
+    <string name="settings_identity_label">Identitas</string>
+    <string name="settings_identity_title">Cara Willow menyebut Anda</string>
+    <string name="settings_identity_explainer">Pilih kata ganti atau gaya \'Anda\' biasa, sembunyikan kata bermuatan gender, dan tentukan siapa yang dicatat.</string>
+    <string name="settings_identity_how">Cara Willow menyebut Anda</string>
+    <string name="settings_identity_hide_title">Sembunyikan kata bermuatan gender</string>
+    <string name="settings_identity_hide_desc">Memakai \"orang\" alih-alih kata seperti perempuan atau wanita.</string>
+    <string name="settings_identity_example">Contoh: %1$s</string>
+    <string name="settings_identity_who">Siapa yang dicatat</string>
+    <string name="settings_identity_note">Kata-katanya berubah di Hari ini, di Belajar, dan di ringkasan untuk dokter. Catatan yang Anda simpan tidak berubah.</string>
+    <string name="settings_simple_label">Aksesibilitas</string>
+    <string name="settings_simple_title">Mode sederhana</string>
+    <string name="settings_simple_explainer">Teks lebih besar, lebih sedikit kartu, dan layar tambahan di balik satu tombol.</string>
+    <string name="settings_simple_note">Ukuran teks mengikuti pengaturan ukuran huruf ponsel Anda di kedua mode, hingga ukuran terbesar.</string>
+    <string name="settings_help_label">Bantuan dan diagnostik</string>
+    <string name="settings_help_title">Bantuan dan diagnostik</string>
+    <string name="settings_help_note">Bantuan menjawab pertanyaan umum tanpa internet. Diagnostik menampilkan fakta aplikasi dan log kesalahan singkat yang hanya disimpan di ponsel ini.</string>
+    <string name="action_open_help">Buka Bantuan</string>
+    <string name="action_open_diagnostics">Buka diagnostik</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">Semua pengingat mati sampai Anda menyalakannya. Notifikasi tidak menampilkan detail siklus di layar kunci secara bawaan.</string>
+    <string name="reminders_turn_on">Nyalakan pengingat lagi</string>
+    <string name="reminders_silence_all">Bisukan semua pengingat</string>
+    <string name="reminder_period_title">Haid diperkirakan datang</string>
+    <string name="reminder_period_sub">Diperiksa setiap pagi. Memberi tahu bahwa haid akan segera datang. Hanya perkiraan.</string>
+    <string name="reminder_daily_title">Pengingat catat harian</string>
+    <string name="reminder_daily_sub">Pengingat lembut untuk mencatat bagaimana perasaan Anda.</string>
+    <string name="reminder_skip_title">Lewati jika saya sudah mencatat</string>
+    <string name="reminder_skip_sub">Tidak ada pengingat pada hari yang sudah punya catatan.</string>
+    <string name="reminder_pill_title">Pil atau kontrasepsi</string>
+    <string name="reminder_pill_sub">Pengingat pada waktu yang Anda atur. Willow hanya pengingat, bukan alat kontrasepsi.</string>
+    <string name="reminder_appointment_title">Janji temu</string>
+    <string name="reminder_appointment_sub">Berbunyi sehari sebelum dan pada hari janji temu yang Anda catat.</string>
+    <string name="reminder_backup_title">Pengingat cadangan</string>
+    <string name="reminder_backup_sub">Berbunyi saat cadangan terenkripsi otomatis Anda sudah waktunya. Perlu Cadangan lokal terenkripsi dinyalakan.</string>
+    <string name="reminder_quiet_title">Jam tenang</string>
+    <string name="reminder_quiet_sub">Pengingat di dalam jam tenang dipindahkan ke akhir rentang waktu.</string>
+    <string name="reminder_from">Dari %1$s</string>
+    <string name="reminder_to">Sampai %1$s</string>
+    <string name="reminder_time_button">Waktu: %1$s</string>
+    <string name="reminder_no_days">Tidak ada hari dipilih</string>
+    <string name="reminder_every_day">Setiap hari</string>
+    <plurals name="reminder_days_count">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="other">%1$d hari sebelumnya</item>
+    </plurals>
+    <string name="reminder_time_period">Waktu pengingat haid</string>
+    <string name="reminder_time_daily">Waktu pengingat catat harian</string>
+    <string name="reminder_time_pill">Waktu pengingat pil</string>
+    <string name="reminder_time_appointment">Waktu pengingat janji temu</string>
+    <string name="reminder_time_backup">Waktu pengingat cadangan</string>
+    <string name="reminder_time_quiet_start">Awal jam tenang</string>
+    <string name="reminder_time_quiet_end">Akhir jam tenang</string>
+    <string name="reminder_day_mon">S</string>
+    <string name="reminder_day_tue">S</string>
+    <string name="reminder_day_wed">R</string>
+    <string name="reminder_day_thu">K</string>
+    <string name="reminder_day_fri">J</string>
+    <string name="reminder_day_sat">S</string>
+    <string name="reminder_day_sun">M</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow terkunci</string>
+    <string name="lock_subtitle">Masukkan PIN Anda untuk melihat catatan. Tidak ada yang ditampilkan sampai Anda membuka kunci.</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">Buka kunci</string>
+    <string name="lock_unlock_biometric">Buka kunci dengan sidik jari atau wajah</string>
+    <string name="lock_wrong_pin">PIN itu tidak benar. Coba lagi.</string>
+    <string name="lock_forgot">Lupa PIN? Willow tidak dapat memulihkannya. Hapus data aplikasi di pengaturan Android untuk memulai dari awal.</string>
+    <string name="lock_biometric_title">Buka kunci Willow</string>
+    <string name="lock_biometric_subtitle">Gunakan sidik jari atau wajah Anda</string>
+    <string name="lock_biometric_negative">Gunakan PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Catat haid yang sudah lewat</string>
+    <string name="log_past_explainer">Pilih hari pertama haid. Willow menandai hari itu dan hari-hari berikutnya sampai panjang haid Anda sebagai hari haid. Anda dapat mengubah atau menghapusnya nanti.</string>
+    <string name="log_past_one_month">1 bulan lalu</string>
+    <string name="log_past_one_year">1 tahun lalu</string>
+    <string name="log_past_start_date">Tanggal mulai: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">Cara ini diperkirakan</string>
+    <string name="prediction_basis_ranges">Perkiraan haid berikutnya: %1$s. Perkiraan jendela subur: %2$s.</string>
+    <string name="prediction_basis_late">Hari ini sudah melewati perkiraan tengah. Itu biasa bila siklus bervariasi. Haid baru dimulai saat Anda mencatatnya.</string>
+    <string name="prediction_basis_footer">Tanggal ini hanya perkiraan, bukan kepastian. Willow bukan alat kontrasepsi.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Panjang siklus</string>
+    <string name="cycle_source_history">Memakai riwayat Anda: siklus %1$d hari, haid %2$d hari</string>
+    <string name="cycle_source_history_note">Dipelajari dari haid lengkap terakhir yang Anda catat. Jeda yang tampak seperti catatan terlewat diabaikan.</string>
+    <string name="cycle_source_use_settings">Pakai pengaturan saya saja</string>
+    <string name="cycle_source_settings">Memakai pengaturan Anda: siklus %1$d hari, haid %2$d hari</string>
+    <string name="cycle_source_logs_average">Rata-rata catatan Anda: siklus %1$d hari dan haid %2$d hari.</string>
+    <string name="cycle_source_use_history">Pakai riwayat saya</string>
+    <string name="cycle_source_needs_two">Setelah 2 siklus lengkap tercatat, Willow akan mempelajari panjang siklus dan haid Anda di sini.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Kehamilan · trimester %1$d</string>
+    <string name="pregnancy_due">Perkiraan lahir %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">Tanggal perkiraan lahir ini dihitung dari awal haid terakhir Anda (%1$s). Anda dapat mengatur atau mengubahnya di Pengaturan.</string>
+    <string name="pregnancy_disclaimer">Informasi umum, bukan saran medis. Bidan atau dokter Anda adalah sumber terbaik untuk perawatan Anda.</string>
+    <string name="appointments_label">Janji temu</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">Untuk menambah atau mengubah janji temu, buka hari itu di kalender dan gunakan kolom Janji temu di catatan terperinci.</string>
+    <string name="appointment_none">Belum ada janji temu yang dicatat.</string>
+    <string name="appointment_add_hint">Catat hari di masa depan, buka catatan terperincinya, lalu tambahkan catatan janji temu (misalnya \"Bidan, 10.30\"). Catatan itu akan muncul di sini.</string>
+    <string name="perimenopause_label">Perimenopause</string>
+    <string name="perimenopause_vary_many">Siklus Anda bervariasi %1$d hari. Panjang siklus yang berubah memang umum di perimenopause.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="other">Siklus terakhir Anda bervariasi %1$d hari.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Catat dua siklus lengkap untuk melihat seberapa besar siklus Anda berubah.</string>
+    <string name="perimenopause_no_signs">Belum ada tanda perimenopause yang dicatat. Tambahkan di catatan terperinci pada suatu hari: semburan panas, keringat malam, tidur, suasana hati, dan lainnya.</string>
+    <string name="perimenopause_most_signs">Tanda yang paling sering dicatat: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="other">%1$s (%2$d hari)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Perkiraan memakai tanggal yang Anda catat dan kurang stabil saat siklus berubah. Itu wajar, bukan kesalahan.</string>
+    <string name="contraception_label">Mode kontrasepsi</string>
+    <string name="contraception_body">Mode ini hanya mencatat haid dan pengingat Anda. Tidak menampilkan jendela subur maupun perkiraan peluang kehamilan.</string>
+    <string name="contraception_note">Willow bukan alat kontrasepsi. Bicarakan dengan dokter umum, klinik kesehatan seksual, atau apotek tentang alat kontrasepsi yang cocok untuk Anda.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_subtitle">Ketuk hari mana pun yang sudah lewat atau hari ini untuk membuka catatannya.</string>
+    <string name="legend_period">Haid</string>
+    <string name="legend_predicted">Perkiraan</string>
+    <string name="legend_fertile">Subur (perkiraan)</string>
+    <string name="legend_range">Rentang perkiraan</string>
+    <string name="legend_ovulation">Ovulasi</string>
+    <string name="calendar_day_status_period">hari haid</string>
+    <string name="calendar_day_status_predicted">perkiraan haid</string>
+    <string name="calendar_day_status_fertile">hari subur, perkiraan</string>
+    <string name="calendar_day_status_ovulation">perkiraan ovulasi</string>
+    <string name="calendar_day_status_logged">ada catatan</string>
+    <string name="calendar_day_status_today">hari ini</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">Bulan ini</string>
+    <string name="calendar_month_summary">%1$d perkiraan hari haid dan %2$d hari subur di %3$s.</string>
+    <string name="calendar_month_empty">Tidak ada perkiraan haid atau hari subur di %1$s. Lihat bulan yang lebih dekat ke hari ini.</string>
+    <string name="calendar_coming_up">Akan datang</string>
+    <string name="calendar_next_periods">Perkiraan haid berikutnya</string>
+    <string name="calendar_estimate_fertility">Perkiraan %1$s · ovulasi sekitar %2$s</string>
+    <string name="calendar_estimate">Perkiraan %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Bulan sebelumnya</string>
+    <string name="cd_next_month">Bulan berikutnya</string>
+    <string name="cd_decrease">Kurangi</string>
+    <string name="cd_increase">Tambah</string>
+    <string name="cd_date_selected">dipilih</string>
+    <string name="ring_label">Hari siklus</string>
+    <string name="ring_day">Hari %1$d</string>
+    <string name="ring_late">Haid terlambat</string>
+    <string name="ring_late_sub">%1$s lewat dari perkiraan</string>
+    <string name="ring_ovulation_in">Ovulasi dalam %1$d hari</string>
+    <string name="ring_ovulation_tomorrow">Ovulasi besok</string>
+    <string name="ring_ovulation_today">Ovulasi hari ini</string>
+    <string name="ring_ovulation_peak">Puncak jendela subur</string>
+    <string name="ring_period_today">Haid diperkirakan hari ini</string>
+    <string name="ring_period_today_sub">Santai saja</string>
+    <string name="ring_period_in">Haid dalam %1$d hari</string>
+</resources>

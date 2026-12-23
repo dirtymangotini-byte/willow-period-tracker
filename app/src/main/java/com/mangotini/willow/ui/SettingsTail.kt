@@ -47,9 +47,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.BuildConfig
+import com.mangotini.willow.R
 import com.mangotini.willow.HealthConnectState
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.UpdateUiState
@@ -109,11 +112,11 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Reminders
         item {
             WillowCard {
-                SectionLabel(text = "Reminders", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settings_reminders_label), color = WillowColors.Plum)
 
                 SwitchRow(
-                    title = "Daily log reminder",
-                    subtitle = "A gentle nudge to log how you feel.",
+                    title = stringResource(R.string.settail_daily_log_title),
+                    subtitle = stringResource(R.string.settail_daily_log_sub),
                     checked = reminders.dailyLogEnabled,
                     onCheckedChange = { enabled ->
                         viewModel.setDailyLogEnabled(enabled)
@@ -133,7 +136,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Remind me at",
+                                text = stringResource(R.string.settail_remind_me_at),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WillowColors.Muted
                             )
@@ -143,15 +146,15 @@ internal fun LazyListScope.settingsTailItems(
                                 color = WillowColors.Ink
                             )
                         }
-                        Icon(Icons.Rounded.Edit, contentDescription = "Change time", tint = WillowColors.Plum)
+                        Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.settail_cd_change_time), tint = WillowColors.Plum)
                     }
                 }
 
                 SettingDivider()
 
                 SwitchRow(
-                    title = "Period coming soon",
-                    subtitle = "A heads-up before your predicted period.",
+                    title = stringResource(R.string.settail_period_soon_title),
+                    subtitle = stringResource(R.string.settail_period_soon_sub),
                     checked = reminders.periodEnabled,
                     onCheckedChange = { enabled ->
                         viewModel.setPeriodReminderEnabled(enabled)
@@ -160,9 +163,9 @@ internal fun LazyListScope.settingsTailItems(
                 )
                 if (reminders.periodEnabled) {
                     SettingStepper(
-                        title = "Days before",
-                        subtitle = "How early the reminder arrives.",
-                        value = if (reminders.periodDaysBefore == 1) "1 day" else "${reminders.periodDaysBefore} days",
+                        title = stringResource(R.string.settail_days_before),
+                        subtitle = stringResource(R.string.settail_days_before_sub),
+                        value = pluralStringResource(R.plurals.settail_days_count, reminders.periodDaysBefore, reminders.periodDaysBefore),
                         onDecrease = { viewModel.setPeriodReminderDays(reminders.periodDaysBefore - 1) },
                         onIncrease = { viewModel.setPeriodReminderDays(reminders.periodDaysBefore + 1) },
                         canDecrease = reminders.periodDaysBefore > 1,
@@ -174,13 +177,13 @@ internal fun LazyListScope.settingsTailItems(
                 SettingDivider()
 
                 Text(
-                    text = "Notification detail",
+                    text = stringResource(R.string.settail_notification_detail),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    text = "What reminders show on the lock screen. \"No details\" is the default.",
+                    text = stringResource(R.string.settail_notification_detail_sub),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -205,7 +208,7 @@ internal fun LazyListScope.settingsTailItems(
                 )
 
                 Text(
-                    text = "Reminders are local notifications on this phone. If nothing appears, allow notifications for Willow in your phone settings.",
+                    text = stringResource(R.string.settail_reminders_local_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -216,10 +219,10 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Health Connect
         item {
             WillowCard {
-                SectionLabel(text = "Health Connect", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_hc_label), color = WillowColors.Plum)
                 SwitchRow(
-                    title = "Sync with Health Connect",
-                    subtitle = "Share your logs with Health Connect on this phone, and bring in records that are already there. Off until you turn it on.",
+                    title = stringResource(R.string.settail_hc_sync_title),
+                    subtitle = stringResource(R.string.settail_hc_sync_sub),
                     checked = hc.enabled,
                     onCheckedChange = { enabled ->
                         if (enabled) {
@@ -247,7 +250,7 @@ internal fun LazyListScope.settingsTailItems(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Health Connect connected",
+                            text = stringResource(R.string.settail_hc_connected),
                             style = MaterialTheme.typography.titleSmall,
                             color = WillowColors.Sage
                         )
@@ -264,7 +267,7 @@ internal fun LazyListScope.settingsTailItems(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Permission needed. Turn the switch off and on to allow it.",
+                            text = stringResource(R.string.settail_hc_permission_needed),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Amber
                         )
@@ -282,7 +285,7 @@ internal fun LazyListScope.settingsTailItems(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Talking to Health Connect…",
+                            text = stringResource(R.string.settail_hc_talking),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
@@ -305,19 +308,17 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Sync now")
+                        Text(stringResource(R.string.settail_hc_sync_now))
                     }
                 }
                 Text(
-                    text = "What is shared: period flow and period days, spotting, discharge, ovulation tests, sex, temperature, weight and water. " +
-                        "Health Connect has no symptom type that fits Willow, so symptoms, moods and notes stay in Willow only. " +
-                        "Health Connect is a health store on this phone. Health Connect sends nothing to a server. Willow's only internet use is the update check (Settings → App updates).",
+                    text = stringResource(R.string.settail_hc_shared_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
                 )
                 Text(
-                    text = "Turn the switch off to stop syncing and remove Willow's access in Health Connect. Records that were already shared stay in Health Connect until you delete them there.",
+                    text = stringResource(R.string.settail_hc_off_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
@@ -328,9 +329,9 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Data
         item {
             WillowCard {
-                SectionLabel(text = "Your data", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_your_data_label), color = WillowColors.Plum)
                 Text(
-                    text = "Share a plain-text summary, export CSV files for spreadsheets, or save a JSON backup file. You can restore a backup on this phone.",
+                    text = stringResource(R.string.settail_your_data_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 6.dp)
@@ -343,11 +344,11 @@ internal fun LazyListScope.settingsTailItems(
                         onClick = {
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "Willow data summary")
+                                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.settail_summary_subject))
                                 putExtra(Intent.EXTRA_TEXT, viewModel.summaryText())
                             }
                             runCatching {
-                                context.startActivity(Intent.createChooser(intent, "Share summary"))
+                                context.startActivity(Intent.createChooser(intent, context.getString(R.string.settail_share_summary)))
                             }
                         },
                         shape = CircleShape,
@@ -355,7 +356,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share summary", maxLines = 1)
+                        Text(stringResource(R.string.settail_share_summary), maxLines = 1)
                     }
                     FilledTonalButton(
                         onClick = { exportLauncher.launch(BackupCodec.backupFileName(today)) },
@@ -364,7 +365,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Save backup", maxLines = 1)
+                        Text(stringResource(R.string.settail_save_backup), maxLines = 1)
                     }
                 }
                 Row(
@@ -378,7 +379,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Logs CSV", maxLines = 1)
+                        Text(stringResource(R.string.settail_logs_csv), maxLines = 1)
                     }
                     FilledTonalButton(
                         onClick = { doShareCsv(CsvExport.cyclesFileName(today), CsvExport.cyclesCsv(prediction?.cycles ?: emptyList())) },
@@ -387,7 +388,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Cycles CSV", maxLines = 1)
+                        Text(stringResource(R.string.settail_cycles_csv), maxLines = 1)
                     }
                 }
                 OutlinedButton(
@@ -397,7 +398,7 @@ internal fun LazyListScope.settingsTailItems(
                 ) {
                     Icon(Icons.Rounded.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Restore from backup")
+                    Text(stringResource(R.string.settail_restore_backup))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -408,18 +409,18 @@ internal fun LazyListScope.settingsTailItems(
                         shape = CircleShape,
                         modifier = Modifier.weight(1f).height(46.dp)
                     ) {
-                        Text("Import", maxLines = 1)
+                        Text(stringResource(R.string.settail_import), maxLines = 1)
                     }
                     OutlinedButton(
                         onClick = { doShareClinicPdf() },
                         shape = CircleShape,
                         modifier = Modifier.weight(1f).height(46.dp)
                     ) {
-                        Text("Clinic PDF", maxLines = 1)
+                        Text(stringResource(R.string.settail_clinic_pdf), maxLines = 1)
                     }
                 }
                 Text(
-                    text = "Import: paste a CSV from Flo, Clue, Apple Health or Google Health History and map the columns on this phone. Clinic PDF: a one-page summary of your cycles, averages, symptoms and notes to share with a GP or gynaecologist. CSV files open in any spreadsheet app. A JSON backup holds every log, your cycle settings and reminder settings. Restoring a backup replaces everything on this phone.",
+                    text = stringResource(R.string.settail_data_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -428,7 +429,7 @@ internal fun LazyListScope.settingsTailItems(
                     onClick = { onShowResetDialog() },
                     modifier = Modifier.padding(top = 4.dp)
                 ) {
-                    Text("Erase all data and start over", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.settail_erase_all), color = MaterialTheme.colorScheme.error)
                 }
             }
         }
@@ -436,10 +437,10 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ App lock
         item {
             WillowCard {
-                SectionLabel(text = "App lock", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_app_lock_label), color = WillowColors.Plum)
                 SwitchRow(
-                    title = "Lock Willow with a PIN",
-                    subtitle = "Ask for a PIN when Willow opens and after it has been in the background.",
+                    title = stringResource(R.string.settail_lock_title),
+                    subtitle = stringResource(R.string.settail_lock_sub),
                     checked = state.privacy.lockEnabled,
                     onCheckedChange = { enabled ->
                         if (enabled) onEnableLock() else viewModel.disableAppLock()
@@ -447,8 +448,11 @@ internal fun LazyListScope.settingsTailItems(
                 )
                 if (state.privacy.lockEnabled) {
                     Text(
-                        text = "Locks after ${DateMath.formatDays(state.privacy.lockAfterMinutes)} away" +
-                            if (state.privacy.biometricEnabled) " · fingerprint or face on" else "",
+                        text = if (state.privacy.biometricEnabled) {
+                            stringResource(R.string.settail_locks_after_biometric, DateMath.formatDays(state.privacy.lockAfterMinutes))
+                        } else {
+                            stringResource(R.string.settail_locks_after, DateMath.formatDays(state.privacy.lockAfterMinutes))
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -462,19 +466,19 @@ internal fun LazyListScope.settingsTailItems(
                             shape = CircleShape,
                             modifier = Modifier.weight(1f).height(44.dp)
                         ) {
-                            Text("Lock now")
+                            Text(stringResource(R.string.settail_lock_now))
                         }
                         FilledTonalButton(
                             onClick = onChangePin,
                             shape = CircleShape,
                             modifier = Modifier.weight(1f).height(44.dp)
                         ) {
-                            Text("Change PIN")
+                            Text(stringResource(R.string.settail_change_pin))
                         }
                     }
                 }
                 Text(
-                    text = "Willow saves only a salted hash of the PIN. If you forget it, Willow cannot recover it. Erase the app data in Android settings to start over.",
+                    text = stringResource(R.string.settail_pin_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
@@ -486,10 +490,10 @@ internal fun LazyListScope.settingsTailItems(
         item {
             val privacy = state.privacy
             WillowCard {
-                SectionLabel(text = "Encrypted local backup", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_encrypted_backup_label), color = WillowColors.Plum)
                 SwitchRow(
-                    title = "Automatic encrypted backup",
-                    subtitle = "Saves an encrypted backup in Willow's private storage on this phone on a schedule. Copy or share it to another place yourself.",
+                    title = stringResource(R.string.settail_auto_backup_title),
+                    subtitle = stringResource(R.string.settail_auto_backup_sub),
                     checked = privacy.autoBackupEnabled,
                     onCheckedChange = { enabled ->
                         if (enabled) onEnableBackup() else viewModel.disableAutoBackup()
@@ -497,7 +501,7 @@ internal fun LazyListScope.settingsTailItems(
                 )
                 if (privacy.autoBackupEnabled) {
                     Text(
-                        text = "How often",
+                        text = stringResource(R.string.set_how_often),
                         style = MaterialTheme.typography.titleMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 12.dp)
@@ -509,7 +513,7 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         AutoBackup.INTERVAL_CHOICES.forEach { days ->
                             ChoiceChip(
-                                label = if (days == 1) "Every day" else "Every $days days",
+                                label = pluralStringResource(R.plurals.set_every_days, days, days),
                                 selected = privacy.autoBackupIntervalDays == days,
                                 onClick = { viewModel.setAutoBackupInterval(days) }
                             )
@@ -517,8 +521,8 @@ internal fun LazyListScope.settingsTailItems(
                     }
                     Text(
                         text = privacy.autoBackupLastDay?.let {
-                            "Last automatic backup: ${DateMath.formatFull(LocalDate.ofEpochDay(it))}"
-                        } ?: "No automatic backup has run yet.",
+                            stringResource(R.string.settail_last_auto_backup, DateMath.formatFull(LocalDate.ofEpochDay(it)))
+                        } ?: stringResource(R.string.settail_no_auto_backup_yet),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -530,11 +534,11 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share latest encrypted backup")
+                        Text(stringResource(R.string.settail_share_latest_backup))
                     }
                 }
                 Text(
-                    text = "The backup is locked with your passphrase (PBKDF2 and AES-256-GCM). Willow keeps the passphrase sealed on this phone so the schedule can run. If you lose the passphrase, the backup cannot be opened. Restore from backup above asks for the passphrase.",
+                    text = stringResource(R.string.settail_backup_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
@@ -546,9 +550,9 @@ internal fun LazyListScope.settingsTailItems(
         item {
             val privacy = state.privacy
             WillowCard {
-                SectionLabel(text = "Detailed log groups", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_log_groups_label), color = WillowColors.Plum)
                 Text(
-                    text = "Pick which optional groups show in the detailed log. Favourites show first. The quick log stays short.",
+                    text = stringResource(R.string.settail_log_groups_text),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
@@ -562,7 +566,7 @@ internal fun LazyListScope.settingsTailItems(
                             val favourite = group in privacy.favouriteLogGroups
                             Icon(
                                 imageVector = if (favourite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                                contentDescription = if (favourite) "Remove favourite: ${group.label}" else "Make favourite: ${group.label}",
+                                contentDescription = if (favourite) stringResource(R.string.settail_cd_unfavourite, group.label) else stringResource(R.string.settail_cd_favourite, group.label),
                                 tint = if (favourite) WillowColors.Amber else WillowColors.Muted
                             )
                         }
@@ -571,7 +575,7 @@ internal fun LazyListScope.settingsTailItems(
                             Text(group.description, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
                             if (group == LogGroup.PERIMENOPAUSE && state.profile.goal != Goal.PERIMENOPAUSE) {
                                 Text(
-                                    "Shows in the log when Perimenopause & menopause mode is on.",
+                                    stringResource(R.string.settail_perimenopause_log_note),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = WillowColors.Muted
                                 )
@@ -585,7 +589,7 @@ internal fun LazyListScope.settingsTailItems(
                     }
                 }
                 Text(
-                    text = "Turning a group off hides it from the log but keeps anything already logged.",
+                    text = stringResource(R.string.settail_log_groups_footnote),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -596,9 +600,9 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Learn
         item {
             WillowCard {
-                SectionLabel(text = "Learn", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_learn_label), color = WillowColors.Plum)
                 Text(
-                    text = "Short health articles and a simple rule-based guide. Works offline. Links to NHS, WHO, ACOG and NICE open in your browser only when you tap them.",
+                    text = stringResource(R.string.settail_learn_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 6.dp)
@@ -612,14 +616,14 @@ internal fun LazyListScope.settingsTailItems(
                         shape = CircleShape,
                         modifier = Modifier.weight(1f).height(44.dp)
                     ) {
-                        Text("Open Learn")
+                        Text(stringResource(R.string.settail_open_learn))
                     }
                     FilledTonalButton(
                         onClick = onOpenPatterns,
                         shape = CircleShape,
                         modifier = Modifier.weight(1f).height(44.dp)
                     ) {
-                        Text("Patterns")
+                        Text(stringResource(R.string.settail_patterns))
                     }
                 }
             }
@@ -628,9 +632,9 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Privacy
         item {
             WillowCard {
-                SectionLabel(text = "Privacy", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
                 Text(
-                    text = "See exactly what stays on this phone, the only thing that uses the internet (the update check), and what Health Connect shares when it is on.",
+                    text = stringResource(R.string.settail_privacy_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 6.dp)
@@ -640,7 +644,7 @@ internal fun LazyListScope.settingsTailItems(
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
                 ) {
-                    Text("Open privacy screen")
+                    Text(stringResource(R.string.settail_open_privacy))
                 }
             }
         }
@@ -648,16 +652,19 @@ internal fun LazyListScope.settingsTailItems(
         // ------------------------------------------------------------------ Updates
         item {
             WillowCard {
-                SectionLabel(text = "App updates", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_updates_label), color = WillowColors.Plum)
                 Text(
-                    text = "Willow version ${BuildConfig.VERSION_NAME}" +
-                        if (BuildConfig.BUILD_NUMBER > 0) " (build ${BuildConfig.BUILD_NUMBER})" else "",
+                    text = if (BuildConfig.BUILD_NUMBER > 0) {
+                        stringResource(R.string.settail_version_build, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+                    } else {
+                        stringResource(R.string.settail_version, BuildConfig.VERSION_NAME)
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    text = "Updates come from GitHub Releases. Willow uses the internet only to check GitHub and download an update. Every other feature works offline.",
+                    text = stringResource(R.string.settail_updates_text),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
@@ -675,16 +682,16 @@ internal fun LazyListScope.settingsTailItems(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Checking GitHub…")
+                        Text(stringResource(R.string.settail_checking_github))
                     } else {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Check for updates")
+                        Text(stringResource(R.string.settail_check_updates))
                     }
                 }
                 update.info?.let { info ->
                     Text(
-                        text = "Version ${info.versionName} is available",
+                        text = stringResource(R.string.settail_version_available, info.versionName),
                         style = MaterialTheme.typography.titleMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 12.dp)
@@ -716,13 +723,13 @@ internal fun LazyListScope.settingsTailItems(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Downloading…")
+                            Text(stringResource(R.string.settail_downloading))
                         } else {
-                            Text(if (update.downloadedPath == null) "Update" else "Install update")
+                            Text(stringResource(if (update.downloadedPath == null) R.string.settail_update else R.string.settail_install_update))
                         }
                     }
                     Text(
-                        text = "Android will open the installer. Willow never installs anything unless you tap the button. Android may ask you to allow installs from Willow.",
+                        text = stringResource(R.string.settail_update_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -747,19 +754,19 @@ internal fun LazyListScope.settingsTailItems(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Willow Period Tracker",
+                            text = stringResource(R.string.settail_app_title),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink
                         )
                         Text(
-                            text = "Version ${BuildConfig.VERSION_NAME}",
+                            text = stringResource(R.string.settail_version_plain, BuildConfig.VERSION_NAME),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
                     }
                 }
                 Text(
-                    text = "Willow is a simple, offline period and cycle tracker. Log your period, flow, symptoms and mood. Willow predicts your next period, fertile window and ovulation from the dates you log.",
+                    text = stringResource(R.string.settail_about_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 12.dp)
@@ -771,12 +778,12 @@ internal fun LazyListScope.settingsTailItems(
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "Important",
+                            text = stringResource(R.string.settail_important),
                             style = MaterialTheme.typography.titleSmall,
                             color = WillowColors.Ink
                         )
                         Text(
-                            text = "Predictions are estimates based on the dates you log. Willow is not medical advice, and it must not be used as contraception. Talk to a healthcare professional about your health or family planning.",
+                            text = stringResource(R.string.settail_important_text),
                             style = MaterialTheme.typography.bodyMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 4.dp)
@@ -784,7 +791,7 @@ internal fun LazyListScope.settingsTailItems(
                     }
                 }
                 Text(
-                    text = "No account. No ads. No tracking. Your data stays on this device and is never sent anywhere.",
+                    text = stringResource(R.string.settail_no_account_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 12.dp)

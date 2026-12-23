@@ -38,6 +38,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -47,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mangotini.willow.R
@@ -188,6 +190,8 @@ fun MonthHeader(
     modifier: Modifier = Modifier,
     canGoNext: Boolean = true
 ) {
+    // In right-to-left languages "previous" points right and "next" points left.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = DateMath.formatMonthYear(month),
@@ -199,7 +203,11 @@ fun MonthHeader(
             onClick = { onMonthChange(month.minusMonths(1)) },
             modifier = Modifier.size(48.dp)
         ) {
-            Icon(Icons.Rounded.ChevronLeft, contentDescription = stringResource(R.string.cd_previous_month), tint = WillowColors.Plum)
+            Icon(
+                if (rtl) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft,
+                contentDescription = stringResource(R.string.cd_previous_month),
+                tint = WillowColors.Plum
+            )
         }
         IconButton(
             onClick = { onMonthChange(month.plusMonths(1)) },
@@ -207,7 +215,7 @@ fun MonthHeader(
             modifier = Modifier.size(48.dp)
         ) {
             Icon(
-                Icons.Rounded.ChevronRight,
+                if (rtl) Icons.Rounded.ChevronLeft else Icons.Rounded.ChevronRight,
                 contentDescription = stringResource(R.string.cd_next_month),
                 tint = if (canGoNext) WillowColors.Plum else WillowColors.Line
             )

@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -34,26 +36,26 @@ class UpdateManager(context: Context) {
             val code = connection.responseCode
             if (code == 403 || code == 429) {
                 connection.disconnect()
-                return@withContext UpdateResult.Error("GitHub is busy right now and asked Willow to wait. Try again later.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_github_busy))
             }
             if (code == 404) {
                 connection.disconnect()
-                return@withContext UpdateResult.Error("Willow could not find the update release on GitHub.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_release_not_found))
             }
             if (code !in 200..299) {
                 connection.disconnect()
-                return@withContext UpdateResult.Error("GitHub could not answer the update check right now (code $code). Try again later.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_github_code, code))
             }
             val text = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
             connection.disconnect()
             val info = UpdateCheck.parseReleaseJson(text)
             if (info == null) {
-                UpdateResult.Error("Willow could not read the latest update details. Try again later.")
+                UpdateResult.Error(AppStrings.get(R.string.update_unreadable_details))
             } else {
                 UpdateResult.Ok(info)
             }
         } catch (e: Exception) {
-            UpdateResult.Error("Could not reach GitHub. Check your internet connection and try again.")
+            UpdateResult.Error(AppStrings.get(R.string.update_unreachable))
         }
     }
 
@@ -73,7 +75,7 @@ class UpdateManager(context: Context) {
                     val location = candidate.getHeaderField("Location")
                     candidate.disconnect()
                     if (location.isNullOrBlank() || redirects >= 5) {
-                        return@withContext UpdateResult.Error("Could not download the update. Try again later.")
+                        return@withContext UpdateResult.Error(AppStrings.get(R.string.update_download_failed))
                     }
                     current = URL(location)
                     redirects++
@@ -84,7 +86,7 @@ class UpdateManager(context: Context) {
             }
             if (connection.responseCode !in 200..299) {
                 connection.disconnect()
-                return@withContext UpdateResult.Error("Could not download the update. GitHub answered with code ${connection.responseCode}.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_download_http_code, connection.responseCode))
             }
             val dir = File(appContext.cacheDir, "updates").apply { mkdirs() }
             val temp = File(dir, "willow-update.apk.tmp")
@@ -95,21 +97,21 @@ class UpdateManager(context: Context) {
             connection.disconnect()
             if (temp.length() <= 0L) {
                 temp.delete()
-                return@withContext UpdateResult.Error("The downloaded update file was empty. Try again.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_empty_file))
             }
             val archive = packageInfo(temp)
             if (archive == null || archive.packageName != appContext.packageName) {
                 temp.delete()
-                return@withContext UpdateResult.Error("The downloaded file is not a Willow update. Nothing was installed.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_not_willow))
             }
             if (target.exists()) target.delete()
             if (!temp.renameTo(target)) {
                 temp.delete()
-                return@withContext UpdateResult.Error("Could not save the update file. Try again.")
+                return@withContext UpdateResult.Error(AppStrings.get(R.string.update_save_failed))
             }
             UpdateResult.Ok(target)
         } catch (e: Exception) {
-            UpdateResult.Error("Could not download the update. Check your internet connection and try again.")
+            UpdateResult.Error(AppStrings.get(R.string.update_download_connection))
         }
     }
 
@@ -132,7 +134,7 @@ class UpdateManager(context: Context) {
         appContext.startActivity(intent)
     }.fold(
         onSuccess = { UpdateResult.Ok(Unit) },
-        onFailure = { UpdateResult.Error("Android could not open the installer. Try again.") }
+        onFailure = { UpdateResult.Error(AppStrings.get(R.string.update_installer_failed)) }
     )
 
     /** The Android settings page where the user allows installs from Willow. */

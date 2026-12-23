@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">gün seçilmedi</string>
+    <string name="rplan_every_day">her gün</string>
+    <string name="rplan_weekdays">hafta içi</string>
+    <string name="rplan_weekends">hafta sonu</string>
+    <string name="rplan_next_suffix">, sonraki %1$s saat %2$s</string>
+    <string name="rplan_schedule">%1$s, %2$s%3$s</string>
+    <string name="rplan_silenced">Tüm hatırlatıcılar susturuldu. Yeniden açana kadar hiçbir şey çalmayacak.</string>
+    <string name="rplan_quiet_range">%1$s ile %2$s arası</string>
+    <string name="rplan_period_line">Adet bekleniyor: %1$s, saat %2$s (her sabah kontrol edilir) · %3$s</string>
+    <string name="rplan_daily_line">Günlük kayıt hatırlatması: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · zaten kaydettiyseniz atlanır</string>
+    <string name="rplan_pill_line">Hap veya doğum kontrolü: %1$s</string>
+    <string name="rplan_appointment_line">Randevu: %1$s</string>
+    <string name="rplan_backup_line">Yedek hatırlatması: %1$s</string>
+    <string name="rplan_none_on">Açık hatırlatıcı yok.</string>
+    <string name="rplan_quiet_line">Sessiz saatler: %1$s. Sessiz saatlerdeki hatırlatıcılar aralığın sonuna taşınır.</string>
+    <string name="rplan_when_today">bugün</string>
+    <string name="rplan_when_tomorrow">yarın</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="one">%1$d gün içinde</item>
+        <item quantity="other">%1$d gün içinde</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="one">%1$d döngü</item>
+        <item quantity="other">%1$d döngü</item>
+    </plurals>
+    <string name="insight_trend_not_enough">yeterli veri yok</string>
+    <string name="insight_trend_shorter">kısalıyor</string>
+    <string name="insight_trend_longer">uzuyor</string>
+    <string name="insight_trend_steady">sabit</string>
+    <string name="insight_phase_period">adet döneminizde</string>
+    <string name="insight_phase_before">adetinizden önceki günlerde</string>
+    <string name="insight_phase_ovulation">yumurtlama civarında</string>
+    <string name="insight_phase_middle">döngünüzün ortasında</string>
+    <string name="insight_basis_based_on">%1$s verisine dayanıyor.</string>
+    <string name="insight_basis_last_cycles">Son %1$s verinize dayanıyor.</string>
+    <string name="insight_not_enough_title">Henüz yeterli geçmiş yok</string>
+    <string name="insight_avg_title">Ortalama döngünüz %1$s gün</string>
+    <string name="insight_avg_body">Döngüleriniz %1$d günden %2$d güne arasında değişiyor. En kısa döngü %3$s tarihinde başladı. En uzun döngü %4$s tarihinde başladı.</string>
+    <string name="insight_avg_not_enough_body">Willow\'un ortalamanızı ve aralığınızı göstermesi için en az 2 tam döngü gerekir. Şu anda tahminler %1$d günlük ayarınızı kullanıyor.</string>
+    <string name="insight_var_title">Döngüleriniz %1$s</string>
+    <string name="insight_var_very_steady">çok sabit</string>
+    <string name="insight_var_fairly_steady">oldukça sabit</string>
+    <string name="insight_var_changeable">değişken</string>
+    <string name="insight_var_quite_variable">hayli değişken</string>
+    <plurals name="insight_var_body">
+        <item quantity="one">Son döngülerinizin en uzunu ile en kısası %1$d gün farklı.</item>
+        <item quantity="other">Son döngülerinizin en uzunu ile en kısası %1$d gün farklı.</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">Döngü uzunluğunuzun ne kadar değiştiğini görmek için 2 tam döngü kaydedin.</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="one">%1$d tam döngü</item>
+        <item quantity="other">%1$d tam döngü</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">Willow\'un bir şey söylemesi için en az %1$s gerekir. Şimdiye kadar %2$s var.</string>
+    <string name="insight_trend_title_not_enough">%1$s: yeterli geçmiş yok</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">Son 6 döngünüzdeki eğilim</string>
+    <string name="insight_trend_title12">Son 12 döngünüzdeki eğilim</string>
+    <string name="insight_period_trend_title">Adet uzunluğu eğilimi</string>
+    <string name="insight_unit_days">gün</string>
+    <string name="insight_trend_steady_cycle">Döngü uzunluğunuz yaklaşık %1$s %2$s ile sabit.</string>
+    <string name="insight_trend_steady_period">Adet uzunluğunuz yaklaşık %1$s gün ile sabit.</string>
+    <string name="insight_trend_body">Döngü uzunluğunuz %1$s: önceki dönemde yaklaşık %2$s %3$s, daha yakın zamanda %4$s %5$s.</string>
+    <string name="insight_symptom_pattern">%1$s en sık %2$s kaydedildi (%4$d kayıtlı günün %3$d günü).</string>
+    <string name="insight_symptoms_title">Belirtiler ve döngünüzdeki yerleri</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="one">Kayıtlı döngülerinizde belirti olan %1$d güne dayanıyor.</item>
+        <item quantity="other">Kayıtlı döngülerinizde belirti olan %1$d güne dayanıyor.</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">Henüz belirti örüntüsü yok</string>
+    <string name="insight_no_symptom_patterns_body">Birkaç gün belirti, baş ağrısı, sırt ağrısı veya meme hassasiyeti kaydedin. Belirtiler döngünüzün hangi bölümüne denk geldikleriyle eşleştirilir.</string>
+    <string name="insight_basis_zero_symptom_days">0 belirti gününe dayanıyor.</string>
+    <string name="insight_no_clear_pattern_title">Henüz net bir belirti örüntüsü yok</string>
+    <string name="insight_no_clear_pattern_body">Henüz tek bir belirti, döngünüzün bir bölümünde örüntü denilecek kadar sık kaydedilmedi. Kaydetmeye devam edin veya daha fazla güne kaydedin.</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="one">Belirti olan %1$d güne dayanıyor.</item>
+        <item quantity="other">Belirti olan %1$d güne dayanıyor.</item>
+    </plurals>
+    <string name="insight_symptom_headache">Baş ağrısı</string>
+    <string name="insight_symptom_back_pain">Sırt ağrısı</string>
+    <string name="insight_symptom_breast_tenderness">Meme hassasiyeti</string>
+    <string name="insight_range_early">%1$d erken</string>
+    <string name="insight_range_late">%1$d geç</string>
+    <plurals name="insight_range_title">
+        <item quantity="one">Adetiniz %2$d döngünün %1$d tanesinde tahmini aralığın dışında geldi</item>
+        <item quantity="other">Adetiniz %2$d döngünün %1$d tanesinde tahmini aralığın dışında geldi</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">Bu geçmişteki her adet, Willow\'un o sırada verdiği tahmin aralığı içinde başladı.</string>
+    <string name="insight_range_body_outside">Aralığın dışında başladı (%1$s). Aralık bir tahmindir, bu yüzden ara sıra sapma normaldir. Birçok döngü aralık dışında kalıyorsa bir hekime danışın.</string>
+    <string name="insight_range_basis">Tahminin mevcut olduğu %1$s verisine dayanıyor.</string>
+    <string name="insight_range_not_enough_body">Willow\'un adetinizin tahmini aralık içinde gelip gelmediğini denetlemesi için en az 2 tam döngü gerekir.</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">İlk haftalar. Birçok kişi henüz hamile olduğunu bilmez.</string>
+    <string name="preg_note_2">Erken haftalar. Yorgunluk ve bulantı yaygındır. Mümkün oldukça dinlenin.</string>
+    <string name="preg_note_3">Birçok kişinin ilk doğum öncesi muayenesi bu sıralarda olur.</string>
+    <string name="preg_note_4">Bazı kişilerde enerji yavaşça geri gelmeye başlar. Öğünlerinizi ve dinlenmenizi düzenli tutun.</string>
+    <string name="preg_note_5">Birçok kişi bebeğin hareketini ilk kez bu sıralarda hisseder.</string>
+    <string name="preg_note_6">Ebeniz muayenelerde tansiyonunuzu ve bebeğin büyümesini kontrol eder.</string>
+    <string name="preg_note_7">Dinlenmek ve uyumak zorlaşabilir. Size iyi gelen bir rutine bağlı kalın.</string>
+    <string name="preg_note_8">Üçüncü trimester. Muayeneler sıklaşır.</string>
+    <string name="preg_note_9">Doğum planınızı ve nerede doğum yapacağınızı düşünün.</string>
+    <string name="preg_note_10">Doğuma az kaldı. Doğum belirtilerini öğrenin ve sorularınız için ebenizle iletişime geçin.</string>
+    <string name="preg_note_11">Tahmini doğum tarihi geçti. Ebeniz sizi ve bebeği kontrol edecektir. Endişeniz varsa doğum biriminizle iletişime geçin.</string>
+    <string name="preg_week_zero">Hafta 0</string>
+    <string name="preg_week_day">Hafta %1$d · gün %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
+    </plurals>
+    <string name="preg_due_tomorrow">Doğum yarın</string>
+    <string name="preg_due_today">Doğum bugün</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="one">Tahmini doğum tarihinden %1$d gün geçti</item>
+        <item quantity="other">Tahmini doğum tarihinden %1$d gün geçti</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Willow tanıları</string>
+    <string name="diag_report_app_version">Uygulama sürümü: %1$s (derleme %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">Cihaz: %1$s</string>
+    <string name="diag_report_db_version">Veritabanı sürümü: %1$d</string>
+    <string name="diag_report_rows">Günlük kayıt satırları: %1$d</string>
+    <string name="diag_report_period_days">Kayıtlı adet günleri: %1$d</string>
+    <string name="diag_report_simple_mode">Basit mod: %1$s</string>
+    <string name="diag_report_app_lock">Uygulama kilidi: %1$s</string>
+    <string name="diag_report_auto_backup">Otomatik şifreli yedek: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">Anahtar: %1$s</string>
+    <string name="diag_report_available">Kullanılabilir: %1$s</string>
+    <string name="diag_report_permission">İzin verildi: %1$s</string>
+    <string name="diag_report_reminders">Hatırlatıcılar</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">Son hatalar (yalnızca bu telefonda tutulur)</string>
+    <string name="diag_report_none_recorded">Kayıtlı hata yok.</string>
+    <string name="diag_report_footer">Bu raporda döngü ayrıntısı yoktur. Telefonda oluşturuldu ve yalnızca sizin tarafınızdan paylaşılır.</string>
+    <string name="diag_on">açık</string>
+    <string name="diag_off">kapalı</string>
+    <string name="diag_yes">evet</string>
+    <string name="diag_no">hayır</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow Adet Takibi – veri özeti</string>
+    <string name="dsum_created">Oluşturuldu: %1$s</string>
+    <string name="dsum_goal">Hedef: %1$s</string>
+    <string name="dsum_last_period_start">Son adet başlangıcı: %1$s</string>
+    <string name="dsum_avg_cycle">Ortalama döngü uzunluğu: %1$d gün</string>
+    <string name="dsum_avg_period">Ortalama adet uzunluğu: %1$d gün</string>
+    <string name="dsum_next_period">Tahmini sonraki adet: %1$s</string>
+    <string name="dsum_ovulation">Tahmini yumurtlama: %1$s</string>
+    <string name="dsum_fertile_window">Tahmini doğurgan pencere: %1$s</string>
+    <string name="dsum_cycle_history">Döngü geçmişi (%1$d kayıtlı)</string>
+    <string name="dsum_no_cycles">- Henüz döngü kaydedilmedi</string>
+    <string name="dsum_cycle_line">- Başlangıç %1$s · döngü %2$s · adet %3$d gün</string>
+    <string name="dsum_cycle_length_days">%1$d gün</string>
+    <string name="dsum_ongoing">devam ediyor</string>
+    <string name="dsum_daily_logs">Günlük kayıtlar (%1$d)</string>
+    <string name="dsum_no_days">- Henüz gün kaydedilmedi</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">akış: %1$s</string>
+    <string name="dsum_part_symptoms">belirtiler: %1$s</string>
+    <string name="dsum_part_mood">ruh hali: %1$s</string>
+    <string name="dsum_part_discharge">akıntı: %1$s</string>
+    <string name="dsum_part_sex">cinsellik: %1$s</string>
+    <string name="dsum_part_ovulation_test">yumurtlama testi: %1$s</string>
+    <string name="dsum_part_water">su: %1$s</string>
+    <string name="dsum_part_temperature">sıcaklık: %1$s °C</string>
+    <string name="dsum_part_weight">kilo: %1$s kg</string>
+    <string name="dsum_part_sleep">uyku: %1$s sa</string>
+    <string name="dsum_part_exercise">egzersiz: %1$s</string>
+    <string name="dsum_part_cravings">aşerme: %1$s</string>
+    <string name="dsum_part_appetite">iştah: %1$s</string>
+    <string name="dsum_part_headache">baş ağrısı: %1$s</string>
+    <string name="dsum_part_back_pain">sırt ağrısı: %1$s</string>
+    <string name="dsum_part_breast_tenderness">meme hassasiyeti: %1$s</string>
+    <string name="dsum_part_skin">cilt: %1$s</string>
+    <string name="dsum_part_digestion">sindirim: %1$s</string>
+    <string name="dsum_part_libido">libido: %1$s</string>
+    <string name="dsum_part_medication">ilaç: %1$s</string>
+    <string name="dsum_part_evening_temperature">akşam sıcaklığı: %1$s °C</string>
+    <string name="dsum_part_perimenopause">perimenopoz belirtileri: %1$s</string>
+    <string name="dsum_part_appointment">randevu: %1$s</string>
+    <string name="dsum_part_note">not: %1$s</string>
+    <string name="dsum_footer_1">Tahminler kayıtlı tarihlere dayalı tahminlerdir. Willow tıbbi tavsiye değildir</string>
+    <string name="dsum_footer_2">ve doğum kontrol yöntemi olarak kullanılmamalıdır.</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">Özet</string>
+    <string name="clin_section_timeline">Zaman çizelgesi (P = adet günü, . = diğer gün)</string>
+    <string name="clin_section_symptoms">Belirti örüntüleri</string>
+    <string name="clin_section_insights">Döngü içgörüleri</string>
+    <string name="clin_section_notes">Kullanıcının seçtiği notlar</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · döngü uzunluğu %1$d gün</string>
+    <string name="clin_timeline_next_not_in_range"> · sonraki adet aralıkta değil</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="one">Adet %1$s · %2$d gün%3$s</item>
+        <item quantity="other">Adet %1$s · %2$d gün%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">Bu tarih aralığında adet kaydedilmedi.</string>
+    <plurals name="clin_date_range">
+        <item quantity="one">Tarih aralığı: %1$s ile %2$s arası (%3$d gün)</item>
+        <item quantity="other">Tarih aralığı: %1$s ile %2$s arası (%3$d gün)</item>
+    </plurals>
+    <string name="clin_goal_in_app">Uygulamadaki hedef: %1$s</string>
+    <string name="clin_cycles_complete">Aralıkta tamamlanan döngüler: %1$d</string>
+    <string name="clin_average_cycle_range">Aralıktaki ortalama döngü: %1$s gün (en kısa %2$d, en uzun %3$d, değişim %4$d gün)</string>
+    <string name="clin_period_length_range">Aralıktaki adet uzunluğu: %1$s gün</string>
+    <string name="clin_not_enough_cycles">Bu aralıkta ortalamasını almak için yeterli tamamlanmış döngü yok. En az 2 adet kaydedin.</string>
+    <string name="clin_avg_cycle_used">Tahminler için kullanılan ortalama döngü: %1$d gün (%2$s)</string>
+    <string name="clin_learned_from_logged">kayıtlı döngülerden öğrenildi</string>
+    <string name="clin_app_setting">uygulama ayarı</string>
+    <string name="clin_avg_period_used">Tahminler için kullanılan ortalama adet: %1$d gün</string>
+    <string name="clin_symptoms_days_logged">Belirtiler (kayıtlı gün): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="one">Baş ağrısı %1$d gün</item>
+        <item quantity="other">Baş ağrısı %1$d gün</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="one">Sırt ağrısı %1$d gün</item>
+        <item quantity="other">Sırt ağrısı %1$d gün</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="one">Meme hassasiyeti %1$d gün</item>
+        <item quantity="other">Meme hassasiyeti %1$d gün</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="one">Ortalama uyku %2$d günde %1$s saat</item>
+        <item quantity="other">Ortalama uyku %2$d günde %1$s saat</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="one">Ortalama egzersiz %2$d günde %1$d dakika</item>
+        <item quantity="other">Ortalama egzersiz %2$d günde %1$d dakika</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">Perimenopoz belirtileri: %1$s</string>
+    <string name="clin_no_symptoms_in_range">Bu aralıkta belirti veya ayrıntılı kayıt alanı yok.</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">Bu aralıkta not yok.</string>
+    <string name="clin_older_periods_not_shown">(daha eski adetler gösterilmiyor)</string>
+    <string name="clin_title">Willow klinisyen özeti</string>
+    <string name="clin_subtitle">Hekim veya kadın doğum uzmanı randevusu için · %1$s ile %2$s arası</string>
+    <string name="clin_footer_1">Willow\'daki tahminler kayıtlı tarihlere dayalı tahminlerdir. Tıbbi tavsiye değildir ve doğum kontrol yöntemi olarak kullanılmamalıdır.</string>
+    <string name="clin_footer_2">Bu özet telefonda Willow tarafından oluşturuldu. Hiçbir veri hiçbir yere gönderilmedi.</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">Tarih itibarıyla: %1$s</string>
+    <string name="clinic_goal_in_app">Uygulamadaki hedef: %1$s</string>
+    <string name="clinic_last_period_started">Son adet başladı: %1$s</string>
+    <string name="clinic_avg_cycle">Ortalama döngü: %1$d gün (%2$s)</string>
+    <string name="clinic_learned_from_logged">kayıtlı döngülerden öğrenildi</string>
+    <string name="clinic_app_setting">uygulama ayarı</string>
+    <string name="clinic_avg_period">Ortalama adet: %1$d gün</string>
+    <string name="clinic_variation">Döngü değişimi: %1$d gün (son %2$d kayıtlı döngünün en uzunu eksi en kısası)</string>
+    <string name="clinic_variation_not_enough">Döngü değişimi: henüz yeterli kayıtlı döngü yok</string>
+    <string name="clinic_logged_cycles">Kayıtlı döngüler: %1$d</string>
+    <string name="clinic_next_period_estimate">Sonraki adet tahmini: %1$s (orta tahmin %2$s)</string>
+    <string name="clinic_fertile_estimate">Tahmini doğurgan pencere: %1$s, tahmini yumurtlama %2$s</string>
+    <string name="clinic_estimate_confidence">Tahmin güveni: %1$s</string>
+    <string name="clinic_note_prefix">Not: %1$s</string>
+    <string name="clinic_no_cycles">Henüz döngü kaydedilmedi.</string>
+    <string name="clinic_cycle_line">%1$s tarihinde başladı · döngü uzunluğu %2$s · adet %3$d gün</string>
+    <string name="clinic_cycle_length_days">%1$d gün</string>
+    <string name="clinic_ongoing">devam ediyor</string>
+    <string name="clinic_older_cycles_not_shown">(daha eski döngüler gösterilmiyor)</string>
+    <string name="clinic_no_symptoms">Belirti veya ruh hali kaydedilmedi.</string>
+    <string name="clinic_symptoms_days_logged">Belirtiler (kayıtlı gün): %1$s</string>
+    <string name="clinic_moods_days_logged">Ruh halleri (kayıtlı gün): %1$s</string>
+    <string name="clinic_discharge">Akıntı: %1$s</string>
+    <string name="clinic_temperature">%1$d günde sıcaklık kaydedildi (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">%1$d günde kilo kaydedildi (%2$s–%3$s kg)</string>
+    <string name="clinic_positive_ovulation">Pozitif yumurtlama testleri: %1$d gün</string>
+    <string name="clinic_sleep">%1$d günde uyku kaydedildi (ortalama %2$s saat)</string>
+    <string name="clinic_exercise">%1$d günde egzersiz kaydedildi (ortalama %2$d dakika)</string>
+    <string name="clinic_headache_logged">%1$d günde baş ağrısı kaydedildi</string>
+    <string name="clinic_back_pain_logged">%1$d günde sırt ağrısı kaydedildi</string>
+    <string name="clinic_tenderness_logged">%1$d günde meme hassasiyeti kaydedildi</string>
+    <string name="clinic_cravings">Aşerme: %1$s</string>
+    <string name="clinic_perimenopause">Perimenopoz belirtileri (kayıtlı gün): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="one">%1$d günde ilaç kaydedildi: %2$s</item>
+        <item quantity="other">%1$d günde ilaç kaydedildi: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">Sonraki randevu: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">Not kaydedilmedi.</string>
+    <string name="clinic_title">Willow döngü özeti</string>
+    <string name="clinic_subtitle">Hekim veya kadın doğum uzmanı randevusu için · hazırlanma %1$s</string>
+    <string name="clinic_section_summary">Özet</string>
+    <string name="clinic_section_history">Döngü geçmişi</string>
+    <string name="clinic_section_symptoms">Zaman içinde belirtiler ve ruh halleri</string>
+    <string name="clinic_section_notes">Son notlar</string>
+    <string name="clinic_footer_1">Willow\'daki tahminler kayıtlı tarihlere dayalı tahminlerdir. Tıbbi tavsiye değildir ve doğum kontrol yöntemi olarak kullanılmamalıdır.</string>
+    <string name="clinic_footer_2">Bu özet telefonda Willow tarafından oluşturuldu. Hiçbir veri hiçbir yere gönderilmedi.</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">Willow\'da bir hatırlatıcınız var.</string>
+    <string name="notif_generic_title">Willow hatırlatıcısı</string>
+    <string name="notif_generic_text">Hatırlatıcınızı görmek için Willow\'u açın.</string>
+    <string name="notif_daily_title">Bugün nasılsınız?</string>
+    <string name="notif_daily_text">Willow\'da akışınızı, ruh halinizi veya belirtilerinizi kaydetmek için bir dakika ayırın.</string>
+    <string name="notif_period_partner_title">Takip ettiğiniz adetin %1$s başlaması bekleniyor</string>
+    <string name="notif_period_title">Adetinizin %1$s başlaması bekleniyor</string>
+    <string name="notif_period_text">%1$s için tahmin edildi. Bu bir tahmindir, doğum kontrolü değildir. Yanınızda bir ped, tampon veya adet kabı bulundurun.</string>
+    <string name="notif_pill_title">Doğum kontrolü hatırlatması</string>
+    <string name="notif_pill_text">Hap veya doğum kontrolü zamanı. Willow yalnızca bir hatırlatıcıdır ve sizi korumaz.</string>
+    <string name="notif_appointment_title">Randevu %1$s</string>
+    <string name="notif_appointment_text">Bu randevu için kaydettiğiniz ayrıntıları görmek için Willow\'u açın.</string>
+    <string name="notif_backup_title">Yedek zamanı</string>
+    <string name="notif_backup_text">Willow\'u açıp en son şifreli yedeği paylaşın veya Ayarlar\'dan düz bir yedek kaydedin.</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">Günlük kayıt hatırlatması</string>
+    <string name="chan_daily_desc">Nasıl hissettiğinizi kaydetmeniz için nazik bir hatırlatma.</string>
+    <string name="chan_period_name">Adet yaklaşıyor</string>
+    <string name="chan_period_desc">Tahmini adetinizden önce bir ön uyarı.</string>
+    <string name="chan_pill_name">Hap veya doğum kontrolü hatırlatması</string>
+    <string name="chan_pill_desc">Ayarladığınız saatte bir hatırlatma.</string>
+    <string name="chan_appointment_name">Randevu hatırlatması</string>
+    <string name="chan_appointment_desc">Kaydettiğiniz bir randevu için hatırlatma.</string>
+    <string name="chan_backup_name">Yedek hatırlatması</string>
+    <string name="chan_backup_desc">Yedek zamanı geldiğinde bir hatırlatma.</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">Sürüm %1$s indirilmeye hazır.</string>
+    <string name="vm_update_up_to_date">Güncelsiniz.</string>
+    <string name="vm_update_downloading">Güncelleme indiriliyor…</string>
+    <string name="vm_update_downloaded">Güncelleme indirildi. Android yükleyicisini açmak için Güncellemeyi yükle\'ye dokunun.</string>
+    <string name="vm_update_follow_installer">Güncellemeyi tamamlamak için Android yükleyicisini izleyin.</string>
+    <string name="vm_install_permission_ready">Yükleme izni açık. Android yükleyicisini açmak için Güncellemeyi yükle\'ye dokunun.</string>
+    <string name="vm_install_permission_on">Yükleme izni açık.</string>
+    <string name="vm_install_permission_off">Yükleme izni hâlâ kapalı. Willow\'un bir güncelleme yüklemesi için buna ihtiyacı var.</string>
+    <string name="vm_hc_not_connected">Bağlı değil. Willow\'un sağlık verilerini okuması ve yazması için izin gerekir. Hiçbir şey paylaşılmadı.</string>
+    <string name="vm_hc_needs_permission">Health Connect yeniden izin gerektiriyor. İzin vermek için anahtarı kapatıp açın.</string>
+    <string name="vm_hc_off">Health Connect kapalı. Willow veri paylaşmayı durdurdu.</string>
+    <plurals name="vm_hc_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Health Connect\'ten %1$s içe aktarıldı. Kayıtlarınız Health Connect ile paylaşılamadı.</string>
+    <string name="vm_hc_connected_no_new">Bağlandı. Willow %1$s verisini Health Connect ile paylaştı. İçe aktarılacak yeni kayıt yok.</string>
+    <string name="vm_hc_connected_both">Bağlandı. Health Connect\'ten %1$s içe aktarıldı ve %2$s paylaşıldı.</string>
+</resources>

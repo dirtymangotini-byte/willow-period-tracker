@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HealthLibrary.kt -->
+    <string name="health_disclaimer">Dies sind allgemeine Informationen, keine medizinische Beratung. Sprich mit einer Ärztin, einem Arzt, einer Pflegekraft, einer Apotheke oder einer Beratungsstelle für sexuelle Gesundheit über deine eigene Gesundheit.</string>
+    <string name="health_note_not_medical">Dies sind allgemeine Informationen, keine medizinische Beratung.</string>
+    <string name="health_src_nhs_periods">NHS – Perioden</string>
+    <string name="health_src_nhs_heavy_periods">NHS – Starke Perioden</string>
+    <string name="health_src_nhs_pms">NHS – PMS (prämenstruelles Syndrom)</string>
+    <string name="health_src_nhs_period_pain">NHS – Regelschmerzen</string>
+    <string name="health_src_nhs_contraception">NHS – Verhütung</string>
+    <string name="health_src_nhs_trying">NHS – Schwanger werden</string>
+    <string name="health_src_nhs_menopause">NHS – Wechseljahre</string>
+    <string name="health_src_nhs_pcos">NHS – Polyzystisches Ovarsyndrom (PCOS)</string>
+    <string name="health_src_nhs_endometriosis">NHS – Endometriose</string>
+    <string name="health_src_nhs_fibroids">NHS – Myome</string>
+    <string name="health_src_nhs_anaemia">NHS – Eisenmangelanämie</string>
+    <string name="health_src_nice_heavy_bleeding">NICE-Leitlinie NG88 – Starke Menstruationsblutungen</string>
+    <string name="health_src_nice_menopause">NICE-Leitlinie NG23 – Wechseljahre</string>
+    <string name="health_src_acog_abnormal_bleeding">ACOG – Abnorme uterine Blutungen</string>
+    <string name="health_src_acog_dysmenorrhea">ACOG – Dysmenorrhoe (Regelschmerzen)</string>
+    <string name="health_src_acog_obesity_pcos">ACOG – Polyzystisches Ovarsyndrom</string>
+    <string name="health_src_acog_perimenopause">ACOG – Perimenopause</string>
+    <string name="health_src_who_contraception">WHO – Familienplanung und Verhütung</string>
+
+    <string name="health_cycle_title">Der Menstruationszyklus und seine Phasen</string>
+    <string name="health_cycle_summary">Was im Körper während eines Zyklus passiert und warum der Tag, an dem deine Periode beginnt, Tag 1 ist.</string>
+    <string name="health_cycle_p1">Ein Menstruationszyklus beginnt am ersten Tag deiner Periode. Tag 1 ist der erste Tag der eigentlichen Blutung. Der Zyklus endet am Tag, bevor deine nächste Periode beginnt.</string>
+    <string name="health_cycle_p2">Der erste Teil ist die Periode selbst. Die Gebärmutterschleimhaut baut sich ab und verlässt den Körper. Bei vielen dauert das ein paar Tage.</string>
+    <string name="health_cycle_p3">Danach kommt die Follikelphase. Der Körper bereitet eine Eizelle vor, die freigegeben werden soll. Die Energie steigt in diesem Teil des Zyklus oft an.</string>
+    <string name="health_cycle_p4">Etwa in der Mitte findet der Eisprung statt: Ein Eierstock gibt eine Eizelle frei. Die Eizelle lebt etwa einen Tag. Die Tage kurz vor dem Eisprung können fruchtbar sein.</string>
+    <string name="health_cycle_p5">Nach dem Eisprung folgt die Lutealphase. Der Körper wartet auf eine mögliche Schwangerschaft. Die Hormonwerte ändern sich, und viele bemerken Stimmungsschwankungen, Gelüste, Brustspannen oder Müdigkeit. Wenn keine Schwangerschaft beginnt, startet die nächste Periode und ein neuer Zyklus beginnt.</string>
+    <string name="health_cycle_p6">Die oben beschriebenen Hormonmuster gelten für einen typischen Zyklus. Dein eigener Zyklus kann anders sein, und das kann trotzdem normal sein.</string>
+
+    <string name="health_normal_range_title">Wie ein normaler Zyklus aussieht</string>
+    <string name="health_normal_range_summary">Zykluslänge, Periodendauer und wie viel Schwankung üblich ist.</string>
+    <string name="health_normal_range_p1">Eine häufige Zykluslänge liegt bei etwa 28 Tagen, aber ein weiter Bereich ist normal. Offizielle Leitlinien bezeichnen Perioden als häufig, wenn sie öfter als alle 21 Tage kommen, und als selten, wenn der Abstand länger als 35 Tage ist. Ein Zyklus zwischen 21 und 35 Tagen gilt daher meist als regelmäßig.</string>
+    <string name="health_normal_range_p2">Eine Periode dauert normalerweise zwischen 2 und 7 Tagen. Manche bluten ein bis zwei Tage länger oder kürzer, und auch das kann für sie normal sein.</string>
+    <string name="health_normal_range_p3">Die Zykluslänge kann sich von Monat zu Monat ändern. Kleine Änderungen um ein paar Tage sind häufig. Ein Zyklus gilt oft als unregelmäßig, wenn sich die Länge um mehr als etwa 7 Tage verschiebt oder wenn Perioden ausbleiben.</string>
+    <string name="health_normal_range_p4">Zyklen können zu Beginn der Perioden, nach Schwangerschaft oder Stillzeit, rund um die Wechseljahre und bei Stress oder Krankheit anders sein. Starkes Untergewicht, übermäßiger Sport oder schneller Gewichtsverlust können Zyklen ebenfalls verändern.</string>
+    <string name="health_normal_range_p5">Blutfarbe und Gerinnsel: Dunkleres Blut am Anfang oder Ende ist häufig. Kleine Gerinnsel können normal sein. Geh zur Ärztin oder zum Arzt, wenn Gerinnsel größer als eine 10-Pence-Münze sind oder wenn deine Blutung sehr stark ist oder stärker wird.</string>
+    <string name="health_normal_range_p6">Wann du Hilfe suchen solltest: Perioden, die stärker werden, sehr schmerzhaft sind oder mehr als 35 Tage auseinanderliegen; Blutungen zwischen den Perioden; oder Blutungen nach Sex.</string>
+
+    <string name="health_symptoms_title">Häufige Symptome und was sie bedeuten können</string>
+    <string name="health_symptoms_summary">Krämpfe, Kopfschmerzen, Blähungen, Brustspannen, Gelüste und Müdigkeit im Verlauf des Zyklus.</string>
+    <string name="health_symptoms_p1">Viele Symptome folgen den hormonellen Veränderungen des Zyklus. Wenn du sie einträgst, erkennst du dein eigenes Muster, und es hilft auch einer Ärztin oder einem Arzt, wenn du mit jemandem sprechen möchtest.</string>
+    <string name="health_symptoms_p2">Krämpfe entstehen durch das Zusammenziehen der Gebärmutter. Ein warmes Bad, eine Wärmflasche oder sanfte Bewegung helfen vielen. Schmerzmittel wie Ibuprofen können manchen helfen, wenn sie für dich sicher sind. Sehr schmerzhafte Perioden, die dich an normalen Dingen hindern, musst du nicht einfach hinnehmen.</string>
+    <string name="health_symptoms_p3">Kopfschmerzen und Migräne können jederzeit auftreten, erscheinen aber oft kurz vor einer Periode. Blähungen, Flüssigkeitsveränderungen und Brustspannen sind in den Tagen vor Beginn der Blutung ebenfalls häufig. Sie bessern sich meist, sobald die Periode beginnt.</string>
+    <string name="health_symptoms_p4">Gelüste und Veränderungen des Appetits sind vor einer Periode häufig. Manche haben mehr Hunger, andere weniger. Regelmäßige Mahlzeiten und genug Schlaf können bei Gelüsten helfen.</string>
+    <string name="health_symptoms_p5">Schmierblutung oder Ausfluss: Klarer, glitschiger Ausfluss wie rohes Eiweiß ist rund um den Eisprung häufig. Weißer oder gelblicher, dickerer Ausfluss kann ebenfalls normal sein. Ausfluss, der stark riecht, juckt oder mit Schmerzen einhergeht, solltest du abklären lassen.</string>
+    <string name="health_symptoms_p6">Geh zur Ärztin oder zum Arzt, wenn ein Symptom neu und plötzlich ist, sehr schmerzhaft, jeden Monat schlimmer wird oder dich an Arbeit, Studium oder Schlaf hindert.</string>
+
+    <string name="health_pms_pmdd_title">PMS und PMDS</string>
+    <string name="health_pms_pmdd_summary">Das prämenstruelle Syndrom und die schwerere Form namens PMDS.</string>
+    <string name="health_pms_pmdd_p1">PMS bedeutet prämenstruelles Syndrom. Es ist eine Mischung aus körperlichen und emotionalen Symptomen in den Tagen vor einer Periode, die meist mit Beginn der Periode oder kurz danach nachlassen.</string>
+    <string name="health_pms_pmdd_p2">Häufige PMS-Symptome: Stimmungsschwankungen, Gereiztheit, gedrückte Stimmung, Ängstlichkeit, Müdigkeit, Blähungen, Brustspannen, Kopfschmerzen und Heißhunger. Die Symptome können leicht sein oder so stark, dass sie den Alltag beeinträchtigen.</string>
+    <string name="health_pms_pmdd_p3">PMDS bedeutet prämenstruelle dysphorische Störung. Sie ist viel seltener und schwerer. Die Stimmungssymptome sind stark und können deutliche Traurigkeit, Wut, Ängstlichkeit oder Hoffnungslosigkeit in der Woche vor einer Periode umfassen. Sie verschwinden meist, sobald die Periode beginnt. PMDS ist keine Schwäche, und sie kann behandelt werden.</string>
+    <string name="health_pms_pmdd_p4">Was hilft: regelmäßiger Schlaf, sanfte Bewegung, weniger Alkohol und Koffein und Gespräche mit Menschen, denen du vertraust. Eine Ärztin oder ein Arzt oder eine Gynäkologin kann Möglichkeiten wie eine passende Verhütung oder andere Behandlungen besprechen.</string>
+    <string name="health_pms_pmdd_p5">Was du zur Ärztin oder zum Arzt mitbringst: Einträge aus einigen Monaten. Der Bildschirm „Zyklen“ und die Praxis-Zusammenfassung in Willow können das Muster zeigen. Die Behandlung von PMS und PMDS richtet sich nach dem Muster über deine Zyklen, nicht nach einem einzelnen schlechten Tag.</string>
+    <string name="health_pms_pmdd_p6">Such schneller Hilfe, wenn du dich hoffnungslos fühlst oder Gedanken hast, dir selbst wehzutun, oder wenn PMS es dir schwer macht zu arbeiten oder für dich zu sorgen. Deine Ärztin oder dein Arzt kann helfen, und über den NHS 111 gibt es dringende Hilfe.</string>
+
+    <string name="health_contraception_title">Grundlagen der Verhütung</string>
+    <string name="health_contraception_summary">Klare Fakten zur Verhütung und warum eine Perioden-App keine Verhütung ist.</string>
+    <string name="health_contraception_p1">Willow ist keine Verhütung. Eine Perioden-App kann eine Schwangerschaft nicht verhindern. Das fruchtbare Fenster in dieser App ist eine Schätzung aus den Daten, die du einträgst, und kann falsch sein. Zyklen ändern sich aus vielen Gründen.</string>
+    <string name="health_contraception_p2">Es gibt viele Methoden. Manche sind hormonell (zum Beispiel die Pille, das Implantat, die Spritze, das Pflaster, der Ring oder eine hormonelle Spirale). Manche sind es nicht (zum Beispiel Kondome, eine Kupferspirale oder die Sterilisation von Mann oder Frau). Die Notfallverhütung ist verfügbar, wenn du sie kurz nach Sex brauchst.</string>
+    <string name="health_contraception_p3">Die Methoden unterscheiden sich in ihrer Wirksamkeit und in den Nebenwirkungen. Eine Beratungsstelle kann dir helfen, eine Methode zu finden, die zu deiner Gesundheit, deinem Alltag und deinen Plänen passt. Viele Methoden sind beim NHS kostenlos.</string>
+    <string name="health_contraception_p4">Kondome sind die einzige Methode, die auch vor sexuell übertragbaren Infektionen schützt.</string>
+    <string name="health_contraception_p5">Wo du sie bekommst: in einer Hausarztpraxis, einer Beratungsstelle für sexuelle Gesundheit, einer kommunalen Verhütungsberatung oder einer Apotheke. Manche Regionen bieten Online-Dienste an. Die NHS-Seite unten listet alle Möglichkeiten auf.</string>
+    <string name="health_contraception_p6">Die NHS-Leitlinien zur Verhütung sind unten verlinkt.</string>
+
+    <string name="health_fertility_title">Grundlagen von Fruchtbarkeit und Eisprung</string>
+    <string name="health_fertility_summary">Wie der Eisprung funktioniert, was das fruchtbare Fenster bedeutet und warum die App sagt, dass es eine Schätzung ist.</string>
+    <string name="health_fertility_p1">Du kannst nur an den Tagen rund um den Eisprung schwanger werden. Der Eisprung findet statt, wenn ein Eierstock eine Eizelle freigibt. Die Eizelle lebt etwa einen Tag, aber Spermien können mehrere Tage im Körper überleben. Deshalb zählen auch die Tage kurz vor dem Eisprung.</string>
+    <string name="health_fertility_p2">Die App schätzt dein fruchtbares Fenster so gut wie möglich aus den Daten, die du einträgst. Sie rechnet von deiner erwarteten nächsten Periode zurück und nutzt eine typische Lutealphase. Wenn deine Zyklen schwanken, zeigt sie einen Bereich statt eines einzelnen Tages.</string>
+    <string name="health_fertility_p3">Diese Daten sind Schätzungen, keine Tatsachen. Sie können falsch sein, besonders wenn deine Zyklen unregelmäßig sind, wenn du krank oder gestresst bist oder wenn deine Perioden gerade erst beginnen oder enden. Nutze sie nur als Orientierung und niemals als Verhütung.</string>
+    <string name="health_fertility_p4">Zeichen, die du selbst bemerken kannst: klarer, glitschiger Ausfluss wie rohes Eiweiß rund um den Eisprung. Ein LH-Test wird bei vielen etwa 1 bis 2 Tage vor dem Eisprung positiv. Die Körpertemperatur steigt nach dem Eisprung oft leicht an, ist aber ein spätes Zeichen für die Schwangerschaftsplanung.</string>
+    <string name="health_fertility_p5">Wenn du schwanger werden möchtest, empfiehlt der NHS regelmäßigen Sex. Gesundheitsratschläge für beide Partner sind: nicht rauchen, wenig Alkohol und ein für dich gesundes Gewicht. Eine Ärztin oder ein Arzt kann beraten, wenn du ein Jahr lang ohne Schwangerschaft versucht hast (oder sechs Monate, wenn du 35 oder älter bist), oder früher, wenn deine Perioden sehr unregelmäßig, sehr schmerzhaft oder ausgeblieben sind.</string>
+    <string name="health_fertility_p6">Das fruchtbare Fenster der App ist eine Schätzung. Es ist keine medizinische Beratung und kein Fruchtbarkeitstest.</string>
+
+    <string name="health_see_gp_title">Wann du zur Ärztin oder zum Arzt gehen solltest</string>
+    <string name="health_see_gp_summary">Zeichen, die du abklären solltest: starke Blutungen, sehr schmerzhafte Perioden, Blutungen zwischen den Perioden und mehr.</string>
+    <string name="health_see_gp_p1">Perioden ändern sich, und viele Änderungen sind harmlos. Trotzdem lohnt es sich, einige Zeichen von einer Ärztin, einem Arzt oder einer Pflegekraft abklären zu lassen. Eine Untersuchung bedeutet nicht, dass etwas Ernstes nicht stimmt. Sie sorgt nur dafür, dass du früh die richtige Hilfe bekommst.</string>
+    <string name="health_see_gp_p2">Starke Blutung. Leitlinien empfehlen, eine Ärztin oder einen Arzt aufzusuchen, wenn die Blutung stark genug ist, dein Leben zu beeinträchtigen, zum Beispiel wenn du alle 1 bis 2 Stunden Binden oder Tampons wechseln musst, wenn du große Gerinnsel verlierst (größer als eine 10-Pence-Münze), wenn die Blutung länger als 7 Tage dauert oder wenn du dabei sehr müde oder außer Atem bist.</string>
+    <string name="health_see_gp_p3">Sehr schmerzhafte Perioden. Krämpfe sind häufig, aber Schmerzen, die dich an Arbeit, Studium oder Schlaf hindern, oder Schmerzen, die jeden Monat schlimmer werden, solltest du abklären lassen.</string>
+    <string name="health_see_gp_p4">Blutungen zwischen den Perioden oder nach Sex. Jede Blutung zwischen regelmäßigen Perioden, besonders nach Sex oder nach den Wechseljahren, sollte abgeklärt werden.</string>
+    <string name="health_see_gp_p5">Ausbleibende Perioden. Eine ausgebliebene Periode kann viele Ursachen haben, darunter Schwangerschaft, Stress, Gewichtsveränderung, Bewegung oder Hormone. Wenn du nicht schwanger bist und deine Perioden mindestens 35 Tage auseinanderliegen oder 3 Monate oder länger ausbleiben, geh zur Ärztin oder zum Arzt.</string>
+    <string name="health_see_gp_p6">Plötzliche Veränderungen. Perioden, die plötzlich viel stärker, viel kürzer hintereinander oder viel schmerzhafter als sonst sind. Sprich auch mit einer Ärztin oder einem Arzt, wenn du dich während einer Periode schwindelig, sehr müde oder kurzatmig fühlst.</string>
+    <string name="health_see_gp_p7">Im Notfall: Sehr starke Blutungen mit starken Schmerzen, Ohnmacht oder Brustschmerzen und Atemnot brauchen sofortige Hilfe. Ruf 112 an oder geh in die Notaufnahme (in Deutschland 112, in Österreich 144, in der Schweiz 144).</string>
+
+    <string name="health_pcos_endometriosis_fibroids_title">PCOS, Endometriose und Myome einfach erklärt</string>
+    <string name="health_pcos_endometriosis_fibroids_summary">Drei häufige Erkrankungen, die Perioden beeinflussen können, und was sie bewirken.</string>
+    <string name="health_pcos_endometriosis_fibroids_p1">PCOS (polyzystisches Ovarsyndrom) ist eine häufige Erkrankung im Zusammenhang mit Hormonwerten. Sie kann unregelmäßige oder ausbleibende Perioden, Akne, Gewichtsveränderungen und vermehrten Haarwuchs verursachen. Viele Menschen mit PCOS werden trotzdem schwanger, manchmal mit Unterstützung. PCOS wird oft mit einer passenden Verhütung, Änderungen bei Ernährung und Bewegung oder anderen Medikamenten behandelt. Eine Ärztin oder ein Arzt kann Untersuchungen veranlassen.</string>
+    <string name="health_pcos_endometriosis_fibroids_p2">Endometriose bedeutet, dass Gewebe wie die Gebärmutterschleimhaut an anderen Stellen im Körper wächst. Sie kann sehr schmerzhafte Perioden, Schmerzen beim oder nach Sex, Schmerzen beim Toilettengang, Blähungen und Müdigkeit verursachen. Die Diagnose kann Jahre dauern, daher hilft es, die Schmerzen klar zu beschreiben und ein Tagebuch zu führen. Die Praxis-Zusammenfassung in Willow kann dir helfen, das Muster zu zeigen.</string>
+    <string name="health_pcos_endometriosis_fibroids_p3">Myome sind gutartige Wucherungen in der Muskelschicht der Gebärmutter. Viele haben keine Symptome. Andere haben starke oder lange Perioden, Druck im Becken oder Schmerzen. Es gibt mehrere Behandlungen, die eine Ärztin, ein Arzt oder eine Gynäkologin besprechen kann.</string>
+    <string name="health_pcos_endometriosis_fibroids_p4">Keine dieser Erkrankungen kann eine App diagnostizieren. Wenn deine Perioden regelmäßig sehr schmerzhaft oder stark sind oder deine Zyklen sehr unregelmäßig sind, frag eine Ärztin oder einen Arzt danach. Du darfst sagen, dass du untersucht werden möchtest.</string>
+
+    <string name="health_perimenopause_title">Grundlagen zu Perimenopause und Wechseljahren</string>
+    <string name="health_perimenopause_summary">Was sich verändert, wenn die Perioden zu Ende gehen, und welche Zeichen du verfolgen solltest.</string>
+    <string name="health_perimenopause_p1">Die Menopause ist der Punkt, an dem die Perioden 12 Monate in Folge ausgeblieben sind und keine andere Ursache gefunden wird. Im Vereinigten Königreich geschieht das meist zwischen 45 und 55 Jahren. Die Perimenopause ist die Zeit davor, in der sich Perioden ändern und Symptome beginnen können. Sie kann mehrere Jahre dauern.</string>
+    <string name="health_perimenopause_p2">Zeichen, die du bemerken könntest: Perioden, die näher zusammen oder weiter auseinander liegen, leichtere oder stärkere Blutungen, ausbleibende Monate, Hitzewallungen, Nachtschweiß, Schlafprobleme, Stimmungsschwankungen, Brain Fog, Scheidentrockenheit, geringere Lust auf Sex und Gelenkschmerzen.</string>
+    <string name="health_perimenopause_p3">Im Wechseljahresmodus von Willow kannst du Hitzewallungen, Nachtschweiß, Schlaf, Stimmung und Zyklusveränderungen eintragen und Trends über die Zeit sehen. Zyklusvorhersagen nutzen weiterhin deine eingetragenen Daten, sind aber weniger stabil, wenn Zyklen schwanken. Das ist erwartet und kein Fehler.</string>
+    <string name="health_perimenopause_p4">Was helfen kann: mehrere Kleidungsschichten, ein kühles Schlafzimmer, regelmäßige Bewegung und Schlafroutinen. Bei vielen können eine Hormonersatztherapie (HRT) und andere Behandlungen die Symptome lindern. Eine Ärztin oder ein Arzt oder eine Wechseljahres-Beratungsstelle kann mit dir die Vor- und Nachteile für dich besprechen.</string>
+    <string name="health_perimenopause_p5">Geh zur Ärztin oder zum Arzt, wenn du Blutungen nach den Wechseljahren hast, Blutungen zwischen den Perioden, sehr starke Perioden oder Symptome, die dein Leben stark beeinträchtigen.</string>
+
+    <string name="health_iron_tiredness_title">Eisen und Müdigkeit rund um die Periode</string>
+    <string name="health_iron_tiredness_summary">Warum starke Perioden zu niedrigem Eisen führen können und auf welche Zeichen du achten solltest.</string>
+    <string name="health_iron_tiredness_p1">Blutungen während einer Periode entziehen dem Körper Eisen. Bei den meisten lässt sich das leicht über die Ernährung ausgleichen. Wenn deine Perioden stark oder lang sind, kann der Eisenspiegel langsam sinken, und es kann sich eine Eisenmangelanämie entwickeln.</string>
+    <string name="health_iron_tiredness_p2">Zeichen können sein: starke Müdigkeit, ungewöhnliche Kurzatmigkeit, ein schneller oder unregelmäßiger Herzschlag, blasse Haut, Kopfschmerzen und Schwierigkeiten, sich zu konzentrieren. Manche verspüren Verlangen nach Nicht-Essbarem wie Eis oder Papier; das nennt man Pica und solltest du erwähnen.</string>
+    <string name="health_iron_tiredness_p3">Eisenreiche Lebensmittel sind mageres Fleisch, dunkles Blattgemüse, Bohnen und Linsen, Nüsse und Frühstücksflocken mit zugesetztem Eisen. Vitamin C (zum Beispiel aus Obst oder Gemüse) hilft dem Körper, Eisen aus pflanzlichen Lebensmitteln aufzunehmen. Tee und Kaffee zu einer Mahlzeit können die Eisenaufnahme verringern.</string>
+    <string name="health_iron_tiredness_p4">Eisentabletten sind nur für manche Menschen sicher, und zu viel Eisen kann schaden. Wenn du denkst, dass deine Perioden dich müde machen, geh zur Ärztin oder zum Arzt. Ein Bluttest kann deine Eisenwerte prüfen, und sie kann dir sagen, ob du ein Präparat einnehmen solltest.</string>
+    <string name="health_iron_tiredness_p5">Willow kann dein Eisen nicht testen. Es kann dir helfen, einer Ärztin oder einem Arzt zu zeigen, wie stark und wie lang deine Perioden sind.</string>
+
+    <string name="health_what_your_data_can_tell_you_title">Was deine Daten können und was nicht</string>
+    <string name="health_what_your_data_can_tell_you_summary">Die App arbeitet mit den Tagen, die du einträgst. Hier steht, was sie zeigen kann und wo ihre Grenzen liegen.</string>
+    <string name="health_what_your_data_can_tell_you_p1">Was Willow dir sagen kann: die Tage, an denen du eine Periode eingetragen hast, wie lang deine Zyklen waren, Durchschnitt und Schwankung, Gründe in klarer Sprache für jede Vorhersage und einen Schätzbereich. Es kann auch Trends bei Symptomen, Schlaf, Schmerzen und Stimmung zeigen und eine Zusammenfassung erstellen, die du mit einer Ärztin oder einem Arzt teilen kannst.</string>
+    <string name="health_what_your_data_can_tell_you_p2">Was es nicht sagen kann: ob du einen Eisprung hattest, ob du heute fruchtbar bist, ob du schwanger bist, ob du eine Erkrankung hast oder wie deine Hormonwerte sind. Es kann nichts diagnostizieren. Es hat keinen Zugang zu deinem Körper, deinen Testergebnissen oder deinen Krankenunterlagen.</string>
+    <string name="health_what_your_data_can_tell_you_p3">Schätzungen werden mit mehr Einträgen besser, sind aber nie sicher. Zyklen ändern sich durch Stress, Krankheit, Reisen, Gewicht, Schlaf und Lebensphasen. Wenn der Verlauf zu unregelmäßig ist, sagt die App das, statt Sicherheit vorzutäuschen.</string>
+    <string name="health_what_your_data_can_tell_you_p4">Die App ist keine Verhütung und kein Schwangerschaftstest. Sie sammelt keine Daten auf einem Server. Deine Einträge bleiben auf diesem Telefon, und nichts verlässt es, außer du teilst selbst eine Datei.</string>
+    <string name="health_what_your_data_can_tell_you_p5">Wenn sich etwas falsch anfühlt, kannst du deinem eigenen Körper vertrauen und mit einer Fachperson für Gesundheit sprechen, auch wenn die App nichts Ungewöhnliches zeigt.</string>
+
+    <!-- GuideFlows.kt -->
+    <string name="guide_late_note">Dieser Leitfaden enthält allgemeine Informationen und keine medizinische Beratung.</string>
+    <string name="guide_opt_yes">Ja</string>
+    <string name="guide_opt_no">Nein</string>
+    <string name="guide_opt_not_sure">Nicht sicher</string>
+
+    <string name="guide_late_title">Meine Periode ist überfällig</string>
+    <string name="guide_late_summary">Ein paar Fragen dazu, wie überfällig du bist und was dahinterstecken könnte.</string>
+    <string name="guide_late_q_sex_text">Hattest du seit deiner letzten Periode Sex ohne Verhütung?</string>
+    <string name="guide_late_q_test_text">Hast du einen Schwangerschaftstest gemacht?</string>
+    <string name="guide_late_q_test_opt1">Noch nicht</string>
+    <string name="guide_late_q_test_opt2">Negativ</string>
+    <string name="guide_late_q_test_opt3">Positiv</string>
+    <string name="guide_late_q_late_text">Wie überfällig ist deine Periode?</string>
+    <string name="guide_late_q_late_opt1">Ein paar Tage (bis 7)</string>
+    <string name="guide_late_q_late_opt2">1 bis 2 Wochen</string>
+    <string name="guide_late_q_late_opt3">Mehr als 2 Wochen</string>
+    <string name="guide_late_out_default_title">Deine Periode ist überfällig</string>
+    <string name="guide_late_out_positive_title">Ein positiver Schwangerschaftstest</string>
+    <string name="guide_late_out_positive_meaning1">Ein positiver Test bedeutet, dass du schwanger bist. Heimtests sind sehr zuverlässig, wenn sie am oder nach dem ersten Tag der ausgebliebenen Periode benutzt werden.</string>
+    <string name="guide_late_out_positive_watch1">Mach einen Termin bei einer Ärztin, einem Arzt oder einer Hebamme, um die Schwangerschaftsvorsorge zu beginnen. Im Vereinigten Königreich kannst du dich auch selbst bei einem örtlichen Entbindungsdienst anmelden.</string>
+    <string name="guide_late_out_positive_seegp1">Sieh eine Ärztin, einen Arzt oder eine Hebamme, um die Betreuung zu regeln. Such dringend Hilfe bei starken Blutungen mit Schmerzen oder wenn du dich ohnmächtig fühlst.</string>
+    <string name="guide_late_out_possible_title">Eine Schwangerschaft ist möglich</string>
+    <string name="guide_late_out_possible_meaning1">Wenn du Sex ohne Verhütung hattest, ist eine Schwangerschaft das Erste, was du prüfen solltest. Eine ausgebliebene Periode ist das häufigste frühe Zeichen.</string>
+    <string name="guide_late_out_possible_watch1">Schwangerschaftstests für zu Hause funktionieren am besten ab dem ersten Tag der ausgebliebenen Periode. Ein negativer Test ein paar Tage nach dem Termin kann später positiv werden. Teste daher nach ein paar Tagen erneut, wenn deine Periode immer noch nicht kommt.</string>
+    <string name="guide_late_out_possible_seegp1">Sieh eine Ärztin oder einen Arzt, wenn der Test positiv ist, oder wenn du einen negativen Test hast und nach 3 Wochen immer noch keine Periode, oder bei Schmerzen im Unterbauch oder an der Schulterkante (such dringend Hilfe bei starken Schmerzen).</string>
+    <string name="guide_late_out_nopreg_title">Eine verspätete Periode ohne Schwangerschaftsrisiko</string>
+    <string name="guide_late_out_nopreg_meaning1">Perioden können aus vielen Gründen ein paar Tage verspätet sein: Stress, Krankheit, Reisen, Veränderungen von Schlaf oder Gewicht, mehr Bewegung oder der Beginn oder das Ende deiner Perioden.</string>
+    <string name="guide_late_out_nopreg_meaning2">Ein Zyklus von bis zu 35 Tagen gilt meist als regelmäßig, daher können ein paar Tage über deiner üblichen Länge normal sein.</string>
+    <string name="guide_late_out_nopreg_watch1">Trage den Beginn deiner nächsten Periode ein. Zwei oder drei Zyklen mit Daten helfen der App und deiner Ärztin oder deinem Arzt, das Muster zu sehen.</string>
+    <string name="guide_late_out_nopreg_seegp1">Sieh eine Ärztin oder einen Arzt, wenn deine Perioden regelmäßig mehr als 35 Tage auseinanderliegen, wenn du 3 Monate oder länger keine Periode hattest (und nicht schwanger bist) oder wenn die Veränderung plötzlich ist und bleibt.</string>
+    <string name="guide_late_out_late_seegp_extra">Du bist mehr als 2 Wochen überfällig. Wenn ein Schwangerschaftstest negativ ist, mach einen Termin bei einer Ärztin oder einem Arzt, um darüber zu sprechen.</string>
+
+    <string name="guide_heavy_title">Meine Blutung ist stark</string>
+    <string name="guide_heavy_summary">Ein paar Fragen dazu, wie stark die Blutung ist und wie sie dich beeinflusst.</string>
+    <string name="guide_heavy_q_change_text">Wie oft musst du eine Binde oder einen Tampon wechseln?</string>
+    <string name="guide_heavy_q_change_opt1">Alle 1 bis 2 Stunden</string>
+    <string name="guide_heavy_q_change_opt2">Alle 3 bis 4 Stunden</string>
+    <string name="guide_heavy_q_change_opt3">Seltener</string>
+    <string name="guide_heavy_q_length_text">Wie lange dauert die Blutung?</string>
+    <string name="guide_heavy_q_length_opt1">Bis zu 7 Tage</string>
+    <string name="guide_heavy_q_length_opt2">Mehr als 7 Tage</string>
+    <string name="guide_heavy_q_tired_text">Fühlst du dich während deiner Perioden sehr müde oder kurzatmig?</string>
+    <string name="guide_heavy_out_heavy_title">Deine Blutung könnte stark sein</string>
+    <string name="guide_heavy_out_heavy_meaning1">Deine Antworten sprechen für starke Menstruationsblutungen. Das ist eine Blutung, die stark genug ist, deinen Alltag zu beeinträchtigen. Sie ist häufig und behandelbar, und du musst sie nicht einfach hinnehmen.</string>
+    <string name="guide_heavy_out_heavy_seegp1">Mach einen Termin bei einer Ärztin oder einem Arzt. Leitlinien empfehlen Hilfe, wenn du alle 1 bis 2 Stunden Binden oder Tampons wechselst, Gerinnsel größer als eine 10-Pence-Münze verlierst oder länger als 7 Tage blutest.</string>
+    <string name="guide_heavy_out_heavy_seegp2">Frag nach einem Bluttest für deine Eisenwerte.</string>
+    <string name="guide_heavy_out_usual_title">Deine Blutung könnte im üblichen Bereich liegen</string>
+    <string name="guide_heavy_out_usual_meaning1">Deine Antworten sprechen nicht klar für eine starke Blutung, aber nur du weißt, was für dich normal ist. Wenn die Blutung stärker ist als dein übliches Muster, zählt das trotzdem.</string>
+    <string name="guide_heavy_out_usual_watch1">Trage jeden Tag deinen Fluss ein. Wenn du öfter Schutz wechseln musst oder die Blutung länger dauert, beantworte diese Fragen noch einmal.</string>
+    <string name="guide_heavy_out_usual_seegp1">Sieh eine Ärztin oder einen Arzt, wenn sich die Blutung plötzlich ändert, länger als 7 Tage dauert oder stärker wird als sonst.</string>
+    <string name="guide_heavy_out_tired_meaning1">Starke Müdigkeit oder Kurzatmigkeit während einer Periode kann ein Zeichen für niedriges Eisen durch Blutverlust sein.</string>
+    <string name="guide_heavy_out_tired_seegp1">Erzähl deiner Ärztin oder deinem Arzt von der Müdigkeit, damit deine Eisenwerte geprüft werden können.</string>
+    <string name="guide_heavy_watch1">Notiere große Gerinnsel sowie Blutungen zwischen den Perioden oder nach Sex.</string>
+
+    <string name="guide_irregular_title">Mein Zyklus ist unregelmäßig</string>
+    <string name="guide_irregular_summary">Ein paar Fragen dazu, wie stark sich deine Zykluslänge verschiebt.</string>
+    <string name="guide_irregular_q_spread_text">Wie stark ändert sich deine Zykluslänge von einer Periode zur nächsten?</string>
+    <string name="guide_irregular_q_spread_opt1">Bis zu 7 Tage</string>
+    <string name="guide_irregular_q_spread_opt2">8 bis 14 Tage</string>
+    <string name="guide_irregular_q_spread_opt3">Mehr als 14 Tage</string>
+    <string name="guide_irregular_q_length_text">Wie weit liegen deine Perioden im Durchschnitt auseinander?</string>
+    <string name="guide_irregular_q_length_opt1">21 bis 35 Tage (typisch)</string>
+    <string name="guide_irregular_q_length_opt2">Länger als 35 Tage</string>
+    <string name="guide_irregular_q_length_opt3">Kürzer als 21 Tage</string>
+    <string name="guide_irregular_q_other_text">Hast du auch Akne, vermehrten Haarwuchs oder Gewichtsveränderungen?</string>
+    <string name="guide_irregular_out_varies_title">Deine Zyklen schwanken mehr als üblich</string>
+    <string name="guide_irregular_out_varies_meaning1">Deine Antworten sprechen für Zyklen, die stärker als üblich schwanken. Zyklen schwanken oft in den ersten Jahren nach Beginn der Perioden, in den Jahren vor den Wechseljahren, nach einer Schwangerschaft und bei Stress, Krankheit oder Gewichtsveränderungen.</string>
+    <string name="guide_irregular_out_varies_meaning2">Andere Ursachen sind PCOS und Schilddrüsenprobleme. Diese können abgeklärt werden.</string>
+    <string name="guide_irregular_out_varies_seegp1">Sieh eine Ärztin oder einen Arzt, wenn das Muster mehrere Monate bleibt, wenn deine Perioden mehr als 35 Tage oder weniger als 21 Tage auseinanderliegen oder wenn sie 3 Monate oder länger ausbleiben.</string>
+    <string name="guide_irregular_out_regular_title">Dein Zyklus wirkt ziemlich regelmäßig</string>
+    <string name="guide_irregular_out_regular_meaning1">Deine Zykluslänge liegt nahe am typischen Bereich von 21 bis 35 Tagen und verschiebt sich um 7 Tage oder weniger. Das gilt meist als regelmäßig.</string>
+    <string name="guide_irregular_out_regular_watch1">Trage weiter den Beginn deiner Perioden ein. Die App nutzt die letzten Zyklen, um einen Bereich statt eines einzelnen Tages zu zeigen.</string>
+    <string name="guide_irregular_out_regular_seegp1">Sieh eine Ärztin oder einen Arzt, wenn sich das Muster ändert oder wenn du Blutungen zwischen den Perioden hast.</string>
+    <string name="guide_irregular_out_pcos_meaning1">Akne, vermehrter Haarwuchs oder Gewichtsveränderungen zusammen mit unregelmäßigen Perioden können bei PCOS vorkommen. Nur eine Ärztin oder ein Arzt kann das abklären.</string>
+    <string name="guide_irregular_out_pcos_seegp1">Erwähne diese Zeichen bei deiner Ärztin oder deinem Arzt. Ein Bluttest und ein Gespräch über deine Perioden können helfen.</string>
+    <string name="guide_irregular_watch1">Nutze den Bildschirm „Zyklen“, um deine Schwankung und die Länge jedes Zyklus zu sehen.</string>
+
+    <string name="guide_pain_title">Meine Regelschmerzen sind stark</string>
+    <string name="guide_pain_summary">Ein paar Fragen dazu, wie stark die Schmerzen sind und was sie dich nicht mehr tun lassen.</string>
+    <string name="guide_pain_q_stops_text">Hindern dich die Schmerzen an Arbeit, Studium oder Schlaf?</string>
+    <string name="guide_pain_q_relief_text">Helfen Schmerzmittel wie Ibuprofen oder Paracetamol?</string>
+    <string name="guide_pain_q_relief_opt1">Ja, genug</string>
+    <string name="guide_pain_q_relief_opt2">Ein wenig</string>
+    <string name="guide_pain_q_relief_opt3">Überhaupt nicht</string>
+    <string name="guide_pain_q_relief_opt4">Ich habe sie nicht ausprobiert</string>
+    <string name="guide_pain_q_other_text">Hast du auch Schmerzen beim oder nach Sex oder beim Toilettengang?</string>
+    <string name="guide_pain_out_bad_title">Deine Regelschmerzen solltest du abklären lassen</string>
+    <string name="guide_pain_out_bad_meaning1">Regelschmerzen sind häufig, aber Schmerzen, die dich an normalen Dingen hindern, musst du nicht einfach hinnehmen. Es gibt Behandlungen, die helfen können.</string>
+    <string name="guide_pain_out_bad_seegp1">Sieh eine Ärztin oder einen Arzt, wenn die Schmerzen sehr stark sind, jeden Monat schlimmer werden oder Schmerzmittel nicht genug helfen. Endometriose und Myome gehören zu den Erkrankungen, die abgeklärt werden können.</string>
+    <string name="guide_pain_out_mild_title">Deine Regelschmerzen wirken handhabbar</string>
+    <string name="guide_pain_out_mild_meaning1">Leichte Krämpfe, die mit einfachen Mitteln nachlassen, sind häufig. Ein warmes Bad, eine Wärmflasche und sanfte Bewegung helfen vielen.</string>
+    <string name="guide_pain_out_mild_watch1">Trage jeden Monat die Schmerzen ein. Ein Muster über 2 bis 3 Zyklen ist nützlich, wenn du dich entscheidest, eine Ärztin oder einen Arzt zu sehen.</string>
+    <string name="guide_pain_out_mild_seegp1">Sieh eine Ärztin oder einen Arzt, wenn sich die Schmerzen ändern, stärker werden oder anfangen, dich an normalen Dingen zu hindern.</string>
+    <string name="guide_pain_out_other_meaning1">Schmerzen beim oder nach Sex oder beim Toilettengang solltest du bei einer Ärztin oder einem Arzt erwähnen. Sie können ein Zeichen für Erkrankungen wie Endometriose sein.</string>
+    <string name="guide_pain_out_other_seegp1">Erzähl deiner Ärztin oder deinem Arzt von diesen Schmerzen, auch wenn deine Perioden nicht sehr schmerzhaft sind.</string>
+    <string name="guide_pain_watch1">Notiere, welche Schmerzmittel du ausprobiert hast, wie sehr sie geholfen haben und was sonst die Schmerzen gelindert hat.</string>
+</resources>

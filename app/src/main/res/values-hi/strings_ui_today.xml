@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">अगला पीरियड</string>
+    <string name="today_days_late">%1$s देर</string>
+    <string name="today_estimate_range">अनुमान %1$s – %2$s</string>
+    <string name="today_in_days">%1$d दिन में</string>
+    <string name="today_tomorrow">कल</string>
+    <string name="today_today">आज</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <string name="today_fertile">उर्वर</string>
+    <string name="today_footer">Willow के अनुमान आपकी लॉग की गई तारीख़ों पर आधारित अंदाज़े हैं। ये चिकित्सीय सलाह नहीं हैं, और Willow गर्भनिरोधक नहीं है।</string>
+    <string name="today_update_available">अपडेट उपलब्ध है</string>
+    <string name="today_update_ready">Willow %1$s तैयार है।</string>
+    <string name="today_update_hint">सेटिंग्स खोलें और डाउनलोड व इंस्टॉल करने के लिए अपडेट जाँचें पर टैप करें।</string>
+    <string name="today_action_update">अपडेट करें</string>
+    <string name="today_greeting_morning">सुप्रभात</string>
+    <string name="today_greeting_afternoon">नमस्ते</string>
+    <string name="today_greeting_evening">शुभ संध्या</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">गर्भधारण की संभावना: %1$s</string>
+    <string name="today_ttc_fertile_now">आज आपकी अनुमानित उर्वरता अवधि में है। हर 1–2 दिन में प्रयास करने से सबसे अच्छा मौक़ा मिलता है।</string>
+    <string name="today_ttc_window">आपकी उर्वरता अवधि का अनुमान %1$s है।</string>
+    <string name="today_phase_pill">%1$s चरण</string>
+    <string name="today_fertile_window_estimate">उर्वरता अवधि · अनुमान</string>
+    <string name="today_most_likely">सबसे संभावित %1$s · ओव्युलेशन लगभग %2$s के आसपास।</string>
+    <string name="today_chance_est">%1$s संभावना (अनुमान)</string>
+    <string name="today_fertile_ttc_note">सबसे उर्वर दिन ओव्युलेशन से पहले के तीन दिन और ओव्युलेशन का दिन होते हैं। यह अनुमान है, गर्भनिरोधक नहीं।</string>
+    <string name="today_fertile_note">उर्वर दिन आपकी लॉग की गई तारीख़ों से किया गया अनुमान हैं। ये कभी निश्चित नहीं होते, और Willow गर्भनिरोधक नहीं है।</string>
+    <string name="today_daily_log_label">दैनिक लॉग</string>
+    <string name="today_todays_log">आज का लॉग</string>
+    <string name="today_how_are_you">आज आप कैसी हैं?</string>
+    <string name="today_tap_to_change">जो कुछ आपने लॉग किया है, बदलने के लिए टैप करें।</string>
+    <string name="today_log_prompt_sub">एक मिनट से कम समय में अपना फ़्लो, मनोदशा और लक्षण लॉग करें।</string>
+    <string name="today_flow_chip">%1$s फ़्लो</string>
+    <string name="today_discharge_chip">%1$s स्राव</string>
+    <string name="today_sex_chip">सेक्स: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">नोट जोड़ा गया</string>
+    <string name="today_more_chips">+%1$d और</string>
+    <string name="today_edit_todays_log">आज का लॉग बदलें</string>
+    <string name="today_log_today">आज लॉग करें</string>
+    <string name="today_log_past_period">पिछला पीरियड लॉग करें</string>
+    <string name="today_daily_tip">दैनिक सुझाव · %1$s चरण</string>
+    <string name="today_my_cycles">मेरी साइकिलें</string>
+    <string name="today_regular">नियमित</string>
+    <string name="today_varies">बदलती हैं</string>
+    <string name="today_getting_started">शुरुआत करें</string>
+    <string name="today_days_short">%1$d दि</string>
+    <string name="today_avg_cycle">औसत साइकिल</string>
+    <string name="today_avg_period">औसत पीरियड</string>
+    <string name="today_from_logs">लॉग से</string>
+    <string name="today_your_setting">आपकी सेटिंग</string>
+    <string name="today_variation_value">±%1$d दि</string>
+    <string name="today_variation">बदलाव</string>
+    <string name="today_max_min">अधिकतम − न्यूनतम</string>
+    <string name="today_needs_two_cycles">2 साइकिलें चाहिए</string>
+    <string name="today_open_calendar">कैलेंडर खोलें</string>
+    <string name="today_view_cycle_history">साइकिल इतिहास देखें</string>
+    <string name="today_more_screens">और स्क्रीन</string>
+    <string name="today_more_sub">कैलेंडर, साइकिल, पैटर्न, जानें, मदद और डायग्नोस्टिक्स यहाँ हैं।</string>
+    <string name="today_open_more">और खोलें</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">जानकारी</string>
+    <string name="insightcard_not_enough_history">पर्याप्त इतिहास नहीं</string>
+</resources>

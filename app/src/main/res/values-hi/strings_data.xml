@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">पासफ़्रेज़ में कम से कम %1$d अक्षर होने चाहिए।</string>
+    <string name="backup_enc_too_large">यह फ़ाइल Willow बैकअप के लिए बहुत बड़ी है।</string>
+    <string name="backup_enc_enter_passphrase">इस बैकअप के लिए पासफ़्रेज़ डालें।</string>
+    <string name="backup_enc_not_encrypted">यह फ़ाइल एन्क्रिप्टेड Willow बैकअप नहीं है।</string>
+    <string name="backup_enc_no_version">इस बैकअप फ़ाइल में कोई मान्य वर्शन नंबर नहीं है।</string>
+    <string name="backup_enc_newer_version">यह बैकअप Willow के किसी नए वर्शन में बनाया गया था। ऐप अपडेट करें, फिर फिर से कोशिश करें।</string>
+    <string name="backup_enc_damaged">यह बैकअप फ़ाइल खराब है और इसे खोला नहीं जा सकता।</string>
+    <string name="backup_enc_wrong_passphrase">उस पासफ़्रेज़ से बैकअप नहीं खुला, या फ़ाइल बदल दी गई है। पासफ़्रेज़ जाँचें और फिर से कोशिश करें।</string>
+</resources>

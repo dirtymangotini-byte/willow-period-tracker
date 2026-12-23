@@ -1,5 +1,7 @@
 package com.mangotini.willow.data
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import org.json.JSONObject
 import java.security.SecureRandom
 import java.util.Base64
@@ -48,7 +50,7 @@ object EncryptedBackup {
     /** Encrypts [plainJson] with [passphrase]. Throws only if the device has no AES-GCM. */
     fun encrypt(plainJson: String, passphrase: String): String {
         require(passphrase.length >= MIN_PASSPHRASE_LENGTH) {
-            "The passphrase needs at least $MIN_PASSPHRASE_LENGTH characters."
+            AppStrings.get(R.string.backup_enc_min_length, MIN_PASSPHRASE_LENGTH)
         }
         val random = SecureRandom()
         val salt = ByteArray(SALT_BYTES).also { random.nextBytes(it) }
@@ -75,24 +77,24 @@ object EncryptedBackup {
     fun decrypt(envelopeText: String, passphrase: String): OpenResult {
         val trimmed = envelopeText.trim()
         if (trimmed.length > MAX_CHARS) {
-            return OpenResult.Error("This file is too large to be a Willow backup.")
+            return OpenResult.Error(AppStrings.get(R.string.backup_enc_too_large))
         }
         if (passphrase.isEmpty()) {
-            return OpenResult.Error("Enter the passphrase for this backup.")
+            return OpenResult.Error(AppStrings.get(R.string.backup_enc_enter_passphrase))
         }
         val root = runCatching { JSONObject(trimmed) }.getOrNull()
-            ?: return OpenResult.Error("This file is not an encrypted Willow backup.")
+            ?: return OpenResult.Error(AppStrings.get(R.string.backup_enc_not_encrypted))
         if (root.optString("format") != FORMAT) {
-            return OpenResult.Error("This file is not an encrypted Willow backup.")
+            return OpenResult.Error(AppStrings.get(R.string.backup_enc_not_encrypted))
         }
         val version = root.optInt("version", 0)
-        if (version < 1) return OpenResult.Error("This backup file has no valid version number.")
+        if (version < 1) return OpenResult.Error(AppStrings.get(R.string.backup_enc_no_version))
         if (version > VERSION) {
-            return OpenResult.Error("This backup was made by a newer version of Willow. Update the app, then try again.")
+            return OpenResult.Error(AppStrings.get(R.string.backup_enc_newer_version))
         }
         val iterations = root.optInt("iterations", 0)
         if (iterations !in 10_000..2_000_000) {
-            return OpenResult.Error("This backup file is damaged and cannot be opened.")
+            return OpenResult.Error(AppStrings.get(R.string.backup_enc_damaged))
         }
         return try {
             val decoder = Base64.getDecoder()
@@ -100,7 +102,7 @@ object EncryptedBackup {
             val iv = decoder.decode(root.getString("iv"))
             val sealed = decoder.decode(root.getString("data"))
             if (salt.size < 8 || iv.size != IV_BYTES) {
-                return OpenResult.Error("This backup file is damaged and cannot be opened.")
+                return OpenResult.Error(AppStrings.get(R.string.backup_enc_damaged))
             }
             val key = deriveKey(passphrase, salt, iterations)
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
@@ -108,7 +110,7 @@ object EncryptedBackup {
             val plain = cipher.doFinal(sealed)
             OpenResult.Success(String(plain, Charsets.UTF_8))
         } catch (_: Exception) {
-            OpenResult.Error("That passphrase did not open the backup, or the file was changed. Check the passphrase and try again.")
+            OpenResult.Error(AppStrings.get(R.string.backup_enc_wrong_passphrase))
         }
     }
 

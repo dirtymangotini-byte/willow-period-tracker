@@ -1,5 +1,8 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
+
 /** Plain facts about this install, gathered on the phone. No cycle details are included. */
 data class DiagnosticsInput(
     val appVersion: String,
@@ -24,35 +27,38 @@ data class DiagnosticsInput(
 object DiagnosticsReport {
 
     fun build(input: DiagnosticsInput): String = buildString {
-        appendLine("Willow diagnostics")
-        appendLine("App version: ${input.appVersion} (build ${input.buildNumber})")
-        appendLine("Android: ${input.androidVersion} (SDK ${input.sdkInt})")
-        appendLine("Device: ${input.device}")
-        appendLine("Database version: ${input.databaseVersion}")
-        appendLine("Daily log rows: ${input.totalRows}")
-        appendLine("Period days logged: ${input.periodDays}")
-        appendLine("Simple mode: ${onOff(input.simpleMode)}")
-        appendLine("App lock: ${onOff(input.lockEnabled)}")
-        appendLine("Automatic encrypted backup: ${onOff(input.autoBackupEnabled)}")
+        appendLine(AppStrings.get(R.string.diag_report_title))
+        appendLine(AppStrings.get(R.string.diag_report_app_version, input.appVersion, input.buildNumber))
+        appendLine(AppStrings.get(R.string.diag_report_android, input.androidVersion, input.sdkInt))
+        appendLine(AppStrings.get(R.string.diag_report_device, input.device))
+        appendLine(AppStrings.get(R.string.diag_report_db_version, input.databaseVersion))
+        appendLine(AppStrings.get(R.string.diag_report_rows, input.totalRows))
+        appendLine(AppStrings.get(R.string.diag_report_period_days, input.periodDays))
+        appendLine(AppStrings.get(R.string.diag_report_simple_mode, onOff(input.simpleMode)))
+        appendLine(AppStrings.get(R.string.diag_report_app_lock, onOff(input.lockEnabled)))
+        appendLine(AppStrings.get(R.string.diag_report_auto_backup, onOff(input.autoBackupEnabled)))
         appendLine()
-        appendLine("Health Connect")
-        appendLine("Switch: ${onOff(input.healthConnectEnabled)}")
-        appendLine("Available: ${input.healthConnectAvailability}")
-        appendLine("Permission granted: ${yesNo(input.healthConnectGranted)}")
+        appendLine(AppStrings.get(R.string.diag_report_health_connect))
+        appendLine(AppStrings.get(R.string.diag_report_switch, onOff(input.healthConnectEnabled)))
+        appendLine(AppStrings.get(R.string.diag_report_available, input.healthConnectAvailability))
+        appendLine(AppStrings.get(R.string.diag_report_permission, yesNo(input.healthConnectGranted)))
         appendLine()
-        appendLine("Reminders")
-        input.reminderLines.forEach { appendLine("- $it") }
+        appendLine(AppStrings.get(R.string.diag_report_reminders))
+        input.reminderLines.forEach { appendLine(AppStrings.get(R.string.diag_report_bullet, it)) }
         appendLine()
-        appendLine("Recent errors (kept on this phone only)")
+        appendLine(AppStrings.get(R.string.diag_report_recent_errors))
         if (input.errorLines.isEmpty()) {
-            appendLine("None recorded.")
+            appendLine(AppStrings.get(R.string.diag_report_none_recorded))
         } else {
             input.errorLines.forEach { appendLine(it) }
         }
         appendLine()
-        appendLine("This report has no cycle details. It was made on the phone and shared only by you.")
+        appendLine(AppStrings.get(R.string.diag_report_footer))
     }.trimEnd()
 
-    private fun onOff(value: Boolean): String = if (value) "on" else "off"
-    private fun yesNo(value: Boolean): String = if (value) "yes" else "no"
+    private fun onOff(value: Boolean): String =
+        AppStrings.get(if (value) R.string.diag_on else R.string.diag_off)
+
+    private fun yesNo(value: Boolean): String =
+        AppStrings.get(if (value) R.string.diag_yes else R.string.diag_no)
 }

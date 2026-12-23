@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">今日</string>
+    <string name="datemath_yesterday">昨日</string>
+    <string name="datemath_tomorrow">明日</string>
+    <plurals name="datemath_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="other">あと%1$d日</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="other">%1$d日遅れ</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="other">直近%1$d周期（平均%2$d日）に基づいています。</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">設定（周期%1$d日）に基づいています。完全な周期を2回記録すると、Willowが平均を学習します。</string>
+    <string name="predictor_explanation_settings">設定（周期%1$d日、生理%2$d日）に基づいています。精度を上げるには生理を記録してください。</string>
+    <string name="predictor_irregular_variation">最近の周期の変動が%1$d日あったため、予測範囲が広くなっています。目安として扱い、毎回の生理開始日を記録してください。</string>
+    <string name="predictor_irregular_unusual">最近の周期は一般的な%1$d〜%2$d日の範囲外でした。これらの日付は目安として扱ってください。続く場合は医師に相談してください。</string>
+    <string name="predictor_irregular_gap">記録し忘れと思われる間隔が平均から除外されました。</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">このファイルはWillowのバックアップとしては大きすぎます。</string>
+    <string name="backup_empty">このファイルは空なので、Willowのバックアップではありません。</string>
+    <string name="backup_not_backup">このファイルはWillowのバックアップではありません。Willowで保存したファイルを選んでください。</string>
+    <string name="backup_no_version">このバックアップファイルには有効なバージョン番号がないため、Willowは読み取れません。</string>
+    <string name="backup_newer_version">このバックアップは新しいバージョンのWillowで作成されました。アプリを更新してからもう一度お試しください。</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHubが混み合っているため、Willowに待つよう求められました。あとでもう一度お試しください。</string>
+    <string name="update_release_not_found">GitHubで更新のリリースが見つかりませんでした。</string>
+    <string name="update_github_code">現在GitHubが更新の確認に応答できません（コード %1$d）。あとでもう一度お試しください。</string>
+    <string name="update_unreadable_details">最新の更新情報を読み取れませんでした。あとでもう一度お試しください。</string>
+    <string name="update_unreachable">GitHubに接続できませんでした。インターネット接続を確認してもう一度お試しください。</string>
+    <string name="update_download_failed">更新をダウンロードできませんでした。あとでもう一度お試しください。</string>
+    <string name="update_download_http_code">更新をダウンロードできませんでした。GitHubの応答コードは %1$d です。</string>
+    <string name="update_empty_file">ダウンロードした更新ファイルが空でした。もう一度お試しください。</string>
+    <string name="update_not_willow">ダウンロードしたファイルはWillowの更新ではありません。何もインストールされませんでした。</string>
+    <string name="update_save_failed">更新ファイルを保存できませんでした。もう一度お試しください。</string>
+    <string name="update_download_connection">更新をダウンロードできませんでした。インターネット接続を確認してもう一度お試しください。</string>
+    <string name="update_installer_failed">Androidがインストーラーを開けませんでした。もう一度お試しください。</string>
+    <string name="update_new_version_ready">Willowの新しいバージョンの準備ができました。</string>
+</resources>

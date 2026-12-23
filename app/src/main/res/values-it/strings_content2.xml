@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HelpContent.kt -->
+    <string name="help_content_storage">Willow conserva tutto in questa app su questo telefono: i registri giornalieri, le impostazioni del ciclo, i promemoria, l\'hash del PIN di blocco app, le impostazioni del backup e un breve registro errori. Nulla viene caricato, venduto o condiviso. Non esiste un account Willow né un server Willow. L\'unica funzione che usa internet è il controllo degli aggiornamenti, e solo quando apri l\'app o tocchi Cerca aggiornamenti. Impara, la guida, le modalità, gli schemi, i promemoria e Health Connect funzionano tutti offline.</string>
+    <string name="help_predictions_question">Come funzionano le previsioni?</string>
+    <string name="help_predictions_answer">Willow guarda il primo giorno di ogni mestruazione che registri e il tempo tra l\'una e l\'altra. Con 2 o più cicli completi fa la media degli ultimi 6 cicli. Senza uno storico sufficiente usa la durata del ciclo nelle Impostazioni. Ogni stima ha un intervallo e un motivo. Le previsioni sono stime, non consigli medici, e Willow non è un metodo contraccettivo.</string>
+    <string name="help_predictions_keywords">previsione stima media ciclo mestruazioni ritardo intervallo affidabilità</string>
+    <string name="help_import_question">Come importo da un altro tracker?</string>
+    <string name="help_import_answer">Vai su Impostazioni, I tuoi dati, poi Importa. Incolla un CSV esportato da Flo, Clue, Apple Health, Google Health History o qualsiasi CSV con una colonna data e una colonna flusso. Willow indovina le colonne, tu le controlli, vedi un\'anteprima e poi confermi. I giorni già registrati mantengono i loro dettagli. Tutto viene letto sul telefono.</string>
+    <string name="help_import_keywords">importa csv flo clue apple health google history incolla sposta trasferisci</string>
+    <string name="help_backup_question">Come faccio backup e ripristino?</string>
+    <string name="help_backup_answer">Impostazioni, I tuoi dati, Salva backup crea un file JSON semplice tramite il pannello di condivisione. Ripristina da backup apre un file semplice o crittografato e chiede prima di sostituire qualcosa. Per i backup automatici, attiva Backup locale crittografato nelle Impostazioni: scrive un file crittografato su questo telefono ogni 1, 3, 7 o 30 giorni. Custodisci bene la passphrase: Willow non può recuperarla.</string>
+    <string name="help_backup_keywords">backup ripristino esporta json crittografato passphrase salva file sposta telefono</string>
+    <string name="help_health_connect_question">Cosa condivide Health Connect?</string>
+    <string name="help_health_connect_answer">Health Connect è spento di default. Quando lo attivi e lo consenti, Willow legge e scrive: flusso e giorni di mestruazioni, macchiatura, perdite, test di ovulazione, sesso, temperatura basale (entrambe le letture), peso, acqua, sonno e sessioni di esercizio. Sintomi, umore e note restano in Willow. Health Connect vive su questo telefono, quindi nulla va su internet.</string>
+    <string name="help_health_connect_keywords">health connect sincronizza permesso condivide temperatura peso sonno esercizio</string>
+    <string name="help_modes_question">Come cambio modalità?</string>
+    <string name="help_modes_answer">Vai su Impostazioni, Il tuo ciclo e obiettivo, poi scegli il tuo obiettivo: Traccia il mio ciclo, Cerco una gravidanza, Solo promemoria contraccezione, Gravidanza, oppure Perimenopausa e menopausa. Oggi e il registro cambiano in base alla modalità. Tutte le modalità usano gli stessi registri, quindi cambiare non perde né nasconde i tuoi dati.</string>
+    <string name="help_modes_keywords">modalità obiettivo cambia gravidanza cerca gravidanza contraccezione perimenopausa menopausa ormoni</string>
+    <string name="help_stored_question">Cosa viene conservato e dove?</string>
+    <string name="help_stored_keywords">conserva dati privacy dove locale telefono account cloud server internet</string>
+    <string name="help_reminders_question">Come funzionano i promemoria?</string>
+    <string name="help_reminders_answer">I promemoria sono spenti di default. Nelle Impostazioni puoi attivare: mestruazioni previste, un promemoria giornaliero del registro, un promemoria per pillola o contraccezione, un promemoria per appuntamenti e un promemoria per il backup. Ciascuno ha la propria ora, i giorni della settimana e le ore silenziose. Un promemoria viene saltato quando hai già registrato quel giorno. Le notifiche sono discrete di default: nessun dettaglio del ciclo sulla schermata di blocco. Usa Silenzia tutti per fermare ogni promemoria con un tocco.</string>
+    <string name="help_reminders_keywords">promemoria notifica pillola sveglia ore silenziose discreto schermata di blocco silenzia ora</string>
+    <string name="help_identity_question">Come cambio il modo in cui Willow si rivolge a me?</string>
+    <string name="help_identity_answer">Vai su Impostazioni, Identità e formulazione. Puoi scegliere lei/lui/loro o uno stile neutro con \"tu\", nascondere parole di genere e indicare chi sta tracciando (il tuo ciclo, un partner, dopo ormoni o dopo un intervento o la menopausa). La scelta cambia il testo in Oggi, in Impara, nel riepilogo per il medico e nelle notifiche.</string>
+    <string name="help_identity_keywords">pronomi genere identità formulazione inclusivo lei lui loro partner ormoni intervento menopausa</string>
+    <string name="help_clinic_question">Come creo un riepilogo per il mio medico?</string>
+    <string name="help_clinic_answer">Apri Cicli, Schemi, poi Riepilogo per il medico. Scegli un intervallo di date, decidi se includere le note, poi condividilo come testo o come PDF di una pagina. Il file è creato sul telefono e lo lascia solo quando lo condividi.</string>
+    <string name="help_clinic_keywords">riepilogo medico dottore appuntamento pdf sintesi referto condividi cronologia</string>
+    <string name="help_simple_question">Cos\'è la modalità semplice?</string>
+    <string name="help_simple_answer">La modalità semplice ingrandisce il testo, mostra meno schede in Oggi e limita il registro rapido al solo flusso. Le schermate extra sono dietro un unico pulsante Altro. Attivala o disattivala nelle Impostazioni. I tuoi dati sono uguali in entrambe le modalità.</string>
+    <string name="help_simple_keywords">modalità semplice testo più grande accessibilità più facile carattere grande meno schede</string>
+    <string name="help_diagnostics_question">Cosa mostra la Diagnostica?</string>
+    <string name="help_diagnostics_answer">La diagnostica mostra la versione dell\'app, la versione di Android, la versione del database e il numero di righe, se Health Connect è concesso, lo stato dei promemoria e un breve registro recente degli errori conservato solo su questo telefono. Puoi condividere il testo con uno sviluppatore. Non contiene dettagli del ciclo. Puoi anche usare Ricomincia da zero lì per cancellare tutti i dati locali dopo aver digitato una conferma.</string>
+    <string name="help_diagnostics_keywords">diagnostica registro errori segnala bug versione database righe ricomincia da zero cancella</string>
+    <string name="help_start_fresh_question">Come ricomincio da zero?</string>
+    <string name="help_start_fresh_answer">Impostazioni, poi Ricomincia da zero (anche in Diagnostica). Willow ti chiede prima di digitare la parola %1$s. Poi cancella ogni registro, ogni dato del ciclo e ogni impostazione su questo telefono, compresi i promemoria e la passphrase del backup. Non può essere annullato. Fai prima un backup se potresti volere di nuovo i dati.</string>
+    <string name="help_start_fresh_keywords">ricomincia da zero cancella elimina azzera reset tutti i dati pulisci</string>
+    <string name="help_not_medical_question">Willow è un consiglio medico?</string>
+    <string name="help_not_medical_answer">No. Willow è un tracker personale. Gli articoli di Impara e la guida contengono informazioni generali, non consigli medici. Le previsioni sono stime. Per sanguinamenti abbondanti, dolore forte, sanguinamento tra le mestruazioni o mestruazioni mancate, parla con un medico o una clinica.</string>
+    <string name="help_not_medical_keywords">consiglio medico dottore medico diagnosi emergenza urgente aiuto pcos endometriosi</string>
+
+    <!-- HealthLibrary.kt -->
+    <string name="health_disclaimer">Queste sono informazioni generali, non consigli medici. Parla con un medico, un infermiere, un farmacista o un centro di salute sessuale della tua salute.</string>
+    <string name="health_note_not_medical">Queste sono informazioni generali, non consigli medici.</string>
+    <string name="health_src_nhs_periods">NHS – Mestruazioni</string>
+    <string name="health_src_nhs_heavy_periods">NHS – Mestruazioni abbondanti</string>
+    <string name="health_src_nhs_pms">NHS – Sindrome premestruale (PMS)</string>
+    <string name="health_src_nhs_period_pain">NHS – Dolore mestruale</string>
+    <string name="health_src_nhs_contraception">NHS – Contraccezione</string>
+    <string name="health_src_nhs_trying">NHS – Cercare un bambino</string>
+    <string name="health_src_nhs_menopause">NHS – Menopausa</string>
+    <string name="health_src_nhs_pcos">NHS – Sindrome dell\'ovaio policistico (PCOS)</string>
+    <string name="health_src_nhs_endometriosis">NHS – Endometriosi</string>
+    <string name="health_src_nhs_fibroids">NHS – Fibromi</string>
+    <string name="health_src_nhs_anaemia">NHS – Anemia da carenza di ferro</string>
+    <string name="health_src_nice_heavy_bleeding">Linea guida NICE NG88 – Sanguinamento mestruale abbondante</string>
+    <string name="health_src_nice_menopause">Linea guida NICE NG23 – Menopausa</string>
+    <string name="health_src_acog_abnormal_bleeding">ACOG – Sanguinamento uterino anomalo</string>
+    <string name="health_src_acog_dysmenorrhea">ACOG – Dismenorrea (dolore mestruale)</string>
+    <string name="health_src_acog_obesity_pcos">ACOG – Sindrome dell\'ovaio policistico</string>
+    <string name="health_src_acog_perimenopause">ACOG – Perimenopausa</string>
+    <string name="health_src_who_contraception">OMS – Pianificazione familiare e contraccezione</string>
+
+    <string name="health_cycle_title">Il ciclo mestruale e le sue fasi</string>
+    <string name="health_cycle_summary">Cosa succede nel corpo durante un ciclo e perché il giorno in cui iniziano le mestruazioni è il giorno 1.</string>
+    <string name="health_cycle_p1">Un ciclo mestruale inizia il primo giorno delle mestruazioni. Il giorno 1 è il primo giorno di vero sanguinamento. Il ciclo finisce il giorno prima dell\'inizio delle mestruazioni successive.</string>
+    <string name="health_cycle_p2">La prima parte sono le mestruazioni stesse. Il rivestimento dell\'utero si sfalda e viene espulso. Per molte persone dura qualche giorno.</string>
+    <string name="health_cycle_p3">Poi arriva la fase follicolare. Il corpo prepara un ovulo da rilasciare. In questa parte del ciclo l\'energia spesso aumenta.</string>
+    <string name="health_cycle_p4">Verso la metà avviene l\'ovulazione: un ovaio rilascia un ovulo. L\'ovulo vive circa un giorno. I giorni subito prima dell\'ovulazione possono essere fertili.</string>
+    <string name="health_cycle_p5">Dopo l\'ovulazione c\'è la fase luteale. Il corpo attende un\'eventuale gravidanza. I livelli ormonali cambiano e molte persone notano umore, voglie, seno dolente o stanchezza. Se non inizia una gravidanza, arrivano le mestruazioni successive e comincia un nuovo ciclo.</string>
+    <string name="health_cycle_p6">Gli schemi ormonali sopra descritti valgono per un ciclo tipico. Il tuo ciclo può essere diverso, e può comunque essere normale.</string>
+
+    <string name="health_normal_range_title">Com\'è un ciclo normale</string>
+    <string name="health_normal_range_summary">Durata del ciclo, durata delle mestruazioni e quanta variazione è abituale.</string>
+    <string name="health_normal_range_p1">Una durata comune del ciclo è circa 28 giorni, ma un intervallo ampio è normale. Le linee guida ufficiali parlano di mestruazioni frequenti quando arrivano più spesso ogni 21 giorni e infrequenti quando l\'intervallo supera i 35 giorni. Quindi un ciclo tra 21 e 35 giorni è di solito considerato regolare.</string>
+    <string name="health_normal_range_p2">Le mestruazioni di solito durano tra 2 e 7 giorni. Alcune persone sanguinano un giorno o due in più o in meno, e può comunque essere normale per loro.</string>
+    <string name="health_normal_range_p3">La durata del ciclo può cambiare di mese in mese. Piccole variazioni di qualche giorno sono comuni. Un ciclo è spesso chiamato irregolare quando la durata cambia di più di circa 7 giorni o quando le mestruazioni mancano.</string>
+    <string name="health_normal_range_p4">I cicli possono essere diversi all\'inizio delle mestruazioni, dopo una gravidanza o l\'allattamento, intorno alla perimenopausa e in periodi di stress o malattia. Un peso molto basso, troppo esercizio o una perdita di peso rapida possono cambiare i cicli.</string>
+    <string name="health_normal_range_p5">Colore del sangue e coaguli: sangue più scuro all\'inizio o alla fine è comune. Piccoli coaguli possono essere normali. Vedi un medico se i coaguli sono più grandi di una moneta da 10 pence o se il sanguinamento è molto abbondante o aumenta.</string>
+    <string name="health_normal_range_p6">Quando chiedere aiuto: mestruazioni che diventano più abbondanti, molto dolorose o distanti più di 35 giorni; sanguinamento tra le mestruazioni; o sanguinamento dopo i rapporti sessuali.</string>
+
+    <string name="health_symptoms_title">Sintomi comuni e cosa possono significare</string>
+    <string name="health_symptoms_summary">Crampi, mal di testa, gonfiore, seno dolente, voglie e stanchezza durante il ciclo.</string>
+    <string name="health_symptoms_p1">Molti sintomi seguono i cambiamenti ormonali del ciclo. Registrarli ti aiuta a vedere il tuo schema e aiuta un medico se decidi di parlargli.</string>
+    <string name="health_symptoms_p2">I crampi sono causati dall\'utero che si contrae. Un bagno caldo, una borsa dell\'acqua calda o un movimento delicato aiutano molte persone. Gli antidolorifici come l\'ibuprofene possono aiutare alcune persone, se sono sicuri per loro. Mestruazioni molto dolorose che ti impediscono le attività normali non sono qualcosa che devi sopportare.</string>
+    <string name="health_symptoms_p3">Mal di testa ed emicrania possono comparire in qualsiasi momento, ma spesso arrivano subito prima delle mestruazioni. Anche gonfiore, ritenzione di liquidi e seno dolente sono comuni nei giorni prima del sanguinamento. Di solito si attenuano quando iniziano le mestruazioni.</string>
+    <string name="health_symptoms_p4">Voglie e cambiamenti dell\'appetito sono comuni prima delle mestruazioni. Alcune persone hanno più fame, altre meno. Pasti regolari e sonno a sufficienza possono aiutare con le voglie.</string>
+    <string name="health_symptoms_p5">Macchiatura o perdite: perdite chiare e scivolose come albume d\'uovo sono comuni vicino all\'ovulazione. Anche perdite più dense, bianche o giallastre possono essere normali. Qualsiasi perdita con odore forte, prurito o dolore va controllata.</string>
+    <string name="health_symptoms_p6">Vedi un medico se un sintomo è nuovo e improvviso, molto doloroso, peggiora ogni mese o ti impedisce di lavorare, studiare o dormire.</string>
+
+    <string name="health_pms_pmdd_title">PMS e PMDD</string>
+    <string name="health_pms_pmdd_summary">La sindrome premestruale e la forma più grave chiamata PMDD.</string>
+    <string name="health_pms_pmdd_p1">PMS significa sindrome premestruale. È una combinazione di sintomi fisici ed emotivi nei giorni prima delle mestruazioni, che di solito si attenuano quando iniziano le mestruazioni o poco dopo.</string>
+    <string name="health_pms_pmdd_p2">Sintomi comuni della PMS: sbalzi di umore, irritabilità, umore basso, ansia, stanchezza, gonfiore, seno dolente, mal di testa e voglie di cibo. I sintomi possono andare da lievi a forti abbastanza da influire sulla vita quotidiana.</string>
+    <string name="health_pms_pmdd_p3">PMDD significa disturbo disforico premestruale. È una forma molto meno comune e più grave. I sintomi dell\'umore sono forti e possono includere tristezza marcata, rabbia, ansia o disperazione nella settimana circa prima delle mestruazioni. Di solito scompaiono quando iniziano le mestruazioni. Il PMDD non è debolezza e può essere curato.</string>
+    <string name="health_pms_pmdd_p4">Cosa aiuta: sonno regolare, esercizio delicato, meno alcol e caffeina e parlare con persone di cui ti fidi. Un medico o un ginecologo può discutere opzioni come una contraccezione adatta a te o altri trattamenti.</string>
+    <string name="health_pms_pmdd_p5">Cosa portare al medico: qualche mese di registri. La schermata Cicli e il riepilogo per il medico di Willow possono mostrare lo schema. Il trattamento di PMS e PMDD si basa sullo schema dei tuoi cicli, non su un solo giorno difficile.</string>
+    <string name="health_pms_pmdd_p6">Chiedi aiuto prima se ti senti senza speranza o hai pensieri di farti del male, o se la PMS rende difficile lavorare o prenderti cura di te. Il tuo medico può aiutarti e l\'aiuto urgente è disponibile tramite NHS 111.</string>
+
+    <string name="health_contraception_title">Basi della contraccezione</string>
+    <string name="health_contraception_summary">Fatti chiari sulla contraccezione e perché un\'app per le mestruazioni non lo è.</string>
+    <string name="health_contraception_p1">Willow non è un metodo contraccettivo. Un\'app per le mestruazioni non può impedire una gravidanza. La finestra fertile in questa app è una stima basata sulle date che registri e può essere sbagliata. I cicli cambiano per molti motivi.</string>
+    <string name="health_contraception_p2">Esistono molti metodi. Alcuni sono ormonali (per esempio la pillola, l\'impianto, l\'iniezione, il cerotto, l\'anello o la spirale ormonale). Altri non lo sono (per esempio i preservativi, la spirale di rame o la sterilizzazione maschile e femminile). La contraccezione d\'emergenza è disponibile se ti serve subito dopo un rapporto.</string>
+    <string name="health_contraception_p3">I metodi differiscono per efficacia ed effetti collaterali. Una clinica può aiutarti a scegliere quello adatto alla tua salute, alla tua routine e ai tuoi piani. Molti metodi sono gratuiti nel servizio sanitario britannico (NHS).</string>
+    <string name="health_contraception_p4">I preservativi sono l\'unico metodo che aiuta anche a proteggere dalle infezioni sessualmente trasmissibili.</string>
+    <string name="health_contraception_p5">Come ottenerla: uno studio medico, un centro di salute sessuale, un ambulatorio di contraccezione o una farmacia. In alcune zone ci sono servizi online. La pagina NHS qui sotto elenca tutte le opzioni.</string>
+    <string name="health_contraception_p6">Le indicazioni NHS sulla contraccezione sono collegate qui sotto.</string>
+
+    <string name="health_fertility_title">Basi di fertilità e ovulazione</string>
+    <string name="health_fertility_summary">Come funziona l\'ovulazione, cosa significa finestra fertile e perché l\'app dice che è una stima.</string>
+    <string name="health_fertility_p1">Puoi restare incinta solo nei giorni intorno all\'ovulazione. L\'ovulazione è quando un ovaio rilascia un ovulo. L\'ovulo vive circa un giorno, ma gli spermatozoi possono restare nel corpo per diversi giorni. Per questo contano anche i giorni subito prima dell\'ovulazione.</string>
+    <string name="health_fertility_p2">L\'app fa la sua migliore stima della finestra fertile usando le date che registri. Conta a ritroso dalle prossime mestruazioni previste, usando una fase luteale tipica. Quando i tuoi cicli variano, mostra un intervallo invece di un solo giorno.</string>
+    <string name="health_fertility_p3">Queste date sono stime, non fatti. Possono essere sbagliate, soprattutto se i cicli sono irregolari, se sei malata o stressata o se stai iniziando o finendo le mestruazioni. Usale solo come guida e mai come metodo contraccettivo.</string>
+    <string name="health_fertility_p4">Segnali che puoi notare: perdite chiare e scivolose come albume d\'uovo vicino all\'ovulazione. Per molte persone un test LH diventa positivo circa 1 o 2 giorni prima dell\'ovulazione. La temperatura corporea spesso sale leggermente dopo l\'ovulazione, ma è un segnale tardivo per pianificare una gravidanza.</string>
+    <string name="health_fertility_p5">Se stai cercando una gravidanza, il NHS consiglia rapporti regolari. I consigli per entrambi i partner includono non fumare, limitare l\'alcol e mantenere un peso sano per te. Un medico può dare consigli se provate da un anno senza gravidanza (o sei mesi se hai 35 anni o più), o prima se le mestruazioni sono molto irregolari, molto dolorose o mancano.</string>
+    <string name="health_fertility_p6">La finestra fertile dell\'app è una stima. Non è un consiglio medico e non è un test di fertilità.</string>
+
+    <string name="health_see_gp_title">Quando vedere un medico</string>
+    <string name="health_see_gp_summary">Segnali da controllare: sanguinamento abbondante, mestruazioni molto dolorose, sanguinamento tra le mestruazioni e altro.</string>
+    <string name="health_see_gp_p1">Le mestruazioni cambiano e molti cambiamenti sono innocui. Tuttavia alcuni segnali vale la pena controllarli con un medico o un infermiere. Un controllo non significa che ci sia qualcosa di grave. Serve solo a ottenere il giusto aiuto in anticipo.</string>
+    <string name="health_see_gp_p2">Sanguinamento abbondante. Le linee guida dicono di vedere un medico se il sanguinamento è abbastanza abbondante da influire sulla tua vita, per esempio se devi cambiare assorbenti o tamponi ogni 1 o 2 ore, se espelli coaguli grandi (più di una moneta da 10 pence), se il sanguinamento dura più di 7 giorni o se ti senti molto stanca o senza fiato.</string>
+    <string name="health_see_gp_p3">Mestruazioni molto dolorose. I crampi sono comuni, ma un dolore che ti impedisce di lavorare, studiare o dormire, o un dolore che peggiora ogni mese, va controllato.</string>
+    <string name="health_see_gp_p4">Sanguinamento tra le mestruazioni o dopo i rapporti. Qualsiasi sanguinamento tra mestruazioni regolari, soprattutto dopo rapporti sessuali o dopo la menopausa, va controllato.</string>
+    <string name="health_see_gp_p5">Mestruazioni mancate. Una mestruazione mancata può avere molte cause, tra cui gravidanza, stress, cambiamenti di peso, esercizio o ormoni. Se non sei incinta e le tue mestruazioni distano 35 giorni o più, o mancano da 3 mesi o più, vedi un medico.</string>
+    <string name="health_see_gp_p6">Cambiamenti improvvisi. Mestruazioni che diventano all\'improvviso molto più abbondanti, molto ravvicinate o molto più dolorose del solito. Parla anche con un medico se hai capogiri, molta stanchezza o mancanza di fiato durante le mestruazioni.</string>
+    <string name="health_see_gp_p7">In un\'emergenza: sanguinamento molto abbondante con dolore forte, svenimento, oppure dolore al petto e mancanza di fiato richiedono cure urgenti. Chiama il 999 o vai al pronto soccorso (A&amp;E).</string>
+
+    <string name="health_pcos_endometriosis_fibroids_title">PCOS, endometriosi e fibromi in modo semplice</string>
+    <string name="health_pcos_endometriosis_fibroids_summary">Tre condizioni comuni che possono influire sulle mestruazioni e cosa fanno.</string>
+    <string name="health_pcos_endometriosis_fibroids_p1">La PCOS (sindrome dell\'ovaio policistico) è una condizione comune legata ai livelli ormonali. Può causare mestruazioni irregolari o mancate, acne, cambiamenti di peso e crescita eccessiva di peli. Molte persone con PCOS riescono comunque a restare incinte, a volte con aiuto. La PCOS è spesso gestita con una contraccezione adatta a te, cambiamenti di alimentazione e movimento o altri farmaci. Un medico può prescrivere esami.</string>
+    <string name="health_pcos_endometriosis_fibroids_p2">L\'endometriosi è quando tessuto simile al rivestimento dell\'utero cresce in altri punti del corpo. Può causare mestruazioni molto dolorose, dolore durante o dopo i rapporti, dolore quando si va in bagno, gonfiore e stanchezza. Può volerci anni per una diagnosi, quindi aiuta descrivere chiaramente il dolore e tenere un diario. Il riepilogo per il medico di Willow può aiutarti a mostrare lo schema.</string>
+    <string name="health_pcos_endometriosis_fibroids_p3">I fibromi sono crescite non tumorali nel muscolo dell\'utero. Molte persone non hanno sintomi. Altre hanno mestruazioni abbondanti o lunghe, pressione pelvica o dolore. Ci sono diversi trattamenti e un medico o un ginecologo può discuterli.</string>
+    <string name="health_pcos_endometriosis_fibroids_p4">Nessuna di queste condizioni può essere diagnosticata da un\'app. Se le tue mestruazioni sono regolarmente molto dolorose o abbondanti, o i cicli molto irregolari, parla di questo con un medico. Va bene dire che vorresti essere controllata.</string>
+
+    <string name="health_perimenopause_title">Basi di perimenopausa e menopausa</string>
+    <string name="health_perimenopause_summary">Cosa cambia quando le mestruazioni finiscono e quali segni tracciare.</string>
+    <string name="health_perimenopause_p1">La menopausa è il momento in cui le mestruazioni si sono fermate per 12 mesi di fila e non si trova altra causa. Di solito avviene tra i 45 e i 55 anni nel Regno Unito. La perimenopausa è il periodo precedente, quando le mestruazioni possono cambiare e i sintomi possono iniziare. Può durare diversi anni.</string>
+    <string name="health_perimenopause_p2">Segnali che potresti notare: mestruazioni più ravvicinate o più distanti, sanguinamento più leggero o più abbondante, mesi senza mestruazioni, vampate di calore, sudorazioni notturne, difficoltà a dormire, cambiamenti di umore, nebbia mentale, secchezza vaginale, basso desiderio sessuale e dolori articolari.</string>
+    <string name="health_perimenopause_p3">La modalità menopausa di Willow permette di registrare vampate, sudorazioni notturne, sonno, umore e cambiamenti del ciclo e mostra gli andamenti nel tempo. Le previsioni del ciclo usano comunque le date che registri, ma saranno meno stabili quando i cicli cambiano. È previsto e non è un errore.</string>
+    <string name="health_perimenopause_p4">Cosa può aiutare: vestirsi a strati, una camera fresca, movimento regolare e routine del sonno. Per molte persone la terapia ormonale sostitutiva (TOS) e altri trattamenti possono alleviare i sintomi. Un medico o una clinica della menopausa può spiegarti rischi e benefici per te.</string>
+    <string name="health_perimenopause_p5">Vedi un medico se hai sanguinamento dopo la menopausa, sanguinamento tra le mestruazioni, mestruazioni molto abbondanti o sintomi che incidono gravemente sulla tua vita.</string>
+
+    <string name="health_iron_tiredness_title">Ferro e stanchezza legata alle mestruazioni</string>
+    <string name="health_iron_tiredness_summary">Perché le mestruazioni abbondanti possono ridurre il ferro e quali segni osservare.</string>
+    <string name="health_iron_tiredness_p1">Il sanguinamento durante le mestruazioni elimina ferro dal corpo. Per la maggior parte delle persone è facile reintegrarlo con il cibo. Se le mestruazioni sono abbondanti o lunghe, i livelli di ferro possono scendere lentamente e può svilupparsi anemia da carenza di ferro.</string>
+    <string name="health_iron_tiredness_p2">I segni possono includere sentirsi molto stanchi, mancanza di fiato insolita, battito cardiaco veloce o irregolare, pelle pallida, mal di testa e difficoltà di concentrazione. Alcune persone desiderano sostanze non alimentari come ghiaccio o carta; si chiama pica e vale la pena menzionarlo.</string>
+    <string name="health_iron_tiredness_p3">Alimenti ricchi di ferro includono carne magra, verdure a foglia scura, fagioli e lenticchie, frutta secca e cereali arricchiti di ferro. La vitamina C (per esempio da frutta o verdura) aiuta il corpo ad assorbire il ferro dagli alimenti vegetali. Tè e caffè durante i pasti possono ridurre quanto ferro assorbi.</string>
+    <string name="health_iron_tiredness_p4">Le compresse di ferro sono sicure solo per alcune persone e troppo ferro può essere dannoso. Se pensi che le mestruazioni ti stanchino, vedi un medico. Un esame del sangue può controllare i livelli di ferro e il medico può dirti se prendere un integratore.</string>
+    <string name="health_iron_tiredness_p5">Willow non può misurare il tuo ferro. Può aiutarti a mostrare a un medico quanto sono abbondanti e lunghe le tue mestruazioni.</string>
+
+    <string name="health_what_your_data_can_tell_you_title">Cosa possono e non possono dirti i tuoi dati</string>
+    <string name="health_what_your_data_can_tell_you_summary">L\'app lavora sui giorni che registri. Ecco cosa può mostrare e dove sono i suoi limiti.</string>
+    <string name="health_what_your_data_can_tell_you_p1">Cosa può dirti Willow: i giorni in cui hai registrato le mestruazioni, quanto sono durati i tuoi cicli, la media e la variazione, motivi in parole semplici per ogni previsione e un intervallo di stima. Può anche mostrare andamenti di sintomi, sonno, dolore e umore e creare un riepilogo da condividere con un medico.</string>
+    <string name="health_what_your_data_can_tell_you_p2">Cosa non può dirti: se hai ovulato, se sei fertile oggi, se sei incinta, se hai una condizione di salute o quali sono i tuoi livelli ormonali. Non può diagnosticare nulla. Non ha accesso al tuo corpo, ai tuoi esami o alla tua cartella clinica.</string>
+    <string name="health_what_your_data_can_tell_you_p3">Le stime migliorano con più registri, ma non sono mai certe. I cicli cambiano con stress, malattia, viaggi, peso, sonno e fasi della vita. Quando lo storico è troppo irregolare, l\'app lo dice invece di fingere sicurezza.</string>
+    <string name="health_what_your_data_can_tell_you_p4">L\'app non è un metodo contraccettivo e non è un test di gravidanza. Non raccoglie dati su un server. I tuoi registri restano su questo telefono e nulla esce da qui a meno che tu non condivida un file.</string>
+    <string name="health_what_your_data_can_tell_you_p5">Se qualcosa non va, puoi fidarti del tuo corpo e parlare con un professionista sanitario, anche se l\'app non mostra nulla di anomalo.</string>
+</resources>

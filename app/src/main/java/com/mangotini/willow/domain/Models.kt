@@ -1,23 +1,22 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 
 /**
  * Life-stage and goal mode. Changes what Today shows and which log fields are offered. It never
  * changes or hides the data already logged: every mode reads the same logs.
  */
-enum class Goal(val title: String, val description: String) {
-    TRACK_CYCLE("Track my cycle", "See your phases, period and fertile days."),
-    TRYING_TO_CONCEIVE("Trying to conceive", "Focus on ovulation and your fertile window."),
-    CONTRACEPTION_ONLY(
-        "Contraception reminder only",
-        "Track your periods and get reminders. No fertile window and no chance-of-pregnancy estimate."
-    ),
-    PREGNANCY("Pregnancy", "See your week of pregnancy, your due date and appointments."),
-    PERIMENOPAUSE(
-        "Perimenopause & menopause",
-        "Track hot flushes, sleep, mood and changes to your cycle."
-    );
+enum class Goal(private val titleRes: Int, private val descriptionRes: Int) {
+    TRACK_CYCLE(R.string.model_goal_track_title, R.string.model_goal_track_desc),
+    TRYING_TO_CONCEIVE(R.string.model_goal_trying_title, R.string.model_goal_trying_desc),
+    CONTRACEPTION_ONLY(R.string.model_goal_contraception_title, R.string.model_goal_contraception_desc),
+    PREGNANCY(R.string.model_goal_pregnancy_title, R.string.model_goal_pregnancy_desc),
+    PERIMENOPAUSE(R.string.model_goal_perimenopause_title, R.string.model_goal_perimenopause_desc);
+
+    val title: String get() = AppStrings.get(titleRes)
+    val description: String get() = AppStrings.get(descriptionRes)
 
     /** True when Today and the calendar show a fertile window and ovulation estimate. */
     val showsFertility: Boolean get() = this == TRACK_CYCLE || this == TRYING_TO_CONCEIVE
@@ -31,11 +30,13 @@ enum class Goal(val title: String, val description: String) {
 }
 
 /** Menstrual flow logged for one day. Spotting is logged but does not count as a period day. */
-enum class FlowLevel(val label: String) {
-    SPOTTING("Spotting"),
-    LIGHT("Light"),
-    MEDIUM("Medium"),
-    HEAVY("Heavy");
+enum class FlowLevel(private val labelRes: Int) {
+    SPOTTING(R.string.model_flow_spotting),
+    LIGHT(R.string.model_flow_light),
+    MEDIUM(R.string.model_flow_medium),
+    HEAVY(R.string.model_flow_heavy);
+
+    val label: String get() = AppStrings.get(labelRes)
 
     val isPeriod: Boolean get() = this != SPOTTING
 
@@ -44,32 +45,41 @@ enum class FlowLevel(val label: String) {
     }
 }
 
-enum class Phase(val label: String) {
-    PERIOD("Period"),
-    FOLLICULAR("Follicular"),
-    OVULATION("Ovulation"),
-    LUTEAL("Luteal")
+enum class Phase(private val labelRes: Int) {
+    PERIOD(R.string.model_phase_period),
+    FOLLICULAR(R.string.model_phase_follicular),
+    OVULATION(R.string.model_phase_ovulation),
+    LUTEAL(R.string.model_phase_luteal);
+
+    val label: String get() = AppStrings.get(labelRes)
 }
 
-enum class PregnancyChance(val label: String) {
-    LOW("Low"),
-    MEDIUM("Medium"),
-    HIGH("High")
+enum class PregnancyChance(private val labelRes: Int) {
+    LOW(R.string.model_chance_low),
+    MEDIUM(R.string.model_chance_medium),
+    HIGH(R.string.model_chance_high);
+
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 /** How much trust to put in a prediction, based on the logged history. */
-enum class PredictionCertainty(val label: String) {
-    SETTINGS("Based on your settings"),
-    STEADY("Based on steady cycles"),
-    VARIABLE("Based on cycles that vary"),
-    IRREGULAR("History is too irregular to predict well")
+enum class PredictionCertainty(private val labelRes: Int) {
+    SETTINGS(R.string.model_certainty_settings),
+    STEADY(R.string.model_certainty_steady),
+    VARIABLE(R.string.model_certainty_variable),
+    IRREGULAR(R.string.model_certainty_irregular);
+
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 /** How much a reminder shows on the lock screen and in the notification shade. */
-enum class NotificationStyle(val label: String, val description: String) {
-    HIDDEN("No details", "Shows only that there is a Willow reminder. Nothing about your cycle."),
-    GENERIC("Generic", "Shows that it is a Willow reminder, with no cycle details."),
-    FULL("Show details", "Shows period or log details in the notification.");
+enum class NotificationStyle(private val labelRes: Int, private val descriptionRes: Int) {
+    HIDDEN(R.string.model_style_hidden_label, R.string.model_style_hidden_desc),
+    GENERIC(R.string.model_style_generic_label, R.string.model_style_generic_desc),
+    FULL(R.string.model_style_full_label, R.string.model_style_full_desc);
+
+    val label: String get() = AppStrings.get(labelRes)
+    val description: String get() = AppStrings.get(descriptionRes)
 
     companion object {
         fun fromName(name: String?): NotificationStyle = entries.firstOrNull { it.name == name } ?: HIDDEN

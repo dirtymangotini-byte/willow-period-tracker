@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">Parola en az %1$d karakter olmalıdır.</string>
+    <string name="backup_enc_too_large">Bu dosya bir Willow yedeği için çok büyük.</string>
+    <string name="backup_enc_enter_passphrase">Bu yedek için parolayı girin.</string>
+    <string name="backup_enc_not_encrypted">Bu dosya şifreli bir Willow yedeği değil.</string>
+    <string name="backup_enc_no_version">Bu yedek dosyasında geçerli bir sürüm numarası yok.</string>
+    <string name="backup_enc_newer_version">Bu yedek Willow\'un daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar deneyin.</string>
+    <string name="backup_enc_damaged">Bu yedek dosyası hasarlı ve açılamıyor.</string>
+    <string name="backup_enc_wrong_passphrase">Bu parola yedeği açmadı veya dosya değiştirildi. Parolayı kontrol edip tekrar deneyin.</string>
+</resources>

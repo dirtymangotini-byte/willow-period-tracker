@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">ステップ %1$d / %2$d</string>
+    <string name="onboard_get_started">はじめる</string>
+    <string name="onboard_start_using">Willowを使い始める</string>
+    <string name="onboard_tagline">自分の周期を、落ち着いて理解する。</string>
+    <string name="onboard_intro">生理、気分、症状を記録できます。妊娠しやすい日も事前にわかります。すべて端末の中で非公開のままです。</string>
+    <string name="onboard_promise_no_account">アカウント不要</string>
+    <string name="onboard_promise_offline">オフラインで動作</string>
+    <string name="onboard_promise_no_ads">広告なし</string>
+    <string name="onboard_goal_question">ご利用の目的は何ですか？</string>
+    <string name="onboard_last_period_title">最後の生理はいつ始まりましたか？</string>
+    <string name="onboard_last_period_body">1日目は出血が始まった日です。Willowはこの日付から今日が周期のどのあたりかを計算します。</string>
+    <string name="onboard_selected">選択中：%1$s</string>
+    <string name="onboard_usual_cycle">ふだんの周期</string>
+    <string name="onboard_usual_cycle_body">まずは一般的な数値から始めます。設定でいつでも変更できます。</string>
+    <string name="onboard_cycle_length">周期の長さ</string>
+    <string name="onboard_cycle_length_sub">生理初日から次の生理初日まで。</string>
+    <string name="onboard_period_length">生理期間</string>
+    <string name="onboard_period_length_sub">生理はふだん何日続きますか。</string>
+    <plurals name="onboard_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <string name="onboard_next_period_note">この数値では、次の生理は%1$sごろの予定です。</string>
+    <string name="onboard_all_set">準備完了です</string>
+    <string name="onboard_all_set_body">Willowが使う内容は次のとおりです。あとで設定から変更できます。</string>
+    <string name="onboard_summary_goal">目的</string>
+    <string name="onboard_summary_last_start">最後の生理開始日</string>
+    <string name="onboard_summary_cycle_length">周期の長さ</string>
+    <string name="onboard_summary_period_length">生理期間</string>
+    <string name="onboard_summary_next_period">次の生理</string>
+    <string name="onboard_summary_ovulation">排卵</string>
+    <string name="onboard_summary_fertile">妊娠しやすい時期</string>
+    <string name="onboard_disclaimer">予測は記録した日付に基づく予測です。Willowは医療アドバイスではなく、避妊手段でもありません。</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">あなたの周期</string>
+    <string name="cycles_subtitle">記録した生理日からの統計と履歴です。</string>
+    <string name="cycles_patterns">傾向</string>
+    <string name="cycles_log_past_period">過去の生理を記録</string>
+    <string name="cycles_average_cycle">平均周期</string>
+    <string name="cycles_average_period">平均生理</string>
+    <string name="cycles_variation">変動</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="other">直近%1$d周期</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">設定値</string>
+    <string name="cycles_caption_from_logs">記録から</string>
+    <string name="cycles_caption_longest_shortest">最長 − 最短</string>
+    <string name="cycles_caption_needs_two">2周期分が必要</string>
+    <string name="cycles_value_days">%1$d日</string>
+    <string name="cycles_value_variation">±%1$d日</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">一般的な周期は21〜35日、生理は2〜7日です。変動が7日以内ならふつうは順調とされます。</string>
+    <string name="cycles_regular_title">周期は順調なようです</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="other">直近の周期の変動は%1$d日です。7日以内の変動はふつう順調とされます。</item>
+    </plurals>
+    <string name="cycles_vary_title">周期の変動が大きめです</string>
+    <string name="cycles_vary_body">最近の周期の変動は%1$d日です。毎回の生理を記録すると予測の精度が上がります。周期が21日より短い、35日より長い、または大きく不規則なことが多い場合は医師に相談してください。</string>
+    <string name="cycles_keep_logging_title">記録を続けて傾向を見る</string>
+    <string name="cycles_keep_logging_body">生理を2回記録すると、Willowが平均周期、平均生理期間、周期の変動を表示します。</string>
+    <string name="cycles_history_label">周期履歴</string>
+    <string name="cycles_none_logged">まだ生理の記録がありません</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="other">%1$d周期を記録</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">生理が始まったら、カレンダーでその日を開いて経血量を設定してください。その初日が新しい周期の始まりになります。</string>
+    <string name="cycles_footer">周期履歴は記録した生理日だけから作られます。予測は目安であり、医療アドバイスではありません。</string>
+    <string name="cycles_delete_title">この生理を削除しますか？</string>
+    <string name="cycles_delete_body">%1$sに始まった生理を記録から削除します。予測はすぐに更新されます。元に戻せません。</string>
+    <string name="cycles_delete_confirm">生理を削除</string>
+    <string name="cycles_chart_label">周期の長さ</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="other">直近%1$d周期</item>
+    </plurals>
+    <string name="cycles_chart_empty">生理の初日を2回記録すると、ここに小さなグラフが表示されます。</string>
+    <string name="cycles_chart_amber_note">黄褐色のバーは一般的な21〜35日の範囲外です。</string>
+    <string name="cycles_started">開始 %1$s</string>
+    <string name="cycles_length_summary">周期%1$d日 · 生理%2$d日</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="other">現在の周期 · 生理はこれまで%1$d日</item>
+    </plurals>
+    <string name="cycles_now">現在</string>
+    <string name="cycles_delete">削除</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">傾向</string>
+    <string name="patterns_subtitle">記録した日からの推移です。この端末で作成しています。</string>
+    <string name="patterns_no_data_title">まだ傾向データがありません</string>
+    <string name="patterns_no_data_body">ある日の記録を開いて「詳細を追加」をタップしてください。睡眠、運動、痛み、食べたいものなどを記録すると、ここに簡単なグラフが表示されます。</string>
+    <string name="patterns_insights_title">周期の気づき</string>
+    <string name="patterns_insights_sub">記録した周期から作った、わかりやすいカードです。各カードには根拠となる周期の数が表示されます。</string>
+    <string name="patterns_variation_label">周期の変動</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="other">最近の周期の変動は%1$d日です。</item>
+    </plurals>
+    <string name="patterns_variation_none">完全な周期を2回記録すると変動がわかります。</string>
+    <string name="patterns_predictions_tip">予測の確かさ：%1$s。</string>
+    <string name="patterns_sleep_label">睡眠時間</string>
+    <string name="patterns_sleep_average">記録日では平均%1$s時間</string>
+    <string name="patterns_sleep_none">まだ睡眠が記録されていません</string>
+    <string name="patterns_sleep_hint">詳細記録で睡眠時間を追加すると、このグラフが表示されます。</string>
+    <string name="patterns_exercise_label">運動時間</string>
+    <string name="patterns_exercise_average">記録日では平均%1$d分</string>
+    <string name="patterns_exercise_none">まだ運動が記録されていません</string>
+    <string name="patterns_exercise_hint">詳細記録で運動を記録すると、このグラフが表示されます。</string>
+    <string name="patterns_pain_label">痛みと張り</string>
+    <string name="patterns_pain_title">程度別の記録日数</string>
+    <string name="patterns_headache">頭痛</string>
+    <string name="patterns_back_pain">腰痛</string>
+    <string name="patterns_breast_tenderness">乳房の張り</string>
+    <string name="patterns_cravings_appetite_label">食べたいものと食欲</string>
+    <string name="patterns_cravings">食べたいもの</string>
+    <string name="patterns_cravings_empty">まだ食べたいものが記録されていません。</string>
+    <string name="patterns_appetite">食欲</string>
+    <string name="patterns_appetite_empty">まだ食欲が記録されていません。</string>
+    <string name="patterns_body_label">肌、消化、性欲</string>
+    <string name="patterns_skin">肌</string>
+    <string name="patterns_skin_empty">まだ肌の記録がありません。</string>
+    <string name="patterns_digestion">消化</string>
+    <string name="patterns_digestion_empty">まだ消化の記録がありません。</string>
+    <string name="patterns_libido">性欲</string>
+    <string name="patterns_libido_empty">まだ性欲が記録されていません。</string>
+    <string name="patterns_signs_label">更年期前半の症状</string>
+    <string name="patterns_signs_title">症状ごとの記録日数</string>
+    <string name="patterns_signs_empty">まだ更年期前半の症状が記録されていません。</string>
+    <string name="patterns_footer">このグラフは記録した内容を表示したものです。診断でも医療アドバイスでもありません。</string>
+    <string name="patterns_showing_last">記録済み%2$d日のうち直近%1$d日を表示しています。</string>
+    <string name="patterns_severity_none">%1$s · 記録なし</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="other">%1$s · %2$d日に記録</item>
+    </plurals>
+</resources>

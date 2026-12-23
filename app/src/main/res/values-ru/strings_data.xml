@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">Парольная фраза должна содержать не менее %1$d символов.</string>
+    <string name="backup_enc_too_large">Этот файл слишком большой для резервной копии Willow.</string>
+    <string name="backup_enc_enter_passphrase">Введите парольную фразу для этой резервной копии.</string>
+    <string name="backup_enc_not_encrypted">Этот файл не является зашифрованной резервной копией Willow.</string>
+    <string name="backup_enc_no_version">В этом файле резервной копии нет корректного номера версии.</string>
+    <string name="backup_enc_newer_version">Эта резервная копия создана более новой версией Willow. Обновите приложение и попробуйте снова.</string>
+    <string name="backup_enc_damaged">Этот файл резервной копии повреждён и не может быть открыт.</string>
+    <string name="backup_enc_wrong_passphrase">Эта парольная фраза не открыла резервную копию, или файл был изменён. Проверьте парольную фразу и попробуйте снова.</string>
+</resources>

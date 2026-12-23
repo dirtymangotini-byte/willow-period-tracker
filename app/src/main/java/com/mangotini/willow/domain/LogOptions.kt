@@ -1,16 +1,23 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
+import java.util.Locale
+
 /**
  * Groups of optional log fields for the detailed log. The user picks which groups show in
  * Settings; favourites show first. None of these fields are needed for the quick log.
  */
-enum class LogGroup(val label: String, val description: String) {
-    SLEEP("Sleep & movement", "Sleep hours and exercise."),
-    FOOD("Cravings & appetite", "Cravings and how hungry you felt."),
-    PAIN("Pain & headaches", "Headache, back pain and breast tenderness, with severity."),
-    BODY("Skin, digestion & libido", "Skin, digestion and sex drive."),
-    MEDICATION("Medication & evening temperature", "Medicine taken and a second temperature reading."),
-    PERIMENOPAUSE("Perimenopause signs", "Hot flushes, night sweats and other signs.");
+enum class LogGroup(private val labelRes: Int, private val descriptionRes: Int) {
+    SLEEP(R.string.opt_group_sleep_label, R.string.opt_group_sleep_desc),
+    FOOD(R.string.opt_group_food_label, R.string.opt_group_food_desc),
+    PAIN(R.string.opt_group_pain_label, R.string.opt_group_pain_desc),
+    BODY(R.string.opt_group_body_label, R.string.opt_group_body_desc),
+    MEDICATION(R.string.opt_group_medication_label, R.string.opt_group_medication_desc),
+    PERIMENOPAUSE(R.string.opt_group_perimenopause_label, R.string.opt_group_perimenopause_desc);
+
+    val label: String get() = AppStrings.get(labelRes)
+    val description: String get() = AppStrings.get(descriptionRes)
 
     companion object {
         fun fromNames(names: Collection<String>): Set<LogGroup> =
@@ -60,16 +67,135 @@ object LogOptions {
     const val WATER_MAX_ML = 5000
     const val EXERCISE_MAX_MINUTES = 300
 
-    fun waterLitres(ml: Int?): String =
-        String.format(java.util.Locale.UK, "%.2f L", (ml ?: 0) / 1000.0)
+    private val symptomLabels = mapOf(
+        "Cramps" to R.string.opt_symptom_cramps,
+        "Headache" to R.string.opt_symptom_headache,
+        "Bloating" to R.string.opt_symptom_bloating,
+        "Tender breasts" to R.string.opt_symptom_tender_breasts,
+        "Backache" to R.string.opt_symptom_backache,
+        "Fatigue" to R.string.opt_symptom_fatigue,
+        "Acne" to R.string.opt_symptom_acne,
+        "Cravings" to R.string.opt_symptom_cravings,
+        "Nausea" to R.string.opt_symptom_nausea,
+        "Dizziness" to R.string.opt_symptom_dizziness,
+        "Diarrhea" to R.string.opt_symptom_diarrhea,
+        "Constipation" to R.string.opt_symptom_constipation,
+        "Insomnia" to R.string.opt_symptom_insomnia
+    )
+
+    private val moodLabels = mapOf(
+        "Calm" to R.string.opt_mood_calm,
+        "Happy" to R.string.opt_mood_happy,
+        "Sad" to R.string.opt_mood_sad,
+        "Anxious" to R.string.opt_mood_anxious,
+        "Irritable" to R.string.opt_mood_irritable,
+        "Mood swings" to R.string.opt_mood_mood_swings,
+        "Low energy" to R.string.opt_mood_low_energy,
+        "Energetic" to R.string.opt_mood_energetic
+    )
+
+    private val dischargeLabels = mapOf(
+        "None" to R.string.opt_none,
+        "Sticky" to R.string.opt_discharge_sticky,
+        "Creamy" to R.string.opt_discharge_creamy,
+        "Watery" to R.string.opt_discharge_watery,
+        "Egg white" to R.string.opt_discharge_egg_white
+    )
+
+    private val sexLabels = mapOf(
+        "Protected" to R.string.opt_sex_protected,
+        "Unprotected" to R.string.opt_sex_unprotected,
+        "Solo" to R.string.opt_sex_solo
+    )
+
+    private val ovulationTestLabels = mapOf(
+        "Negative" to R.string.opt_test_negative,
+        "Positive" to R.string.opt_test_positive
+    )
+
+    private val cravingsLabels = mapOf(
+        "Sweet" to R.string.opt_craving_sweet,
+        "Salty" to R.string.opt_craving_salty,
+        "Carbs" to R.string.opt_craving_carbs,
+        "Chocolate" to R.string.opt_craving_chocolate,
+        "Dairy" to R.string.opt_craving_dairy,
+        "None" to R.string.opt_none
+    )
+
+    private val appetiteLabels = mapOf(
+        "Low" to R.string.opt_appetite_low,
+        "Usual" to R.string.opt_appetite_usual,
+        "High" to R.string.opt_appetite_high,
+        "Very high" to R.string.opt_appetite_very_high
+    )
+
+    private val skinLabels = mapOf(
+        "Clear" to R.string.opt_skin_clear,
+        "Oily" to R.string.opt_skin_oily,
+        "Dry" to R.string.opt_skin_dry,
+        "Spots" to R.string.opt_skin_spots,
+        "Sensitive" to R.string.opt_skin_sensitive
+    )
+
+    private val digestionLabels = mapOf(
+        "Normal" to R.string.opt_digestion_normal,
+        "Bloated" to R.string.opt_digestion_bloated,
+        "Constipated" to R.string.opt_digestion_constipated,
+        "Loose" to R.string.opt_digestion_loose,
+        "Wind" to R.string.opt_digestion_wind
+    )
+
+    private val libidoLabels = mapOf(
+        "Low" to R.string.opt_libido_low,
+        "Medium" to R.string.opt_libido_medium,
+        "High" to R.string.opt_libido_high
+    )
+
+    private val menopauseSignLabels = mapOf(
+        "Hot flushes" to R.string.opt_sign_hot_flushes,
+        "Night sweats" to R.string.opt_sign_night_sweats,
+        "Brain fog" to R.string.opt_sign_brain_fog,
+        "Poor sleep" to R.string.opt_sign_poor_sleep,
+        "Low mood" to R.string.opt_sign_low_mood,
+        "Irritable" to R.string.opt_sign_irritable,
+        "Vaginal dryness" to R.string.opt_sign_vaginal_dryness,
+        "Irregular periods" to R.string.opt_sign_irregular_periods,
+        "Palpitations" to R.string.opt_sign_palpitations
+    )
+
+    private val severityLabels = listOf(
+        R.string.opt_severity_mild,
+        R.string.opt_severity_moderate,
+        R.string.opt_severity_severe
+    )
+
+    private fun label(labels: Map<String, Int>, value: String): String =
+        labels[value]?.let { AppStrings.get(it) } ?: value
+
+    fun symptomLabel(value: String): String = label(symptomLabels, value)
+    fun moodLabel(value: String): String = label(moodLabels, value)
+    fun dischargeLabel(value: String): String = label(dischargeLabels, value)
+    fun sexLabel(value: String): String = label(sexLabels, value)
+    fun ovulationTestLabel(value: String): String = label(ovulationTestLabels, value)
+    fun cravingsLabel(value: String): String = label(cravingsLabels, value)
+    fun appetiteLabel(value: String): String = label(appetiteLabels, value)
+    fun skinLabel(value: String): String = label(skinLabels, value)
+    fun digestionLabel(value: String): String = label(digestionLabels, value)
+    fun libidoLabel(value: String): String = label(libidoLabels, value)
+    fun menopauseSignLabel(value: String): String = label(menopauseSignLabels, value)
+
+    fun waterLitres(ml: Int?): String {
+        val number = String.format(Locale.getDefault(), "%.2f", (ml ?: 0) / 1000.0)
+        return AppStrings.get(R.string.opt_water_litres, number)
+    }
 
     fun exerciseLabel(minutes: Int?): String = when {
-        minutes == null -> "Not logged"
-        minutes <= 0 -> "None"
-        minutes >= 90 -> "90+ min"
-        else -> "$minutes min"
+        minutes == null -> AppStrings.get(R.string.opt_not_logged)
+        minutes <= 0 -> AppStrings.get(R.string.opt_none)
+        minutes >= 90 -> AppStrings.get(R.string.opt_exercise_90plus)
+        else -> AppStrings.get(R.string.opt_exercise_minutes, minutes)
     }
 
     fun severityLabel(level: Int?): String =
-        if (level == null || level !in 1..3) "None" else severity[level - 1]
+        if (level == null || level !in 1..3) AppStrings.get(R.string.opt_none) else AppStrings.get(severityLabels[level - 1])
 }

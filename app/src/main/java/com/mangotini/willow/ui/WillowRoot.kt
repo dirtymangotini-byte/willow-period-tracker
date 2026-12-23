@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -36,17 +37,18 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mangotini.willow.MainViewModel
+import com.mangotini.willow.R
 import com.mangotini.willow.ui.theme.WillowColors
 import com.mangotini.willow.ui.theme.WillowTypeScale
 import java.time.LocalDate
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, val labelRes: Int, val icon: ImageVector)
 
 private val allTabs = listOf(
-    Tab("today", "Today", Icons.Rounded.WbSunny),
-    Tab("calendar", "Calendar", Icons.Rounded.CalendarMonth),
-    Tab("cycles", "Cycles", Icons.Rounded.BarChart),
-    Tab("settings", "Settings", Icons.Rounded.Settings)
+    Tab("today", R.string.root_tab_today, Icons.Rounded.WbSunny),
+    Tab("calendar", R.string.root_tab_calendar, Icons.Rounded.CalendarMonth),
+    Tab("cycles", R.string.root_tab_cycles, Icons.Rounded.BarChart),
+    Tab("settings", R.string.root_tab_settings, Icons.Rounded.Settings)
 )
 
 /** Simple mode keeps only Today and Settings in the bottom bar. Extra screens sit behind More. */
@@ -114,11 +116,12 @@ fun WillowRoot(viewModel: MainViewModel) {
                 if (showBar) {
                     NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
                         tabs.forEach { tab ->
+                            val label = stringResource(tab.labelRes)
                             NavigationBarItem(
                                 selected = route == tab.route,
                                 onClick = { if (route != tab.route) navigateTab(tab.route) },
-                                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                                label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                                icon = { Icon(tab.icon, contentDescription = label) },
+                                label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = WillowColors.Plum,
                                     selectedTextColor = WillowColors.Plum,

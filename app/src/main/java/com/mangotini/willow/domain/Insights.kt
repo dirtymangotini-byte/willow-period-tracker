@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
@@ -27,25 +29,51 @@ object CycleInsightEngine {
     const val MIN_TREND_12_CYCLES = 8
     const val MIN_SYMPTOM_DAYS = 3
 
+    // Canonical keys for the parts of the cycle. Shown to the user through [phaseLabel].
     const val PHASE_PERIOD = "on your period"
     const val PHASE_BEFORE = "in the days before your period"
     const val PHASE_OVULATION = "around ovulation"
     const val PHASE_MIDDLE = "in the middle of your cycle"
 
-    fun cycleWord(count: Int): String = if (count == 1) "1 cycle" else "$count cycles"
+    fun cycleWord(count: Int): String = AppStrings.plural(R.plurals.insight_cycle_word, count, count)
 
-    /** Direction of a series of numbers: getting shorter, getting longer or steady. */
-    fun trendWord(lengths: List<Int>): String {
-        if (lengths.size < MIN_TREND_CYCLES) return "not enough data"
+    private fun trendKey(lengths: List<Int>): String {
+        if (lengths.size < MIN_TREND_CYCLES) return "not_enough"
         val half = lengths.size / 2
         val first = lengths.take(half).average()
         val second = lengths.takeLast(half).average()
         val diff = second - first
         return when {
-            diff <= -2.0 -> "getting shorter"
-            diff >= 2.0 -> "getting longer"
+            diff <= -2.0 -> "shorter"
+            diff >= 2.0 -> "longer"
             else -> "steady"
         }
+    }
+
+    private fun trendKeyWord(key: String): String = when (key) {
+        "not_enough" -> AppStrings.get(R.string.insight_trend_not_enough)
+        "shorter" -> AppStrings.get(R.string.insight_trend_shorter)
+        "longer" -> AppStrings.get(R.string.insight_trend_longer)
+        else -> AppStrings.get(R.string.insight_trend_steady)
+    }
+
+    /** Direction of a series of numbers: getting shorter, getting longer or steady. */
+    fun trendWord(lengths: List<Int>): String = trendKeyWord(trendKey(lengths))
+
+    /** Localized display name for an internal phase key. */
+    private fun phaseLabel(key: String): String = when (key) {
+        PHASE_PERIOD -> AppStrings.get(R.string.insight_phase_period)
+        PHASE_BEFORE -> AppStrings.get(R.string.insight_phase_before)
+        PHASE_OVULATION -> AppStrings.get(R.string.insight_phase_ovulation)
+        else -> AppStrings.get(R.string.insight_phase_middle)
+    }
+
+    /** Localized display name for a canonical symptom stored in a log. */
+    private fun displaySymptom(name: String): String = when (name) {
+        "Headache" -> AppStrings.get(R.string.insight_symptom_headache)
+        "Back pain" -> AppStrings.get(R.string.insight_symptom_back_pain)
+        "Breast tenderness" -> AppStrings.get(R.string.insight_symptom_breast_tenderness)
+        else -> LogOptions.symptomLabel(name)
     }
 
     /** Which part of the cycle [date] falls in, or null when the date is outside the logged cycles. */
@@ -116,19 +144,23 @@ object CycleInsightEngine {
             val avg = lengths.average()
             cards += InsightCard(
                 id = "average",
-                title = "Your average cycle is ${oneDecimal(avg)} days",
-                body = "Your cycles range from ${shortest.cycleLengthDays} days to ${longest.cycleLengthDays} days. " +
-                    "Shortest cycle started ${DateMath.formatFull(shortest.start)}. Longest cycle started ${DateMath.formatFull(longest.start)}.",
-                basis = "Based on ${cycleWord(complete.size)}.",
+                title = AppStrings.get(R.string.insight_avg_title, oneDecimal(avg)),
+                body = AppStrings.get(
+                    R.string.insight_avg_body,
+                    shortest.cycleLengthDays!!,
+                    longest.cycleLengthDays!!,
+                    DateMath.formatFull(shortest.start),
+                    DateMath.formatFull(longest.start)
+                ),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(complete.size)),
                 hasEnough = true
             )
         } else {
             cards += InsightCard(
                 id = "average",
-                title = "Not enough history yet",
-                body = "Willow needs at least 2 complete cycles to show your average and range. " +
-                    "Right now predictions use your setting of ${prediction.effectiveCycleLength} days.",
-                basis = "Based on ${cycleWord(complete.size)}.",
+                title = AppStrings.get(R.string.insight_not_enough_title),
+                body = AppStrings.get(R.string.insight_avg_not_enough_body, prediction.effectiveCycleLength),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(complete.size)),
                 hasEnough = false
             )
         }
@@ -137,24 +169,24 @@ object CycleInsightEngine {
         if (lengths.size >= 2) {
             val variation = lengths.max() - lengths.min()
             val word = when {
-                variation <= 2 -> "very steady"
-                variation <= 4 -> "fairly steady"
-                variation <= 7 -> "changeable"
-                else -> "quite variable"
+                variation <= 2 -> AppStrings.get(R.string.insight_var_very_steady)
+                variation <= 4 -> AppStrings.get(R.string.insight_var_fairly_steady)
+                variation <= 7 -> AppStrings.get(R.string.insight_var_changeable)
+                else -> AppStrings.get(R.string.insight_var_quite_variable)
             }
             cards += InsightCard(
                 id = "variation",
-                title = "Your cycles are $word",
-                body = "The longest and shortest of your recent cycles differ by $variation ${if (variation == 1) "day" else "days"}.",
-                basis = "Based on ${cycleWord(lengths.size)}.",
+                title = AppStrings.get(R.string.insight_var_title, word),
+                body = AppStrings.plural(R.plurals.insight_var_body, variation, variation),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(lengths.size)),
                 hasEnough = true
             )
         } else {
             cards += InsightCard(
                 id = "variation",
-                title = "Not enough history yet",
-                body = "Log 2 complete cycles to see how much your cycle length varies.",
-                basis = "Based on ${cycleWord(lengths.size)}.",
+                title = AppStrings.get(R.string.insight_not_enough_title),
+                body = AppStrings.get(R.string.insight_var_not_enough_body),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(lengths.size)),
                 hasEnough = false
             )
         }
@@ -162,36 +194,32 @@ object CycleInsightEngine {
         // 3. Trend over the last 6 cycles.
         cards += trendCard(
             id = "trend6",
-            title = "Trend over your last 6 cycles",
+            title = AppStrings.get(R.string.insight_trend_title6),
             lengths = lengths.takeLast(6),
             needed = MIN_TREND_CYCLES,
             have = lengths.size,
-            minLabel = "$MIN_TREND_CYCLES complete cycles",
-            unit = "days"
+            periodLength = false
         )
 
         // 4. Trend over the last 12 cycles.
         cards += trendCard(
             id = "trend12",
-            title = "Trend over your last 12 cycles",
+            title = AppStrings.get(R.string.insight_trend_title12),
             lengths = lengths.takeLast(12),
             needed = MIN_TREND_12_CYCLES,
             have = lengths.size,
-            minLabel = "$MIN_TREND_12_CYCLES complete cycles",
-            unit = "days"
+            periodLength = false
         )
 
         // 5. Period length trend.
         val periodLengths = complete.map { it.periodLengthDays }
         cards += trendCard(
             id = "periodTrend",
-            title = "Period length trend",
+            title = AppStrings.get(R.string.insight_period_trend_title),
             lengths = periodLengths.takeLast(6),
             needed = MIN_TREND_CYCLES,
             have = periodLengths.size,
-            minLabel = "$MIN_TREND_CYCLES complete cycles",
-            unit = "days",
-            steadyText = "Your period length is steady at about ${oneDecimal(periodLengths.takeLast(6).average())} days."
+            periodLength = true
         )
 
         // 6. Symptom-to-phase patterns.
@@ -201,28 +229,27 @@ object CycleInsightEngine {
         val check = rangeCheck(prediction, logs.filter { it.isPeriodDay }.map { it.date })
         cards += if (check.checked >= 1) {
             val detail = buildString {
-                if (check.early > 0) append("${check.early} early")
+                if (check.early > 0) append(AppStrings.get(R.string.insight_range_early, check.early))
                 if (check.early > 0 && check.late > 0) append(", ")
-                if (check.late > 0) append("${check.late} late")
+                if (check.late > 0) append(AppStrings.get(R.string.insight_range_late, check.late))
             }
             InsightCard(
                 id = "range",
-                title = "Your period arrived outside the predicted range in ${check.outside} of ${check.checked} ${if (check.checked == 1) "cycle" else "cycles"}",
+                title = AppStrings.plural(R.plurals.insight_range_title, check.checked, check.outside, check.checked),
                 body = if (check.outside == 0) {
-                    "Every period in this history started inside the estimate range Willow gave at the time."
+                    AppStrings.get(R.string.insight_range_body_all_inside)
                 } else {
-                    "It started outside the range ($detail). A range is an estimate, so an occasional miss is normal. " +
-                        "If many cycles fall outside, talk to a GP."
+                    AppStrings.get(R.string.insight_range_body_outside, detail)
                 },
-                basis = "Based on ${cycleWord(check.checked)} where a prediction was available.",
+                basis = AppStrings.get(R.string.insight_range_basis, cycleWord(check.checked)),
                 hasEnough = true
             )
         } else {
             InsightCard(
                 id = "range",
-                title = "Not enough history yet",
-                body = "Willow needs at least 2 complete cycles to check whether your period arrives inside the predicted range.",
-                basis = "Based on ${cycleWord(check.checked)}.",
+                title = AppStrings.get(R.string.insight_not_enough_title),
+                body = AppStrings.get(R.string.insight_range_not_enough_body),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(check.checked)),
                 hasEnough = false
             )
         }
@@ -230,7 +257,7 @@ object CycleInsightEngine {
         return cards
     }
 
-    private fun oneDecimal(value: Double): String = String.format(java.util.Locale.getDefault(), "%.1f", value)
+    private fun oneDecimal(value: Double): String = DateMath.formatOneDecimal(value)
 
     private fun trendCard(
         id: String,
@@ -238,31 +265,44 @@ object CycleInsightEngine {
         lengths: List<Int>,
         needed: Int,
         have: Int,
-        minLabel: String,
-        unit: String,
-        steadyText: String? = null
+        periodLength: Boolean
     ): InsightCard {
         if (lengths.size < needed) {
+            val minLabel = AppStrings.plural(R.plurals.insight_complete_cycles, needed, needed)
             return InsightCard(
                 id = id,
-                title = "$title: not enough history",
-                body = "Willow needs at least $minLabel to say anything. You have ${cycleWord(have)} so far.",
-                basis = "Based on ${cycleWord(have)}.",
+                title = AppStrings.get(R.string.insight_trend_title_not_enough, title),
+                body = AppStrings.get(R.string.insight_trend_not_enough_body, minLabel, cycleWord(have)),
+                basis = AppStrings.get(R.string.insight_basis_based_on, cycleWord(have)),
                 hasEnough = false
             )
         }
-        val word = trendWord(lengths)
+        val key = trendKey(lengths)
+        val word = trendKeyWord(key)
         val first = lengths.take(lengths.size / 2).average()
         val last = lengths.takeLast(lengths.size / 2).average()
-        val body = when (word) {
-            "steady" -> steadyText ?: "Your cycle length is steady at about ${oneDecimal(lengths.average())} $unit."
-            else -> "Your cycle length is $word: about ${oneDecimal(first)} $unit earlier and ${oneDecimal(last)} $unit more recently."
+        val unit = AppStrings.get(R.string.insight_unit_days)
+        val body = if (key == "steady") {
+            if (periodLength) {
+                AppStrings.get(R.string.insight_trend_steady_period, oneDecimal(lengths.average()))
+            } else {
+                AppStrings.get(R.string.insight_trend_steady_cycle, oneDecimal(lengths.average()), unit)
+            }
+        } else {
+            AppStrings.get(
+                R.string.insight_trend_body,
+                word,
+                oneDecimal(first),
+                unit,
+                oneDecimal(last),
+                unit
+            )
         }
         return InsightCard(
             id = id,
-            title = "$title: $word",
+            title = AppStrings.get(R.string.insight_trend_title_with_word, title, word),
             body = body,
-            basis = "Based on your last ${cycleWord(lengths.size)}.",
+            basis = AppStrings.get(R.string.insight_basis_last_cycles, cycleWord(lengths.size)),
             hasEnough = true
         )
     }
@@ -282,9 +322,9 @@ object CycleInsightEngine {
         if (classified.isEmpty()) {
             return InsightCard(
                 id = "symptoms",
-                title = "No symptom patterns yet",
-                body = "Log symptoms, headaches, back pain or breast tenderness on a few days. Symptoms are matched to the part of your cycle they fell in.",
-                basis = "Based on 0 symptom days.",
+                title = AppStrings.get(R.string.insight_no_symptom_patterns_title),
+                body = AppStrings.get(R.string.insight_no_symptom_patterns_body),
+                basis = AppStrings.get(R.string.insight_basis_zero_symptom_days),
                 hasEnough = false
             )
         }
@@ -306,16 +346,22 @@ object CycleInsightEngine {
             val phases = byPhase[name] ?: continue
             val top = phases.maxByOrNull { it.value } ?: continue
             if (top.value * 2 > total) {
-                patterns += "$name was most often logged $top.key ($top.value of $total logged days)." to top.value
+                patterns += AppStrings.get(
+                    R.string.insight_symptom_pattern,
+                    displaySymptom(name),
+                    phaseLabel(top.key),
+                    top.value,
+                    total
+                ) to top.value
             }
         }
 
         if (patterns.isEmpty()) {
             return InsightCard(
                 id = "symptoms",
-                title = "No clear symptom pattern yet",
-                body = "No single symptom was logged often enough in one part of your cycle to call it a pattern yet. Keep logging, or log on more days.",
-                basis = "Based on ${classified.size} ${if (classified.size == 1) "day" else "days"} with a symptom.",
+                title = AppStrings.get(R.string.insight_no_clear_pattern_title),
+                body = AppStrings.get(R.string.insight_no_clear_pattern_body),
+                basis = AppStrings.plural(R.plurals.insight_basis_symptom_simple, classified.size, classified.size),
                 hasEnough = false
             )
         }
@@ -323,9 +369,9 @@ object CycleInsightEngine {
         val sentence = patterns.sortedByDescending { it.second }.take(3).joinToString(" ") { it.first }
         return InsightCard(
             id = "symptoms",
-            title = "Symptoms and where they fall in your cycle",
+            title = AppStrings.get(R.string.insight_symptoms_title),
             body = sentence,
-            basis = "Based on ${classified.size} ${if (classified.size == 1) "day" else "days"} with a symptom in your logged cycles.",
+            basis = AppStrings.plural(R.plurals.insight_basis_symptom_days, classified.size, classified.size),
             hasEnough = true
         )
     }

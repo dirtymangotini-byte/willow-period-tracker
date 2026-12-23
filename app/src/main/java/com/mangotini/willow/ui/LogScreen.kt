@@ -46,8 +46,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
@@ -127,12 +130,14 @@ fun LogScreen(
     val periodRun = remember(periodDays, date) { CyclePredictor.periodRunContaining(periodDays, date) }
 
     val subtitle = buildString {
-        status.cycleDay?.let { append("Cycle day $it") }
+        status.cycleDay?.let { append(stringResource(R.string.log_subtitle_cycle_day, it)) }
         status.phase?.let {
-            if (isNotEmpty()) append(" · ")
-            append("${it.label} phase")
+            if (isNotEmpty()) append(stringResource(R.string.log_subtitle_separator))
+            append(stringResource(R.string.log_subtitle_phase, it.label))
         }
-        if (existing?.isPeriodDay == true) append(" · Period day")
+        if (existing?.isPeriodDay == true) {
+            append(stringResource(R.string.log_subtitle_separator) + stringResource(R.string.log_subtitle_period_day))
+        }
     }
 
     fun currentLog(): DayLog = DayLog(
@@ -200,7 +205,7 @@ fun LogScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.action_back),
                             tint = WillowColors.Ink
                         )
                     }
@@ -220,7 +225,7 @@ fun LogScreen(
                         .padding(horizontal = 20.dp, vertical = 12.dp)
                         .height(54.dp)
                 ) {
-                    Text(if (existing?.hasAnything == true) "Save changes" else "Save log")
+                    Text(if (existing?.hasAnything == true) stringResource(R.string.log_save_changes) else stringResource(R.string.log_save_log))
                 }
             }
         }
@@ -234,15 +239,15 @@ fun LogScreen(
                 item {
                     WillowCard(containerColor = WillowColors.AmberSoft) {
                         Text(
-                            text = "This day is in the future",
+                            text = stringResource(R.string.log_future_title),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink
                         )
                         val extra = when {
-                            status.isPredictedOvulation -> "Ovulation is predicted for this day."
-                            status.isFertile -> "This day falls in your predicted fertile window."
-                            status.isPredictedPeriod -> "This day falls in your predicted period."
-                            else -> "You can log this day when it arrives."
+                            status.isPredictedOvulation -> stringResource(R.string.log_future_ovulation)
+                            status.isFertile -> stringResource(R.string.log_future_fertile)
+                            status.isPredictedPeriod -> stringResource(R.string.log_future_period)
+                            else -> stringResource(R.string.log_future_other)
                         }
                         Text(
                             text = extra,
@@ -257,7 +262,7 @@ fun LogScreen(
             if (!detailed) {
                 item {
                     WillowCard {
-                        SectionLabel(text = "Quick log", color = WillowColors.Rose)
+                        SectionLabel(text = stringResource(R.string.log_quick_title), color = WillowColors.Rose)
                         Text(
                             text = DateMath.formatFull(date),
                             style = MaterialTheme.typography.titleLarge,
@@ -265,7 +270,7 @@ fun LogScreen(
                             modifier = Modifier.padding(top = 4.dp)
                         )
                         Text(
-                            text = "Just the period. Add more details if you want them.",
+                            text = stringResource(R.string.log_quick_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted,
                             modifier = Modifier.padding(top = 2.dp)
@@ -277,9 +282,9 @@ fun LogScreen(
                     WillowCard {
                         Text(
                             text = if (goal.showsFertilityLog) {
-                                "Symptoms, mood, discharge, sex, water, temperature, weight, ovulation test and your note are on the detailed view. Sleep, exercise, pain and more are there too."
+                                stringResource(R.string.log_quick_detail_note_fertility)
                             } else {
-                                "Symptoms, mood, water, temperature, weight and your note are on the detailed view. Sleep, exercise, pain and more are optional there too."
+                                stringResource(R.string.log_quick_detail_note)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
@@ -289,7 +294,7 @@ fun LogScreen(
                             shape = CircleShape,
                             modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                         ) {
-                            Text("Add more details")
+                            Text(stringResource(R.string.log_add_details))
                         }
                     }
                 }
@@ -300,7 +305,7 @@ fun LogScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            SectionLabel(text = "Detailed log", color = WillowColors.Plum)
+                            SectionLabel(text = stringResource(R.string.log_detailed_title), color = WillowColors.Plum)
                             Text(
                                 text = DateMath.formatFull(date),
                                 style = MaterialTheme.typography.titleMedium,
@@ -308,16 +313,16 @@ fun LogScreen(
                             )
                         }
                         TextButton(onClick = { detailed = false }) {
-                            Text("Quick view", color = WillowColors.Plum)
+                            Text(stringResource(R.string.log_quick_view), color = WillowColors.Plum)
                         }
                     }
                 }
                 item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Symptoms")
+                        SectionLabel(text = stringResource(R.string.log_symptoms))
                         Text(
-                            text = "What are you feeling?",
+                            text = stringResource(R.string.log_symptoms_question),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 2.dp)
@@ -329,7 +334,7 @@ fun LogScreen(
                         ) {
                             LogOptions.symptoms.forEach { symptom ->
                                 ChoiceChip(
-                                    label = symptom,
+                                    label = LogOptions.symptomLabel(symptom),
                                     selected = symptom in symptoms,
                                     onClick = { symptoms = toggle(symptoms, symptom) }
                                 )
@@ -339,9 +344,9 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Mood")
+                        SectionLabel(text = stringResource(R.string.log_mood))
                         Text(
-                            text = "How do you feel emotionally?",
+                            text = stringResource(R.string.log_mood_question),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 2.dp)
@@ -353,7 +358,7 @@ fun LogScreen(
                         ) {
                             LogOptions.moods.forEach { mood ->
                                 ChoiceChip(
-                                    label = mood,
+                                    label = LogOptions.moodLabel(mood),
                                     selected = mood in moods,
                                     onClick = { moods = toggle(moods, mood) }
                                 )
@@ -364,7 +369,7 @@ fun LogScreen(
                 if (goal.showsFertilityLog) {
                 item {
                     WillowCard {
-                        SectionLabel(text = "Discharge")
+                        SectionLabel(text = stringResource(R.string.log_discharge))
                         FlowRow(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -372,14 +377,14 @@ fun LogScreen(
                         ) {
                             LogOptions.discharge.forEach { option ->
                                 ChoiceChip(
-                                    label = option,
+                                    label = LogOptions.dischargeLabel(option),
                                     selected = discharge == option,
                                     onClick = { discharge = if (discharge == option) null else option }
                                 )
                             }
                         }
                         Text(
-                            text = "Clear, slippery discharge like raw egg white often appears near ovulation.",
+                            text = stringResource(R.string.log_discharge_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted,
                             modifier = Modifier.padding(top = 10.dp)
@@ -388,7 +393,7 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Ovulation test")
+                        SectionLabel(text = stringResource(R.string.log_ovulation_test))
                         FlowRow(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -396,14 +401,14 @@ fun LogScreen(
                         ) {
                             LogOptions.ovulationTest.forEach { option ->
                                 ChoiceChip(
-                                    label = option,
+                                    label = LogOptions.ovulationTestLabel(option),
                                     selected = ovulationTest == option,
                                     onClick = { ovulationTest = if (ovulationTest == option) null else option }
                                 )
                             }
                         }
                         Text(
-                            text = "An LH test turns positive about 1 to 2 days before ovulation.",
+                            text = stringResource(R.string.log_ovulation_test_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted,
                             modifier = Modifier.padding(top = 10.dp)
@@ -412,7 +417,7 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Sex")
+                        SectionLabel(text = stringResource(R.string.log_sex))
                         FlowRow(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -420,7 +425,7 @@ fun LogScreen(
                         ) {
                             LogOptions.sex.forEach { option ->
                                 ChoiceChip(
-                                    label = option,
+                                    label = LogOptions.sexLabel(option),
                                     selected = sex == option,
                                     onClick = { sex = if (sex == option) null else option }
                                 )
@@ -431,7 +436,7 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Water")
+                        SectionLabel(text = stringResource(R.string.log_water))
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -442,8 +447,9 @@ fun LogScreen(
                                     style = MaterialTheme.typography.titleLarge,
                                     color = WillowColors.Ink
                                 )
+                                val glasses = waterMl / LogOptions.WATER_STEP_ML
                                 Text(
-                                    text = "${waterMl / LogOptions.WATER_STEP_ML} glasses · ${LogOptions.WATER_STEP_ML} ml each",
+                                    text = pluralStringResource(R.plurals.log_water_glasses, glasses, glasses, LogOptions.WATER_STEP_ML),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = WillowColors.Muted
                                 )
@@ -454,7 +460,7 @@ fun LogScreen(
                                     enabled = waterMl > 0,
                                     modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
                                 ) {
-                                    Icon(Icons.Rounded.Remove, contentDescription = "Remove a glass", tint = WillowColors.Plum)
+                                    Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.log_cd_remove_glass), tint = WillowColors.Plum)
                                 }
                                 Spacer(modifier = Modifier.size(10.dp))
                                 IconButton(
@@ -462,7 +468,7 @@ fun LogScreen(
                                     enabled = waterMl < LogOptions.WATER_MAX_ML,
                                     modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
                                 ) {
-                                    Icon(Icons.Rounded.Add, contentDescription = "Add a glass", tint = WillowColors.Plum)
+                                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.log_cd_add_glass), tint = WillowColors.Plum)
                                 }
                             }
                         }
@@ -470,7 +476,7 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Body")
+                        SectionLabel(text = stringResource(R.string.log_body))
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -478,8 +484,8 @@ fun LogScreen(
                             OutlinedTextField(
                                 value = tempText,
                                 onValueChange = { input -> if (isDecimalInput(input)) tempText = input.replace(',', '.') },
-                                label = { Text("Temperature") },
-                                suffix = { Text("°C") },
+                                label = { Text(stringResource(R.string.log_temperature)) },
+                                suffix = { Text(stringResource(R.string.log_unit_celsius)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f)
@@ -487,8 +493,8 @@ fun LogScreen(
                             OutlinedTextField(
                                 value = weightText,
                                 onValueChange = { input -> if (isDecimalInput(input)) weightText = input.replace(',', '.') },
-                                label = { Text("Weight") },
-                                suffix = { Text("kg") },
+                                label = { Text(stringResource(R.string.log_weight)) },
+                                suffix = { Text(stringResource(R.string.log_unit_kg)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f)
@@ -543,16 +549,16 @@ fun LogScreen(
                 if (goal == Goal.PREGNANCY) {
                     item {
                         WillowCard {
-                            SectionLabel(text = "Pregnancy appointment")
+                            SectionLabel(text = stringResource(R.string.log_pregnancy_appointment))
                             OutlinedTextField(
                                 value = appointment,
                                 onValueChange = { if (it.length <= 200) appointment = it },
-                                placeholder = { Text("For example: Midwife, 10:30") },
+                                placeholder = { Text(stringResource(R.string.log_appointment_placeholder)) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                             )
                             Text(
-                                text = "Shown on Today in pregnancy mode as your next appointment.",
+                                text = stringResource(R.string.log_appointment_note),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WillowColors.Muted,
                                 modifier = Modifier.padding(top = 8.dp)
@@ -562,11 +568,11 @@ fun LogScreen(
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = "Note")
+                        SectionLabel(text = stringResource(R.string.log_note))
                         OutlinedTextField(
                             value = note,
                             onValueChange = { if (it.length <= 1000) note = it },
-                            placeholder = { Text("Anything you want to remember about today") },
+                            placeholder = { Text(stringResource(R.string.log_note_placeholder)) },
                             minLines = 3,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                         )
@@ -577,7 +583,7 @@ fun LogScreen(
                         onClick = { detailed = false },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Back to quick view", color = WillowColors.Plum)
+                        Text(stringResource(R.string.log_back_to_quick), color = WillowColors.Plum)
                     }
                 }
             }
@@ -588,7 +594,7 @@ fun LogScreen(
                         onClick = { showDeletePeriodDialog = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Delete this period", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.log_delete_period_button), color = MaterialTheme.colorScheme.error)
                     }
                 }
             }
@@ -607,17 +613,14 @@ fun LogScreen(
     if (showRemoveStartDialog) {
         AlertDialog(
             onDismissRequest = { showRemoveStartDialog = false; pendingLog = null },
-            title = { Text("Remove the whole period?") },
+            title = { Text(stringResource(R.string.log_remove_period_title)) },
             text = {
-                Text(
-                    "This day starts your period. Do you want to remove the whole period, or only this day? " +
-                        "The other days can still be changed in the calendar."
-                )
+                Text(stringResource(R.string.log_remove_period_text))
             },
             confirmButton = {
                 Row {
                     TextButton(onClick = { showRemoveStartDialog = false; pendingLog = null }) {
-                        Text("Cancel")
+                        Text(stringResource(R.string.action_cancel))
                     }
                     TextButton(onClick = {
                         showRemoveStartDialog = false
@@ -625,7 +628,7 @@ fun LogScreen(
                         onDeletePeriod(date)
                         onBack()
                     }) {
-                        Text("Remove whole period", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.log_remove_whole_period), color = MaterialTheme.colorScheme.error)
                     }
                 }
             },
@@ -636,7 +639,7 @@ fun LogScreen(
                     pendingLog = null
                     if (log != null) onSave(log)
                 }) {
-                    Text("Delete this day only")
+                    Text(stringResource(R.string.log_delete_day_only))
                 }
             }
         )
@@ -646,15 +649,18 @@ fun LogScreen(
         val count = periodRun.size
         AlertDialog(
             onDismissRequest = { showDeletePeriodDialog = false },
-            title = { Text("Delete this period?") },
+            title = { Text(stringResource(R.string.log_delete_period_title)) },
             text = {
                 Text(
                     if (count > 0) {
-                        "This removes the $count period ${if (count == 1) "day" else "days"} from " +
-                            "${DateMath.formatRange(periodRun.first(), periodRun.last())} from your logs. " +
-                            "Predictions update straight away. This cannot be undone."
+                        pluralStringResource(
+                            R.plurals.log_delete_period_text,
+                            count,
+                            count,
+                            DateMath.formatRange(periodRun.first(), periodRun.last())
+                        )
                     } else {
-                        "This removes the period days from your logs. Predictions update straight away."
+                        stringResource(R.string.log_delete_period_text_empty)
                     }
                 )
             },
@@ -664,11 +670,11 @@ fun LogScreen(
                     onDeletePeriod(date)
                     onBack()
                 }) {
-                    Text("Delete period", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.log_delete_period_confirm), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeletePeriodDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeletePeriodDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -680,22 +686,22 @@ fun LogScreen(
 private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit) {
     var lastPeriodFlow by remember { mutableStateOf(flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM) }
     WillowCard {
-        SectionLabel(text = "Period", color = WillowColors.Rose)
+        SectionLabel(text = stringResource(R.string.log_period), color = WillowColors.Rose)
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Period day",
+                    text = stringResource(R.string.log_period_day),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink
                 )
                 Text(
                     text = if (flow?.isPeriod == true) {
-                        "Counts as a period day and shapes your cycle history."
+                        stringResource(R.string.log_period_day_on)
                     } else {
-                        "Turn it on for light, medium or heavy flow. Spotting is not a period day."
+                        stringResource(R.string.log_period_day_off)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
@@ -714,7 +720,7 @@ private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit)
             )
         }
         Text(
-            text = "Flow",
+            text = stringResource(R.string.log_flow),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 10.dp)
@@ -737,7 +743,7 @@ private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit)
             }
         }
         Text(
-            text = "Light, medium and heavy days count as period days and shape your cycle history. Spotting does not.",
+            text = stringResource(R.string.log_flow_note),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
@@ -757,7 +763,7 @@ private fun formatNumber(value: Double): String =
     if (value == value.toLong().toDouble()) value.toLong().toString() else value.toString()
 
 @Suppress("unused")
-private fun formatForDisplay(value: Double): String = String.format(Locale.UK, "%.1f", value)
+private fun formatForDisplay(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
 
 // ---------------------------------------------------------------- Optional rich-log cards
 
@@ -770,18 +776,18 @@ private fun SleepMovementCard(
     onExercise: (Int?) -> Unit
 ) {
     WillowCard {
-        SectionLabel(text = "Sleep & movement · optional")
+        SectionLabel(text = stringResource(R.string.log_sleep_section))
         OutlinedTextField(
             value = sleepText,
             onValueChange = onSleepChange,
-            label = { Text("Sleep") },
-            suffix = { Text("hours") },
+            label = { Text(stringResource(R.string.log_sleep)) },
+            suffix = { Text(stringResource(R.string.log_unit_hours)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
         Text(
-            text = "Exercise",
+            text = stringResource(R.string.log_exercise),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 10.dp)
@@ -792,13 +798,13 @@ private fun SleepMovementCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             ChoiceChip(
-                label = "No exercise",
+                label = stringResource(R.string.log_exercise_none),
                 selected = exerciseMinutes == 0,
                 onClick = { onExercise(if (exerciseMinutes == 0) null else 0) }
             )
             listOf(15, 30, 45, 60, 90).forEach { minutes ->
                 ChoiceChip(
-                    label = if (minutes >= 90) "90+ min" else "$minutes min",
+                    label = if (minutes >= 90) stringResource(R.string.log_exercise_90) else stringResource(R.string.log_exercise_minutes, minutes),
                     selected = exerciseMinutes == minutes,
                     onClick = { onExercise(if (exerciseMinutes == minutes) null else minutes) }
                 )
@@ -816,9 +822,9 @@ private fun FoodCard(
     onAppetite: (String) -> Unit
 ) {
     WillowCard {
-        SectionLabel(text = "Cravings & appetite · optional")
+        SectionLabel(text = stringResource(R.string.log_food_section))
         Text(
-            text = "Cravings",
+            text = stringResource(R.string.log_cravings),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 8.dp)
@@ -829,11 +835,11 @@ private fun FoodCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             LogOptions.cravings.forEach { option ->
-                ChoiceChip(label = option, selected = cravings == option, onClick = { onCravings(option) })
+                ChoiceChip(label = LogOptions.cravingsLabel(option), selected = cravings == option, onClick = { onCravings(option) })
             }
         }
         Text(
-            text = "Appetite",
+            text = stringResource(R.string.log_appetite),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 10.dp)
@@ -844,7 +850,7 @@ private fun FoodCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             LogOptions.appetite.forEach { option ->
-                ChoiceChip(label = option, selected = appetite == option, onClick = { onAppetite(option) })
+                ChoiceChip(label = LogOptions.appetiteLabel(option), selected = appetite == option, onClick = { onAppetite(option) })
             }
         }
     }
@@ -861,10 +867,10 @@ private fun PainCard(
     onBreastTenderness: (Int?) -> Unit
 ) {
     WillowCard {
-        SectionLabel(text = "Pain & headaches · optional")
-        SeverityPicker(label = "Headache", value = headache, onChange = onHeadache)
-        SeverityPicker(label = "Back pain", value = backPain, onChange = onBackPain)
-        SeverityPicker(label = "Breast tenderness", value = breastTenderness, onChange = onBreastTenderness)
+        SectionLabel(text = stringResource(R.string.log_pain_section))
+        SeverityPicker(label = stringResource(R.string.log_headache), value = headache, onChange = onHeadache)
+        SeverityPicker(label = stringResource(R.string.log_back_pain), value = backPain, onChange = onBackPain)
+        SeverityPicker(label = stringResource(R.string.log_breast_tenderness), value = breastTenderness, onChange = onBreastTenderness)
     }
 }
 
@@ -882,10 +888,10 @@ private fun SeverityPicker(label: String, value: Int?, onChange: (Int?) -> Unit)
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        LogOptions.severity.forEachIndexed { index, name ->
+        LogOptions.severity.forEachIndexed { index, _ ->
             val level = index + 1
             ChoiceChip(
-                label = name,
+                label = LogOptions.severityLabel(level),
                 selected = value == level,
                 onClick = { onChange(if (value == level) null else level) }
             )
@@ -904,16 +910,22 @@ private fun BodyDetailsCard(
     onLibido: (String) -> Unit
 ) {
     WillowCard {
-        SectionLabel(text = "Skin, digestion & libido · optional")
-        PickRow(title = "Skin", options = LogOptions.skin, value = skin, onPick = onSkin)
-        PickRow(title = "Digestion", options = LogOptions.digestion, value = digestion, onPick = onDigestion)
-        PickRow(title = "Libido", options = LogOptions.libido, value = libido, onPick = onLibido)
+        SectionLabel(text = stringResource(R.string.log_body_section))
+        PickRow(title = stringResource(R.string.log_skin), options = LogOptions.skin, value = skin, onPick = onSkin, display = LogOptions::skinLabel)
+        PickRow(title = stringResource(R.string.log_digestion), options = LogOptions.digestion, value = digestion, onPick = onDigestion, display = LogOptions::digestionLabel)
+        PickRow(title = stringResource(R.string.log_libido), options = LogOptions.libido, value = libido, onPick = onLibido, display = LogOptions::libidoLabel)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PickRow(title: String, options: List<String>, value: String?, onPick: (String) -> Unit) {
+private fun PickRow(
+    title: String,
+    options: List<String>,
+    value: String?,
+    onPick: (String) -> Unit,
+    display: (String) -> String = { it }
+) {
     Text(
         text = title,
         style = MaterialTheme.typography.titleMedium,
@@ -926,7 +938,7 @@ private fun PickRow(title: String, options: List<String>, value: String?, onPick
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         options.forEach { option ->
-            ChoiceChip(label = option, selected = value == option, onClick = { onPick(option) })
+            ChoiceChip(label = display(option), selected = value == option, onClick = { onPick(option) })
         }
     }
 }
@@ -939,26 +951,26 @@ private fun MedicationCard(
     onTempEveningChange: (String) -> Unit
 ) {
     WillowCard {
-        SectionLabel(text = "Medication & evening temperature · optional")
+        SectionLabel(text = stringResource(R.string.log_medication_section))
         OutlinedTextField(
             value = medication,
             onValueChange = onMedicationChange,
-            label = { Text("Medication taken") },
-            placeholder = { Text("For example: Ibuprofen 200 mg") },
+            label = { Text(stringResource(R.string.log_medication_taken)) },
+            placeholder = { Text(stringResource(R.string.log_medication_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
         OutlinedTextField(
             value = tempEveningText,
             onValueChange = onTempEveningChange,
-            label = { Text("Second temperature") },
-            suffix = { Text("°C") },
+            label = { Text(stringResource(R.string.log_second_temperature)) },
+            suffix = { Text(stringResource(R.string.log_unit_celsius)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
         Text(
-            text = "Use this for a second reading later in the day. It is kept separate from the morning temperature.",
+            text = stringResource(R.string.log_second_temperature_note),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 8.dp)
@@ -970,9 +982,9 @@ private fun MedicationCard(
 @Composable
 private fun MenopauseSignsCard(signs: Set<String>, onToggle: (String) -> Unit) {
     WillowCard {
-        SectionLabel(text = "Perimenopause signs · optional")
+        SectionLabel(text = stringResource(R.string.log_menopause_section))
         Text(
-            text = "Which signs do you notice today?",
+            text = stringResource(R.string.log_menopause_question),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 2.dp)
@@ -983,7 +995,7 @@ private fun MenopauseSignsCard(signs: Set<String>, onToggle: (String) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             LogOptions.menopauseSigns.forEach { sign ->
-                ChoiceChip(label = sign, selected = sign in signs, onClick = { onToggle(sign) })
+                ChoiceChip(label = LogOptions.menopauseSignLabel(sign), selected = sign in signs, onClick = { onToggle(sign) })
             }
         }
     }

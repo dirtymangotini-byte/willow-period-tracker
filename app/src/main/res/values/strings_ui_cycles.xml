@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">Step %1$d of %2$d</string>
+    <string name="onboard_get_started">Get started</string>
+    <string name="onboard_start_using">Start using Willow</string>
+    <string name="onboard_tagline">Understand your cycle, calmly.</string>
+    <string name="onboard_intro">Track your period, mood and symptoms. See your fertile days coming. It all stays private on your phone.</string>
+    <string name="onboard_promise_no_account">No account</string>
+    <string name="onboard_promise_offline">Works offline</string>
+    <string name="onboard_promise_no_ads">No ads</string>
+    <string name="onboard_goal_question">What brings you here?</string>
+    <string name="onboard_last_period_title">When did your last period start?</string>
+    <string name="onboard_last_period_body">Day 1 is the first day of bleeding. Willow uses this date to work out where you are in your cycle today.</string>
+    <string name="onboard_selected">Selected: %1$s</string>
+    <string name="onboard_usual_cycle">Your usual cycle</string>
+    <string name="onboard_usual_cycle_body">We start with typical numbers. You can change them any time in Settings.</string>
+    <string name="onboard_cycle_length">Cycle length</string>
+    <string name="onboard_cycle_length_sub">First day of a period to the first day of the next.</string>
+    <string name="onboard_period_length">Period length</string>
+    <string name="onboard_period_length_sub">How many days your period usually lasts.</string>
+    <plurals name="onboard_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="onboard_next_period_note">With these numbers, your next period is expected around %1$s.</string>
+    <string name="onboard_all_set">You\'re all set</string>
+    <string name="onboard_all_set_body">Here is what Willow will use. You can change any of this later in Settings.</string>
+    <string name="onboard_summary_goal">Goal</string>
+    <string name="onboard_summary_last_start">Last period started</string>
+    <string name="onboard_summary_cycle_length">Cycle length</string>
+    <string name="onboard_summary_period_length">Period length</string>
+    <string name="onboard_summary_next_period">Next period</string>
+    <string name="onboard_summary_ovulation">Ovulation</string>
+    <string name="onboard_summary_fertile">Fertile window</string>
+    <string name="onboard_disclaimer">Predictions are estimates from the dates you log. Willow is not medical advice and is not a method of contraception.</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">Your cycles</string>
+    <string name="cycles_subtitle">Statistics and history from the period days you log.</string>
+    <string name="cycles_patterns">Patterns</string>
+    <string name="cycles_log_past_period">Log past period</string>
+    <string name="cycles_average_cycle">Average cycle</string>
+    <string name="cycles_average_period">Average period</string>
+    <string name="cycles_variation">Variation</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="one">last %1$d cycles</item>
+        <item quantity="other">last %1$d cycles</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">your setting</string>
+    <string name="cycles_caption_from_logs">from logs</string>
+    <string name="cycles_caption_longest_shortest">longest − shortest</string>
+    <string name="cycles_caption_needs_two">needs 2 cycles</string>
+    <string name="cycles_value_days">%1$d d</string>
+    <string name="cycles_value_variation">±%1$d d</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">Typical cycle: 21–35 days. Typical period: 2–7 days. Regular usually means a variation of 7 days or less.</string>
+    <string name="cycles_regular_title">Your cycles look regular</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="one">Your last cycles vary by %1$d day. A variation of 7 days or less is usually called regular.</item>
+        <item quantity="other">Your last cycles vary by %1$d days. A variation of 7 days or less is usually called regular.</item>
+    </plurals>
+    <string name="cycles_vary_title">Your cycles vary more than usual</string>
+    <string name="cycles_vary_body">Your recent cycles vary by %1$d days. Logging every period makes predictions better. Talk to a doctor if cycles are often shorter than 21 days, longer than 35 days, or very irregular.</string>
+    <string name="cycles_keep_logging_title">Keep logging to see your pattern</string>
+    <string name="cycles_keep_logging_body">After two recorded periods, Willow shows your average cycle, average period and how much your cycle length varies.</string>
+    <string name="cycles_history_label">Cycle history</string>
+    <string name="cycles_none_logged">No periods logged yet</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="one">%1$d cycle recorded</item>
+        <item quantity="other">%1$d cycles recorded</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">When your period starts, open the day in the calendar and set your flow. That first day becomes the start of a new cycle.</string>
+    <string name="cycles_footer">Cycle history is built from your logged period days only. Predictions are estimates and are not medical advice.</string>
+    <string name="cycles_delete_title">Delete this period?</string>
+    <string name="cycles_delete_body">This removes the period that started on %1$s from your logs. Predictions update straight away. This cannot be undone.</string>
+    <string name="cycles_delete_confirm">Delete period</string>
+    <string name="cycles_chart_label">Cycle length</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="one">Your last %1$d cycle</item>
+        <item quantity="other">Your last %1$d cycles</item>
+    </plurals>
+    <string name="cycles_chart_empty">A small chart appears here once you have logged two period starts.</string>
+    <string name="cycles_chart_amber_note">Amber bars are outside the typical 21–35 day range.</string>
+    <string name="cycles_started">Started %1$s</string>
+    <string name="cycles_length_summary">Cycle %1$d days · Period %2$d days</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="one">Current cycle · Period %1$d day so far</item>
+        <item quantity="other">Current cycle · Period %1$d days so far</item>
+    </plurals>
+    <string name="cycles_now">Now</string>
+    <string name="cycles_delete">Delete</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">Patterns</string>
+    <string name="patterns_subtitle">Trends from the days you log. Made on this phone.</string>
+    <string name="patterns_no_data_title">No trend data yet</string>
+    <string name="patterns_no_data_body">Open a day\'s log and tap Add more details. Log sleep, exercise, pain, cravings or other fields, and simple charts appear here.</string>
+    <string name="patterns_insights_title">Cycle insights</string>
+    <string name="patterns_insights_sub">Plain-English cards from your logged cycles. Each card says how many cycles it is based on.</string>
+    <string name="patterns_variation_label">Cycle variation</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="one">Your recent cycles vary by %1$d day.</item>
+        <item quantity="other">Your recent cycles vary by %1$d days.</item>
+    </plurals>
+    <string name="patterns_variation_none">Log two complete cycles to see your variation.</string>
+    <string name="patterns_predictions_tip">Prediction confidence: %1$s.</string>
+    <string name="patterns_sleep_label">Sleep hours</string>
+    <string name="patterns_sleep_average">Average %1$s hours on logged days</string>
+    <string name="patterns_sleep_none">No sleep logged yet</string>
+    <string name="patterns_sleep_hint">Add sleep hours in the detailed log to see this chart.</string>
+    <string name="patterns_exercise_label">Exercise minutes</string>
+    <string name="patterns_exercise_average">Average %1$d minutes on logged days</string>
+    <string name="patterns_exercise_none">No exercise logged yet</string>
+    <string name="patterns_exercise_hint">Log exercise in the detailed log to see this chart.</string>
+    <string name="patterns_pain_label">Pain and tenderness</string>
+    <string name="patterns_pain_title">Days logged by severity</string>
+    <string name="patterns_headache">Headache</string>
+    <string name="patterns_back_pain">Back pain</string>
+    <string name="patterns_breast_tenderness">Breast tenderness</string>
+    <string name="patterns_cravings_appetite_label">Cravings and appetite</string>
+    <string name="patterns_cravings">Cravings</string>
+    <string name="patterns_cravings_empty">No cravings logged yet.</string>
+    <string name="patterns_appetite">Appetite</string>
+    <string name="patterns_appetite_empty">No appetite logged yet.</string>
+    <string name="patterns_body_label">Skin, digestion and libido</string>
+    <string name="patterns_skin">Skin</string>
+    <string name="patterns_skin_empty">No skin notes logged yet.</string>
+    <string name="patterns_digestion">Digestion</string>
+    <string name="patterns_digestion_empty">No digestion notes logged yet.</string>
+    <string name="patterns_libido">Libido</string>
+    <string name="patterns_libido_empty">No libido logged yet.</string>
+    <string name="patterns_signs_label">Perimenopause signs</string>
+    <string name="patterns_signs_title">Days each sign was logged</string>
+    <string name="patterns_signs_empty">No perimenopause signs logged yet.</string>
+    <string name="patterns_footer">These charts show what you logged. They are not a diagnosis and not medical advice.</string>
+    <string name="patterns_showing_last">Showing the last %1$d of %2$d logged days.</string>
+    <string name="patterns_severity_none">%1$s · none logged</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="one">%1$s · logged on %2$d day</item>
+        <item quantity="other">%1$s · logged on %2$d days</item>
+    </plurals>
+</resources>

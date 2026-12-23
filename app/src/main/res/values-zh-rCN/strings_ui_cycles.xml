@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboard_step_of">第 %1$d 步，共 %2$d 步</string>
+    <string name="onboard_get_started">开始</string>
+    <string name="onboard_start_using">开始使用 Willow</string>
+    <string name="onboard_tagline">从容了解你的周期。</string>
+    <string name="onboard_intro">记录你的经期、心情和症状。提前知道易孕日。所有内容都私密地保存在你的手机上。</string>
+    <string name="onboard_promise_no_account">无需账户</string>
+    <string name="onboard_promise_offline">可离线使用</string>
+    <string name="onboard_promise_no_ads">无广告</string>
+    <string name="onboard_goal_question">你为什么来这里？</string>
+    <string name="onboard_last_period_title">你上次经期是什么时候开始的？</string>
+    <string name="onboard_last_period_body">第 1 天是出血的第一天。Willow 用这个日期计算你今天在周期中的位置。</string>
+    <string name="onboard_selected">已选择：%1$s</string>
+    <string name="onboard_usual_cycle">你的通常周期</string>
+    <string name="onboard_usual_cycle_body">我们先使用典型数值。你可以随时在设置中更改。</string>
+    <string name="onboard_cycle_length">周期长度</string>
+    <string name="onboard_cycle_length_sub">从一次经期的第一天到下一次经期的第一天。</string>
+    <string name="onboard_period_length">经期长度</string>
+    <string name="onboard_period_length_sub">你的经期通常持续多少天。</string>
+    <plurals name="onboard_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="onboard_next_period_note">按这些数值，你的下次经期预计在 %1$s 左右。</string>
+    <string name="onboard_all_set">一切就绪</string>
+    <string name="onboard_all_set_body">以下是 Willow 将使用的数值。你之后可以在设置中更改。</string>
+    <string name="onboard_summary_goal">目标</string>
+    <string name="onboard_summary_last_start">上次经期开始</string>
+    <string name="onboard_summary_cycle_length">周期长度</string>
+    <string name="onboard_summary_period_length">经期长度</string>
+    <string name="onboard_summary_next_period">下次经期</string>
+    <string name="onboard_summary_ovulation">排卵</string>
+    <string name="onboard_summary_fertile">易孕期</string>
+    <string name="onboard_disclaimer">预测是根据你记录的日期做出的估计。Willow 不是医疗建议，也不是避孕方法。</string>
+    <!-- Cycles screen -->
+    <string name="cycles_title">你的周期</string>
+    <string name="cycles_subtitle">根据你记录的经期日得出的统计和历史。</string>
+    <string name="cycles_patterns">规律</string>
+    <string name="cycles_log_past_period">记录过去的经期</string>
+    <string name="cycles_average_cycle">平均周期</string>
+    <string name="cycles_average_period">平均经期</string>
+    <string name="cycles_variation">变化幅度</string>
+    <plurals name="cycles_caption_last_cycles">
+        <item quantity="other">最近 %1$d 个周期</item>
+    </plurals>
+    <string name="cycles_caption_your_setting">你的设置</string>
+    <string name="cycles_caption_from_logs">来自记录</string>
+    <string name="cycles_caption_longest_shortest">最长 − 最短</string>
+    <string name="cycles_caption_needs_two">需要 2 个周期</string>
+    <string name="cycles_value_days">%1$d 天</string>
+    <string name="cycles_value_variation">±%1$d 天</string>
+    <string name="cycles_value_none">–</string>
+    <string name="cycles_typical_note">典型周期：21–35 天。典型经期：2–7 天。规律通常指变化不超过 7 天。</string>
+    <string name="cycles_regular_title">你的周期看起来规律</string>
+    <plurals name="cycles_regular_body">
+        <item quantity="other">你最近的周期相差 %1$d 天。变化不超过 7 天通常称为规律。</item>
+    </plurals>
+    <string name="cycles_vary_title">你的周期变化比通常大</string>
+    <string name="cycles_vary_body">你最近的周期相差 %1$d 天。记录每次经期会让预测更准确。如果周期经常短于 21 天、长于 35 天或很不规律，请咨询医生。</string>
+    <string name="cycles_keep_logging_title">继续记录以查看规律</string>
+    <string name="cycles_keep_logging_body">记录两次经期后，Willow 会显示你的平均周期、平均经期以及周期长度的变化幅度。</string>
+    <string name="cycles_history_label">周期历史</string>
+    <string name="cycles_none_logged">尚未记录经期</string>
+    <plurals name="cycles_count_recorded">
+        <item quantity="other">已记录 %1$d 个周期</item>
+    </plurals>
+    <string name="cycles_none_logged_hint">经期开始时，在日历中打开当天并设置经量。第一天会成为新周期的开始。</string>
+    <string name="cycles_footer">周期历史仅根据你记录的经期日构建。预测是估计，不是医疗建议。</string>
+    <string name="cycles_delete_title">删除此经期？</string>
+    <string name="cycles_delete_body">这将从你的记录中移除 %1$s 开始的经期。预测会立即更新。无法撤销。</string>
+    <string name="cycles_delete_confirm">删除经期</string>
+    <string name="cycles_chart_label">周期长度</string>
+    <plurals name="cycles_last_cycles">
+        <item quantity="other">你最近 %1$d 个周期</item>
+    </plurals>
+    <string name="cycles_chart_empty">记录两次经期开始后，这里会出现一个小图表。</string>
+    <string name="cycles_chart_amber_note">琥珀色条超出典型的 21–35 天范围。</string>
+    <string name="cycles_started">开始于 %1$s</string>
+    <string name="cycles_length_summary">周期 %1$d 天 · 经期 %2$d 天</string>
+    <plurals name="cycles_current_summary">
+        <item quantity="other">当前周期 · 经期已持续 %1$d 天</item>
+    </plurals>
+    <string name="cycles_now">现在</string>
+    <string name="cycles_delete">删除</string>
+    <!-- Patterns screen -->
+    <string name="patterns_title">规律</string>
+    <string name="patterns_subtitle">根据你记录的日子得出的趋势。在这部手机上生成。</string>
+    <string name="patterns_no_data_title">还没有趋势数据</string>
+    <string name="patterns_no_data_body">打开某天的记录并点按\"添加更多细节\"。记录睡眠、运动、疼痛、嘴馋或其他项目后，这里会出现简单图表。</string>
+    <string name="patterns_insights_title">周期洞察</string>
+    <string name="patterns_insights_sub">根据你记录的周期生成的通俗卡片。每张卡片都会说明基于多少个周期。</string>
+    <string name="patterns_variation_label">周期变化</string>
+    <plurals name="patterns_variation_body">
+        <item quantity="other">你最近的周期相差 %1$d 天。</item>
+    </plurals>
+    <string name="patterns_variation_none">记录两个完整周期以查看变化幅度。</string>
+    <string name="patterns_predictions_tip">预测可信度：%1$s。</string>
+    <string name="patterns_sleep_label">睡眠时长</string>
+    <string name="patterns_sleep_average">已记录日平均 %1$s 小时</string>
+    <string name="patterns_sleep_none">尚未记录睡眠</string>
+    <string name="patterns_sleep_hint">在详细记录中添加睡眠时长以查看此图表。</string>
+    <string name="patterns_exercise_label">运动分钟数</string>
+    <string name="patterns_exercise_average">已记录日平均 %1$d 分钟</string>
+    <string name="patterns_exercise_none">尚未记录运动</string>
+    <string name="patterns_exercise_hint">在详细记录中记录运动以查看此图表。</string>
+    <string name="patterns_pain_label">疼痛和胀痛</string>
+    <string name="patterns_pain_title">按严重程度记录的天数</string>
+    <string name="patterns_headache">头痛</string>
+    <string name="patterns_back_pain">背痛</string>
+    <string name="patterns_breast_tenderness">乳房胀痛</string>
+    <string name="patterns_cravings_appetite_label">嘴馋和食欲</string>
+    <string name="patterns_cravings">嘴馋</string>
+    <string name="patterns_cravings_empty">尚未记录嘴馋。</string>
+    <string name="patterns_appetite">食欲</string>
+    <string name="patterns_appetite_empty">尚未记录食欲。</string>
+    <string name="patterns_body_label">皮肤、消化和性欲</string>
+    <string name="patterns_skin">皮肤</string>
+    <string name="patterns_skin_empty">尚未记录皮肤情况。</string>
+    <string name="patterns_digestion">消化</string>
+    <string name="patterns_digestion_empty">尚未记录消化情况。</string>
+    <string name="patterns_libido">性欲</string>
+    <string name="patterns_libido_empty">尚未记录性欲。</string>
+    <string name="patterns_signs_label">围绝经期症状</string>
+    <string name="patterns_signs_title">每个症状记录的天数</string>
+    <string name="patterns_signs_empty">尚未记录围绝经期症状。</string>
+    <string name="patterns_footer">这些图表显示你记录的内容。它们不是诊断，也不是医疗建议。</string>
+    <string name="patterns_showing_last">显示已记录 %2$d 天中的最近 %1$d 天。</string>
+    <string name="patterns_severity_none">%1$s · 未记录</string>
+    <plurals name="patterns_severity_days">
+        <item quantity="other">%1$s · 记录了 %2$d 天</item>
+    </plurals>
+</resources>

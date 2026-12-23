@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">学ぶ</string>
+    <string name="learn_subtitle">短い健康記事と簡単なガイド。オフラインで読めます。</string>
+    <string name="learn_ask_guide">ガイドに聞く</string>
+    <string name="learn_ask_guide_subtitle">質問を選んでください。ガイドが3つの短い質問をして、1つの答えを出します。AIもインターネットも使いません。</string>
+    <string name="learn_cd_open">開く</string>
+    <string name="learn_cd_read">読む</string>
+    <string name="learn_health_library">健康ライブラリ</string>
+    <plurals name="learn_article_count">
+        <item quantity="other">%1$d本の短い記事。わかりやすい日本語で書いています。</item>
+    </plurals>
+    <string name="learn_sources_line">出典：%1$s。リンクはブラウザで開きます。</string>
+    <string name="learn_sources_for_page">このページの出典</string>
+    <string name="learn_back_to_learn">学ぶに戻る</string>
+    <string name="learn_guide_title">ガイド</string>
+    <string name="learn_question_progress">質問 %1$d / %2$d</string>
+    <string name="learn_see_answer">答えを見る</string>
+    <string name="learn_answer_first">まず質問に答えてください</string>
+    <string name="learn_what_this_can_mean">考えられること</string>
+    <string name="learn_what_to_watch">注意して見ること</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">医師に相談する目安</string>
+    <string name="learn_read_on_web">%1$sをウェブで読む</string>
+    <string name="learn_start_again">もう一度始める</string>
+    <string name="learn_rules_note">回答はこの端末の決まったルールで判定されます。どこにも送信しません。</string>
+    <string name="learn_source_links_note">リンクはブラウザで開きます。Willow自体がこれらのページのためにインターネットを開くことはありません。</string>
+    <string name="learn_no_browser">%1$sを開くブラウザが見つかりません</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">回答を隠す</string>
+    <string name="helpscreen_show_answer">回答を表示</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">プライバシー</string>
+    <string name="privacy_subtitle">端末に残るものと、インターネットを使う唯一の機能について。</string>
+    <string name="privacy_intro">Willowにはアカウント、広告、追跡、分析はありません。記録はこの端末のこのアプリにだけ保存されます。</string>
+    <string name="privacy_card_phone_heading">端末に残るもの</string>
+    <string name="privacy_card_phone_line1">すべての毎日の記録：経血量、症状、気分、おりもの、性行為、水分、体温、体重、排卵検査、メモ。</string>
+    <string name="privacy_card_phone_line2">周期の設定、リマインダー、アプリロックのPINハッシュ、バックアップの設定。</string>
+    <string name="privacy_card_phone_line3">周期の履歴と予測。これらは端末上で計算されます。</string>
+    <string name="privacy_card_phone_line4">この端末にだけ保存される短い最近のエラーログ。バージョンとエラーの行のみで、周期の詳細は含みません。</string>
+    <string name="privacy_card_phone_line5">ここにあるものはアップロード、販売、共有されません。Willowのサーバーはありません。</string>
+    <string name="privacy_card_internet_heading">インターネットを使う唯一の機能</string>
+    <string name="privacy_card_internet_line1">更新の確認です。Willowはアプリを開いたときに1日1回、また「更新を確認」をタップしたときに、GitHub Releasesに最新バージョンを問い合わせます。</string>
+    <string name="privacy_card_internet_line2">あなたや周期に関する情報は送信しません。GitHubには通常のアプリからのリクエストが届くだけで、ウェブページを開いたときと同じです。</string>
+    <string name="privacy_card_internet_line3">「更新」をタップすると、WillowはGitHubから新しいAPKをダウンロードします。「更新をインストール」をタップするまで何もインストールされません。</string>
+    <string name="privacy_card_internet_line4">ほかの機能はインターネットを使いません。記録、予測、リマインダー、バックアップ、インポート、診察用PDF、Health Connectはすべてネットワークなしで動作します。</string>
+    <string name="privacy_open_updates">アプリの更新を開く</string>
+    <string name="privacy_card_hc_heading">Health Connect（初期設定はオフ）</string>
+    <string name="privacy_card_hc_line1">Health Connectをオンにして許可すると、Willowはこの端末のHealth Connect上で次の種類だけを読み書きします：経血量と生理日、スポッティング、おりもの、排卵検査、性行為、基礎体温（その日の2回の体温を含む）、体重、水分、睡眠、運動のセッション。</string>
+    <string name="privacy_card_hc_line2">入力：ほかのアプリがHealth Connectに保存した経血量と生理、スポッティング、おりもの、排卵検査、性行為、体温、体重、水分、睡眠、運動のセッション。</string>
+    <string name="privacy_card_hc_line3">出力：Willowの記録の同じ種類。各日・各種類は追加ではなく置き換えられるため、再同期しても重複しません。</string>
+    <string name="privacy_card_hc_line4">症状、気分、メモはWillowの中だけに残ります。</string>
+    <string name="privacy_card_hc_line5">Health Connectはこの端末上の健康データ保存先であり、サーバーではありません。WillowはHealth Connect経由でインターネットに何も送信しません。</string>
+    <string name="privacy_card_hc_line6">共有を止めるには設定でスイッチをオフにし、Health ConnectでWillowのアクセスを解除してください。</string>
+    <string name="privacy_card_notif_heading">通知</string>
+    <string name="privacy_card_notif_line1">リマインダーは初期設定ではロック画面に周期の詳細を表示しません。Willowのリマインダーがあることだけを知らせます。</string>
+    <string name="privacy_card_notif_line2">表示内容は「設定 → リマインダー → 通知の詳細」で変更できます。</string>
+    <string name="privacy_card_notif_line3">リマインダーはこの端末からのローカル通知です。プッシュサーバーは関与しません。</string>
+    <string name="privacy_card_lock_heading">アプリロック</string>
+    <string name="privacy_card_lock_line1">アプリロックは任意です。オンにすると、WillowはPINを求め、さらに設定すれば指紋や顔認証も使えます。</string>
+    <string name="privacy_card_lock_line2">WillowはPINのソルト付きハッシュだけを保存し、PIN自体は保存しません。指紋と顔の確認はAndroidが行います。</string>
+    <string name="privacy_card_lock_line3">PINを忘れてもWillowは復元できません。最初からやり直すにはAndroidの設定でアプリのデータを消去してください。</string>
+    <string name="privacy_card_backup_heading">バックアップとエクスポート</string>
+    <string name="privacy_card_backup_line1">平文のJSONバックアップやCSVファイルは、ボタンをタップしたときにだけ作成されます。共有シートで送った先にだけ渡ります。</string>
+    <string name="privacy_card_backup_line2">暗号化バックアップはパスフレーズで保護されます。定期バックアップを実行するため、Willowはこの端末にパスフレーズを封印して保存します。パスフレーズを失うとバックアップを開けなくなります。</string>
+    <string name="privacy_card_backup_line3">診察用サマリーのPDFは端末で作成され、共有ボタンをタップしたときにだけ共有されます。</string>
+    <string name="privacy_card_backup_line4">ほかのアプリからのインポートは、あなたが貼り付けるかファイルを開いたもので、端末上で読み取られます。何もアップロードされません。</string>
+    <string name="privacy_updates_heading">更新について一言で</string>
+    <string name="privacy_updates_line">インターネットは、GitHub Releasesで新しいWillowのバージョンを確認し、あなたが頼んだときに更新をダウンロードするためだけに使います。</string>
+    <string name="privacy_back_to_settings">設定に戻る</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">ほかのアプリからインポート</string>
+    <string name="importui_subtitle">この端末上に貼り付けて使います。何もアップロードされません。</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="other">%1$d日をインポートしました</item>
+    </plurals>
+    <string name="importui_import_days">日をインポート</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="other">%1$d日をインポート</item>
+    </plurals>
+    <string name="importui_step1_label">ステップ1 · CSVを貼り付け</string>
+    <string name="importui_step1_help">Flo、Clue、Apple Health、Google Health Historyから履歴をエクスポートし、ファイルを開いてすべてコピーし、ここに貼り付けてください。日付列と経血量列があるファイルでも大丈夫です。</string>
+    <string name="importui_placeholder">日付,経血量\n2026-11-28,普通\n…</string>
+    <string name="importui_clear">クリア</string>
+    <string name="importui_privacy_note">貼り付けた行はこの端末に残ります。Willowが読み取り、保存する前にプレビューを表示します。</string>
+    <string name="importui_step2_label">ステップ2 · 列を確認</string>
+    <plurals name="importui_looks_like">
+        <item quantity="other">%1$sのようです · %2$d行 · 区切り文字 %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">タブ</string>
+    <string name="importui_separator_semicolon">セミコロン</string>
+    <string name="importui_separator_comma">カンマ</string>
+    <string name="importui_no_app_name">ヘッダーにアプリ名がありませんでした。問題ありません：下で列を自分で選んでください。</string>
+    <string name="importui_date_column">日付の列</string>
+    <string name="importui_flow_column">経血量の列</string>
+    <string name="importui_note_column">メモの列（任意）</string>
+    <string name="importui_none">なし</string>
+    <string name="importui_step3_label">ステップ3 · プレビュー</string>
+    <string name="importui_pick_date">プレビューを見るには日付の列を選んでください。</string>
+    <plurals name="importui_preview_count">
+        <item quantity="other">%1$d日がインポートされます</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="other"> · %1$d行をスキップ</item>
+    </plurals>
+    <string name="importui_skipped_note">スキップされた行は、読める日付がない、未来の日付、または経血量もメモもない行です。すでに記録した日の詳細は残ります。インポートした経血量は、まだ経血量がない日だけに入ります。</string>
+    <string name="importui_flow_entry">経血量：%1$s</string>
+    <string name="importui_note_entry">メモ</string>
+    <string name="importui_more">… ほか%1$d件</string>
+</resources>

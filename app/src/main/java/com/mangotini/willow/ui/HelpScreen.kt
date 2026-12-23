@@ -120,7 +120,7 @@ fun HelpScreen(onBack: () -> Unit) {
         items(results, key = { it.id }) { entry ->
             val open = openId == entry.id
             WillowCard(
-                modifier = Modifier.clickable(role = Role.Button, onClickLabel = if (open) "Hide answer" else "Show answer") {
+                modifier = Modifier.clickable(role = Role.Button, onClickLabel = if (open) stringResource(R.string.helpscreen_hide_answer) else stringResource(R.string.helpscreen_show_answer)) {
                     openId = if (open) null else entry.id
                 }
             ) {
@@ -133,7 +133,7 @@ fun HelpScreen(onBack: () -> Unit) {
                     )
                     Icon(
                         imageVector = if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                        contentDescription = if (open) "Hide answer" else "Show answer",
+                        contentDescription = if (open) stringResource(R.string.helpscreen_hide_answer) else stringResource(R.string.helpscreen_show_answer),
                         tint = WillowColors.Plum
                     )
                 }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">次の生理</string>
+    <string name="today_days_late">%1$s遅れ</string>
+    <string name="today_estimate_range">予測 %1$s – %2$s</string>
+    <string name="today_in_days">あと%1$d日</string>
+    <string name="today_tomorrow">明日</string>
+    <string name="today_today">今日</string>
+    <plurals name="today_days_ago">
+        <item quantity="other">%1$d日前</item>
+    </plurals>
+    <string name="today_fertile">妊娠しやすい</string>
+    <string name="today_footer">Willowの予測は記録した日付に基づく予測です。医療アドバイスではなく、Willowは避妊手段ではありません。</string>
+    <string name="today_update_available">更新があります</string>
+    <string name="today_update_ready">Willow %1$sの準備ができました。</string>
+    <string name="today_update_hint">設定を開き、「更新を確認」をタップしてダウンロードとインストールを行ってください。</string>
+    <string name="today_action_update">更新</string>
+    <string name="today_greeting_morning">おはようございます</string>
+    <string name="today_greeting_afternoon">こんにちは</string>
+    <string name="today_greeting_evening">こんばんは</string>
+    <string name="today_header_date">%1$s %2$d日</string>
+    <string name="today_chance_of_pregnancy">妊娠の可能性：%1$s</string>
+    <string name="today_ttc_fertile_now">今日は妊娠しやすい時期の予測内です。1〜2日おきに行うと最も可能性が高くなります。</string>
+    <string name="today_ttc_window">妊娠しやすい時期は%1$sと予測されています。</string>
+    <string name="today_phase_pill">%1$s</string>
+    <string name="today_fertile_window_estimate">妊娠しやすい時期 · 予測</string>
+    <string name="today_most_likely">最も可能性が高いのは%1$s · 排卵は%2$sごろと予測</string>
+    <string name="today_chance_est">%1$sの可能性（予測）</string>
+    <string name="today_fertile_ttc_note">最も妊娠しやすいのは排卵前の3日間と排卵日です。これは予測であり、避妊手段ではありません。</string>
+    <string name="today_fertile_note">妊娠しやすい日は記録した日付からの予測です。確実なものではなく、Willowは避妊手段ではありません。</string>
+    <string name="today_daily_log_label">毎日の記録</string>
+    <string name="today_todays_log">今日の記録</string>
+    <string name="today_how_are_you">今日の調子はどうですか？</string>
+    <string name="today_tap_to_change">タップして記録した内容を変更できます。</string>
+    <string name="today_log_prompt_sub">経血量、気分、症状を1分以内で記録できます。</string>
+    <string name="today_flow_chip">経血量：%1$s</string>
+    <string name="today_discharge_chip">おりもの：%1$s</string>
+    <string name="today_sex_chip">性行為：%1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">メモあり</string>
+    <string name="today_more_chips">他%1$d件</string>
+    <string name="today_edit_todays_log">今日の記録を編集</string>
+    <string name="today_log_today">今日を記録</string>
+    <string name="today_log_past_period">過去の生理を記録</string>
+    <string name="today_daily_tip">今日のヒント · %1$s</string>
+    <string name="today_my_cycles">私の周期</string>
+    <string name="today_regular">順調</string>
+    <string name="today_varies">変動あり</string>
+    <string name="today_getting_started">はじめに</string>
+    <string name="today_days_short">%1$d日</string>
+    <string name="today_avg_cycle">平均周期</string>
+    <string name="today_avg_period">平均生理</string>
+    <string name="today_from_logs">記録から</string>
+    <string name="today_your_setting">設定値</string>
+    <string name="today_variation_value">±%1$d日</string>
+    <string name="today_variation">変動</string>
+    <string name="today_max_min">最大 − 最小</string>
+    <string name="today_needs_two_cycles">2周期分が必要</string>
+    <string name="today_open_calendar">カレンダーを開く</string>
+    <string name="today_view_cycle_history">周期履歴を見る</string>
+    <string name="today_more_screens">その他の画面</string>
+    <string name="today_more_sub">カレンダー、周期、傾向、学ぶ、ヘルプ、診断はここにあります。</string>
+    <string name="today_open_more">その他を開く</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">気づき</string>
+    <string name="insightcard_not_enough_history">履歴が不足しています</string>
+</resources>

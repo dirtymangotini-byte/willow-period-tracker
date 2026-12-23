@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_not_now">ليس الآن</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_set_time">تعيين الوقت</string>
+    <string name="action_log_period">تسجيل الدورة</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="action_see_patterns">عرض الأنماط</string>
+    <string name="action_today">اليوم</string>
+    <!-- Help -->
+    <string name="help_title">المساعدة</string>
+    <string name="help_subtitle">تعمل الإجابات دون اتصال بالإنترنت. لا يُرسل أي شيء إلى أي مكان.</string>
+    <string name="help_search_label">ابحث في المساعدة</string>
+    <string name="help_count_all">%1$d إجابة</string>
+    <string name="help_count_results">%1$d إجابة مطابقة</string>
+    <string name="help_no_results">لم يتم العثور على إجابة</string>
+    <string name="help_no_results_hint">جرّب كلمة أبسط، مثل نسخة احتياطية أو تذكيرات أو استيراد أو Health Connect.</string>
+    <string name="help_storage_label">ما تخزنه Willow</string>
+    <string name="help_storage_short">لا شيء يغادر هذا الهاتف.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">التشخيص</string>
+    <string name="diagnostics_subtitle">معلومات عن هذا التثبيت. تبقى على هذا الهاتف فقط.</string>
+    <string name="diagnostics_report_label">تقرير التشخيص</string>
+    <string name="diagnostics_share">مشاركة التشخيص</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">البدء من جديد</string>
+    <string name="start_fresh_explainer">يمسح كل سجل وسجل دورة وإعداد على هذا الهاتف. يجب أن تكتب كلمة للتأكيد.</string>
+    <string name="start_fresh_button">البدء من جديد…</string>
+    <string name="start_fresh_title">البدء من جديد؟</string>
+    <string name="start_fresh_dialog_text">هذا يحذف كل سجل وسجل دورة وتذكير وإعداد على هذا الهاتف. لا يمكن التراجع عن ذلك. اكتب %1$s للتأكيد.</string>
+    <string name="start_fresh_confirm">مسح كل شيء</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">ملخص للطبيب</string>
+    <string name="clinician_subtitle">اختر نطاق تاريخ، ثم شاركه كنص أو ملف PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">ملخص للطبيب</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">التذكيرات</string>
+    <string name="settings_reminders_title">تذكيرات هادئة ومرنة</string>
+    <string name="settings_identity_label">الهوية</string>
+    <string name="settings_identity_title">كيف تشير إليك Willow</string>
+    <string name="settings_identity_explainer">اختر ضمائر أو أسلوب «أنت» البسيط، وأخفِ الكلمات المرتبطة بالجنس، ووضّح من يتتبع.</string>
+    <string name="settings_identity_how">كيف تشير إليك Willow</string>
+    <string name="settings_identity_hide_title">إخفاء الكلمات المرتبطة بالجنس</string>
+    <string name="settings_identity_hide_desc">يستخدم «شخص» و«أشخاص» بدلًا من امرأة أو نساء أو أنثى.</string>
+    <string name="settings_identity_example">مثال: %1$s</string>
+    <string name="settings_identity_who">من يتتبع</string>
+    <string name="settings_identity_note">تتغير الصياغة في «اليوم» و«تعلّم» وفي الملخص الطبي. لا يتغير أي شيء سجّلته.</string>
+    <string name="settings_simple_label">إمكانية الوصول</string>
+    <string name="settings_simple_title">الوضع البسيط</string>
+    <string name="settings_simple_explainer">نص أكبر، بطاقات أقل، والشاشات الإضافية خلف زر واحد.</string>
+    <string name="settings_simple_note">يتبع حجم النص إعداد حجم الخط في هاتفك في الوضعين، حتى أكبر حجم.</string>
+    <string name="settings_help_label">المساعدة والتشخيص</string>
+    <string name="settings_help_title">المساعدة والتشخيص</string>
+    <string name="settings_help_note">تجيب المساعدة على الأسئلة الشائعة دون اتصال. يعرض التشخيص معلومات التطبيق وسجل أخطاء قصيرًا يبقى على هذا الهاتف فقط.</string>
+    <string name="action_open_help">افتح المساعدة</string>
+    <string name="action_open_diagnostics">افتح التشخيص</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">كل التذكيرات متوقفة إلى أن تشغّلها. لا تُظهر الإشعارات تفاصيل الدورة على شاشة القفل افتراضيًا.</string>
+    <string name="reminders_turn_on">إعادة تشغيل التذكيرات</string>
+    <string name="reminders_silence_all">كتم جميع التذكيرات</string>
+    <string name="reminder_period_title">الدورة متوقعة</string>
+    <string name="reminder_period_sub">يُفحص كل صباح. يخبرك أن الدورة قادمة قريبًا. تقدير فقط.</string>
+    <string name="reminder_daily_title">تنبيه السجل اليومي</string>
+    <string name="reminder_daily_sub">تذكير لطيف لتسجيل شعورك.</string>
+    <string name="reminder_skip_title">تخطَّ إذا سجّلت بالفعل</string>
+    <string name="reminder_skip_sub">لا تنبيه في يوم به سجل بالفعل.</string>
+    <string name="reminder_pill_title">الحبة أو وسيلة منع الحمل</string>
+    <string name="reminder_pill_sub">تذكير في الوقت الذي تحدده. Willow تذكير فقط وليست وسيلة منع حمل.</string>
+    <string name="reminder_appointment_title">موعد</string>
+    <string name="reminder_appointment_sub">يرن قبل يوم الموعد وفي يومه لموعد سجّلته.</string>
+    <string name="reminder_backup_title">تذكير بالنسخ الاحتياطي</string>
+    <string name="reminder_backup_sub">يرن عند موعد نسختك الاحتياطية المشفرة التلقائية. يتطلب تشغيل النسخ الاحتياطي المحلي المشفر.</string>
+    <string name="reminder_quiet_title">ساعات الهدوء</string>
+    <string name="reminder_quiet_sub">التذكير داخل ساعات الهدوء ينتقل إلى نهاية النافذة.</string>
+    <string name="reminder_from">من %1$s</string>
+    <string name="reminder_to">إلى %1$s</string>
+    <string name="reminder_time_button">الوقت: %1$s</string>
+    <string name="reminder_no_days">لم تُختر أيام</string>
+    <string name="reminder_every_day">كل يوم</string>
+    <plurals name="reminder_days_count">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">%1$d يوم</item>
+        <item quantity="two">%1$d يومين</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="zero">قبل %1$d يوم</item>
+        <item quantity="one">قبل %1$d يوم</item>
+        <item quantity="two">قبل %1$d يومين</item>
+        <item quantity="few">قبل %1$d أيام</item>
+        <item quantity="many">قبل %1$d يومًا</item>
+        <item quantity="other">قبل %1$d يوم</item>
+    </plurals>
+    <string name="reminder_time_period">وقت تذكير الدورة</string>
+    <string name="reminder_time_daily">وقت تنبيه السجل اليومي</string>
+    <string name="reminder_time_pill">وقت تذكير الحبة</string>
+    <string name="reminder_time_appointment">وقت تذكير الموعد</string>
+    <string name="reminder_time_backup">وقت تذكير النسخ الاحتياطي</string>
+    <string name="reminder_time_quiet_start">بداية ساعات الهدوء</string>
+    <string name="reminder_time_quiet_end">نهاية ساعات الهدوء</string>
+    <string name="reminder_day_mon">ن</string>
+    <string name="reminder_day_tue">ث</string>
+    <string name="reminder_day_wed">ر</string>
+    <string name="reminder_day_thu">خ</string>
+    <string name="reminder_day_fri">ج</string>
+    <string name="reminder_day_sat">س</string>
+    <string name="reminder_day_sun">ح</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow مقفلة</string>
+    <string name="lock_subtitle">أدخل رمز PIN لرؤية سجلاتك. لا يُعرض شيء حتى تفتح القفل.</string>
+    <string name="lock_pin_label">رمز PIN</string>
+    <string name="lock_unlock">فتح القفل</string>
+    <string name="lock_unlock_biometric">الفتح ببصمة الإصبع أو الوجه</string>
+    <string name="lock_wrong_pin">رمز PIN غير صحيح. حاول مرة أخرى.</string>
+    <string name="lock_forgot">نسيت رمز PIN؟ لا تستطيع Willow استعادته. امسح بيانات التطبيق من إعدادات Android للبدء من جديد.</string>
+    <string name="lock_biometric_title">فتح Willow</string>
+    <string name="lock_biometric_subtitle">استخدم بصمة إصبعك أو وجهك</string>
+    <string name="lock_biometric_negative">استخدام PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">تسجيل دورة سابقة</string>
+    <string name="log_past_explainer">اختر أول يوم من الدورة. تضع Willow ذلك اليوم والأيام التالية حتى طول دورتك كأيام دورة. يمكنك تغييرها أو حذفها لاحقًا.</string>
+    <string name="log_past_one_month">قبل شهر واحد</string>
+    <string name="log_past_one_year">قبل سنة واحدة</string>
+    <string name="log_past_start_date">تاريخ البدء: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">كيف يتم التوقع</string>
+    <string name="prediction_basis_ranges">تقدير الدورة القادمة: %1$s. تقدير فترة الخصوبة: %2$s.</string>
+    <string name="prediction_basis_late">اليوم بعد التقدير الأوسط. هذا شائع عندما تتغير الدورات. تبدأ دورة جديدة عندما تسجلها.</string>
+    <string name="prediction_basis_footer">هذه التواريخ تقديرات وليست حقائق. Willow ليست وسيلة منع حمل.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">أطوال الدورات</string>
+    <string name="cycle_source_history">حسب سجلك: دورة %1$d يوم، ودورة شهرية %2$d يوم</string>
+    <string name="cycle_source_history_note">متعلّم من آخر دوراتك الكاملة المسجلة. يتم تجاهل الفجوات التي تبدو كسجلات فائتة.</string>
+    <string name="cycle_source_use_settings">استخدم إعداداتي بدلًا من ذلك</string>
+    <string name="cycle_source_settings">حسب إعداداتك: دورة %1$d يوم، ودورة شهرية %2$d يوم</string>
+    <string name="cycle_source_logs_average">متوسط سجلاتك دورة مدتها %1$d يوم ودورة شهرية مدتها %2$d يوم.</string>
+    <string name="cycle_source_use_history">استخدم سجلي</string>
+    <string name="cycle_source_needs_two">بعد دورتين كاملتين مسجلتين، ستتعلم Willow طول دورتك ودورتك الشهرية هنا.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">الحمل · الثلث %1$d</string>
+    <string name="pregnancy_due">الموعد %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">يُحسب موعد الولادة هذا من بداية آخر دورة (%1$s). يمكنك ضبطه أو تغييره في الإعدادات.</string>
+    <string name="pregnancy_disclaimer">معلومات عامة وليست نصيحة طبية. القابلة أو الطبيب هو أفضل مصدر لرعايتك.</string>
+    <string name="appointments_label">المواعيد</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">لإضافة موعد أو تغييره، افتح ذلك اليوم في التقويم واستخدم حقل الموعد في السجل المفصل.</string>
+    <string name="appointment_none">لم يُسجّل أي موعد بعد.</string>
+    <string name="appointment_add_hint">سجّل يومًا مستقبليًا، وافتح سجله المفصل وأضف ملاحظة موعد (مثل «القابلة، 10:30»). ستظهر هنا.</string>
+    <string name="perimenopause_label">ما حول انقطاع الطمث</string>
+    <string name="perimenopause_vary_many">تختلف دوراتك بمقدار %1$d أيام. تغير طول الدورة شائع في ما حول انقطاع الطمث.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="zero">تختلف دوراتك الأخيرة بمقدار %1$d يوم.</item>
+        <item quantity="one">تختلف دوراتك الأخيرة بمقدار %1$d يوم.</item>
+        <item quantity="two">تختلف دوراتك الأخيرة بمقدار %1$d يومين.</item>
+        <item quantity="few">تختلف دوراتك الأخيرة بمقدار %1$d أيام.</item>
+        <item quantity="many">تختلف دوراتك الأخيرة بمقدار %1$d يومًا.</item>
+        <item quantity="other">تختلف دوراتك الأخيرة بمقدار %1$d يوم.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">سجّل دورتين كاملتين لمعرفة مدى تغير دورتك.</string>
+    <string name="perimenopause_no_signs">لم تُسجّل علامات ما حول انقطاع الطمث بعد. أضفها في السجل المفصل في أي يوم: الهبات الساخنة، التعرق الليلي، النوم، المزاج وغيرها.</string>
+    <string name="perimenopause_most_signs">أكثر العلامات المسجلة: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="zero">%1$s (%2$d يوم)</item>
+        <item quantity="one">%1$s (%2$d يوم)</item>
+        <item quantity="two">%1$s (%2$d يومين)</item>
+        <item quantity="few">%1$s (%2$d أيام)</item>
+        <item quantity="many">%1$s (%2$d يومًا)</item>
+        <item quantity="other">%1$s (%2$d يوم)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">تستخدم التوقعات تواريخك المسجلة وتكون أقل ثباتًا عندما تتغير الدورات. هذا متوقع وليس خطأ.</string>
+    <string name="contraception_label">وضع منع الحمل</string>
+    <string name="contraception_body">يتتبع هذا الوضع دوراتك والتذكيرات فقط. لا يعرض فترة خصوبة ولا تقديرًا لاحتمال الحمل.</string>
+    <string name="contraception_note">Willow ليست وسيلة منع حمل. تحدث إلى طبيب أو عيادة صحة جنسية أو صيدلية حول وسيلة منع الحمل المناسبة لك.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">التقويم</string>
+    <string name="calendar_subtitle">اضغط على أي يوم ماضٍ أو حاضر لفتح سجله.</string>
+    <string name="legend_period">الدورة</string>
+    <string name="legend_predicted">متوقع</string>
+    <string name="legend_fertile">خصبة (تقدير)</string>
+    <string name="legend_range">نطاق التقدير</string>
+    <string name="legend_ovulation">الإباضة</string>
+    <string name="calendar_day_status_period">يوم دورة</string>
+    <string name="calendar_day_status_predicted">دورة متوقعة</string>
+    <string name="calendar_day_status_fertile">يوم خصوبة، تقدير</string>
+    <string name="calendar_day_status_ovulation">إباضة تقديرية</string>
+    <string name="calendar_day_status_logged">له سجل</string>
+    <string name="calendar_day_status_today">اليوم</string>
+    <string name="calendar_day_description">%1$s، %2$s</string>
+    <string name="calendar_this_month">هذا الشهر</string>
+    <string name="calendar_month_summary">%1$d أيام دورة متوقعة و%2$d أيام خصوبة في %3$s.</string>
+    <string name="calendar_month_empty">لا توجد أيام دورة متوقعة أو أيام خصوبة في %1$s. انظر إلى شهر أقرب إلى اليوم.</string>
+    <string name="calendar_coming_up">القادم</string>
+    <string name="calendar_next_periods">الدورات التالية المتوقعة</string>
+    <string name="calendar_estimate_fertility">تقدير %1$s · الإباضة حوالي %2$s</string>
+    <string name="calendar_estimate">تقدير %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">الشهر السابق</string>
+    <string name="cd_next_month">الشهر التالي</string>
+    <string name="cd_decrease">إنقاص</string>
+    <string name="cd_increase">زيادة</string>
+    <string name="cd_date_selected">محدد</string>
+    <string name="ring_label">يوم الدورة</string>
+    <string name="ring_day">اليوم %1$d</string>
+    <string name="ring_late">الدورة متأخرة</string>
+    <string name="ring_late_sub">%1$s بعد التوقع</string>
+    <string name="ring_ovulation_in">الإباضة بعد %1$d أيام</string>
+    <string name="ring_ovulation_tomorrow">الإباضة غدًا</string>
+    <string name="ring_ovulation_today">الإباضة اليوم</string>
+    <string name="ring_ovulation_peak">ذروة فترة الخصوبة</string>
+    <string name="ring_period_today">الدورة متوقعة اليوم</string>
+    <string name="ring_period_today_sub">خذ الأمور بهدوء</string>
+    <string name="ring_period_in">الدورة بعد %1$d أيام</string>
+    <!-- Encrypted backup errors -->
+    <string name="backup_enc_min_length">تحتاج عبارة المرور إلى %1$d أحرف على الأقل.</string>
+    <string name="backup_enc_too_large">هذا الملف كبير جدًا ليكون نسخة احتياطية من Willow.</string>
+    <string name="backup_enc_enter_passphrase">أدخل عبارة المرور لهذه النسخة الاحتياطية.</string>
+    <string name="backup_enc_not_encrypted">هذا الملف ليس نسخة احتياطية مشفرة من Willow.</string>
+    <string name="backup_enc_no_version">لا يحتوي ملف النسخة الاحتياطية هذا على رقم إصدار صالح.</string>
+    <string name="backup_enc_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Willow. حدّث التطبيق ثم حاول مرة أخرى.</string>
+    <string name="backup_enc_damaged">ملف النسخة الاحتياطية هذا تالف ولا يمكن فتحه.</string>
+    <string name="backup_enc_wrong_passphrase">لم تفتح عبارة المرور تلك النسخة الاحتياطية، أو تم تغيير الملف. تحقق من عبارة المرور وحاول مرة أخرى.</string>
+</resources>

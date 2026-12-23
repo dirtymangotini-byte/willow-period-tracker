@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Schermata Oggi -->
+    <string name="today_next_period">Prossime mestruazioni</string>
+    <string name="today_days_late">%1$s di ritardo</string>
+    <string name="today_estimate_range">Stima %1$s – %2$s</string>
+    <string name="today_in_days">tra %1$d giorni</string>
+    <string name="today_tomorrow">domani</string>
+    <string name="today_today">oggi</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">%1$d giorno fa</item>
+        <item quantity="many">%1$d giorni fa</item>
+        <item quantity="other">%1$d giorni fa</item>
+    </plurals>
+    <string name="today_fertile">Fertile</string>
+    <string name="today_footer">Le previsioni di Willow sono stime basate sulle date che registri. Non sono consigli medici e Willow non è un metodo contraccettivo.</string>
+    <string name="today_update_available">Aggiornamento disponibile</string>
+    <string name="today_update_ready">Willow %1$s è pronto.</string>
+    <string name="today_update_hint">Apri Impostazioni e tocca Cerca aggiornamenti per scaricarlo e installarlo.</string>
+    <string name="today_action_update">Aggiorna</string>
+    <string name="today_greeting_morning">Buongiorno</string>
+    <string name="today_greeting_afternoon">Buon pomeriggio</string>
+    <string name="today_greeting_evening">Buonasera</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Probabilità di gravidanza: %1$s</string>
+    <string name="today_ttc_fertile_now">Oggi sei nella finestra fertile stimata. Avere rapporti ogni 1–2 giorni dà la migliore probabilità.</string>
+    <string name="today_ttc_window">La tua finestra fertile è stimata dal %1$s.</string>
+    <string name="today_phase_pill">Fase %1$s</string>
+    <string name="today_fertile_window_estimate">Finestra fertile · stima</string>
+    <string name="today_most_likely">Più probabile %1$s · ovulazione stimata intorno al %2$s.</string>
+    <string name="today_chance_est">Probabilità %1$s (stima)</string>
+    <string name="today_fertile_ttc_note">I giorni più fertili sono i tre giorni prima dell\'ovulazione e il giorno stesso dell\'ovulazione. È una stima, non un metodo contraccettivo.</string>
+    <string name="today_fertile_note">I giorni fertili sono una stima basata sulle date che registri. Non sono mai certi e Willow non è un metodo contraccettivo.</string>
+    <string name="today_daily_log_label">Registro giornaliero</string>
+    <string name="today_todays_log">Registro di oggi</string>
+    <string name="today_how_are_you">Come stai oggi?</string>
+    <string name="today_tap_to_change">Tocca per cambiare ciò che hai registrato.</string>
+    <string name="today_log_prompt_sub">Registra flusso, umore e sintomi in meno di un minuto.</string>
+    <string name="today_flow_chip">Flusso %1$s</string>
+    <string name="today_discharge_chip">Perdite %1$s</string>
+    <string name="today_sex_chip">Sesso: %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">Nota aggiunta</string>
+    <string name="today_more_chips">+%1$d altro</string>
+    <string name="today_edit_todays_log">Modifica il registro di oggi</string>
+    <string name="today_log_today">Registra oggi</string>
+    <string name="today_log_past_period">Registra mestruazioni passate</string>
+    <string name="today_daily_tip">Consiglio del giorno · fase %1$s</string>
+    <string name="today_my_cycles">I miei cicli</string>
+    <string name="today_regular">Regolare</string>
+    <string name="today_varies">Variabile</string>
+    <string name="today_getting_started">Primi passi</string>
+    <string name="today_days_short">%1$d g</string>
+    <string name="today_avg_cycle">Ciclo medio</string>
+    <string name="today_avg_period">Mestruazioni medie</string>
+    <string name="today_from_logs">dai registri</string>
+    <string name="today_your_setting">le tue impostazioni</string>
+    <string name="today_variation_value">±%1$d g</string>
+    <string name="today_variation">Variazione</string>
+    <string name="today_max_min">max − min</string>
+    <string name="today_needs_two_cycles">servono 2 cicli</string>
+    <string name="today_open_calendar">Apri calendario</string>
+    <string name="today_view_cycle_history">Vedi storico dei cicli</string>
+    <string name="today_more_screens">Altre schermate</string>
+    <string name="today_more_sub">Calendario, Cicli, Schemi, Impara, Guida e Diagnostica sono qui.</string>
+    <string name="today_open_more">Apri Altro</string>
+    <!-- Schede di analisi -->
+    <string name="insightcard_label">Analisi</string>
+    <string name="insightcard_not_enough_history">Storico insufficiente</string>
+</resources>

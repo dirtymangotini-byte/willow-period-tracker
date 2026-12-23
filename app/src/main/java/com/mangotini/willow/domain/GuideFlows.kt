@@ -1,5 +1,8 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
+
 /** One fixed question with a short list of answers. The chosen answer is its index. */
 data class GuideQuestion(
     val id: String,
@@ -40,27 +43,37 @@ data class GuideFlow(
  */
 object GuideFlows {
 
-    const val LATE_NOTE = "This guide is general information, not medical advice."
+    val LATE_NOTE: String
+        get() = AppStrings.get(R.string.guide_late_note)
 
-    val late: GuideFlow = GuideFlow(
+    private fun question(id: String, textRes: Int, vararg optionRes: Int): GuideQuestion =
+        GuideQuestion(id, AppStrings.get(textRes), optionRes.map { AppStrings.get(it) })
+
+    private fun buildLate(): GuideFlow = GuideFlow(
         id = "late",
-        title = "My period is late",
-        summary = "A few questions about how late you are and what might be behind it.",
+        title = AppStrings.get(R.string.guide_late_title),
+        summary = AppStrings.get(R.string.guide_late_summary),
         questions = listOf(
-            GuideQuestion(
-                id = "sex",
-                text = "Have you had sex without using contraception since your last period?",
-                options = listOf("Yes", "No", "Not sure")
+            question(
+                "sex",
+                R.string.guide_late_q_sex_text,
+                R.string.guide_opt_yes,
+                R.string.guide_opt_no,
+                R.string.guide_opt_not_sure
             ),
-            GuideQuestion(
-                id = "test",
-                text = "Have you taken a pregnancy test?",
-                options = listOf("Not yet", "Negative", "Positive")
+            question(
+                "test",
+                R.string.guide_late_q_test_text,
+                R.string.guide_late_q_test_opt1,
+                R.string.guide_late_q_test_opt2,
+                R.string.guide_late_q_test_opt3
             ),
-            GuideQuestion(
-                id = "late",
-                text = "How late is your period?",
-                options = listOf("A few days (up to 7)", "1 to 2 weeks", "More than 2 weeks")
+            question(
+                "late",
+                R.string.guide_late_q_late_text,
+                R.string.guide_late_q_late_opt1,
+                R.string.guide_late_q_late_opt2,
+                R.string.guide_late_q_late_opt3
             )
         ),
         source = HealthLibrary.nhsPeriods
@@ -73,32 +86,32 @@ object GuideFlows {
         val watch = mutableListOf<String>()
         val seeGp = mutableListOf<String>()
         var urgent = false
-        var title = "Your period is late"
+        var title = AppStrings.get(R.string.guide_late_out_default_title)
         var source = HealthLibrary.nhsPeriods
 
         if (test == 2) {
-            title = "A positive pregnancy test"
-            meaning += "A positive test means you are pregnant. Home tests are very reliable when used on or after the first day of a missed period."
-            watch += "Book an appointment with a GP or midwife to start antenatal care. In the UK you can also refer yourself to a local maternity service."
-            seeGp += "See a GP or midwife to arrange care. Seek urgent help for heavy bleeding with pain, or if you feel faint."
+            title = AppStrings.get(R.string.guide_late_out_positive_title)
+            meaning += AppStrings.get(R.string.guide_late_out_positive_meaning1)
+            watch += AppStrings.get(R.string.guide_late_out_positive_watch1)
+            seeGp += AppStrings.get(R.string.guide_late_out_positive_seegp1)
             urgent = true
             source = HealthLibrary.nhsTrying
         } else if (sex != 1) {
-            title = "Pregnancy is possible"
-            meaning += "If you had sex without contraception, pregnancy is the first thing to check. A missed period is the most common early sign."
-            watch += "Home pregnancy tests work best from the first day of a missed period. A negative test a few days late can become positive later, so retest in a few days if your period still does not come."
-            seeGp += "See a GP if the test is positive, or if you have a negative test and still no period after 3 weeks, or pain in your lower belly or shoulder tip (seek urgent care for strong pain)."
+            title = AppStrings.get(R.string.guide_late_out_possible_title)
+            meaning += AppStrings.get(R.string.guide_late_out_possible_meaning1)
+            watch += AppStrings.get(R.string.guide_late_out_possible_watch1)
+            seeGp += AppStrings.get(R.string.guide_late_out_possible_seegp1)
             source = HealthLibrary.nhsTrying
         } else {
-            title = "A late period without a pregnancy risk"
-            meaning += "Periods can be a few days late for many reasons: stress, illness, travel, a change in sleep or weight, more exercise, or the start or end of your periods."
-            meaning += "A cycle of up to 35 days is usually called regular, so a few days over your usual length can be normal."
-            watch += "Log your next period start. Two or three cycles of dates help the app and your GP see the pattern."
-            seeGp += "See a GP if your periods are regularly more than 35 days apart, if you have missed 3 months or more (and are not pregnant), or if the change is sudden and stays."
+            title = AppStrings.get(R.string.guide_late_out_nopreg_title)
+            meaning += AppStrings.get(R.string.guide_late_out_nopreg_meaning1)
+            meaning += AppStrings.get(R.string.guide_late_out_nopreg_meaning2)
+            watch += AppStrings.get(R.string.guide_late_out_nopreg_watch1)
+            seeGp += AppStrings.get(R.string.guide_late_out_nopreg_seegp1)
             source = HealthLibrary.nhsPeriods
         }
         if (late == 2 && test != 2) {
-            seeGp += "You are more than 2 weeks late. If a pregnancy test is negative, book a GP appointment to talk about it."
+            seeGp += AppStrings.get(R.string.guide_late_out_late_seegp_extra)
         }
         GuideOutcome(
             title = title,
@@ -110,25 +123,29 @@ object GuideFlows {
         )
     }
 
-    val heavy: GuideFlow = GuideFlow(
+    private fun buildHeavy(): GuideFlow = GuideFlow(
         id = "heavy",
-        title = "My bleeding is heavy",
-        summary = "A few questions about how heavy the bleeding is and how it affects you.",
+        title = AppStrings.get(R.string.guide_heavy_title),
+        summary = AppStrings.get(R.string.guide_heavy_summary),
         questions = listOf(
-            GuideQuestion(
-                id = "change",
-                text = "How often do you need to change a pad or tampon?",
-                options = listOf("Every 1 to 2 hours", "Every 3 to 4 hours", "Less often")
+            question(
+                "change",
+                R.string.guide_heavy_q_change_text,
+                R.string.guide_heavy_q_change_opt1,
+                R.string.guide_heavy_q_change_opt2,
+                R.string.guide_heavy_q_change_opt3
             ),
-            GuideQuestion(
-                id = "length",
-                text = "How long does the bleeding last?",
-                options = listOf("Up to 7 days", "More than 7 days")
+            question(
+                "length",
+                R.string.guide_heavy_q_length_text,
+                R.string.guide_heavy_q_length_opt1,
+                R.string.guide_heavy_q_length_opt2
             ),
-            GuideQuestion(
-                id = "tired",
-                text = "Do you feel very tired or short of breath with your periods?",
-                options = listOf("No", "Yes")
+            question(
+                "tired",
+                R.string.guide_heavy_q_tired_text,
+                R.string.guide_opt_no,
+                R.string.guide_opt_yes
             )
         ),
         source = HealthLibrary.nhsHeavyPeriods
@@ -143,21 +160,23 @@ object GuideFlows {
         val seeGp = mutableListOf<String>()
 
         if (heavy) {
-            meaning += "Your answers suggest heavy menstrual bleeding. That is bleeding heavy enough to affect your daily life. It is common and treatable, and it is not something you have to put up with."
-            seeGp += "Book a GP appointment. Guidance says to seek help if you change pads or tampons every 1 to 2 hours, pass clots larger than a 10 pence coin, or bleed for more than 7 days."
-            seeGp += "Ask about a blood test for iron levels."
+            meaning += AppStrings.get(R.string.guide_heavy_out_heavy_meaning1)
+            seeGp += AppStrings.get(R.string.guide_heavy_out_heavy_seegp1)
+            seeGp += AppStrings.get(R.string.guide_heavy_out_heavy_seegp2)
         } else {
-            meaning += "Your answers do not clearly suggest heavy bleeding, but only you know what is normal for you. If bleeding is heavier than your usual pattern, that still matters."
-            watch += "Keep logging flow each day. If you need to change protection more often, or the bleeding gets longer, answer these questions again."
-            seeGp += "See a GP if the bleeding changes suddenly, if it lasts more than 7 days, or if it becomes heavier than your usual."
+            meaning += AppStrings.get(R.string.guide_heavy_out_usual_meaning1)
+            watch += AppStrings.get(R.string.guide_heavy_out_usual_watch1)
+            seeGp += AppStrings.get(R.string.guide_heavy_out_usual_seegp1)
         }
         if (tired == 1) {
-            meaning += "Feeling very tired or short of breath during a period can be a sign of low iron from blood loss."
-            seeGp += "Tell your GP about the tiredness so they can check your iron levels."
+            meaning += AppStrings.get(R.string.guide_heavy_out_tired_meaning1)
+            seeGp += AppStrings.get(R.string.guide_heavy_out_tired_seegp1)
         }
-        watch += "Note any large clots, and any bleeding between periods or after sex."
+        watch += AppStrings.get(R.string.guide_heavy_watch1)
         GuideOutcome(
-            title = if (heavy) "Your bleeding may be heavy" else "Your bleeding may be in the usual range",
+            title = AppStrings.get(
+                if (heavy) R.string.guide_heavy_out_heavy_title else R.string.guide_heavy_out_usual_title
+            ),
             meaning = meaning,
             watch = watch,
             seeGp = seeGp,
@@ -165,25 +184,30 @@ object GuideFlows {
         )
     }
 
-    val irregular: GuideFlow = GuideFlow(
+    private fun buildIrregular(): GuideFlow = GuideFlow(
         id = "irregular",
-        title = "My cycle is irregular",
-        summary = "A few questions about how much your cycle length moves.",
+        title = AppStrings.get(R.string.guide_irregular_title),
+        summary = AppStrings.get(R.string.guide_irregular_summary),
         questions = listOf(
-            GuideQuestion(
-                id = "spread",
-                text = "How much does your cycle length move from one period to the next?",
-                options = listOf("Up to 7 days", "8 to 14 days", "More than 14 days")
+            question(
+                "spread",
+                R.string.guide_irregular_q_spread_text,
+                R.string.guide_irregular_q_spread_opt1,
+                R.string.guide_irregular_q_spread_opt2,
+                R.string.guide_irregular_q_spread_opt3
             ),
-            GuideQuestion(
-                id = "length",
-                text = "How far apart are your periods, on average?",
-                options = listOf("21 to 35 days (typical)", "Longer than 35 days", "Shorter than 21 days")
+            question(
+                "length",
+                R.string.guide_irregular_q_length_text,
+                R.string.guide_irregular_q_length_opt1,
+                R.string.guide_irregular_q_length_opt2,
+                R.string.guide_irregular_q_length_opt3
             ),
-            GuideQuestion(
-                id = "other",
-                text = "Do you also have acne, extra hair growth, or weight changes?",
-                options = listOf("No", "Yes")
+            question(
+                "other",
+                R.string.guide_irregular_q_other_text,
+                R.string.guide_opt_no,
+                R.string.guide_opt_yes
             )
         ),
         source = HealthLibrary.nhsPeriods
@@ -198,21 +222,23 @@ object GuideFlows {
         val seeGp = mutableListOf<String>()
 
         if (irregular) {
-            meaning += "Your answers suggest cycles that vary more than usual. Cycles often vary in the first years after periods start, in the years before menopause, after pregnancy, and during stress, illness or weight change."
-            meaning += "Other causes include PCOS and thyroid problems. These can be checked."
-            seeGp += "See a GP if the pattern stays for several months, if your periods are more than 35 days apart or less than 21 days apart, or if they are missing for 3 months or more."
+            meaning += AppStrings.get(R.string.guide_irregular_out_varies_meaning1)
+            meaning += AppStrings.get(R.string.guide_irregular_out_varies_meaning2)
+            seeGp += AppStrings.get(R.string.guide_irregular_out_varies_seegp1)
         } else {
-            meaning += "Your cycle length looks close to the typical 21 to 35 day range and moves by 7 days or less. That is usually called regular."
-            watch += "Keep logging your period starts. The app uses the last few cycles to show a range instead of a single day."
-            seeGp += "See a GP if the pattern changes, or if you have bleeding between periods."
+            meaning += AppStrings.get(R.string.guide_irregular_out_regular_meaning1)
+            watch += AppStrings.get(R.string.guide_irregular_out_regular_watch1)
+            seeGp += AppStrings.get(R.string.guide_irregular_out_regular_seegp1)
         }
         if (other == 1) {
-            meaning += "Acne, extra hair growth or weight changes together with irregular periods can happen with PCOS. Only a GP can check for it."
-            seeGp += "Mention these signs to your GP. A blood test and a talk about your periods can help."
+            meaning += AppStrings.get(R.string.guide_irregular_out_pcos_meaning1)
+            seeGp += AppStrings.get(R.string.guide_irregular_out_pcos_seegp1)
         }
-        watch += "Use the Cycles screen to see your variation and the length of each cycle."
+        watch += AppStrings.get(R.string.guide_irregular_watch1)
         GuideOutcome(
-            title = if (irregular) "Your cycles vary more than usual" else "Your cycle looks fairly regular",
+            title = AppStrings.get(
+                if (irregular) R.string.guide_irregular_out_varies_title else R.string.guide_irregular_out_regular_title
+            ),
             meaning = meaning,
             watch = watch,
             seeGp = seeGp,
@@ -220,25 +246,30 @@ object GuideFlows {
         )
     }
 
-    val pain: GuideFlow = GuideFlow(
+    private fun buildPain(): GuideFlow = GuideFlow(
         id = "pain",
-        title = "My period pain is bad",
-        summary = "A few questions about how strong the pain is and what it stops you doing.",
+        title = AppStrings.get(R.string.guide_pain_title),
+        summary = AppStrings.get(R.string.guide_pain_summary),
         questions = listOf(
-            GuideQuestion(
-                id = "stops",
-                text = "Does the pain stop you working, studying or sleeping?",
-                options = listOf("Yes", "No")
+            question(
+                "stops",
+                R.string.guide_pain_q_stops_text,
+                R.string.guide_opt_yes,
+                R.string.guide_opt_no
             ),
-            GuideQuestion(
-                id = "relief",
-                text = "Do painkillers such as ibuprofen or paracetamol help?",
-                options = listOf("Yes, enough", "A little", "Not at all", "I have not tried them")
+            question(
+                "relief",
+                R.string.guide_pain_q_relief_text,
+                R.string.guide_pain_q_relief_opt1,
+                R.string.guide_pain_q_relief_opt2,
+                R.string.guide_pain_q_relief_opt3,
+                R.string.guide_pain_q_relief_opt4
             ),
-            GuideQuestion(
-                id = "other",
-                text = "Do you also have pain during or after sex, or pain going to the toilet?",
-                options = listOf("No", "Yes")
+            question(
+                "other",
+                R.string.guide_pain_q_other_text,
+                R.string.guide_opt_no,
+                R.string.guide_opt_yes
             )
         ),
         source = HealthLibrary.nhsPeriodPain
@@ -253,20 +284,22 @@ object GuideFlows {
         val seeGp = mutableListOf<String>()
 
         if (bad) {
-            meaning += "Period cramps are common, but pain that stops you doing normal things is not something you just have to accept. There are treatments that can help."
-            seeGp += "See a GP if the pain is very strong, gets worse each month, or painkillers do not help enough. Endometriosis and fibroids are among the conditions a GP may check for."
+            meaning += AppStrings.get(R.string.guide_pain_out_bad_meaning1)
+            seeGp += AppStrings.get(R.string.guide_pain_out_bad_seegp1)
         } else {
-            meaning += "Mild cramps that ease with simple measures are common. A warm bath, a hot water bottle and gentle movement help many people."
-            watch += "Log pain each month. A pattern over 2 to 3 cycles is useful if you do decide to see a GP."
-            seeGp += "See a GP if the pain changes, gets stronger, or starts to stop you doing normal things."
+            meaning += AppStrings.get(R.string.guide_pain_out_mild_meaning1)
+            watch += AppStrings.get(R.string.guide_pain_out_mild_watch1)
+            seeGp += AppStrings.get(R.string.guide_pain_out_mild_seegp1)
         }
         if (other == 1) {
-            meaning += "Pain during or after sex, or pain when going to the toilet, is worth mentioning to a GP. It can be a sign of conditions such as endometriosis."
-            seeGp += "Tell your GP about this pain, even if your periods are not very painful."
+            meaning += AppStrings.get(R.string.guide_pain_out_other_meaning1)
+            seeGp += AppStrings.get(R.string.guide_pain_out_other_seegp1)
         }
-        watch += "Note which painkillers you tried, how much they helped, and what else eased the pain."
+        watch += AppStrings.get(R.string.guide_pain_watch1)
         GuideOutcome(
-            title = if (bad) "Your period pain deserves a check" else "Your period pain sounds manageable",
+            title = AppStrings.get(
+                if (bad) R.string.guide_pain_out_bad_title else R.string.guide_pain_out_mild_title
+            ),
             meaning = meaning,
             watch = watch,
             seeGp = seeGp,
@@ -274,7 +307,12 @@ object GuideFlows {
         )
     }
 
-    val flows: List<GuideFlow> = listOf(late, heavy, irregular, pain)
+    val late: GuideFlow get() = buildLate()
+    val heavy: GuideFlow get() = buildHeavy()
+    val irregular: GuideFlow get() = buildIrregular()
+    val pain: GuideFlow get() = buildPain()
+
+    val flows: List<GuideFlow> get() = listOf(late, heavy, irregular, pain)
 
     fun flowById(id: String): GuideFlow? = flows.firstOrNull { it.id == id }
 

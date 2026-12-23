@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">Обучение</string>
+    <string name="learn_subtitle">Короткие статьи о здоровье и простой справочник. Работает без интернета.</string>
+    <string name="learn_ask_guide">Спросить справочник</string>
+    <string name="learn_ask_guide_subtitle">Выберите тему. Справочник задаст 3 коротких вопроса и даст один ответ. Без ИИ и без интернета.</string>
+    <string name="learn_cd_open">Открыть</string>
+    <string name="learn_cd_read">Читать</string>
+    <string name="learn_health_library">Библиотека здоровья</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">%1$d короткая статья простым языком.</item>
+        <item quantity="few">%1$d короткие статьи простым языком.</item>
+        <item quantity="many">%1$d коротких статей простым языком.</item>
+        <item quantity="other">%1$d коротких статей простым языком.</item>
+    </plurals>
+    <string name="learn_sources_line">Источники: %1$s. Ссылки открываются в браузере.</string>
+    <string name="learn_sources_for_page">Источники для этой страницы</string>
+    <string name="learn_back_to_learn">Назад к обучению</string>
+    <string name="learn_guide_title">Справочник</string>
+    <string name="learn_question_progress">Вопрос %1$d из %2$d</string>
+    <string name="learn_see_answer">Показать ответ</string>
+    <string name="learn_answer_first">Сначала ответьте на вопросы</string>
+    <string name="learn_what_this_can_mean">Что это может означать</string>
+    <string name="learn_what_to_watch">На что обратить внимание</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">Когда обратиться к врачу</string>
+    <string name="learn_read_on_web">Читать «%1$s» в интернете</string>
+    <string name="learn_start_again">Начать заново</string>
+    <string name="learn_rules_note">Ваши ответы проверяются по простым правилам на этом телефоне. Ничего никуда не отправляется.</string>
+    <string name="learn_source_links_note">Ссылки открываются в браузере. Сам Willow никогда не выходит в интернет для этих страниц.</string>
+    <string name="learn_no_browser">Не найден браузер, чтобы открыть %1$s</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">Скрыть ответ</string>
+    <string name="helpscreen_show_answer">Показать ответ</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Конфиденциальность</string>
+    <string name="privacy_subtitle">Что остаётся на вашем телефоне и единственное, что использует интернет.</string>
+    <string name="privacy_intro">У Willow нет аккаунта, рекламы, отслеживания и аналитики. Ваши записи хранятся только в этом приложении на этом телефоне.</string>
+    <string name="privacy_card_phone_heading">Что остаётся на телефоне</string>
+    <string name="privacy_card_phone_line1">Каждая ежедневная запись: выделения, симптомы, настроение, влагалищные выделения, секс, вода, температура, вес, тесты на овуляцию и заметки.</string>
+    <string name="privacy_card_phone_line2">Настройки цикла, напоминания, хеш PIN-кода блокировки приложения и настройки резервных копий.</string>
+    <string name="privacy_card_phone_line3">История циклов и прогнозы, которые рассчитываются на телефоне.</string>
+    <string name="privacy_card_phone_line4">Короткий журнал недавних ошибок хранится только на этом телефоне. В нём есть версия и строки ошибок, но нет данных о цикле.</string>
+    <string name="privacy_card_phone_line5">Ничего отсюда не загружается, не продаётся и не передаётся. У Willow нет сервера.</string>
+    <string name="privacy_card_internet_heading">Единственное, что использует интернет</string>
+    <string name="privacy_card_internet_line1">Проверка обновлений. Willow раз в день при открытии приложения и при нажатии «Проверить обновления» спрашивает GitHub Releases о последней версии Willow.</string>
+    <string name="privacy_card_internet_line2">Он ничего не отправляет о вас или вашем цикле. GitHub видит обычный запрос приложения, как посещение веб-страницы.</string>
+    <string name="privacy_card_internet_line3">Если вы нажмёте «Обновить», Willow скачает новый APK с GitHub. Ничего не устанавливается, пока вы не нажмёте «Установить обновление».</string>
+    <string name="privacy_card_internet_line4">Никакая другая функция не использует интернет. Записи, прогнозы, напоминания, резервные копии, импорт, PDF для врача и Health Connect работают без сети.</string>
+    <string name="privacy_open_updates">Открыть обновления приложения</string>
+    <string name="privacy_card_hc_heading">Health Connect (по умолчанию выключено)</string>
+    <string name="privacy_card_hc_line1">Когда вы включаете Health Connect и даёте разрешение, Willow читает и записывает в Health Connect на этом телефоне только эти типы: выделения и дни месячных, мажущие выделения, влагалищные выделения, тесты на овуляцию, секс, базальную температуру тела (оба измерения за день), вес, воду, сеансы сна и движения.</string>
+    <string name="privacy_card_hc_line2">Входящие: выделения и месячные, мажущие выделения, влагалищные выделения, тесты на овуляцию, секс, температура, вес, вода, сеансы сна и движения, которые другие приложения сохранили в Health Connect.</string>
+    <string name="privacy_card_hc_line3">Исходящие: те же типы из ваших записей Willow. Каждый день и тип заменяется, а не добавляется дважды, поэтому повторная синхронизация не создаёт дубликатов.</string>
+    <string name="privacy_card_hc_line4">Симптомы, настроение и заметки остаются только в Willow.</string>
+    <string name="privacy_card_hc_line5">Health Connect — это хранилище здоровья на этом телефоне, а не сервер. Через него Willow ничего не отправляет в интернет.</string>
+    <string name="privacy_card_hc_line6">Выключите переключатель в настройках, чтобы остановить обмен и убрать доступ Willow в Health Connect.</string>
+    <string name="privacy_card_notif_heading">Уведомления</string>
+    <string name="privacy_card_notif_line1">По умолчанию напоминания не показывают данные о цикле на экране блокировки. В них сказано только, что есть напоминание Willow.</string>
+    <string name="privacy_card_notif_line2">Что показывать, можно изменить в разделе «Настройки → Напоминания → Детали уведомлений».</string>
+    <string name="privacy_card_notif_line3">Напоминания — это локальные уведомления с этого телефона. Пуш-сервер не используется.</string>
+    <string name="privacy_card_lock_heading">Блокировка приложения</string>
+    <string name="privacy_card_lock_line1">Блокировка приложения необязательна. Когда она включена, Willow запрашивает PIN или, если вы это включили, отпечаток пальца либо лицо.</string>
+    <string name="privacy_card_lock_line2">Willow хранит только хеш PIN с солью, но не сам PIN. Проверку отпечатка и лица выполняет Android.</string>
+    <string name="privacy_card_lock_line3">Если вы забудете PIN, Willow не сможет его восстановить. Можно стереть данные приложения в настройках Android и начать заново.</string>
+    <string name="privacy_card_backup_heading">Резервные копии и экспорт</string>
+    <string name="privacy_card_backup_line1">Обычная JSON-копия или CSV-файл создаются только при нажатии кнопки. Они попадают только туда, куда вы их отправите через меню «Поделиться».</string>
+    <string name="privacy_card_backup_line2">Зашифрованная резервная копия защищена вашей парольной фразой. Willow хранит парольную фразу в зашифрованном виде на этом телефоне, чтобы могла запускаться автоматическая копия. Если вы потеряете парольную фразу, копию нельзя будет открыть.</string>
+    <string name="privacy_card_backup_line3">PDF со сводкой для врача создаётся на телефоне и отправляется только когда вы нажимаете кнопку «Поделиться».</string>
+    <string name="privacy_card_backup_line4">Импорт из других трекеров вы вставляете или открываете сами, и он читается на телефоне. Ничего не загружается.</string>
+    <string name="privacy_updates_heading">Обновления в одной строке</string>
+    <string name="privacy_updates_line">Интернет используется только для проверки новой версии Willow на GitHub Releases и для скачивания обновления по вашему запросу.</string>
+    <string name="privacy_back_to_settings">Назад к настройкам</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">Импорт из другого трекера</string>
+    <string name="importui_subtitle">Вставка на этом телефоне. Ничего не загружается.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">Импортирован %1$d день</item>
+        <item quantity="few">Импортировано %1$d дня</item>
+        <item quantity="many">Импортировано %1$d дней</item>
+        <item quantity="other">Импортировано %1$d дня</item>
+    </plurals>
+    <string name="importui_import_days">Импортировать дни</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">Импортировать %1$d день</item>
+        <item quantity="few">Импортировать %1$d дня</item>
+        <item quantity="many">Импортировать %1$d дней</item>
+        <item quantity="other">Импортировать %1$d дня</item>
+    </plurals>
+    <string name="importui_step1_label">Шаг 1 · Вставьте CSV</string>
+    <string name="importui_step1_help">Экспортируйте историю из Flo, Clue, Apple Health или Google Health History, откройте файл, скопируйте всё содержимое и вставьте сюда. Подойдёт и файл со столбцами даты и выделений.</string>
+    <string name="importui_placeholder">Дата,Выделения\n2026-11-28,Средние\n…</string>
+    <string name="importui_clear">Очистить</string>
+    <string name="importui_privacy_note">Вставленные строки остаются на этом телефоне. Willow читает их и показывает предпросмотр, прежде чем что-то сохранить.</string>
+    <string name="importui_step2_label">Шаг 2 · Проверьте столбцы</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">Похоже на %1$s · %2$d строка · разделитель: %3$s</item>
+        <item quantity="few">Похоже на %1$s · %2$d строки · разделитель: %3$s</item>
+        <item quantity="many">Похоже на %1$s · %2$d строк · разделитель: %3$s</item>
+        <item quantity="other">Похоже на %1$s · %2$d строки · разделитель: %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">табуляция</string>
+    <string name="importui_separator_semicolon">точка с запятой</string>
+    <string name="importui_separator_comma">запятая</string>
+    <string name="importui_no_app_name">Названия приложения не было в заголовке. Это нормально: выберите столбцы ниже сами.</string>
+    <string name="importui_date_column">Столбец даты</string>
+    <string name="importui_flow_column">Столбец выделений</string>
+    <string name="importui_note_column">Столбец заметок (необязательно)</string>
+    <string name="importui_none">Нет</string>
+    <string name="importui_step3_label">Шаг 3 · Предпросмотр</string>
+    <string name="importui_pick_date">Выберите столбец даты, чтобы увидеть предпросмотр.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">Будет импортирован %1$d день</item>
+        <item quantity="few">Будет импортировано %1$d дня</item>
+        <item quantity="many">Будет импортировано %1$d дней</item>
+        <item quantity="other">Будет импортировано %1$d дня</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · пропущена %1$d строка</item>
+        <item quantity="few"> · пропущено %1$d строки</item>
+        <item quantity="many"> · пропущено %1$d строк</item>
+        <item quantity="other"> · пропущено %1$d строки</item>
+    </plurals>
+    <string name="importui_skipped_note">Пропущенные строки не имеют читаемой даты, относятся к будущему или не содержат выделений и заметки. Дни, которые вы уже записали, сохраняют свои подробности; импортированные выделения заполняют только день, где их ещё нет.</string>
+    <string name="importui_flow_entry">%1$s выделения</string>
+    <string name="importui_note_entry">заметка</string>
+    <string name="importui_more">… и ещё %1$d</string>
+</resources>

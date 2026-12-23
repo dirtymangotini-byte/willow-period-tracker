@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_not_now">Pas maintenant</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_set_time">Choisir l’heure</string>
+    <string name="action_log_period">Noter mes règles</string>
+    <string name="action_open_settings">Ouvrir les réglages</string>
+    <string name="action_see_patterns">Voir les tendances</string>
+    <string name="action_today">Aujourd’hui</string>
+    <!-- Help -->
+    <string name="help_title">Aide</string>
+    <string name="help_subtitle">Les réponses fonctionnent hors ligne. Rien n’est envoyé nulle part.</string>
+    <string name="help_search_label">Rechercher dans l’aide</string>
+    <string name="help_count_all">%1$d réponses</string>
+    <string name="help_count_results">%1$d réponses trouvées</string>
+    <string name="help_no_results">Aucune réponse trouvée</string>
+    <string name="help_no_results_hint">Essayez un mot plus simple, par exemple sauvegarde, rappels, import ou Health Connect.</string>
+    <string name="help_storage_label">Ce que Willow enregistre</string>
+    <string name="help_storage_short">Rien ne quitte ce téléphone.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Diagnostic</string>
+    <string name="diagnostics_subtitle">Informations sur cette installation. Conservées uniquement sur ce téléphone.</string>
+    <string name="diagnostics_report_label">Rapport de diagnostic</string>
+    <string name="diagnostics_share">Partager le diagnostic</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Recommencer à zéro</string>
+    <string name="start_fresh_explainer">Efface toutes les notes, tous les cycles et tous les réglages de ce téléphone. Vous devez taper un mot pour confirmer.</string>
+    <string name="start_fresh_button">Recommencer à zéro…</string>
+    <string name="start_fresh_title">Recommencer à zéro ?</string>
+    <string name="start_fresh_dialog_text">Cela supprime toutes les notes, tous les cycles, tous les rappels et tous les réglages de ce téléphone. C’est irréversible. Tapez %1$s pour confirmer.</string>
+    <string name="start_fresh_confirm">Tout effacer</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Résumé pour le médecin</string>
+    <string name="clinician_subtitle">Choisissez une période, puis partagez-la en texte ou en PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Résumé pour le médecin</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Rappels</string>
+    <string name="settings_reminders_title">Des rappels discrets et souples</string>
+    <string name="settings_identity_label">Identité</string>
+    <string name="settings_identity_title">Comment Willow s’adresse à vous</string>
+    <string name="settings_identity_explainer">Choisissez des pronoms ou un style neutre avec « vous », masquez les mots genrés et indiquez qui suit le cycle.</string>
+    <string name="settings_identity_how">Comment Willow s’adresse à vous</string>
+    <string name="settings_identity_hide_title">Masquer les mots genrés</string>
+    <string name="settings_identity_hide_desc">Utilise « personne » et « personnes » au lieu de femme, femmes ou féminin.</string>
+    <string name="settings_identity_example">Exemple : %1$s</string>
+    <string name="settings_identity_who">Qui suit le cycle</string>
+    <string name="settings_identity_note">Les formulations changent sur Aujourd’hui, dans Apprendre et dans le résumé pour le médecin. Rien de ce que vous avez noté ne change.</string>
+    <string name="settings_simple_label">Accessibilité</string>
+    <string name="settings_simple_title">Mode simple</string>
+    <string name="settings_simple_explainer">Texte plus grand, moins de cartes et les écrans supplémentaires derrière un seul bouton.</string>
+    <string name="settings_simple_note">La taille du texte suit le réglage de police de votre téléphone dans les deux modes, jusqu’à la taille maximale.</string>
+    <string name="settings_help_label">Aide et diagnostic</string>
+    <string name="settings_help_title">Aide et diagnostic</string>
+    <string name="settings_help_note">L’aide répond hors ligne aux questions courantes. Le diagnostic affiche des informations sur l’application et un court journal d’erreurs conservé uniquement sur ce téléphone.</string>
+    <string name="action_open_help">Ouvrir l’aide</string>
+    <string name="action_open_diagnostics">Ouvrir le diagnostic</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">Tous les rappels sont désactivés tant que vous ne les activez pas. Par défaut, les notifications n’affichent aucun détail du cycle sur l’écran de verrouillage.</string>
+    <string name="reminders_turn_on">Réactiver les rappels</string>
+    <string name="reminders_silence_all">Mettre tous les rappels en silence</string>
+    <string name="reminder_period_title">Règles prévues</string>
+    <string name="reminder_period_sub">Vérifié chaque matin. Indique que les règles arrivent bientôt. Une estimation seulement.</string>
+    <string name="reminder_daily_title">Rappel de note quotidienne</string>
+    <string name="reminder_daily_sub">Un rappel en douceur pour noter comment vous vous sentez.</string>
+    <string name="reminder_skip_title">Passer si j’ai déjà noté</string>
+    <string name="reminder_skip_sub">Pas de rappel les jours où une note existe déjà.</string>
+    <string name="reminder_pill_title">Pilule ou contraception</string>
+    <string name="reminder_pill_sub">Un rappel à l’heure que vous choisissez. Willow n’est qu’un rappel, pas une contraception.</string>
+    <string name="reminder_appointment_title">Rendez-vous</string>
+    <string name="reminder_appointment_sub">Sonne la veille et le jour d’un rendez-vous que vous avez noté.</string>
+    <string name="reminder_backup_title">Rappel de sauvegarde</string>
+    <string name="reminder_backup_sub">Sonne quand votre sauvegarde chiffrée automatique est due. Nécessite l’option Sauvegarde locale chiffrée.</string>
+    <string name="reminder_quiet_title">Heures calmes</string>
+    <string name="reminder_quiet_sub">Un rappel pendant les heures calmes est décalé à la fin de la plage.</string>
+    <string name="reminder_from">De %1$s</string>
+    <string name="reminder_to">À %1$s</string>
+    <string name="reminder_time_button">Heure : %1$s</string>
+    <string name="reminder_no_days">Aucun jour choisi</string>
+    <string name="reminder_every_day">Tous les jours</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d jour avant</item>
+        <item quantity="many">%1$d jours avant</item>
+        <item quantity="other">%1$d jours avant</item>
+    </plurals>
+    <string name="reminder_time_period">Heure du rappel de règles</string>
+    <string name="reminder_time_daily">Heure du rappel de note quotidienne</string>
+    <string name="reminder_time_pill">Heure du rappel de pilule</string>
+    <string name="reminder_time_appointment">Heure du rappel de rendez-vous</string>
+    <string name="reminder_time_backup">Heure du rappel de sauvegarde</string>
+    <string name="reminder_time_quiet_start">Début des heures calmes</string>
+    <string name="reminder_time_quiet_end">Fin des heures calmes</string>
+    <string name="reminder_day_mon">L</string>
+    <string name="reminder_day_tue">M</string>
+    <string name="reminder_day_wed">M</string>
+    <string name="reminder_day_thu">J</string>
+    <string name="reminder_day_fri">V</string>
+    <string name="reminder_day_sat">S</string>
+    <string name="reminder_day_sun">D</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow est verrouillée</string>
+    <string name="lock_subtitle">Saisissez votre code PIN pour voir vos notes. Rien n’est affiché avant le déverrouillage.</string>
+    <string name="lock_pin_label">Code PIN</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_unlock_biometric">Déverrouiller avec l’empreinte ou le visage</string>
+    <string name="lock_wrong_pin">Ce code PIN n’est pas correct. Réessayez.</string>
+    <string name="lock_forgot">Code PIN oublié ? Willow ne peut pas le récupérer. Effacez les données de l’application dans les réglages Android pour recommencer.</string>
+    <string name="lock_biometric_title">Déverrouiller Willow</string>
+    <string name="lock_biometric_subtitle">Utilisez votre empreinte ou votre visage</string>
+    <string name="lock_biometric_negative">Utiliser le code PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Noter des règles passées</string>
+    <string name="log_past_explainer">Choisissez le premier jour des règles. Willow marque ce jour et les suivants jusqu’à la durée de vos règles comme jours de règles. Vous pourrez les modifier ou les supprimer plus tard.</string>
+    <string name="log_past_one_month">Il y a 1 mois</string>
+    <string name="log_past_one_year">Il y a 1 an</string>
+    <string name="log_past_start_date">Date de début : %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">Comment cette prédiction est faite</string>
+    <string name="prediction_basis_ranges">Prochaines règles estimées : %1$s. Fenêtre féconde estimée : %2$s.</string>
+    <string name="prediction_basis_late">Aujourd’hui dépasse l’estimation centrale. C’est fréquent quand les cycles varient. De nouvelles règles commencent quand vous les notez.</string>
+    <string name="prediction_basis_footer">Ces dates sont des estimations, pas des faits. Willow n’est pas une contraception.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Durées du cycle</string>
+    <string name="cycle_source_history">D’après votre historique : cycle de %1$d jours, règles de %2$d jours</string>
+    <string name="cycle_source_history_note">Appris de vos dernières règles complètes notées. Les écarts qui ressemblent à des notes manquées sont ignorés.</string>
+    <string name="cycle_source_use_settings">Utiliser plutôt mes réglages</string>
+    <string name="cycle_source_settings">D’après vos réglages : cycle de %1$d jours, règles de %2$d jours</string>
+    <string name="cycle_source_logs_average">Vos notes donnent en moyenne un cycle de %1$d jours et des règles de %2$d jours.</string>
+    <string name="cycle_source_use_history">Utiliser mon historique</string>
+    <string name="cycle_source_needs_two">Après 2 cycles complets notés, Willow apprendra ici la durée de votre cycle et de vos règles.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Grossesse · trimestre %1$d</string>
+    <string name="pregnancy_due">Terme %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">Cette date de terme est calculée depuis le début de vos dernières règles (%1$s). Vous pouvez la définir ou la modifier dans les réglages.</string>
+    <string name="pregnancy_disclaimer">Information générale, pas un avis médical. Votre sage-femme ou votre médecin traitant est la meilleure source pour votre suivi.</string>
+    <string name="appointments_label">Rendez-vous</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">Pour ajouter ou modifier un rendez-vous, ouvrez ce jour dans le calendrier et utilisez le champ Rendez-vous dans la note détaillée.</string>
+    <string name="appointment_none">Aucun rendez-vous noté pour l’instant.</string>
+    <string name="appointment_add_hint">Notez un jour à venir, ouvrez sa note détaillée et ajoutez une note de rendez-vous (par exemple « Sage-femme, 10:30 »). Il s’affichera ici.</string>
+    <string name="perimenopause_label">Périménopause</string>
+    <string name="perimenopause_vary_many">Vos cycles varient de %1$d jours. Un changement de durée du cycle est fréquent en périménopause.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">Vos cycles récents varient de %1$d jour.</item>
+        <item quantity="many">Vos cycles récents varient de %1$d jours.</item>
+        <item quantity="other">Vos cycles récents varient de %1$d jours.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Notez deux cycles complets pour voir combien votre cycle change.</string>
+    <string name="perimenopause_no_signs">Aucun signe de périménopause noté pour l’instant. Ajoutez-les dans la note détaillée d’un jour : bouffées de chaleur, sueurs nocturnes, sommeil, humeur, etc.</string>
+    <string name="perimenopause_most_signs">Signes les plus notés : %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d jour)</item>
+        <item quantity="many">%1$s (%2$d jours)</item>
+        <item quantity="other">%1$s (%2$d jours)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Les prédictions utilisent les dates notées et sont moins stables quand le cycle change. C’est normal, pas une erreur.</string>
+    <string name="contraception_label">Mode contraception</string>
+    <string name="contraception_body">Ce mode suit seulement vos règles et vos rappels. Il n’affiche ni fenêtre féconde ni estimation du risque de grossesse.</string>
+    <string name="contraception_note">Willow n’est pas une contraception. Parlez à un médecin, à un centre de santé sexuelle ou à une pharmacie d’une contraception qui vous convient.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Calendrier</string>
+    <string name="calendar_subtitle">Touchez un jour passé ou présent pour ouvrir sa note.</string>
+    <string name="legend_period">Règles</string>
+    <string name="legend_predicted">Prévu</string>
+    <string name="legend_fertile">Fécond (estimation)</string>
+    <string name="legend_range">Plage estimée</string>
+    <string name="legend_ovulation">Ovulation</string>
+    <string name="calendar_day_status_period">jour de règles</string>
+    <string name="calendar_day_status_predicted">règles prévues</string>
+    <string name="calendar_day_status_fertile">jour fécond, estimation</string>
+    <string name="calendar_day_status_ovulation">ovulation estimée</string>
+    <string name="calendar_day_status_logged">note ajoutée</string>
+    <string name="calendar_day_status_today">aujourd’hui</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">Ce mois-ci</string>
+    <string name="calendar_month_summary">%1$d jours de règles prévus et %2$d jours féconds en %3$s.</string>
+    <string name="calendar_month_empty">Aucun jour de règles prévu ni jour fécond en %1$s. Regardez un mois plus proche d’aujourd’hui.</string>
+    <string name="calendar_coming_up">À venir</string>
+    <string name="calendar_next_periods">Prochaines règles prévues</string>
+    <string name="calendar_estimate_fertility">Estimation %1$s · ovulation vers %2$s</string>
+    <string name="calendar_estimate">Estimation %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Mois précédent</string>
+    <string name="cd_next_month">Mois suivant</string>
+    <string name="cd_decrease">Diminuer</string>
+    <string name="cd_increase">Augmenter</string>
+    <string name="cd_date_selected">sélectionné</string>
+    <string name="ring_label">Jour du cycle</string>
+    <string name="ring_day">Jour %1$d</string>
+    <string name="ring_late">Règles en retard</string>
+    <string name="ring_late_sub">%1$s après la date prévue</string>
+    <string name="ring_ovulation_in">Ovulation dans %1$d jours</string>
+    <string name="ring_ovulation_tomorrow">Ovulation demain</string>
+    <string name="ring_ovulation_today">Ovulation aujourd’hui</string>
+    <string name="ring_ovulation_peak">Pic de la fenêtre féconde</string>
+    <string name="ring_period_today">Règles prévues aujourd’hui</string>
+    <string name="ring_period_today_sub">Prenez soin de vous</string>
+    <string name="ring_period_in">Règles dans %1$d jours</string>
+</resources>

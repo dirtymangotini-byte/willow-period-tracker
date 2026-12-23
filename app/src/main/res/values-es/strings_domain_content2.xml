@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HealthLibrary.kt -->
+    <string name="health_disclaimer">Esto es información general, no consejo médico. Habla con tu médico de cabecera, enfermera, farmacéutico o centro de salud sexual sobre tu propia salud.</string>
+    <string name="health_note_not_medical">Esto es información general, no consejo médico.</string>
+    <string name="health_src_nhs_periods">NHS – Periodos</string>
+    <string name="health_src_nhs_heavy_periods">NHS – Periodos abundantes</string>
+    <string name="health_src_nhs_pms">NHS – SPM (síndrome premenstrual)</string>
+    <string name="health_src_nhs_period_pain">NHS – Dolor menstrual</string>
+    <string name="health_src_nhs_contraception">NHS – Anticoncepción</string>
+    <string name="health_src_nhs_trying">NHS – Buscar embarazo</string>
+    <string name="health_src_nhs_menopause">NHS – Menopausia</string>
+    <string name="health_src_nhs_pcos">NHS – Síndrome de ovario poliquístico (SOP)</string>
+    <string name="health_src_nhs_endometriosis">NHS – Endometriosis</string>
+    <string name="health_src_nhs_fibroids">NHS – Miomas</string>
+    <string name="health_src_nhs_anaemia">NHS – Anemia por falta de hierro</string>
+    <string name="health_src_nice_heavy_bleeding">NICE guideline NG88 – Sangrado menstrual abundante</string>
+    <string name="health_src_nice_menopause">NICE guideline NG23 – Menopausia</string>
+    <string name="health_src_acog_abnormal_bleeding">ACOG – Sangrado uterino anormal</string>
+    <string name="health_src_acog_dysmenorrhea">ACOG – Dismenorrea (dolor menstrual)</string>
+    <string name="health_src_acog_obesity_pcos">ACOG – Síndrome de ovario poliquístico</string>
+    <string name="health_src_acog_perimenopause">ACOG – Perimenopausia</string>
+    <string name="health_src_who_contraception">WHO – Planificación familiar y anticoncepción</string>
+
+    <string name="health_cycle_title">El ciclo menstrual y sus fases</string>
+    <string name="health_cycle_summary">Qué pasa en el cuerpo a lo largo de un ciclo y por qué el día que empieza tu periodo es el día 1.</string>
+    <string name="health_cycle_p1">Un ciclo menstrual empieza el primer día de tu periodo. El día 1 es el primer día de sangrado real. El ciclo termina el día antes de que empiece tu siguiente periodo.</string>
+    <string name="health_cycle_p2">La primera parte es el periodo en sí. El revestimiento del útero se desprende y sale del cuerpo. Para muchas personas dura unos pocos días.</string>
+    <string name="health_cycle_p3">Después llega la fase folicular. El cuerpo prepara un óvulo para liberarlo. La energía suele subir en esta parte del ciclo.</string>
+    <string name="health_cycle_p4">Hacia la mitad ocurre la ovulación: un ovario libera un óvulo. El óvulo vive alrededor de un día. Los días justo antes de la ovulación pueden ser fértiles.</string>
+    <string name="health_cycle_p5">Después de la ovulación está la fase lútea. El cuerpo espera un posible embarazo. Los niveles hormonales cambian y muchas personas notan cambios de humor, antojos, pechos sensibles o cansancio. Si no empieza un embarazo, llega el siguiente periodo y empieza un ciclo nuevo.</string>
+    <string name="health_cycle_p6">Los patrones hormonales de arriba describen un ciclo típico. Tu propio ciclo puede ser distinto, y eso también puede ser normal.</string>
+
+    <string name="health_normal_range_title">Cómo es un ciclo normal</string>
+    <string name="health_normal_range_summary">Duración del ciclo, duración del periodo y cuánta variación es habitual.</string>
+    <string name="health_normal_range_p1">Una duración común del ciclo es de unos 28 días, pero un rango amplio es normal. Las guías oficiales consideran que los periodos son frecuentes cuando llegan más a menudo que cada 21 días, e infrecuentes cuando el intervalo supera los 35 días. Así que un ciclo de entre 21 y 35 días suele considerarse regular.</string>
+    <string name="health_normal_range_p2">Un periodo suele durar entre 2 y 7 días. Algunas personas sangran uno o dos días más o menos, y eso todavía puede ser normal para ellas.</string>
+    <string name="health_normal_range_p3">La duración del ciclo puede cambiar de un mes a otro. Los cambios pequeños de unos pocos días son comunes. Un ciclo se suele llamar irregular cuando su duración varía más de unos 7 días, o cuando faltan periodos.</string>
+    <string name="health_normal_range_p4">Los ciclos pueden ser distintos al empezar a menstruar, después de un embarazo o la lactancia, cerca de la perimenopausia y en épocas de estrés o enfermedad. Tener muy poco peso, hacer demasiado ejercicio o perder peso rápido también puede cambiar los ciclos.</string>
+    <string name="health_normal_range_p5">Color de la sangre y coágulos: la sangre más oscura al principio o al final es común. Los coágulos pequeños pueden ser normales. Consulta a tu médico si los coágulos son más grandes que una moneda de 10 peniques, o si el sangrado es muy abundante o aumenta.</string>
+    <string name="health_normal_range_p6">Cuándo pedir ayuda: periodos que se vuelven más abundantes, muy dolorosos o espaciados más de 35 días; sangrado entre periodos; o sangrado después de tener relaciones sexuales.</string>
+
+    <string name="health_symptoms_title">Síntomas comunes y qué pueden significar</string>
+    <string name="health_symptoms_summary">Retortijones, dolores de cabeza, hinchazón, sensibilidad en los pechos, antojos y cansancio a lo largo del ciclo.</string>
+    <string name="health_symptoms_p1">Muchos síntomas siguen los cambios hormonales del ciclo. Registrarlos te ayuda a ver tu propio patrón y ayuda a tu médico si decides hablar con uno.</string>
+    <string name="health_symptoms_p2">Los retortijones se deben a que el útero se contrae. Un baño caliente, una bolsa de agua caliente o movimiento suave ayudan a mucha gente. Los analgésicos como el ibuprofeno pueden ayudar a algunas personas, si son seguros para ellas. Los periodos muy dolorosos que te impiden hacer tus cosas no son algo que tengas que aguantar.</string>
+    <string name="health_symptoms_p3">El dolor de cabeza y la migraña pueden aparecer en cualquier momento, pero a menudo surgen justo antes del periodo. La hinchazón, los cambios de líquidos y los pechos sensibles también son comunes en los días antes de que empiece el sangrado. Suelen mejorar cuando empieza el periodo.</string>
+    <string name="health_symptoms_p4">Los antojos y los cambios de apetito son comunes antes del periodo. Algunas personas tienen más hambre y otras menos. Comer a horas regulares y dormir suficiente puede ayudar con los antojos.</string>
+    <string name="health_symptoms_p5">Manchado o secreción: la secreción clara y resbaladiza, como clara de huevo cruda, es común cerca de la ovulación. Una secreción más espesa, blanca o amarillenta, también puede ser normal. Cualquier secreción con olor fuerte, que pica o viene con dolor merece una revisión.</string>
+    <string name="health_symptoms_p6">Consulta a tu médico si un síntoma es nuevo y repentino, muy doloroso, empeora cada mes o te impide trabajar, estudiar o dormir.</string>
+
+    <string name="health_pms_pmdd_title">SPM y TDPM</string>
+    <string name="health_pms_pmdd_summary">El síndrome premenstrual y su forma más grave, llamada TDPM.</string>
+    <string name="health_pms_pmdd_p1">SPM significa síndrome premenstrual. Es una mezcla de síntomas físicos y emocionales en los días antes del periodo, que suelen mejorar cuando empieza el periodo o poco después.</string>
+    <string name="health_pms_pmdd_p2">Síntomas comunes del SPM: cambios de humor, irritabilidad, ánimo bajo, ansiedad, cansancio, hinchazón, pechos sensibles, dolores de cabeza y antojos de comida. Los síntomas pueden ir de leves a fuertes como para afectar la vida diaria.</string>
+    <string name="health_pms_pmdd_p3">TDPM significa trastorno disfórico premenstrual. Es una forma mucho menos común y más grave. Los síntomas de ánimo son fuertes y pueden incluir tristeza marcada, ira, ansiedad o desesperanza en la semana antes del periodo. Suelen desaparecer cuando empieza el periodo. El TDPM no es debilidad y se puede tratar.</string>
+    <string name="health_pms_pmdd_p4">Qué ayuda: dormir con regularidad, ejercicio suave, menos alcohol y cafeína, y hablar con personas de confianza. Tu médico o ginecólogo puede hablar contigo de opciones como un método anticonceptivo que te vaya bien u otros tratamientos.</string>
+    <string name="health_pms_pmdd_p5">Qué llevar a la consulta: unos meses de registros. La pantalla Ciclos y el resumen para el médico de Willow pueden mostrar el patrón. El tratamiento tanto del SPM como del TDPM se basa en el patrón a lo largo de tus ciclos, no en un solo mal día.</string>
+    <string name="health_pms_pmdd_p6">Busca ayuda antes si te sientes sin esperanza o tienes pensamientos de hacerte daño, o si el SPM te está dificultando trabajar o cuidarte. Tu médico puede ayudarte, y hay ayuda urgente disponible a través del NHS 111.</string>
+
+    <string name="health_contraception_title">Lo básico sobre anticoncepción</string>
+    <string name="health_contraception_summary">Datos claros sobre anticoncepción y por qué una app de periodos no lo es.</string>
+    <string name="health_contraception_p1">Willow no es un método anticonceptivo. Una app de periodos no puede evitar un embarazo. La ventana fértil de esta app es una estimación a partir de las fechas que registras y puede equivocarse. Los ciclos cambian por muchas razones.</string>
+    <string name="health_contraception_p2">Hay muchos métodos. Algunos son hormonales (por ejemplo la píldora, el implante, la inyección, el parche, el anillo o un DIU hormonal). Otros no lo son (por ejemplo los preservativos, un DIU de cobre o la esterilización masculina y femenina). Existe la anticoncepción de emergencia si la necesitas pronto después de tener relaciones.</string>
+    <string name="health_contraception_p3">Los métodos se diferencian en lo bien que funcionan y en sus efectos secundarios. Una clínica puede ayudarte a elegir uno que encaje con tu salud, tu rutina y tus planes. Muchos métodos son gratuitos en la sanidad pública del Reino Unido (NHS).</string>
+    <string name="health_contraception_p4">Los preservativos son el único método que también ayuda a proteger frente a infecciones de transmisión sexual.</string>
+    <string name="health_contraception_p5">Cómo conseguirlo: tu centro de salud, una clínica de salud sexual, una clínica de anticoncepción o una farmacia. Algunas zonas ofrecen servicios en línea. La página del NHS de abajo enumera todas las opciones.</string>
+    <string name="health_contraception_p6">La guía del NHS sobre anticoncepción está enlazada abajo.</string>
+
+    <string name="health_fertility_title">Lo básico sobre fertilidad y ovulación</string>
+    <string name="health_fertility_summary">Cómo funciona la ovulación, qué significa la ventana fértil y por qué la app dice que es una estimación.</string>
+    <string name="health_fertility_p1">Solo puedes quedarte embarazada en los días alrededor de la ovulación. La ovulación es cuando un ovario libera un óvulo. El óvulo vive alrededor de un día, pero los espermatozoides pueden vivir en el cuerpo varios días. Por eso también importan los días justo antes de la ovulación.</string>
+    <string name="health_fertility_p2">La app calcula su mejor estimación de tu ventana fértil con las fechas que registras. Cuenta hacia atrás desde el siguiente periodo esperado, usando una fase lútea típica. Cuando tus ciclos varían, muestra un rango en lugar de un solo día.</string>
+    <string name="health_fertility_p3">Estas fechas son estimaciones, no hechos. Pueden equivocarse, sobre todo si tus ciclos son irregulares, si estás enferma o con estrés, o si acabas de empezar o terminar tus periodos. Úsalas solo como guía y nunca como método anticonceptivo.</string>
+    <string name="health_fertility_p4">Señales que puedes notar tú misma: secreción clara y resbaladiza, como clara de huevo cruda, cerca de la ovulación. Un test de LH da positivo más o menos 1 o 2 días antes de la ovulación en muchas personas. La temperatura corporal suele subir un poco después de la ovulación, pero es una señal tardía para planificar un embarazo.</string>
+    <string name="health_fertility_p5">Si buscas embarazo, el NHS recomienda tener relaciones con regularidad. Los consejos de salud para ambos miembros de la pareja incluyen no fumar, limitar el alcohol y mantener un peso saludable para ti. Tu médico puede darte consejo si llevas un año intentándolo sin embarazo (o seis meses si tienes 35 años o más), o antes si tus periodos son muy irregulares, muy dolorosos o no llegan.</string>
+    <string name="health_fertility_p6">La ventana fértil de la app es una estimación. No es consejo médico ni una prueba de fertilidad.</string>
+
+    <string name="health_see_gp_title">Cuándo acudir al médico</string>
+    <string name="health_see_gp_summary">Señales que merece la pena revisar: sangrado abundante, periodos muy dolorosos, sangrado entre periodos y más.</string>
+    <string name="health_see_gp_p1">Los periodos cambian, y muchos cambios son inofensivos. Aun así, algunas señales merecen una revisión con tu médico o enfermera. Una revisión no significa que algo vaya mal en serio. Solo permite recibir la ayuda adecuada a tiempo.</string>
+    <string name="health_see_gp_p2">Sangrado abundante. Las guías dicen que acudas al médico si el sangrado es tan abundante que afecta tu vida, por ejemplo si necesitas cambiar compresas o tampones cada 1 o 2 horas, si expulsas coágulos grandes (más de una moneda de 10 peniques), si el sangrado dura más de 7 días, o si te sientes muy cansada o sin aliento con él.</string>
+    <string name="health_see_gp_p3">Periodos muy dolorosos. Los retortijones son comunes, pero el dolor que te impide trabajar, estudiar o dormir, o que empeora cada mes, merece una revisión.</string>
+    <string name="health_see_gp_p4">Sangrado entre periodos o después de las relaciones. Cualquier sangrado entre periodos regulares, sobre todo después de las relaciones o después de la menopausia, debe revisarse.</string>
+    <string name="health_see_gp_p5">Periodos ausentes. Un periodo que falta puede tener muchas causas, como embarazo, estrés, cambios de peso, ejercicio u hormonas. Si no estás embarazada y tus periodos están espaciados 35 días o más, o faltan durante 3 meses o más, consulta a tu médico.</string>
+    <string name="health_see_gp_p6">Cambios repentinos. Periodos que de pronto se vuelven mucho más abundantes, mucho más seguidos o mucho más dolorosos de lo habitual. Habla también con tu médico si te sientes mareada, muy cansada o sin aliento durante un periodo.</string>
+    <string name="health_see_gp_p7">En una emergencia: un sangrado muy abundante con dolor intenso, desmayo, o dolor en el pecho y falta de aliento necesita atención urgente. Llama al 999 o acude a urgencias (A&amp;E).</string>
+
+    <string name="health_pcos_endometriosis_fibroids_title">SOP, endometriosis y miomas explicados de forma sencilla</string>
+    <string name="health_pcos_endometriosis_fibroids_summary">Tres problemas comunes que pueden afectar a los periodos y qué hacen.</string>
+    <string name="health_pcos_endometriosis_fibroids_p1">El SOP (síndrome de ovario poliquístico) es un problema común relacionado con los niveles hormonales. Puede causar periodos irregulares o ausentes, acné, cambios de peso y más vello corporal. Muchas personas con SOP siguen quedándose embarazadas, a veces con ayuda. El SOP suele manejarse con un método anticonceptivo que te vaya bien, cambios en la alimentación y el movimiento, u otras medicinas. Tu médico puede pedir pruebas.</string>
+    <string name="health_pcos_endometriosis_fibroids_p2">La endometriosis ocurre cuando un tejido como el revestimiento del útero crece en otros lugares dentro del cuerpo. Puede causar periodos muy dolorosos, dolor durante o después de las relaciones, dolor al ir al baño, hinchazón y cansancio. Puede tardar años en diagnosticarse, así que ayuda describir tu dolor con claridad y llevar un diario. El resumen para el médico de Willow puede ayudarte a mostrar el patrón.</string>
+    <string name="health_pcos_endometriosis_fibroids_p3">Los miomas son bultos no cancerosos en el músculo del útero. Muchas personas no tienen síntomas. Otras tienen periodos abundantes o largos, presión en la pelvis o dolor. Hay varios tratamientos, y tu médico o ginecólogo puede hablar contigo de ellos.</string>
+    <string name="health_pcos_endometriosis_fibroids_p4">Ninguno de estos problemas se puede diagnosticar desde una app. Si tus periodos son con frecuencia muy dolorosos o abundantes, o tus ciclos son muy irregulares, pregunta a tu médico. Está bien decir que te gustaría que te revisaran.</string>
+
+    <string name="health_perimenopause_title">Lo básico sobre perimenopausia y menopausia</string>
+    <string name="health_perimenopause_summary">Qué cambia cuando los periodos llegan a su fin y qué señales conviene seguir.</string>
+    <string name="health_perimenopause_p1">La menopausia es el momento en que los periodos han parado durante 12 meses seguidos y no se encuentra otra causa. En el Reino Unido suele ocurrir entre los 45 y los 55 años. La perimenopausia es la etapa anterior, cuando los periodos pueden cambiar y empezar los síntomas. Puede durar varios años.</string>
+    <string name="health_perimenopause_p2">Señales que puedes notar: periodos que se acercan o se alejan, sangrado más ligero o más abundante, meses sin periodo, sofocos, sudores nocturnos, problemas para dormir, cambios de humor, niebla mental, sequedad vaginal, poco deseo sexual y dolores en las articulaciones.</string>
+    <string name="health_perimenopause_p3">El modo menopausia de Willow te permite registrar sofocos, sudores nocturnos, sueño, estado de ánimo y cambios del ciclo, y muestra tendencias con el tiempo. Las predicciones del ciclo siguen usando las fechas que registras, pero serán menos estables cuando cambien los ciclos. Eso es lo esperado, no un error.</string>
+    <string name="health_perimenopause_p4">Qué puede ayudar: ropa a capas, un dormitorio fresco, movimiento regular y rutinas de sueño. Para muchas personas, la terapia hormonal sustitutiva (THS) y otros tratamientos pueden aliviar los síntomas. Tu médico o una clínica de menopausia puede hablarte de los riesgos y beneficios para ti.</string>
+    <string name="health_perimenopause_p5">Consulta a tu médico si tienes sangrado después de la menopausia, sangrado entre periodos, periodos muy abundantes o síntomas que afectan gravemente tu vida.</string>
+
+    <string name="health_iron_tiredness_title">Hierro y cansancio relacionado con el periodo</string>
+    <string name="health_iron_tiredness_summary">Por qué los periodos abundantes pueden bajar el hierro y qué señales vigilar.</string>
+    <string name="health_iron_tiredness_p1">Sangrar durante el periodo elimina hierro del cuerpo. Para la mayoría de la gente es fácil reponerlo con la comida. Si tus periodos son abundantes o largos, el hierro puede bajar poco a poco y aparecer anemia por falta de hierro.</string>
+    <string name="health_iron_tiredness_p2">Las señales pueden incluir cansancio muy grande, falta de aliento inusual, latido rápido o irregular, piel pálida, dolores de cabeza y dificultad para concentrarte. Algunas personas sienten antojo de cosas que no son comida, como hielo o papel; esto se llama pica y conviene mencionarlo.</string>
+    <string name="health_iron_tiredness_p3">Los alimentos ricos en hierro incluyen carne magra, verduras de hoja verde oscura, alubias y lentejas, frutos secos y cereales de desayuno enriquecidos con hierro. La vitamina C (por ejemplo de frutas o verduras) ayuda al cuerpo a absorber el hierro de los alimentos vegetales. El té y el café con la comida pueden reducir cuánto hierro absorbes.</string>
+    <string name="health_iron_tiredness_p4">Los comprimidos de hierro solo son seguros para algunas personas, y demasiado hierro puede ser dañino. Si crees que tus periodos te están cansando, consulta a tu médico. Un análisis de sangre puede comprobar tus niveles de hierro y tu médico puede decirte si debes tomar un suplemento.</string>
+    <string name="health_iron_tiredness_p5">Willow no puede medir tu hierro. Puede ayudarte a mostrar a tu médico lo abundantes y largos que son tus periodos.</string>
+
+    <string name="health_what_your_data_can_tell_you_title">Qué pueden y qué no pueden decirte tus datos</string>
+    <string name="health_what_your_data_can_tell_you_summary">La app funciona con los días que registras. Esto es lo que puede mostrar y dónde están sus límites.</string>
+    <string name="health_what_your_data_can_tell_you_p1">Qué puede decirte Willow: los días en que registraste un periodo, cuánto han durado tus ciclos, el promedio y la variación, motivos en lenguaje sencillo para cada predicción y un rango estimado. También puede mostrar tendencias de síntomas, sueño, dolor y estado de ánimo, y crear un resumen que puedes compartir con tu médico.</string>
+    <string name="health_what_your_data_can_tell_you_p2">Qué no puede decirte: si ovulaste, si eres fértil hoy, si estás embarazada, si tienes algún problema de salud o cuáles son tus niveles hormonales. No puede diagnosticar nada. No tiene acceso a tu cuerpo, tus resultados de pruebas ni tu historial médico.</string>
+    <string name="health_what_your_data_can_tell_you_p3">Las estimaciones mejoran con más registros, pero nunca son seguras. Los ciclos cambian con el estrés, la enfermedad, los viajes, el peso, el sueño y las etapas de la vida. Cuando el historial es demasiado irregular, la app lo dice en lugar de fingir estar segura.</string>
+    <string name="health_what_your_data_can_tell_you_p4">La app no es un método anticonceptivo ni una prueba de embarazo. No recoge datos en un servidor. Tus registros se quedan en este teléfono y nada sale de él salvo que tú mismo compartas un archivo.</string>
+    <string name="health_what_your_data_can_tell_you_p5">Si algo no va bien, puedes confiar en tu propio cuerpo y hablar con un profesional de la salud, aunque la app no muestre nada raro.</string>
+</resources>

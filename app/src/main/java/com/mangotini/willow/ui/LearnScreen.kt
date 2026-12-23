@@ -40,7 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.GuideFlow
 import com.mangotini.willow.domain.GuideFlows
 import com.mangotini.willow.domain.HealthArticle
@@ -91,13 +94,13 @@ private fun LearnHome(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = WillowColors.Ink)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back), tint = WillowColors.Ink)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Column {
-                    Text("Learn", style = MaterialTheme.typography.headlineMedium, color = WillowColors.Ink)
+                    Text(stringResource(R.string.learn_title), style = MaterialTheme.typography.headlineMedium, color = WillowColors.Ink)
                     Text(
-                        "Short health articles and a simple guide. Works offline.",
+                        stringResource(R.string.learn_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
@@ -118,9 +121,9 @@ private fun LearnHome(
 
         item {
             WillowCard {
-                SectionLabel(text = "Ask the guide", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.learn_ask_guide), color = WillowColors.Plum)
                 Text(
-                    text = "Pick a question. The guide asks 3 short questions and gives one answer. No AI, no internet.",
+                    text = stringResource(R.string.learn_ask_guide_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
@@ -140,7 +143,7 @@ private fun LearnHome(
                         Spacer(modifier = Modifier.width(8.dp))
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = "Open",
+                            contentDescription = stringResource(R.string.learn_cd_open),
                             tint = WillowColors.Plum
                         )
                     }
@@ -150,9 +153,9 @@ private fun LearnHome(
 
         item {
             WillowCard {
-                SectionLabel(text = "Health library", color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.learn_health_library), color = WillowColors.Plum)
                 Text(
-                    text = "${HealthLibrary.articles.size} short articles, written in plain English.",
+                    text = pluralStringResource(R.plurals.learn_article_count, HealthLibrary.articles.size, HealthLibrary.articles.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
@@ -172,7 +175,7 @@ private fun LearnHome(
                         Spacer(modifier = Modifier.width(8.dp))
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = "Read",
+                            contentDescription = stringResource(R.string.learn_cd_read),
                             tint = WillowColors.Plum
                         )
                     }
@@ -182,7 +185,7 @@ private fun LearnHome(
 
         item {
             Text(
-                text = "Sources: " + HealthLibrary.allSources.joinToString(", ") { it.title.substringBefore(" –") } + ". Links open in your browser.",
+                text = stringResource(R.string.learn_sources_line, HealthLibrary.allSources.joinToString(", ") { it.title.substringBefore(" –") }),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(horizontal = 6.dp)
@@ -204,10 +207,10 @@ private fun ArticleView(article: HealthArticle, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = WillowColors.Ink)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back), tint = WillowColors.Ink)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Health library", style = MaterialTheme.typography.titleLarge, color = WillowColors.Ink)
+                Text(stringResource(R.string.learn_health_library), style = MaterialTheme.typography.titleLarge, color = WillowColors.Ink)
             }
         }
         item {
@@ -236,11 +239,11 @@ private fun ArticleView(article: HealthArticle, onBack: () -> Unit) {
             }
         }
         item {
-            SourceLinks(title = "Sources for this page", sources = article.sources)
+            SourceLinks(title = stringResource(R.string.learn_sources_for_page), sources = article.sources)
         }
         item {
             TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Back to Learn", color = WillowColors.Plum)
+                Text(stringResource(R.string.learn_back_to_learn), color = WillowColors.Plum)
             }
         }
     }
@@ -266,10 +269,10 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = WillowColors.Ink)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back), tint = WillowColors.Ink)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Guide", style = MaterialTheme.typography.titleLarge, color = WillowColors.Ink)
+                Text(stringResource(R.string.learn_guide_title), style = MaterialTheme.typography.titleLarge, color = WillowColors.Ink)
             }
         }
         item {
@@ -290,7 +293,7 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
             items(flow.questions.size) { index ->
                 val question = flow.questions[index]
                 WillowCard {
-                    SectionLabel(text = "Question ${index + 1} of ${flow.questions.size}", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.learn_question_progress, index + 1, flow.questions.size), color = WillowColors.Plum)
                     Text(
                         text = question.text,
                         style = MaterialTheme.typography.titleMedium,
@@ -319,13 +322,13 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
-                    Text(if (complete) "See the answer" else "Answer the questions first")
+                    Text(if (complete) stringResource(R.string.learn_see_answer) else stringResource(R.string.learn_answer_first))
                 }
             }
         } else {
             item {
                 WillowCard {
-                    SectionLabel(text = "What this can mean", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.learn_what_this_can_mean), color = WillowColors.Plum)
                     Text(
                         text = outcome.title,
                         style = MaterialTheme.typography.titleLarge,
@@ -344,10 +347,10 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
             }
             item {
                 WillowCard {
-                    SectionLabel(text = "What to watch", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.learn_what_to_watch), color = WillowColors.Plum)
                     outcome.watch.forEach { line ->
                         Text(
-                            text = "• $line",
+                            text = stringResource(R.string.learn_bullet, line),
                             style = MaterialTheme.typography.bodyMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 8.dp)
@@ -362,10 +365,10 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        SectionLabel(text = "When to see a GP", color = WillowColors.Plum)
+                        SectionLabel(text = stringResource(R.string.learn_when_see_gp), color = WillowColors.Plum)
                         outcome.seeGp.forEach { line ->
                             Text(
-                                text = "• $line",
+                                text = stringResource(R.string.learn_bullet, line),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = WillowColors.Ink,
                                 modifier = Modifier.padding(top = 8.dp)
@@ -381,7 +384,7 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) {
                     Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.padding(end = 6.dp).height(18.dp))
-                    Text("Read ${outcome.source.title.substringBefore(" –")} on the web")
+                    Text(stringResource(R.string.learn_read_on_web, outcome.source.title.substringBefore(" –")))
                 }
             }
             item {
@@ -393,14 +396,14 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(46.dp)
                 ) {
-                    Text("Start again")
+                    Text(stringResource(R.string.learn_start_again))
                 }
             }
         }
 
         item {
             Text(
-                text = "Your answers are checked against fixed rules on this phone. Nothing is sent anywhere.",
+                text = stringResource(R.string.learn_rules_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(horizontal = 6.dp)
@@ -434,7 +437,7 @@ private fun SourceLinks(title: String, sources: List<HealthSource>) {
             }
         }
         Text(
-            text = "Links open in your browser. Willow itself never opens the internet for these pages.",
+            text = stringResource(R.string.learn_source_links_note),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
@@ -448,6 +451,6 @@ private fun openSource(context: Context, source: HealthSource) {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     runCatching { context.startActivity(intent) }.onFailure {
-        Toast.makeText(context, "No browser found to open ${source.url}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.learn_no_browser, source.url), Toast.LENGTH_LONG).show()
     }
 }

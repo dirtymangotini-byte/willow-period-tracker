@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">曜日が選ばれていません</string>
+    <string name="rplan_every_day">毎日</string>
+    <string name="rplan_weekdays">平日</string>
+    <string name="rplan_weekends">週末</string>
+    <string name="rplan_next_suffix">、次回 %1$s %2$s</string>
+    <string name="rplan_schedule">%1$s、%2$s%3$s</string>
+    <string name="rplan_silenced">すべてのリマインダーを止めています。再開するまで何も通知されません。</string>
+    <string name="rplan_quiet_range">%1$s〜%2$s</string>
+    <string name="rplan_period_line">生理予定：%1$s、%2$s（毎朝確認） · %3$s</string>
+    <string name="rplan_daily_line">毎日の記録リマインダー：%1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · 記録済みの日はスキップ</string>
+    <string name="rplan_pill_line">ピル・避妊：%1$s</string>
+    <string name="rplan_appointment_line">予約：%1$s</string>
+    <string name="rplan_backup_line">バックアップのリマインダー：%1$s</string>
+    <string name="rplan_none_on">リマインダーはオフです。</string>
+    <string name="rplan_quiet_line">通知しない時間帯：%1$s。時間帯の中のリマインダーは時間帯の終わりに移動します。</string>
+    <string name="rplan_when_today">今日</string>
+    <string name="rplan_when_tomorrow">明日</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="other">%1$d日後</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="other">%1$d周期</item>
+    </plurals>
+    <string name="insight_trend_not_enough">データ不足</string>
+    <string name="insight_trend_shorter">短くなっています</string>
+    <string name="insight_trend_longer">長くなっています</string>
+    <string name="insight_trend_steady">安定しています</string>
+    <string name="insight_phase_period">生理中</string>
+    <string name="insight_phase_before">生理前の数日</string>
+    <string name="insight_phase_ovulation">排卵ごろ</string>
+    <string name="insight_phase_middle">周期の半ば</string>
+    <string name="insight_basis_based_on">%1$sに基づいています。</string>
+    <string name="insight_basis_last_cycles">直近の%1$sに基づいています。</string>
+    <string name="insight_not_enough_title">履歴がまだ足りません</string>
+    <string name="insight_avg_title">平均周期は%1$s日です</string>
+    <string name="insight_avg_body">周期は%1$d日から%2$d日の範囲です。最短の周期は%3$sに始まり、最長の周期は%4$sに始まりました。</string>
+    <string name="insight_avg_not_enough_body">平均と範囲を表示するには、完全な周期が2回以上必要です。現在の予測は設定値の%1$d日を使っています。</string>
+    <string name="insight_var_title">周期は%1$s</string>
+    <string name="insight_var_very_steady">とても安定しています</string>
+    <string name="insight_var_fairly_steady">かなり安定しています</string>
+    <string name="insight_var_changeable">変わりやすいです</string>
+    <string name="insight_var_quite_variable">かなり変動があります</string>
+    <plurals name="insight_var_body">
+        <item quantity="other">最近の周期の最長と最短の差は%1$d日です。</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">周期の長さの変動を見るには、完全な周期を2回記録してください。</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="other">完全な周期%1$d回</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">判断するには少なくとも%1$sが必要です。現在は%2$sです。</string>
+    <string name="insight_trend_title_not_enough">%1$s：履歴が足りません</string>
+    <string name="insight_trend_title_with_word">%1$s：%2$s</string>
+    <string name="insight_trend_title6">直近6周期の傾向</string>
+    <string name="insight_trend_title12">直近12周期の傾向</string>
+    <string name="insight_period_trend_title">生理期間の傾向</string>
+    <string name="insight_unit_days">日</string>
+    <string name="insight_trend_steady_cycle">周期の長さは約%1$s%2$sで安定しています。</string>
+    <string name="insight_trend_steady_period">生理期間は約%1$s日で安定しています。</string>
+    <string name="insight_trend_body">周期の長さは%1$s：以前は約%2$s%3$s、最近は約%4$s%5$sです。</string>
+    <string name="insight_symptom_pattern">%1$sは%2$sに最もよく記録されました（記録した%4$d日のうち%3$d日）。</string>
+    <string name="insight_symptoms_title">症状と周期の中での現れ方</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="other">記録した周期のうち、症状があった%1$d日に基づいています。</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">まだ症状の傾向はありません</string>
+    <string name="insight_no_symptom_patterns_body">数日分、症状、頭痛、腰痛、乳房の張りを記録してください。症状は周期のどの時期に現れたかと照らし合わせます。</string>
+    <string name="insight_basis_zero_symptom_days">症状の記録0日に基づいています。</string>
+    <string name="insight_no_clear_pattern_title">まだはっきりした症状の傾向はありません</string>
+    <string name="insight_no_clear_pattern_body">1つの症状が周期の同じ時期に十分な回数記録されていないため、まだ傾向とは言えません。記録を続けるか、もっと多くの日に記録してください。</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="other">症状があった%1$d日に基づいています。</item>
+    </plurals>
+    <string name="insight_symptom_headache">頭痛</string>
+    <string name="insight_symptom_back_pain">腰痛</string>
+    <string name="insight_symptom_breast_tenderness">乳房の張り</string>
+    <string name="insight_range_early">%1$d日早い</string>
+    <string name="insight_range_late">%1$d日遅い</string>
+    <plurals name="insight_range_title">
+        <item quantity="other">%2$d周期のうち%1$d周期で、生理が予測範囲外に来ました</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">この履歴の生理はすべて、そのときWillowが出した予測範囲内に始まりました。</string>
+    <string name="insight_range_body_outside">予測範囲外に始まりました（%1$s）。範囲は予測なので、たまに外れるのは普通です。多くの周期が外れる場合は医師に相談してください。</string>
+    <string name="insight_range_basis">予測が可能だった%1$sに基づいています。</string>
+    <string name="insight_range_not_enough_body">生理が予測範囲内に来るか確認するには、完全な周期が2回以上必要です。</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">最初の数週間です。まだ妊娠に気づいていない人も多くいます。</string>
+    <string name="preg_note_2">妊娠初期です。疲れや吐き気はよくあります。休めるときに休みましょう。</string>
+    <string name="preg_note_3">初めての妊婦健診はこのころの人が多くいます。</string>
+    <string name="preg_note_4">このころから元気が戻り始める人もいます。食事と休息を規則的にしましょう。</string>
+    <string name="preg_note_5">このころ初めて胎動を感じる人が多くいます。</string>
+    <string name="preg_note_6">健診では助産師が血圧と赤ちゃんの成長を確認します。</string>
+    <string name="preg_note_7">休むことや眠ることが難しくなるかもしれません。自分に合う習慣を保ちましょう。</string>
+    <string name="preg_note_8">妊娠後期です。健診の回数が増えます。</string>
+    <string name="preg_note_9">出産計画と出産する場所について考えましょう。</string>
+    <string name="preg_note_10">出産が近づきました。お産の兆候を学び、気になることは助産師に相談しましょう。</string>
+    <string name="preg_note_11">出産予定日を過ぎています。助産師があなたと赤ちゃんの状態を確認します。心配なことがあれば産科に連絡してください。</string>
+    <string name="preg_week_zero">0週</string>
+    <string name="preg_week_day">%1$d週 · %2$d日目</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="other">あと%1$d日</item>
+    </plurals>
+    <string name="preg_due_tomorrow">明日が出産予定日</string>
+    <string name="preg_due_today">今日が出産予定日</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="other">出産予定日から%1$d日経過</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Willow 診断</string>
+    <string name="diag_report_app_version">アプリバージョン：%1$s（ビルド %2$d）</string>
+    <string name="diag_report_android">Android：%1$s（SDK %2$d）</string>
+    <string name="diag_report_device">端末：%1$s</string>
+    <string name="diag_report_db_version">データベースバージョン：%1$d</string>
+    <string name="diag_report_rows">毎日の記録の行数：%1$d</string>
+    <string name="diag_report_period_days">記録した生理日：%1$d</string>
+    <string name="diag_report_simple_mode">シンプルモード：%1$s</string>
+    <string name="diag_report_app_lock">アプリロック：%1$s</string>
+    <string name="diag_report_auto_backup">自動暗号化バックアップ：%1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">スイッチ：%1$s</string>
+    <string name="diag_report_available">利用可能：%1$s</string>
+    <string name="diag_report_permission">権限の許可：%1$s</string>
+    <string name="diag_report_reminders">リマインダー</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">最近のエラー（この端末にのみ保存）</string>
+    <string name="diag_report_none_recorded">記録なし。</string>
+    <string name="diag_report_footer">このレポートに周期の詳細は含まれません。端末上で作成され、あなたが共有したときにだけ渡ります。</string>
+    <string name="diag_on">オン</string>
+    <string name="diag_off">オフ</string>
+    <string name="diag_yes">はい</string>
+    <string name="diag_no">いいえ</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow 生理・周期トラッカー – データサマリー</string>
+    <string name="dsum_created">作成日：%1$s</string>
+    <string name="dsum_goal">目的：%1$s</string>
+    <string name="dsum_last_period_start">最後の生理開始日：%1$s</string>
+    <string name="dsum_avg_cycle">平均周期の長さ：%1$d日</string>
+    <string name="dsum_avg_period">平均生理期間：%1$d日</string>
+    <string name="dsum_next_period">次の生理予測：%1$s</string>
+    <string name="dsum_ovulation">排卵予測：%1$s</string>
+    <string name="dsum_fertile_window">妊娠しやすい時期の予測：%1$s</string>
+    <string name="dsum_cycle_history">周期履歴（%1$d件）</string>
+    <string name="dsum_no_cycles">- まだ周期の記録がありません</string>
+    <string name="dsum_cycle_line">- 開始 %1$s · 周期 %2$s · 生理 %3$d日</string>
+    <string name="dsum_cycle_length_days">%1$d日</string>
+    <string name="dsum_ongoing">進行中</string>
+    <string name="dsum_daily_logs">毎日の記録（%1$d件）</string>
+    <string name="dsum_no_days">- まだ日の記録がありません</string>
+    <string name="dsum_log_line">- %1$s：%2$s</string>
+    <string name="dsum_part_flow">経血量：%1$s</string>
+    <string name="dsum_part_symptoms">症状：%1$s</string>
+    <string name="dsum_part_mood">気分：%1$s</string>
+    <string name="dsum_part_discharge">おりもの：%1$s</string>
+    <string name="dsum_part_sex">性行為：%1$s</string>
+    <string name="dsum_part_ovulation_test">排卵検査：%1$s</string>
+    <string name="dsum_part_water">水分：%1$s</string>
+    <string name="dsum_part_temperature">体温：%1$s °C</string>
+    <string name="dsum_part_weight">体重：%1$s kg</string>
+    <string name="dsum_part_sleep">睡眠：%1$s時間</string>
+    <string name="dsum_part_exercise">運動：%1$s</string>
+    <string name="dsum_part_cravings">食べたいもの：%1$s</string>
+    <string name="dsum_part_appetite">食欲：%1$s</string>
+    <string name="dsum_part_headache">頭痛：%1$s</string>
+    <string name="dsum_part_back_pain">腰痛：%1$s</string>
+    <string name="dsum_part_breast_tenderness">乳房の張り：%1$s</string>
+    <string name="dsum_part_skin">肌：%1$s</string>
+    <string name="dsum_part_digestion">消化：%1$s</string>
+    <string name="dsum_part_libido">性欲：%1$s</string>
+    <string name="dsum_part_medication">薬：%1$s</string>
+    <string name="dsum_part_evening_temperature">夜の体温：%1$s °C</string>
+    <string name="dsum_part_perimenopause">更年期前半の症状：%1$s</string>
+    <string name="dsum_part_appointment">予約：%1$s</string>
+    <string name="dsum_part_note">メモ：%1$s</string>
+    <string name="dsum_footer_1">予測は記録した日付に基づく予測です。Willowは医療アドバイスではなく、</string>
+    <string name="dsum_footer_2">避妊手段として使ってはいけません。</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">概要</string>
+    <string name="clin_section_timeline">タイムライン（P = 生理日、. = その他の日）</string>
+    <string name="clin_section_symptoms">症状の傾向</string>
+    <string name="clin_section_insights">周期の気づき</string>
+    <string name="clin_section_notes">ユーザーが選んだメモ</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · 周期の長さ %1$d日</string>
+    <string name="clin_timeline_next_not_in_range"> · 次の生理は範囲外</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="other">生理 %1$s · %2$d日%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">この期間に記録された生理はありません。</string>
+    <plurals name="clin_date_range">
+        <item quantity="other">期間：%1$s〜%2$s（%3$d日）</item>
+    </plurals>
+    <string name="clin_goal_in_app">アプリの目的：%1$s</string>
+    <string name="clin_cycles_complete">期間内の完了した周期：%1$d</string>
+    <string name="clin_average_cycle_range">期間内の平均周期：%1$s日（最短 %2$d、最長 %3$d、変動 %4$d日）</string>
+    <string name="clin_period_length_range">期間内の生理期間：%1$s日</string>
+    <string name="clin_not_enough_cycles">この期間には平均を出すための完了した周期が足りません。生理を2回以上記録してください。</string>
+    <string name="clin_avg_cycle_used">予測に使う平均周期：%1$d日（%2$s）</string>
+    <string name="clin_learned_from_logged">記録した周期から学習</string>
+    <string name="clin_app_setting">アプリの設定</string>
+    <string name="clin_avg_period_used">予測に使う平均生理期間：%1$d日</string>
+    <string name="clin_symptoms_days_logged">症状（記録日数）：%1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="other">頭痛：%1$d日</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="other">腰痛：%1$d日</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="other">乳房の張り：%1$d日</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="other">睡眠の平均 %1$s時間（%2$d日分）</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="other">運動の平均 %1$d分（%2$d日分）</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">更年期前半の症状：%1$s</string>
+    <string name="clin_no_symptoms_in_range">この期間に症状や詳細記録の項目はありません。</string>
+    <string name="clin_insight_line">%1$s。%2$s（%3$s）</string>
+    <string name="clin_note_line">%1$s：%2$s</string>
+    <string name="clin_no_notes_in_range">この期間にメモはありません。</string>
+    <string name="clin_older_periods_not_shown">（古い生理は表示していません）</string>
+    <string name="clin_title">Willow 診察用サマリー</string>
+    <string name="clin_subtitle">医師・婦人科医の診察用 · %1$s〜%2$s</string>
+    <string name="clin_footer_1">Willowの予測は記録した日付に基づく予測です。医療アドバイスではなく、避妊手段として使ってはいけません。</string>
+    <string name="clin_footer_2">このサマリーはWillowが端末上で作成しました。データはどこにも送信されていません。</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">日付：%1$s</string>
+    <string name="clinic_goal_in_app">アプリの目的：%1$s</string>
+    <string name="clinic_last_period_started">最後の生理開始日：%1$s</string>
+    <string name="clinic_avg_cycle">平均周期：%1$d日（%2$s）</string>
+    <string name="clinic_learned_from_logged">記録した周期から学習</string>
+    <string name="clinic_app_setting">アプリの設定</string>
+    <string name="clinic_avg_period">平均生理期間：%1$d日</string>
+    <string name="clinic_variation">周期の変動：%1$d日（直近%2$d周期の最長と最短の差）</string>
+    <string name="clinic_variation_not_enough">周期の変動：まだ記録された周期が足りません</string>
+    <string name="clinic_logged_cycles">記録された周期：%1$d</string>
+    <string name="clinic_next_period_estimate">次の生理の予測：%1$s（中央値 %2$s）</string>
+    <string name="clinic_fertile_estimate">妊娠しやすい時期の予測：%1$s、排卵予測 %2$s</string>
+    <string name="clinic_estimate_confidence">予測の確かさ：%1$s</string>
+    <string name="clinic_note_prefix">注記：%1$s</string>
+    <string name="clinic_no_cycles">まだ周期の記録がありません。</string>
+    <string name="clinic_cycle_line">開始 %1$s · 周期の長さ %2$s · 生理 %3$d日</string>
+    <string name="clinic_cycle_length_days">%1$d日</string>
+    <string name="clinic_ongoing">進行中</string>
+    <string name="clinic_older_cycles_not_shown">（古い周期は表示していません）</string>
+    <string name="clinic_no_symptoms">症状や気分の記録はありません。</string>
+    <string name="clinic_symptoms_days_logged">症状（記録日数）：%1$s</string>
+    <string name="clinic_moods_days_logged">気分（記録日数）：%1$s</string>
+    <string name="clinic_discharge">おりもの：%1$s</string>
+    <string name="clinic_temperature">体温の記録：%1$d日（%2$s〜%3$s °C）</string>
+    <string name="clinic_weight">体重の記録：%1$d日（%2$s〜%3$s kg）</string>
+    <string name="clinic_positive_ovulation">排卵検査陽性：%1$d日</string>
+    <string name="clinic_sleep">睡眠の記録：%1$d日（平均 %2$s時間）</string>
+    <string name="clinic_exercise">運動の記録：%1$d日（平均 %2$d分）</string>
+    <string name="clinic_headache_logged">頭痛の記録：%1$d日</string>
+    <string name="clinic_back_pain_logged">腰痛の記録：%1$d日</string>
+    <string name="clinic_tenderness_logged">乳房の張りの記録：%1$d日</string>
+    <string name="clinic_cravings">食べたいもの：%1$s</string>
+    <string name="clinic_perimenopause">更年期前半の症状（記録日数）：%1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="other">薬の記録：%1$d日：%2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">次の予約：%1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s：%2$s</string>
+    <string name="clinic_no_notes">メモの記録はありません。</string>
+    <string name="clinic_title">Willow 周期サマリー</string>
+    <string name="clinic_subtitle">医師・婦人科医の診察用 · 作成日 %1$s</string>
+    <string name="clinic_section_summary">概要</string>
+    <string name="clinic_section_history">周期履歴</string>
+    <string name="clinic_section_symptoms">症状と気分の推移</string>
+    <string name="clinic_section_notes">最近のメモ</string>
+    <string name="clinic_footer_1">Willowの予測は記録した日付に基づく予測です。医療アドバイスではなく、避妊手段として使ってはいけません。</string>
+    <string name="clinic_footer_2">このサマリーはWillowが端末上で作成しました。データはどこにも送信されていません。</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">Willowにリマインダーがあります。</string>
+    <string name="notif_generic_title">Willowのリマインダー</string>
+    <string name="notif_generic_text">リマインダーを見るにはWillowを開いてください。</string>
+    <string name="notif_daily_title">今日の調子はどうですか？</string>
+    <string name="notif_daily_text">Willowで経血量、気分、症状を記録しましょう。</string>
+    <string name="notif_period_partner_title">記録している生理は%1$sの予定です</string>
+    <string name="notif_period_title">生理は%1$sの予定です</string>
+    <string name="notif_period_text">%1$sの予測です。これは予測であり、避妊手段ではありません。ナプキンやタンポン、カップを用意しておきましょう。</string>
+    <string name="notif_pill_title">避妊のリマインダー</string>
+    <string name="notif_pill_text">ピルや避妊の時間です。Willowはリマインダーであり、避妊効果はありません。</string>
+    <string name="notif_appointment_title">予約 %1$s</string>
+    <string name="notif_appointment_text">この予約について記録した詳細を見るにはWillowを開いてください。</string>
+    <string name="notif_backup_title">バックアップの時間です</string>
+    <string name="notif_backup_text">Willowを開いて最新の暗号化バックアップを共有するか、設定から平文バックアップを保存してください。</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">毎日の記録リマインダー</string>
+    <string name="chan_daily_desc">今日の気分を記録するやさしいリマインダーです。</string>
+    <string name="chan_period_name">生理が近づいています</string>
+    <string name="chan_period_desc">生理予定日の前にお知らせします。</string>
+    <string name="chan_pill_name">ピル・避妊のリマインダー</string>
+    <string name="chan_pill_desc">設定した時刻に通知します。</string>
+    <string name="chan_appointment_name">予約のリマインダー</string>
+    <string name="chan_appointment_desc">記録した予約についてのお知らせです。</string>
+    <string name="chan_backup_name">バックアップのリマインダー</string>
+    <string name="chan_backup_desc">バックアップの時期に通知します。</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">バージョン %1$s をダウンロードできます。</string>
+    <string name="vm_update_up_to_date">最新です。</string>
+    <string name="vm_update_downloading">更新をダウンロード中…</string>
+    <string name="vm_update_downloaded">更新をダウンロードしました。「更新をインストール」をタップしてAndroidのインストーラーを開いてください。</string>
+    <string name="vm_update_follow_installer">Androidのインストーラーに従って更新を完了してください。</string>
+    <string name="vm_install_permission_ready">インストールの許可がオンです。「更新をインストール」をタップしてAndroidのインストーラーを開いてください。</string>
+    <string name="vm_install_permission_on">インストールの許可がオンです。</string>
+    <string name="vm_install_permission_off">インストールの許可がまだオフです。更新をインストールするには許可が必要です。</string>
+    <string name="vm_hc_not_connected">未接続です。健康データの読み書きには許可が必要です。何も共有されませんでした。</string>
+    <string name="vm_hc_needs_permission">Health Connectの許可が再び必要です。スイッチをオフにしてからオンにすると許可できます。</string>
+    <string name="vm_hc_off">Health Connectはオフです。Willowはデータの共有を止めました。</string>
+    <plurals name="vm_hc_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Health Connectから%1$sを取り込みました。記録をHealth Connectと共有できませんでした。</string>
+    <string name="vm_hc_connected_no_new">接続しました。Willowは%1$sをHealth Connectと共有しました。取り込む新しい記録はありません。</string>
+    <string name="vm_hc_connected_both">接続しました。Health Connectから%1$sを取り込み、%2$sを共有しました。</string>
+</resources>

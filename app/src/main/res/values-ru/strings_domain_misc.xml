@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">Сегодня</string>
+    <string name="datemath_yesterday">Вчера</string>
+    <string name="datemath_tomorrow">Завтра</string>
+    <plurals name="datemath_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="one">через %1$d день</item>
+        <item quantity="few">через %1$d дня</item>
+        <item quantity="many">через %1$d дней</item>
+        <item quantity="other">через %1$d дня</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="one">задержка %1$d день</item>
+        <item quantity="few">задержка %1$d дня</item>
+        <item quantity="many">задержка %1$d дней</item>
+        <item quantity="other">задержка %1$d дня</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="one">По вашему последнему %1$d циклу, в среднем %2$d дн.</item>
+        <item quantity="few">По вашим последним %1$d циклам, в среднем %2$d дн.</item>
+        <item quantity="many">По вашим последним %1$d циклам, в среднем %2$d дн.</item>
+        <item quantity="other">По вашим последним %1$d циклам, в среднем %2$d дн.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">По вашим настройкам: цикл %1$d дн. Запишите 2 полных цикла, и Willow рассчитает вашу среднюю длину.</string>
+    <string name="predictor_explanation_settings">По вашим настройкам: цикл %1$d дн., месячные %2$d дн. Записывайте месячные, чтобы улучшить прогноз.</string>
+    <string name="predictor_irregular_variation">Ваши циклы недавно различались на %1$d дней, поэтому диапазон широкий. Считайте его грубым ориентиром и записывайте начало каждых месячных, чтобы помочь расчёту.</string>
+    <string name="predictor_irregular_unusual">Ваши недавние циклы выходили за обычный диапазон %1$d–%2$d дней, поэтому считайте эти даты грубым ориентиром. Если так продолжается, поговорите с врачом.</string>
+    <string name="predictor_irregular_gap">Некоторые промежутки выглядели как пропущенные записи и не учитывались в среднем.</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">Этот файл слишком большой для резервной копии Willow.</string>
+    <string name="backup_empty">Этот файл пуст, поэтому это не резервная копия Willow.</string>
+    <string name="backup_not_backup">Этот файл не является резервной копией Willow. Выберите файл, сохранённый Willow.</string>
+    <string name="backup_no_version">В этом файле резервной копии нет корректного номера версии, поэтому Willow не может его прочитать.</string>
+    <string name="backup_newer_version">Эта резервная копия создана более новой версией Willow. Обновите приложение и попробуйте снова.</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub сейчас занят и попросил Willow подождать. Попробуйте позже.</string>
+    <string name="update_release_not_found">Willow не смог найти обновление на GitHub.</string>
+    <string name="update_github_code">GitHub не смог ответить на проверку обновлений (код %1$d). Попробуйте позже.</string>
+    <string name="update_unreadable_details">Willow не смог прочитать данные о последнем обновлении. Попробуйте позже.</string>
+    <string name="update_unreachable">Не удалось связаться с GitHub. Проверьте подключение к интернету и попробуйте снова.</string>
+    <string name="update_download_failed">Не удалось скачать обновление. Попробуйте позже.</string>
+    <string name="update_download_http_code">Не удалось скачать обновление. GitHub ответил с кодом %1$d.</string>
+    <string name="update_empty_file">Скачанный файл обновления оказался пустым. Попробуйте снова.</string>
+    <string name="update_not_willow">Скачанный файл не является обновлением Willow. Ничего не установлено.</string>
+    <string name="update_save_failed">Не удалось сохранить файл обновления. Попробуйте снова.</string>
+    <string name="update_download_connection">Не удалось скачать обновление. Проверьте подключение к интернету и попробуйте снова.</string>
+    <string name="update_installer_failed">Android не смог открыть установщик. Попробуйте снова.</string>
+    <string name="update_new_version_ready">Новая версия Willow готова.</string>
+</resources>

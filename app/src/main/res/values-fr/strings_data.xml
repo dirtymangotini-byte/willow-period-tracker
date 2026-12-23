@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">La phrase secrète doit contenir au moins %1$d caractères.</string>
+    <string name="backup_enc_too_large">Ce fichier est trop volumineux pour être une sauvegarde Willow.</string>
+    <string name="backup_enc_enter_passphrase">Saisissez la phrase secrète de cette sauvegarde.</string>
+    <string name="backup_enc_not_encrypted">Ce fichier n’est pas une sauvegarde Willow chiffrée.</string>
+    <string name="backup_enc_no_version">Ce fichier de sauvegarde n’a pas de numéro de version valide.</string>
+    <string name="backup_enc_newer_version">Cette sauvegarde a été créée par une version plus récente de Willow. Mettez l’application à jour, puis réessayez.</string>
+    <string name="backup_enc_damaged">Ce fichier de sauvegarde est endommagé et ne peut pas être ouvert.</string>
+    <string name="backup_enc_wrong_passphrase">Cette phrase secrète n’a pas ouvert la sauvegarde, ou le fichier a été modifié. Vérifiez la phrase secrète et réessayez.</string>
+</resources>

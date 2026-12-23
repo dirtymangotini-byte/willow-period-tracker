@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Impara -->
+    <string name="learn_title">Impara</string>
+    <string name="learn_subtitle">Brevi articoli di salute e una guida semplice. Funziona offline.</string>
+    <string name="learn_ask_guide">Chiedi alla guida</string>
+    <string name="learn_ask_guide_subtitle">Scegli una domanda. La guida fa 3 brevi domande e dà una risposta. Nessuna IA, nessun internet.</string>
+    <string name="learn_cd_open">Apri</string>
+    <string name="learn_cd_read">Leggi</string>
+    <string name="learn_health_library">Biblioteca della salute</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">%1$d breve articolo, scritto in parole semplici.</item>
+        <item quantity="many">%1$d brevi articoli, scritti in parole semplici.</item>
+        <item quantity="other">%1$d brevi articoli, scritti in parole semplici.</item>
+    </plurals>
+    <string name="learn_sources_line">Fonti: %1$s. I collegamenti si aprono nel browser.</string>
+    <string name="learn_sources_for_page">Fonti di questa pagina</string>
+    <string name="learn_back_to_learn">Torna a Impara</string>
+    <string name="learn_guide_title">Guida</string>
+    <string name="learn_question_progress">Domanda %1$d di %2$d</string>
+    <string name="learn_see_answer">Vedi la risposta</string>
+    <string name="learn_answer_first">Rispondi prima alle domande</string>
+    <string name="learn_what_this_can_mean">Cosa può significare</string>
+    <string name="learn_what_to_watch">Cosa osservare</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">Quando vedere un medico</string>
+    <string name="learn_read_on_web">Leggi %1$s sul web</string>
+    <string name="learn_start_again">Ricomincia</string>
+    <string name="learn_rules_note">Le tue risposte vengono confrontate con regole fisse su questo telefono. Nulla viene inviato.</string>
+    <string name="learn_source_links_note">I collegamenti si aprono nel browser. Willow stessa non si collega a internet per queste pagine.</string>
+    <string name="learn_no_browser">Nessun browser trovato per aprire %1$s</string>
+
+    <!-- Schermata Guida -->
+    <string name="helpscreen_hide_answer">Nascondi risposta</string>
+    <string name="helpscreen_show_answer">Mostra risposta</string>
+
+    <!-- Schermata Privacy -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_subtitle">Cosa resta sul tuo telefono e l\'unica funzione che usa internet.</string>
+    <string name="privacy_intro">Willow non ha account, pubblicità, tracciamento né analisi. I tuoi registri sono salvati solo in questa app su questo telefono.</string>
+    <string name="privacy_card_phone_heading">Cosa resta sul telefono</string>
+    <string name="privacy_card_phone_line1">Ogni registro giornaliero: flusso, sintomi, umore, perdite, sesso, acqua, temperatura, peso, test di ovulazione e note.</string>
+    <string name="privacy_card_phone_line2">Le impostazioni del ciclo, i promemoria, l\'hash del PIN di blocco app e le impostazioni del backup.</string>
+    <string name="privacy_card_phone_line3">Lo storico dei cicli e le previsioni, calcolati sul telefono.</string>
+    <string name="privacy_card_phone_line4">Un breve registro recente degli errori, conservato solo su questo telefono. Contiene versione e righe di errore, senza dettagli del ciclo.</string>
+    <string name="privacy_card_phone_line5">Nulla di ciò che è qui viene caricato, venduto o condiviso. Non esiste un server per Willow.</string>
+    <string name="privacy_card_internet_heading">L\'unica cosa che usa internet</string>
+    <string name="privacy_card_internet_line1">Il controllo degli aggiornamenti. Willow chiede a GitHub Releases l\'ultima versione di Willow una volta al giorno all\'apertura dell\'app e quando tocchi Cerca aggiornamenti.</string>
+    <string name="privacy_card_internet_line2">Non invia nulla su di te o sul tuo ciclo. GitHub vede una normale richiesta dell\'app, come la visita di una pagina web.</string>
+    <string name="privacy_card_internet_line3">Se tocchi Aggiorna, Willow scarica il nuovo APK da GitHub. Nulla viene installato finché non tocchi Installa aggiornamento.</string>
+    <string name="privacy_card_internet_line4">Nessun\'altra funzione usa internet. Registro, previsioni, promemoria, backup, importazioni, PDF per il medico e Health Connect funzionano senza rete.</string>
+    <string name="privacy_open_updates">Apri aggiornamenti app</string>
+    <string name="privacy_card_hc_heading">Health Connect (spento di default)</string>
+    <string name="privacy_card_hc_line1">Quando attivi Health Connect e lo consenti, Willow legge e scrive solo questi tipi in Health Connect su questo telefono: flusso e giorni di mestruazioni, macchiatura, perdite, test di ovulazione, sesso, temperatura basale (entrambe le letture del giorno), peso, acqua, sonno e sessioni di esercizio.</string>
+    <string name="privacy_card_hc_line2">In ingresso: flusso e mestruazioni, macchiatura, perdite, test di ovulazione, sesso, temperatura, peso, acqua, sonno e sessioni di esercizio salvati da altre app in Health Connect.</string>
+    <string name="privacy_card_hc_line3">In uscita: gli stessi tipi dai tuoi registri Willow. Ogni giorno e tipo viene sostituito, non aggiunto due volte, così un nuovo sincronismo non crea duplicati.</string>
+    <string name="privacy_card_hc_line4">Sintomi, umore e note restano solo in Willow.</string>
+    <string name="privacy_card_hc_line5">Health Connect è un archivio sanitario su questo telefono, non un server. Willow non invia nulla a internet tramite esso.</string>
+    <string name="privacy_card_hc_line6">Disattiva l\'interruttore nelle Impostazioni per interrompere la condivisione e rimuovere l\'accesso di Willow in Health Connect.</string>
+    <string name="privacy_card_notif_heading">Notifiche</string>
+    <string name="privacy_card_notif_line1">Di default i promemoria non mostrano dettagli del ciclo sulla schermata di blocco. Dicono solo che c\'è un promemoria di Willow.</string>
+    <string name="privacy_card_notif_line2">Puoi cambiare cosa viene mostrato in Impostazioni → Promemoria → Dettagli notifica.</string>
+    <string name="privacy_card_notif_line3">I promemoria sono notifiche locali di questo telefono. Non è coinvolto alcun server push.</string>
+    <string name="privacy_card_lock_heading">Blocco app</string>
+    <string name="privacy_card_lock_line1">Il blocco app è facoltativo. Quando è attivo, Willow chiede un PIN, oppure l\'impronta o il volto se attivi questa opzione.</string>
+    <string name="privacy_card_lock_line2">Willow salva solo un hash con sale del PIN, mai il PIN stesso. I controlli di impronta e volto sono eseguiti da Android.</string>
+    <string name="privacy_card_lock_line3">Se dimentichi il PIN, Willow non può recuperarlo. Puoi cancellare i dati dell\'app nelle impostazioni di Android per ricominciare.</string>
+    <string name="privacy_card_backup_heading">Backup ed esportazioni</string>
+    <string name="privacy_card_backup_line1">Un backup JSON semplice o un file CSV viene creato solo quando tocchi il pulsante. Va solo dove lo invii tramite il pannello di condivisione.</string>
+    <string name="privacy_card_backup_line2">Un backup crittografato è protetto dalla tua passphrase. Willow conserva la passphrase sigillata su questo telefono perché il backup programmato possa funzionare. Se perdi la passphrase, il backup non può essere aperto.</string>
+    <string name="privacy_card_backup_line3">Il PDF del riepilogo per il medico è creato sul telefono e viene condiviso solo quando tocchi il pulsante di condivisione.</string>
+    <string name="privacy_card_backup_line4">Le importazioni da altri tracker vengono incollate o aperte da te e lette sul telefono. Nulla viene caricato.</string>
+    <string name="privacy_updates_heading">Gli aggiornamenti in una riga</string>
+    <string name="privacy_updates_line">Internet viene usato solo per controllare su GitHub Releases una nuova versione di Willow e per scaricare l\'aggiornamento quando lo chiedi.</string>
+    <string name="privacy_back_to_settings">Torna alle impostazioni</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Schermata Importa -->
+    <string name="importui_title">Importa da un altro tracker</string>
+    <string name="importui_subtitle">Incollato su questo telefono. Nulla viene caricato.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">Importato %1$d giorno</item>
+        <item quantity="many">Importati %1$d giorni</item>
+        <item quantity="other">Importati %1$d giorni</item>
+    </plurals>
+    <string name="importui_import_days">Importa giorni</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">Importa %1$d giorno</item>
+        <item quantity="many">Importa %1$d giorni</item>
+        <item quantity="other">Importa %1$d giorni</item>
+    </plurals>
+    <string name="importui_step1_label">Passo 1 · Incolla il CSV</string>
+    <string name="importui_step1_help">Esporta lo storico da Flo, Clue, Apple Health o Google Health History, apri il file, copialo tutto e incollalo qui. Va bene anche un file con una colonna data e una colonna flusso.</string>
+    <string name="importui_placeholder">Data,Flusso\n2026-11-28,Medio\n…</string>
+    <string name="importui_clear">Svuota</string>
+    <string name="importui_privacy_note">Le righe che incolli restano su questo telefono. Willow le legge e mostra un\'anteprima prima di salvare qualcosa.</string>
+    <string name="importui_step2_label">Passo 2 · Controlla le colonne</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">Sembra %1$s · %2$d riga · separatore %3$s</item>
+        <item quantity="many">Sembra %1$s · %2$d righe · separatore %3$s</item>
+        <item quantity="other">Sembra %1$s · %2$d righe · separatore %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">tabulazione</string>
+    <string name="importui_separator_semicolon">punto e virgola</string>
+    <string name="importui_separator_comma">virgola</string>
+    <string name="importui_no_app_name">Il nome dell\'app non è nell\'intestazione. Va bene: scegli tu le colonne qui sotto.</string>
+    <string name="importui_date_column">Colonna data</string>
+    <string name="importui_flow_column">Colonna flusso</string>
+    <string name="importui_note_column">Colonna note (facoltativa)</string>
+    <string name="importui_none">Nessuna</string>
+    <string name="importui_step3_label">Passo 3 · Anteprima</string>
+    <string name="importui_pick_date">Scegli una colonna data per vedere l\'anteprima.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">Verrà importato %1$d giorno</item>
+        <item quantity="many">Verranno importati %1$d giorni</item>
+        <item quantity="other">Verranno importati %1$d giorni</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · %1$d riga saltata</item>
+        <item quantity="many"> · %1$d righe saltate</item>
+        <item quantity="other"> · %1$d righe saltate</item>
+    </plurals>
+    <string name="importui_skipped_note">Le righe saltate non hanno una data leggibile, sono nel futuro o non hanno flusso né note. I giorni già registrati mantengono i loro dettagli; un flusso importato riempie solo un giorno che non ha ancora flusso.</string>
+    <string name="importui_flow_entry">flusso %1$s</string>
+    <string name="importui_note_entry">nota</string>
+    <string name="importui_more">… e altri %1$d</string>
+</resources>

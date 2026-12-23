@@ -22,7 +22,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.health.HealthConnectRationale
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.theme.WillowColors
@@ -81,13 +85,14 @@ fun HealthPermissionsRationaleScreen(onClose: () -> Unit) {
             LogoMark(modifier = Modifier.size(40.dp))
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Why Willow uses Health Connect",
+                text = stringResource(R.string.healthrat_title),
                 style = MaterialTheme.typography.headlineSmall,
-                color = WillowColors.Ink
+                color = WillowColors.Ink,
+                modifier = Modifier.semantics { heading() }
             )
         }
         Text(
-            text = "Willow asks for Health Connect access only when you turn the switch on in Settings. These are the data types it reads and writes, and what each one is used for.",
+            text = stringResource(R.string.healthrat_intro),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp, bottom = 14.dp)
@@ -98,7 +103,7 @@ fun HealthPermissionsRationaleScreen(onClose: () -> Unit) {
             shape = CircleShape,
             modifier = Modifier.fillMaxWidth().padding(top = 18.dp).height(48.dp)
         ) {
-            Text("Close")
+            Text(stringResource(R.string.action_close))
         }
     }
 }

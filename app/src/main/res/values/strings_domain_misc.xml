@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">Today</string>
+    <string name="datemath_yesterday">Yesterday</string>
+    <string name="datemath_tomorrow">Tomorrow</string>
+    <plurals name="datemath_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="one">%1$d day late</item>
+        <item quantity="other">%1$d days late</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="one">Based on your last %1$d cycle, averaging %2$d days.</item>
+        <item quantity="other">Based on your last %1$d cycles, averaging %2$d days.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">Based on your settings: %1$d day cycle. Log 2 complete cycles and Willow will learn your average.</string>
+    <string name="predictor_explanation_settings">Based on your settings: %1$d day cycle, %2$d day period. Log your periods to improve this.</string>
+    <string name="predictor_irregular_variation">Your cycles varied by %1$d days recently, so this range is wide. Treat it as a rough guide, and log every period start to help.</string>
+    <string name="predictor_irregular_unusual">Your recent cycles were outside the typical %1$d–%2$d day range, so treat these dates as a rough guide. Talk to a doctor if this continues.</string>
+    <string name="predictor_irregular_gap">Some gaps looked like missed logs and were left out of the average.</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">This file is too large to be a Willow backup.</string>
+    <string name="backup_empty">This file is empty, so it is not a Willow backup.</string>
+    <string name="backup_not_backup">This file is not a Willow backup. Choose a file saved by Willow.</string>
+    <string name="backup_no_version">This backup file has no valid version number, so Willow cannot read it.</string>
+    <string name="backup_newer_version">This backup was made by a newer version of Willow. Update the app, then try again.</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub is busy right now and asked Willow to wait. Try again later.</string>
+    <string name="update_release_not_found">Willow could not find the update release on GitHub.</string>
+    <string name="update_github_code">GitHub could not answer the update check right now (code %1$d). Try again later.</string>
+    <string name="update_unreadable_details">Willow could not read the latest update details. Try again later.</string>
+    <string name="update_unreachable">Could not reach GitHub. Check your internet connection and try again.</string>
+    <string name="update_download_failed">Could not download the update. Try again later.</string>
+    <string name="update_download_http_code">Could not download the update. GitHub answered with code %1$d.</string>
+    <string name="update_empty_file">The downloaded update file was empty. Try again.</string>
+    <string name="update_not_willow">The downloaded file is not a Willow update. Nothing was installed.</string>
+    <string name="update_save_failed">Could not save the update file. Try again.</string>
+    <string name="update_download_connection">Could not download the update. Check your internet connection and try again.</string>
+    <string name="update_installer_failed">Android could not open the installer. Try again.</string>
+    <string name="update_new_version_ready">A new version of Willow is ready.</string>
+</resources>

@@ -1,8 +1,11 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
 import com.mangotini.willow.data.ReminderSettings
+import com.mangotini.willow.text.AppStrings
 import java.time.DayOfWeek
 import java.time.LocalDateTime
+import java.time.format.TextStyle
 
 /**
  * Pure rules for reminders: quiet hours, days of the week, next trigger time, and a plain list
@@ -86,52 +89,78 @@ object ReminderPlan {
     ): String {
         val timeText = DateMath.formatTime(effectiveMinutes(minutesOfDay, quietStart, quietEnd, quietEnabled))
         val daysText = when {
-            days.isEmpty() -> "no days chosen"
-            days.size == 7 -> "every day"
-            days == WEEKDAYS -> "weekdays"
-            days == WEEKEND -> "weekends"
-            else -> days.sortedBy { it.value }.joinToString(", ") { it.name.take(3).lowercase().replaceFirstChar { c -> c.uppercase() } }
+            days.isEmpty() -> AppStrings.get(R.string.rplan_no_days)
+            days.size == 7 -> AppStrings.get(R.string.rplan_every_day)
+            days == WEEKDAYS -> AppStrings.get(R.string.rplan_weekdays)
+            days == WEEKEND -> AppStrings.get(R.string.rplan_weekends)
+            else -> days.sortedBy { it.value }.joinToString(", ") { dayShortName(it) }
         }
         val next = nextTrigger(now, minutesOfDay, days, quietStart, quietEnd, quietEnabled)
         val nextText = if (next != null && next.toLocalDate() != now.toLocalDate()) {
-            ", next ${DateMath.formatShort(next.toLocalDate())} at ${DateMath.formatTime(next.hour * 60 + next.minute)}"
+            AppStrings.get(
+                R.string.rplan_next_suffix,
+                DateMath.formatShort(next.toLocalDate()),
+                DateMath.formatTime(next.hour * 60 + next.minute)
+            )
         } else {
             ""
         }
-        return "$timeText, $daysText$nextText"
+        return AppStrings.get(R.string.rplan_schedule, timeText, daysText, nextText)
     }
 
     /** Plain list of every reminder that is set. Empty when none are on. */
     fun describe(settings: ReminderSettings, now: LocalDateTime = LocalDateTime.now()): List<String> {
-        if (settings.silencedAll) return listOf("All reminders are silenced. Nothing will ring until you turn them back on.")
+        if (settings.silencedAll) return listOf(AppStrings.get(R.string.rplan_silenced))
         val lines = mutableListOf<String>()
-        val quiet = "${DateMath.formatTime(settings.quietStartMinutes)} to ${DateMath.formatTime(settings.quietEndMinutes)}"
+        val quiet = AppStrings.get(
+            R.string.rplan_quiet_range,
+            DateMath.formatTime(settings.quietStartMinutes),
+            DateMath.formatTime(settings.quietEndMinutes)
+        )
         if (settings.periodEnabled) {
-            val daysText = if (settings.periodDaysBefore == 1) "1 day before" else "${settings.periodDaysBefore} days before"
-            lines += "Period expected: $daysText, at ${DateMath.formatTime(settings.periodMinutes)} (checked each morning) \u00b7 " + daysTextFor(settings.periodDays)
+            val daysText = AppStrings.plural(R.plurals.reminder_days_before, settings.periodDaysBefore, settings.periodDaysBefore)
+            lines += AppStrings.get(
+                R.string.rplan_period_line,
+                daysText,
+                DateMath.formatTime(settings.periodMinutes),
+                daysTextFor(settings.periodDays)
+            )
         }
         if (settings.dailyLogEnabled) {
-            lines += "Daily log nudge: " + describeSchedule(settings.dailyLogMinutes, settings.dailyLogDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now) +
-                if (settings.skipDailyWhenLogged) " \u00b7 skipped when you already logged" else ""
+            val schedule = describeSchedule(settings.dailyLogMinutes, settings.dailyLogDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            val skip = if (settings.skipDailyWhenLogged) AppStrings.get(R.string.rplan_skipped_suffix) else ""
+            lines += AppStrings.get(R.string.rplan_daily_line, schedule, skip)
         }
         if (settings.pillEnabled) {
-            lines += "Pill or contraception: " + describeSchedule(settings.pillMinutes, settings.pillDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            lines += AppStrings.get(
+                R.string.rplan_pill_line,
+                describeSchedule(settings.pillMinutes, settings.pillDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            )
         }
         if (settings.appointmentEnabled) {
-            lines += "Appointment: " + describeSchedule(settings.appointmentMinutes, settings.appointmentDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            lines += AppStrings.get(
+                R.string.rplan_appointment_line,
+                describeSchedule(settings.appointmentMinutes, settings.appointmentDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            )
         }
         if (settings.backupEnabled) {
-            lines += "Backup reminder: " + describeSchedule(settings.backupMinutes, settings.backupDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            lines += AppStrings.get(
+                R.string.rplan_backup_line,
+                describeSchedule(settings.backupMinutes, settings.backupDays, settings.quietStartMinutes, settings.quietEndMinutes, settings.quietEnabled, now)
+            )
         }
-        if (lines.isEmpty()) return listOf("No reminders are on.")
-        if (settings.quietEnabled) lines += "Quiet hours: $quiet. Reminders during quiet hours move to the end of the window."
+        if (lines.isEmpty()) return listOf(AppStrings.get(R.string.rplan_none_on))
+        if (settings.quietEnabled) lines += AppStrings.get(R.string.rplan_quiet_line, quiet)
         return lines
     }
 
+    private fun dayShortName(day: DayOfWeek): String =
+        day.getDisplayName(TextStyle.SHORT, DateMath.activeLocale())
+
     private fun daysTextFor(days: Set<DayOfWeek>): String = when {
-        days.size == 7 -> "every day"
-        days.isEmpty() -> "no days chosen"
-        else -> days.sortedBy { it.value }.joinToString(", ") { it.name.take(3).lowercase().replaceFirstChar { c -> c.uppercase() } }
+        days.size == 7 -> AppStrings.get(R.string.rplan_every_day)
+        days.isEmpty() -> AppStrings.get(R.string.rplan_no_days)
+        else -> days.sortedBy { it.value }.joinToString(", ") { dayShortName(it) }
     }
 
     /** True when a daily-log nudge should show: it is on, not silenced, and not already logged. */

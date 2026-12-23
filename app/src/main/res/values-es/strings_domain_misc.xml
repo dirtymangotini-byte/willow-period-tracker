@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DateMath: relative days, countdown and day counts -->
+    <string name="datemath_today">Hoy</string>
+    <string name="datemath_yesterday">Ayer</string>
+    <string name="datemath_tomorrow">Mañana</string>
+    <plurals name="datemath_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d de días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <plurals name="datemath_in_days">
+        <item quantity="one">en %1$d día</item>
+        <item quantity="many">en %1$d de días</item>
+        <item quantity="other">en %1$d días</item>
+    </plurals>
+    <plurals name="datemath_days_late">
+        <item quantity="one">%1$d día de retraso</item>
+        <item quantity="many">%1$d de días de retraso</item>
+        <item quantity="other">%1$d días de retraso</item>
+    </plurals>
+    <string name="datemath_range">%1$s – %2$s</string>
+
+    <!-- CyclePredictor: explanation and irregular-history notes -->
+    <plurals name="predictor_explanation_history">
+        <item quantity="one">Basado en tu último ciclo de %1$d, con un promedio de %2$d días.</item>
+        <item quantity="many">Basado en tus últimos %1$d ciclos, con un promedio de %2$d días.</item>
+        <item quantity="other">Basado en tus últimos %1$d ciclos, con un promedio de %2$d días.</item>
+    </plurals>
+    <string name="predictor_explanation_settings_more">Según tus ajustes: ciclo de %1$d días. Registra 2 ciclos completos y Willow aprenderá tu promedio.</string>
+    <string name="predictor_explanation_settings">Según tus ajustes: ciclo de %1$d días, periodo de %2$d días. Registra tus periodos para mejorar esto.</string>
+    <string name="predictor_irregular_variation">Tus ciclos variaron %1$d días recientemente, así que este rango es amplio. Úsalo como orientación aproximada y registra cada inicio de periodo para mejorar.</string>
+    <string name="predictor_irregular_unusual">Tus ciclos recientes estuvieron fuera del rango típico de %1$d–%2$d días, así que toma estas fechas como orientación aproximada. Habla con un médico si continúa.</string>
+    <string name="predictor_irregular_gap">Algunos huecos parecían registros olvidados y se dejaron fuera del promedio.</string>
+
+    <!-- Backup codec: plain-English error messages -->
+    <string name="backup_too_large">Este archivo es demasiado grande para ser una copia de seguridad de Willow.</string>
+    <string name="backup_empty">Este archivo está vacío, así que no es una copia de seguridad de Willow.</string>
+    <string name="backup_not_backup">Este archivo no es una copia de seguridad de Willow. Elige un archivo guardado por Willow.</string>
+    <string name="backup_no_version">Esta copia de seguridad no tiene un número de versión válido, así que Willow no puede leerla.</string>
+    <string name="backup_newer_version">Esta copia de seguridad se hizo con una versión más nueva de Willow. Actualiza la app e inténtalo de nuevo.</string>
+
+    <!-- App updates -->
+    <string name="update_github_busy">GitHub está ocupado ahora mismo y pidió a Willow que espere. Inténtalo más tarde.</string>
+    <string name="update_release_not_found">Willow no encontró la versión de actualización en GitHub.</string>
+    <string name="update_github_code">GitHub no pudo responder a la búsqueda de actualizaciones ahora mismo (código %1$d). Inténtalo más tarde.</string>
+    <string name="update_unreadable_details">Willow no pudo leer los detalles de la última actualización. Inténtalo más tarde.</string>
+    <string name="update_unreachable">No se pudo conectar con GitHub. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="update_download_failed">No se pudo descargar la actualización. Inténtalo más tarde.</string>
+    <string name="update_download_http_code">No se pudo descargar la actualización. GitHub respondió con el código %1$d.</string>
+    <string name="update_empty_file">El archivo de actualización descargado estaba vacío. Inténtalo de nuevo.</string>
+    <string name="update_not_willow">El archivo descargado no es una actualización de Willow. No se instaló nada.</string>
+    <string name="update_save_failed">No se pudo guardar el archivo de actualización. Inténtalo de nuevo.</string>
+    <string name="update_download_connection">No se pudo descargar la actualización. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="update_installer_failed">Android no pudo abrir el instalador. Inténtalo de nuevo.</string>
+    <string name="update_new_version_ready">Hay una nueva versión de Willow disponible.</string>
+</resources>

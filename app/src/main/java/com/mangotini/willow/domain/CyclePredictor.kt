@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
@@ -177,13 +179,11 @@ object CyclePredictor {
         val irregularNote = when {
             keptLengths.size < MIN_COMPLETE_CYCLES -> null
             variationForKept != null && variationForKept > REGULAR_VARIATION_MAX ->
-                "Your cycles varied by $variationForKept days recently, so this range is wide. " +
-                    "Treat it as a rough guide, and log every period start to help."
+                AppStrings.get(R.string.predictor_irregular_variation, variationForKept)
             hasUnusualLength ->
-                "Your recent cycles were outside the typical $TYPICAL_MIN–$TYPICAL_MAX day range, " +
-                    "so treat these dates as a rough guide. Talk to a doctor if this continues."
+                AppStrings.get(R.string.predictor_irregular_unusual, TYPICAL_MIN, TYPICAL_MAX)
             droppedGap ->
-                "Some gaps looked like missed logs and were left out of the average."
+                AppStrings.get(R.string.predictor_irregular_gap)
             else -> null
         }
         val certainty = when {
@@ -193,10 +193,12 @@ object CyclePredictor {
             else -> PredictionCertainty.STEADY
         }
         val explanation = when {
-            usingHistory -> "Based on your last ${keptLengths.size} cycles, averaging $cycleLength days."
+            usingHistory -> AppStrings.plural(
+                R.plurals.predictor_explanation_history, keptLengths.size, keptLengths.size, cycleLength
+            )
             completeCycles(cycles).size >= 1 ->
-                "Based on your settings: $cycleLength day cycle. Log 2 complete cycles and Willow will learn your average."
-            else -> "Based on your settings: $cycleLength day cycle, $periodLength day period. Log your periods to improve this."
+                AppStrings.get(R.string.predictor_explanation_settings_more, cycleLength)
+            else -> AppStrings.get(R.string.predictor_explanation_settings, cycleLength, periodLength)
         }
 
         val insights = CycleInsights(

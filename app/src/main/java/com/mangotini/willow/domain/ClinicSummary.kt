@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 
 /** One heading with its lines in the clinic summary. */
@@ -35,33 +37,49 @@ object ClinicSummary {
         val sortedLogs = logs.sortedBy { it.date }
 
         val summary = mutableListOf<String>()
-        summary += "As of: ${DateMath.formatFull(today)}"
-        summary += "Goal in the app: ${goal.title}"
-        summary += "Last period started: ${DateMath.formatFull(prediction.cycleStart)}"
-        summary += "Average cycle: ${prediction.effectiveCycleLength} days (" +
-            (if (prediction.usingHistory) "learned from logged cycles" else "app setting") + ")"
-        summary += "Average period: ${prediction.effectivePeriodLength} days"
+        summary += AppStrings.get(R.string.clinic_as_of, DateMath.formatFull(today))
+        summary += AppStrings.get(R.string.clinic_goal_in_app, goal.title)
+        summary += AppStrings.get(R.string.clinic_last_period_started, DateMath.formatFull(prediction.cycleStart))
+        summary += AppStrings.get(
+            R.string.clinic_avg_cycle,
+            prediction.effectiveCycleLength,
+            AppStrings.get(
+                if (prediction.usingHistory) R.string.clinic_learned_from_logged else R.string.clinic_app_setting
+            )
+        )
+        summary += AppStrings.get(R.string.clinic_avg_period, prediction.effectivePeriodLength)
         summary += when {
             insights.variationDays != null ->
-                "Cycle variation: ${insights.variationDays} days (longest minus shortest of last " +
-                    "${CyclePredictor.HISTORY_WINDOW} logged cycles)"
-            else -> "Cycle variation: not enough logged cycles yet"
+                AppStrings.get(R.string.clinic_variation, insights.variationDays, CyclePredictor.HISTORY_WINDOW)
+            else -> AppStrings.get(R.string.clinic_variation_not_enough)
         }
-        summary += "Logged cycles: ${insights.cycleCount}"
-        summary += "Next period estimate: ${DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest)} " +
-            "(middle estimate ${DateMath.formatShortWithYear(prediction.nextPeriodStart)})"
-        summary += "Estimated fertile window: ${DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)}, " +
-            "estimated ovulation ${DateMath.formatShort(prediction.ovulation)}"
-        summary += "Estimate confidence: ${prediction.certainty.label}"
+        summary += AppStrings.get(R.string.clinic_logged_cycles, insights.cycleCount)
+        summary += AppStrings.get(
+            R.string.clinic_next_period_estimate,
+            DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest),
+            DateMath.formatShortWithYear(prediction.nextPeriodStart)
+        )
+        summary += AppStrings.get(
+            R.string.clinic_fertile_estimate,
+            DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
+            DateMath.formatShort(prediction.ovulation)
+        )
+        summary += AppStrings.get(R.string.clinic_estimate_confidence, prediction.certainty.label)
         summary += prediction.explanation
-        prediction.irregularNote?.let { summary += "Note: $it" }
+        prediction.irregularNote?.let { summary += AppStrings.get(R.string.clinic_note_prefix, it) }
 
         val historyLines = if (cycles.isEmpty()) {
-            listOf("No cycles logged yet.")
+            listOf(AppStrings.get(R.string.clinic_no_cycles))
         } else {
             cycles.map { cycle ->
-                val length = cycle.cycleLengthDays?.let { "$it days" } ?: "ongoing"
-                "Started ${DateMath.formatFull(cycle.start)} · cycle length $length · period ${cycle.periodLengthDays} days"
+                val length = cycle.cycleLengthDays?.let { AppStrings.get(R.string.clinic_cycle_length_days, it) }
+                    ?: AppStrings.get(R.string.clinic_ongoing)
+                AppStrings.get(
+                    R.string.clinic_cycle_line,
+                    DateMath.formatFull(cycle.start),
+                    length,
+                    cycle.periodLengthDays
+                )
             }
         }
 
@@ -73,50 +91,129 @@ object ClinicSummary {
             .toList().sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
         val symptomLines = buildList {
             if (symptomCounts.isEmpty() && moodCounts.isEmpty()) {
-                add("No symptoms or moods logged.")
+                add(AppStrings.get(R.string.clinic_no_symptoms))
             }
             if (symptomCounts.isNotEmpty()) {
-                add("Symptoms (days logged): " + symptomCounts.take(MAX_SYMPTOM_LINES).joinToString(", ") { "${it.first} ${it.second}" })
+                add(
+                    AppStrings.get(
+                        R.string.clinic_symptoms_days_logged,
+                        symptomCounts.take(MAX_SYMPTOM_LINES).joinToString(", ") {
+                            "${LogOptions.symptomLabel(it.first)} ${it.second}"
+                        }
+                    )
+                )
             }
             if (moodCounts.isNotEmpty()) {
-                add("Moods (days logged): " + moodCounts.take(MAX_SYMPTOM_LINES).joinToString(", ") { "${it.first} ${it.second}" })
+                add(
+                    AppStrings.get(
+                        R.string.clinic_moods_days_logged,
+                        moodCounts.take(MAX_SYMPTOM_LINES).joinToString(", ") {
+                            "${LogOptions.moodLabel(it.first)} ${it.second}"
+                        }
+                    )
+                )
             }
             val discharge = sortedLogs.mapNotNull { it.discharge }.groupingBy { it }.eachCount()
             if (discharge.isNotEmpty()) {
-                add("Discharge: " + discharge.entries.joinToString(", ") { "${it.key} ${it.value}" })
+                add(
+                    AppStrings.get(
+                        R.string.clinic_discharge,
+                        discharge.entries.joinToString(", ") {
+                            "${LogOptions.dischargeLabel(it.key)} ${it.value}"
+                        }
+                    )
+                )
             }
             val temps = sortedLogs.mapNotNull { it.temperatureC }
             if (temps.isNotEmpty()) {
-                add("Temperature logged on ${temps.size} days (${temps.min()}–${temps.max()} °C)")
+                add(
+                    AppStrings.get(
+                        R.string.clinic_temperature,
+                        temps.size,
+                        DateMath.formatOneDecimal(temps.min()),
+                        DateMath.formatOneDecimal(temps.max())
+                    )
+                )
             }
             val weights = sortedLogs.mapNotNull { it.weightKg }
             if (weights.isNotEmpty()) {
-                add("Weight logged on ${weights.size} days (${weights.min()}–${weights.max()} kg)")
+                add(
+                    AppStrings.get(
+                        R.string.clinic_weight,
+                        weights.size,
+                        DateMath.formatOneDecimal(weights.min()),
+                        DateMath.formatOneDecimal(weights.max())
+                    )
+                )
             }
             val positiveTests = sortedLogs.count { it.ovulationTest == "Positive" }
-            if (positiveTests > 0) add("Positive ovulation tests: $positiveTests days")
+            if (positiveTests > 0) add(AppStrings.get(R.string.clinic_positive_ovulation, positiveTests))
             val sleep = sortedLogs.mapNotNull { it.sleepHours }
-            if (sleep.isNotEmpty()) add("Sleep logged on ${sleep.size} days (average ${((sleep.sum() / sleep.size) * 10).toInt() / 10.0} hours)")
+            if (sleep.isNotEmpty()) {
+                add(
+                    AppStrings.get(
+                        R.string.clinic_sleep,
+                        sleep.size,
+                        DateMath.formatOneDecimal(((sleep.sum() / sleep.size) * 10).toInt() / 10.0)
+                    )
+                )
+            }
             val exercise = sortedLogs.mapNotNull { it.exerciseMinutes }.filter { it > 0 }
-            if (exercise.isNotEmpty()) add("Exercise logged on ${exercise.size} days (average ${exercise.sum() / exercise.size} minutes)")
+            if (exercise.isNotEmpty()) {
+                add(AppStrings.get(R.string.clinic_exercise, exercise.size, exercise.sum() / exercise.size))
+            }
             val headacheDays = sortedLogs.count { it.headache in 1..3 }
-            if (headacheDays > 0) add("Headache logged on $headacheDays days")
+            if (headacheDays > 0) add(AppStrings.get(R.string.clinic_headache_logged, headacheDays))
             val backPainDays = sortedLogs.count { it.backPain in 1..3 }
-            if (backPainDays > 0) add("Back pain logged on $backPainDays days")
+            if (backPainDays > 0) add(AppStrings.get(R.string.clinic_back_pain_logged, backPainDays))
             val tendernessDays = sortedLogs.count { it.breastTenderness in 1..3 }
-            if (tendernessDays > 0) add("Breast tenderness logged on $tendernessDays days")
+            if (tendernessDays > 0) add(AppStrings.get(R.string.clinic_tenderness_logged, tendernessDays))
             val cravings = sortedLogs.mapNotNull { it.cravings }.groupingBy { it }.eachCount()
-            if (cravings.isNotEmpty()) add("Cravings: " + cravings.entries.joinToString(", ") { "${it.key} ${it.value}" })
+            if (cravings.isNotEmpty()) {
+                add(
+                    AppStrings.get(
+                        R.string.clinic_cravings,
+                        cravings.entries.joinToString(", ") {
+                            "${LogOptions.cravingsLabel(it.key)} ${it.value}"
+                        }
+                    )
+                )
+            }
             val signs = sortedLogs.flatMap { it.menopauseSigns }.groupingBy { it }.eachCount()
-            if (signs.isNotEmpty()) add("Perimenopause signs (days logged): " + signs.entries.joinToString(", ") { "${it.key} ${it.value}" })
+            if (signs.isNotEmpty()) {
+                add(
+                    AppStrings.get(
+                        R.string.clinic_perimenopause,
+                        signs.entries.joinToString(", ") {
+                            "${LogOptions.menopauseSignLabel(it.key)} ${it.value}"
+                        }
+                    )
+                )
+            }
             val medications = sortedLogs.mapNotNull { it.medication?.takeIf { m -> m.isNotBlank() } }
             if (medications.isNotEmpty()) {
                 val days = medications.size
-                add("Medication logged on $days ${if (days == 1) "day" else "days"}: " + medications.distinct().take(5).joinToString(", ").take(160))
+                add(
+                    AppStrings.plural(
+                        R.plurals.clinic_medication,
+                        days,
+                        days,
+                        medications.distinct().take(5).joinToString(", ").take(160)
+                    )
+                )
             }
             if (prediction.today.let { today -> sortedLogs.any { !it.date.isBefore(today) && it.appointment?.isNotBlank() == true } }) {
-                val next = sortedLogs.filter { !it.date.isBefore(prediction.today) && it.appointment?.isNotBlank() == true }.minByOrNull { it.date }
-                if (next != null) add("Next appointment: ${DateMath.formatFull(next.date)} · ${next.appointment}")
+                val next = sortedLogs.filter { !it.date.isBefore(prediction.today) && it.appointment?.isNotBlank() == true }
+                    .minByOrNull { it.date }
+                if (next != null) {
+                    add(
+                        AppStrings.get(
+                            R.string.clinic_next_appointment,
+                            DateMath.formatFull(next.date),
+                            next.appointment.orEmpty()
+                        )
+                    )
+                }
             }
         }
 
@@ -125,22 +222,29 @@ object ClinicSummary {
             .map { log ->
                 val note = log.note.trim().replace('\n', ' ')
                 val clipped = if (note.length > MAX_NOTE_CHARS) note.take(MAX_NOTE_CHARS) + "…" else note
-                "${DateMath.formatFull(log.date)}: $clipped"
+                AppStrings.get(R.string.clinic_note_line, DateMath.formatFull(log.date), clipped)
             }
-            .ifEmpty { listOf("No notes logged.") }
+            .ifEmpty { listOf(AppStrings.get(R.string.clinic_no_notes)) }
 
         return ClinicReport(
-            title = "Willow cycle summary",
-            subtitle = "For a GP or gynaecologist appointment · prepared ${DateMath.formatFull(today)}",
+            title = AppStrings.get(R.string.clinic_title),
+            subtitle = AppStrings.get(R.string.clinic_subtitle, DateMath.formatFull(today)),
             sections = listOf(
-                ClinicSection("Summary", summary),
-                ClinicSection("Cycle history", historyLines + if (prediction.cycles.size > cycles.size) listOf("(older cycles not shown)") else emptyList()),
-                ClinicSection("Symptoms and moods over time", symptomLines),
-                ClinicSection("Recent notes", noteLines)
+                ClinicSection(AppStrings.get(R.string.clinic_section_summary), summary),
+                ClinicSection(
+                    AppStrings.get(R.string.clinic_section_history),
+                    historyLines + if (prediction.cycles.size > cycles.size) {
+                        listOf(AppStrings.get(R.string.clinic_older_cycles_not_shown))
+                    } else {
+                        emptyList()
+                    }
+                ),
+                ClinicSection(AppStrings.get(R.string.clinic_section_symptoms), symptomLines),
+                ClinicSection(AppStrings.get(R.string.clinic_section_notes), noteLines)
             ),
             footer = listOf(
-                "Predictions in Willow are estimates based on logged dates. They are not medical advice and must not be used as contraception.",
-                "This summary was generated on the phone by Willow. No data was sent anywhere."
+                AppStrings.get(R.string.clinic_footer_1),
+                AppStrings.get(R.string.clinic_footer_2)
             )
         )
     }

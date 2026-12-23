@@ -1,5 +1,7 @@
 package com.mangotini.willow.updates
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import org.json.JSONObject
 
 /** Details of the latest published APK from the android-latest GitHub release. */
@@ -68,7 +70,7 @@ object UpdateCheck {
             .filterNot { VERSION_MARKER.containsMatchIn(it) }
             .joinToString("\n")
             .trim()
-            .ifBlank { "A new version of Willow is ready." }
+            .ifBlank { AppStrings.get(R.string.update_new_version_ready) }
 
     /** Turns "1.2.3" into [1, 2, 3]. A leading "v" is allowed. */
     fun parseVersion(version: String): List<Int> =

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">继续</string>
+    <string name="action_not_now">暂不</string>
+    <string name="action_close">关闭</string>
+    <string name="action_set_time">设置时间</string>
+    <string name="action_log_period">记录经期</string>
+    <string name="action_open_settings">打开设置</string>
+    <string name="action_see_patterns">查看规律</string>
+    <string name="action_today">今天</string>
+    <!-- Help -->
+    <string name="help_title">帮助</string>
+    <string name="help_subtitle">答案可离线查看，不会发送到任何地方。</string>
+    <string name="help_search_label">搜索帮助</string>
+    <string name="help_count_all">%1$d 个答案</string>
+    <string name="help_count_results">%1$d 个匹配答案</string>
+    <string name="help_no_results">没有找到答案</string>
+    <string name="help_no_results_hint">试试更简单的词，例如备份、提醒、导入或 Health Connect。</string>
+    <string name="help_storage_label">Willow 存储的内容</string>
+    <string name="help_storage_short">任何内容都不会离开这部手机。</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">诊断</string>
+    <string name="diagnostics_subtitle">关于此安装的信息，仅保存在这部手机上。</string>
+    <string name="diagnostics_report_label">诊断报告</string>
+    <string name="diagnostics_share">分享诊断</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">重新开始</string>
+    <string name="start_fresh_explainer">清除这部手机上的所有记录、周期记录和设置。你需要输入一个词来确认。</string>
+    <string name="start_fresh_button">重新开始…</string>
+    <string name="start_fresh_title">确定重新开始？</string>
+    <string name="start_fresh_dialog_text">这将删除这部手机上的所有记录、周期记录、提醒和设置。无法撤销。请输入 %1$s 确认。</string>
+    <string name="start_fresh_confirm">全部清除</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">就诊摘要</string>
+    <string name="clinician_subtitle">选择日期范围，然后以文本或 PDF 分享。</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">就诊摘要</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">提醒</string>
+    <string name="settings_reminders_title">安静、灵活的提醒</string>
+    <string name="settings_identity_label">身份</string>
+    <string name="settings_identity_title">Willow 如何称呼你</string>
+    <string name="settings_identity_explainer">选择代词或普通的\"你\"风格，隐藏带性别的词，并说明是谁在记录。</string>
+    <string name="settings_identity_how">Willow 如何称呼你</string>
+    <string name="settings_identity_hide_title">隐藏带性别的词</string>
+    <string name="settings_identity_hide_desc">使用\"人\"和\"人们\"，而不是女人、女性。</string>
+    <string name="settings_identity_example">示例：%1$s</string>
+    <string name="settings_identity_who">谁在记录</string>
+    <string name="settings_identity_note">措辞会改变\"今天\"、Learn 和就诊摘要中的说法。你记录的内容不会改变。</string>
+    <string name="settings_simple_label">无障碍</string>
+    <string name="settings_simple_title">简洁模式</string>
+    <string name="settings_simple_explainer">更大的文字、更少的卡片，额外屏幕集中在一个按钮后。</string>
+    <string name="settings_simple_note">两种模式下文字大小都跟随手机的字体大小设置，最大可到最大字号。</string>
+    <string name="settings_help_label">帮助与诊断</string>
+    <string name="settings_help_title">帮助与诊断</string>
+    <string name="settings_help_note">帮助可离线回答常见问题。诊断显示应用信息和仅保存在这部手机上的简短错误日志。</string>
+    <string name="action_open_help">打开帮助</string>
+    <string name="action_open_diagnostics">打开诊断</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">所有提醒默认关闭，直到你打开。默认情况下，通知不会在锁定屏幕上显示周期详情。</string>
+    <string name="reminders_turn_on">重新打开提醒</string>
+    <string name="reminders_silence_all">静音所有提醒</string>
+    <string name="reminder_period_title">预计经期</string>
+    <string name="reminder_period_sub">每天早上检查。提示经期即将到来。仅供参考。</string>
+    <string name="reminder_daily_title">每日记录提醒</string>
+    <string name="reminder_daily_sub">温和提醒你记录今天的感受。</string>
+    <string name="reminder_skip_title">已记录时跳过</string>
+    <string name="reminder_skip_sub">当天已有记录时不提醒。</string>
+    <string name="reminder_pill_title">药片或避孕</string>
+    <string name="reminder_pill_sub">在你设置的时间提醒。Willow 只是提醒，不是避孕。</string>
+    <string name="reminder_appointment_title">预约</string>
+    <string name="reminder_appointment_sub">在你记录的预约前一天和当天提醒。</string>
+    <string name="reminder_backup_title">备份提醒</string>
+    <string name="reminder_backup_sub">自动加密备份到期时提醒。需要打开本地加密备份。</string>
+    <string name="reminder_quiet_title">免打扰时段</string>
+    <string name="reminder_quiet_sub">免打扰时段内的提醒会移到时段结束时。</string>
+    <string name="reminder_from">从 %1$s</string>
+    <string name="reminder_to">到 %1$s</string>
+    <string name="reminder_time_button">时间：%1$s</string>
+    <string name="reminder_no_days">未选择日期</string>
+    <string name="reminder_every_day">每天</string>
+    <plurals name="reminder_days_count">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="other">提前 %1$d 天</item>
+    </plurals>
+    <string name="reminder_time_period">经期提醒时间</string>
+    <string name="reminder_time_daily">每日记录提醒时间</string>
+    <string name="reminder_time_pill">药片提醒时间</string>
+    <string name="reminder_time_appointment">预约提醒时间</string>
+    <string name="reminder_time_backup">备份提醒时间</string>
+    <string name="reminder_time_quiet_start">免打扰开始时间</string>
+    <string name="reminder_time_quiet_end">免打扰结束时间</string>
+    <string name="reminder_day_mon">一</string>
+    <string name="reminder_day_tue">二</string>
+    <string name="reminder_day_wed">三</string>
+    <string name="reminder_day_thu">四</string>
+    <string name="reminder_day_fri">五</string>
+    <string name="reminder_day_sat">六</string>
+    <string name="reminder_day_sun">日</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow 已锁定</string>
+    <string name="lock_subtitle">输入 PIN 查看你的记录。解锁前不会显示任何内容。</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_unlock_biometric">使用指纹或面容解锁</string>
+    <string name="lock_wrong_pin">PIN 不正确，请重试。</string>
+    <string name="lock_forgot">忘记 PIN？Willow 无法找回。请在 Android 设置中清除应用数据以重新开始。</string>
+    <string name="lock_biometric_title">解锁 Willow</string>
+    <string name="lock_biometric_subtitle">使用指纹或面容</string>
+    <string name="lock_biometric_negative">使用 PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">记录过去的经期</string>
+    <string name="log_past_explainer">选择经期的第一天。Willow 会把这一天以及之后按经期长度计算的天数标记为经期日。之后你可以更改或删除。</string>
+    <string name="log_past_one_month">1 个月前</string>
+    <string name="log_past_one_year">1 年前</string>
+    <string name="log_past_start_date">开始日期：%1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">预测依据</string>
+    <string name="prediction_basis_ranges">下次经期估计：%1$s。易孕期估计：%2$s。</string>
+    <string name="prediction_basis_late">今天已超过中间估计日期。周期变化时很常见。记录新的经期后，新周期才开始。</string>
+    <string name="prediction_basis_footer">这些日期是估计，不是事实。Willow 不是避孕工具。</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">周期长度</string>
+    <string name="cycle_source_history">使用你的历史记录：%1$d 天周期，%2$d 天经期</string>
+    <string name="cycle_source_history_note">根据你最近完整的已记录经期得出。看起来像漏记的间隔会被忽略。</string>
+    <string name="cycle_source_use_settings">改用我的设置</string>
+    <string name="cycle_source_settings">使用你的设置：%1$d 天周期，%2$d 天经期</string>
+    <string name="cycle_source_logs_average">你的记录平均为 %1$d 天周期和 %2$d 天经期。</string>
+    <string name="cycle_source_use_history">使用我的历史记录</string>
+    <string name="cycle_source_needs_two">记录 2 个完整周期后，Willow 会在这里学习你的周期和经期长度。</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">怀孕 · 第 %1$d 孕期</string>
+    <string name="pregnancy_due">预产期 %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">此预产期根据你上次经期开始日（%1$s）计算。你可以在设置中设置或更改。</string>
+    <string name="pregnancy_disclaimer">一般信息，不是医疗建议。助产士或全科医生是你护理的最佳来源。</string>
+    <string name="appointments_label">预约</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">要添加或更改预约，请在日历中打开那一天，并在详细记录中使用\"预约\"字段。</string>
+    <string name="appointment_none">尚未记录预约。</string>
+    <string name="appointment_add_hint">记录未来的一天，打开其详细记录并添加预约备注（例如\"助产士，10:30\"）。它会显示在这里。</string>
+    <string name="perimenopause_label">围绝经期</string>
+    <string name="perimenopause_vary_many">你的周期相差 %1$d 天。周期长度变化在围绝经期很常见。</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="other">你最近的周期相差 %1$d 天。</item>
+    </plurals>
+    <string name="perimenopause_vary_none">记录两个完整周期，看看你的周期变化有多大。</string>
+    <string name="perimenopause_no_signs">尚未记录围绝经期症状。请在当天的详细记录中添加：潮热、盗汗、睡眠、情绪等。</string>
+    <string name="perimenopause_most_signs">最常记录的症状：%1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="other">%1$s（%2$d 天）</item>
+    </plurals>
+    <string name="perimenopause_steady_note">预测基于你记录的日期，周期变化时不太稳定。这是正常的，不是错误。</string>
+    <string name="contraception_label">避孕模式</string>
+    <string name="contraception_body">此模式只记录经期和提醒，不显示易孕期，也不提供怀孕概率估计。</string>
+    <string name="contraception_note">Willow 不是避孕工具。请咨询全科医生、性健康诊所或药房，了解适合你的避孕方式。</string>
+    <!-- Calendar -->
+    <string name="calendar_title">日历</string>
+    <string name="calendar_subtitle">点按任何过去或今天的日期，打开当天记录。</string>
+    <string name="legend_period">经期</string>
+    <string name="legend_predicted">预测</string>
+    <string name="legend_fertile">易孕（估计）</string>
+    <string name="legend_range">估计范围</string>
+    <string name="legend_ovulation">排卵</string>
+    <string name="calendar_day_status_period">经期日</string>
+    <string name="calendar_day_status_predicted">预测经期</string>
+    <string name="calendar_day_status_fertile">易孕日（估计）</string>
+    <string name="calendar_day_status_ovulation">估计排卵</string>
+    <string name="calendar_day_status_logged">有记录</string>
+    <string name="calendar_day_status_today">今天</string>
+    <string name="calendar_day_description">%1$s，%2$s</string>
+    <string name="calendar_this_month">本月</string>
+    <string name="calendar_month_summary">%3$s 有 %1$d 个预测经期日和 %2$d 个易孕日。</string>
+    <string name="calendar_month_empty">%1$s 没有预测经期或易孕日。请查看更接近今天的月份。</string>
+    <string name="calendar_coming_up">即将到来</string>
+    <string name="calendar_next_periods">接下来预测的经期</string>
+    <string name="calendar_estimate_fertility">估计 %1$s · 排卵约在 %2$s</string>
+    <string name="calendar_estimate">估计 %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">上个月</string>
+    <string name="cd_next_month">下个月</string>
+    <string name="cd_decrease">减少</string>
+    <string name="cd_increase">增加</string>
+    <string name="cd_date_selected">已选中</string>
+    <string name="ring_label">周期日</string>
+    <string name="ring_day">第 %1$d 天</string>
+    <string name="ring_late">经期推迟</string>
+    <string name="ring_late_sub">比预测晚 %1$s</string>
+    <string name="ring_ovulation_in">%1$d 天后排卵</string>
+    <string name="ring_ovulation_tomorrow">明天排卵</string>
+    <string name="ring_ovulation_today">今天排卵</string>
+    <string name="ring_ovulation_peak">易孕期高峰</string>
+    <string name="ring_period_today">预计今天来经</string>
+    <string name="ring_period_today_sub">放轻松</string>
+    <string name="ring_period_in">%1$d 天后经期</string>
+</resources>

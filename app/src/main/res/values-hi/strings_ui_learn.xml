@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">जानें</string>
+    <string name="learn_subtitle">छोटे स्वास्थ्य लेख और एक सरल गाइड। ऑफ़लाइन काम करता है।</string>
+    <string name="learn_ask_guide">गाइड से पूछें</string>
+    <string name="learn_ask_guide_subtitle">एक सवाल चुनें। गाइड 3 छोटे सवाल पूछता है और एक जवाब देता है। कोई AI नहीं, कोई इंटरनेट नहीं।</string>
+    <string name="learn_cd_open">खोलें</string>
+    <string name="learn_cd_read">पढ़ें</string>
+    <string name="learn_health_library">स्वास्थ्य पुस्तकालय</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">%1$d छोटा लेख, आसान भाषा में लिखा गया।</item>
+        <item quantity="other">%1$d छोटे लेख, आसान भाषा में लिखे गए।</item>
+    </plurals>
+    <string name="learn_sources_line">स्रोत: %1$s। लिंक आपके ब्राउज़र में खुलते हैं।</string>
+    <string name="learn_sources_for_page">इस पेज के स्रोत</string>
+    <string name="learn_back_to_learn">जानें पर वापस</string>
+    <string name="learn_guide_title">गाइड</string>
+    <string name="learn_question_progress">सवाल %1$d / %2$d</string>
+    <string name="learn_see_answer">जवाब देखें</string>
+    <string name="learn_answer_first">पहले सवालों के जवाब दें</string>
+    <string name="learn_what_this_can_mean">इसका क्या मतलब हो सकता है</string>
+    <string name="learn_what_to_watch">किन बातों पर ध्यान दें</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">डॉक्टर से कब मिलें</string>
+    <string name="learn_read_on_web">%1$s वेब पर पढ़ें</string>
+    <string name="learn_start_again">फिर से शुरू करें</string>
+    <string name="learn_rules_note">आपके जवाब इस फ़ोन पर तय नियमों से जाँचे जाते हैं। कुछ भी कहीं नहीं भेजा जाता।</string>
+    <string name="learn_source_links_note">लिंक आपके ब्राउज़र में खुलते हैं। इन पेजों के लिए Willow ख़ुद इंटरनेट नहीं खोलता।</string>
+    <string name="learn_no_browser">%1$s खोलने के लिए कोई ब्राउज़र नहीं मिला</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">जवाब छिपाएँ</string>
+    <string name="helpscreen_show_answer">जवाब दिखाएँ</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">निजता</string>
+    <string name="privacy_subtitle">क्या आपके फ़ोन पर रहता है, और इंटरनेट इस्तेमाल करने वाली एकमात्र चीज़।</string>
+    <string name="privacy_intro">Willow का कोई अकाउंट, विज्ञापन, ट्रैकिंग या एनालिटिक्स नहीं है। आपके लॉग सिर्फ़ इस ऐप में, इस फ़ोन पर सहेजे जाते हैं।</string>
+    <string name="privacy_card_phone_heading">क्या फ़ोन पर रहता है</string>
+    <string name="privacy_card_phone_line1">हर दैनिक लॉग: फ़्लो, लक्षण, मनोदशा, स्राव, सेक्स, पानी, तापमान, वज़न, ओव्युलेशन टेस्ट और नोट्स।</string>
+    <string name="privacy_card_phone_line2">आपकी साइकिल सेटिंग्स, रिमाइंडर, ऐप-लॉक PIN हैश और बैकअप सेटिंग्स।</string>
+    <string name="privacy_card_phone_line3">आपका साइकिल इतिहास और अनुमान, जो फ़ोन पर ही बनते हैं।</string>
+    <string name="privacy_card_phone_line4">सिर्फ़ इस फ़ोन पर रखा हाल का छोटा एरर लॉग। इसमें वर्शन और एरर की पंक्तियाँ होती हैं, साइकिल की कोई जानकारी नहीं।</string>
+    <string name="privacy_card_phone_line5">यहाँ की कोई चीज़ अपलोड, बिकी या साझा नहीं की जाती। Willow के लिए कोई सर्वर नहीं है।</string>
+    <string name="privacy_card_internet_heading">इंटरनेट इस्तेमाल करने वाली एकमात्र चीज़</string>
+    <string name="privacy_card_internet_line1">अपडेट की जाँच। ऐप खुलने पर दिन में एक बार और जब आप अपडेट जाँचें पर टैप करें, Willow GitHub Releases से Willow का नवीनतम वर्शन पूछता है।</string>
+    <string name="privacy_card_internet_line2">यह आपके या आपकी साइकिल के बारे में कुछ नहीं भेजता। GitHub को एक सामान्य ऐप अनुरोध दिखता है, जैसे वेब पेज का दौरा।</string>
+    <string name="privacy_card_internet_line3">अगर आप अपडेट करें पर टैप करें, तो Willow GitHub से नई APK डाउनलोड करता है। जब तक आप अपडेट इंस्टॉल करें पर टैप न करें, कुछ इंस्टॉल नहीं होता।</string>
+    <string name="privacy_card_internet_line4">कोई दूसरा फ़ीचर इंटरनेट इस्तेमाल नहीं करता। लॉग करना, अनुमान, रिमाइंडर, बैकअप, इम्पोर्ट, क्लिनिक PDF और Health Connect सब बिना नेटवर्क काम करते हैं।</string>
+    <string name="privacy_open_updates">ऐप अपडेट खोलें</string>
+    <string name="privacy_card_hc_heading">Health Connect (डिफ़ॉल्ट रूप से बंद)</string>
+    <string name="privacy_card_hc_line1">जब आप Health Connect चालू करके अनुमति देते हैं, तब Willow इस फ़ोन के Health Connect में सिर्फ़ ये प्रकार पढ़ता और लिखता है: पीरियड फ़्लो और पीरियड दिन, स्पॉटिंग, स्राव, ओव्युलेशन टेस्ट, सेक्स, बेसल शरीर का तापमान (दिन के दोनों तापमान रीडिंग), वज़न, पानी, नींद और व्यायाम सत्र।</string>
+    <string name="privacy_card_hc_line2">अंदर आता है: पीरियड फ़्लो और पीरियड, स्पॉटिंग, स्राव, ओव्युलेशन टेस्ट, सेक्स, तापमान, वज़न, पानी, नींद और व्यायाम सत्र जो दूसरे ऐप्स ने Health Connect में सहेजे हैं।</string>
+    <string name="privacy_card_hc_line3">बाहर जाता है: आपके Willow लॉग से वही प्रकार। हर दिन और प्रकार बदला जाता है, दो बार नहीं जोड़ा जाता, इसलिए फिर से सिंक करने पर दोहराव नहीं बनता।</string>
+    <string name="privacy_card_hc_line4">लक्षण, मनोदशा और नोट्स सिर्फ़ Willow में रहते हैं।</string>
+    <string name="privacy_card_hc_line5">Health Connect इस फ़ोन पर एक स्वास्थ्य भंडार है, सर्वर नहीं। Willow इसके ज़रिए इंटरनेट पर कुछ नहीं भेजता।</string>
+    <string name="privacy_card_hc_line6">शेयरिंग रोकने और Health Connect में Willow की पहुँच हटाने के लिए सेटिंग्स में स्विच बंद करें।</string>
+    <string name="privacy_card_notif_heading">नोटिफ़िकेशन</string>
+    <string name="privacy_card_notif_line1">डिफ़ॉल्ट रूप से रिमाइंडर लॉक स्क्रीन पर साइकिल की कोई जानकारी नहीं दिखाते। वे सिर्फ़ बताते हैं कि Willow का एक रिमाइंडर है।</string>
+    <string name="privacy_card_notif_line2">आप सेटिंग्स → रिमाइंडर → नोटिफ़िकेशन विवरण में बदल सकती हैं कि क्या दिखे।</string>
+    <string name="privacy_card_notif_line3">रिमाइंडर इस फ़ोन से स्थानीय नोटिफ़िकेशन हैं। कोई पुश सर्वर शामिल नहीं है।</string>
+    <string name="privacy_card_lock_heading">ऐप लॉक</string>
+    <string name="privacy_card_lock_line1">ऐप लॉक वैकल्पिक है। चालू होने पर Willow PIN माँगता है, या चालू करने पर आपका फ़िंगरप्रिंट या चेहरा।</string>
+    <string name="privacy_card_lock_line2">Willow सिर्फ़ PIN का साल्टेड हैश सहेजता है, PIN कभी नहीं। फ़िंगरप्रिंट और चेहरे की जाँच Android करता है।</string>
+    <string name="privacy_card_lock_line3">अगर आप PIN भूल जाएँ, तो Willow उसे वापस नहीं ला सकता। नई शुरुआत के लिए Android सेटिंग्स में ऐप डेटा मिटा सकती हैं।</string>
+    <string name="privacy_card_backup_heading">बैकअप और एक्सपोर्ट</string>
+    <string name="privacy_card_backup_line1">सादा JSON बैकअप या CSV फ़ाइल सिर्फ़ तब बनती है जब आप बटन दबाती हैं। यह वहीं जाती है जहाँ आप शेयर शीट से भेजती हैं।</string>
+    <string name="privacy_card_backup_line2">एन्क्रिप्टेड बैकअप आपके पासफ़्रेज़ से लॉक होता है। शेड्यूल किया बैकअप चल सके, इसलिए Willow पासफ़्रेज़ को इस फ़ोन पर सुरक्षित रखता है। पासफ़्रेज़ खोने पर बैकअप नहीं खुल सकता।</string>
+    <string name="privacy_card_backup_line3">क्लिनिक सारांश PDF फ़ोन पर बनती है और सिर्फ़ आपके शेयर बटन दबाने पर साझा होती है।</string>
+    <string name="privacy_card_backup_line4">दूसरे ट्रैकर से इम्पोर्ट आप पेस्ट या खोलती हैं और वे फ़ोन पर पढ़े जाते हैं। कुछ अपलोड नहीं होता।</string>
+    <string name="privacy_updates_heading">अपडेट एक पंक्ति में</string>
+    <string name="privacy_updates_line">इंटरनेट सिर्फ़ GitHub Releases पर Willow का नया वर्शन जाँचने और आपके कहने पर अपडेट डाउनलोड करने के लिए इस्तेमाल होता है।</string>
+    <string name="privacy_back_to_settings">सेटिंग्स पर वापस</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">दूसरे ट्रैकर से इम्पोर्ट करें</string>
+    <string name="importui_subtitle">इस फ़ोन पर पेस्ट किया गया। कुछ अपलोड नहीं होता।</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">%1$d दिन इम्पोर्ट हुआ</item>
+        <item quantity="other">%1$d दिन इम्पोर्ट हुए</item>
+    </plurals>
+    <string name="importui_import_days">दिन इम्पोर्ट करें</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">%1$d दिन इम्पोर्ट करें</item>
+        <item quantity="other">%1$d दिन इम्पोर्ट करें</item>
+    </plurals>
+    <string name="importui_step1_label">चरण 1 · CSV पेस्ट करें</string>
+    <string name="importui_step1_help">Flo, Clue, Apple Health या Google Health History से अपना इतिहास एक्सपोर्ट करें, फ़ाइल खोलें, पूरा कॉपी करें और यहाँ पेस्ट करें। तारीख़ कॉलम और फ़्लो कॉलम वाली फ़ाइल भी काम करती है।</string>
+    <string name="importui_placeholder">Date,Flow\\n2026-11-28,Medium\\n…</string>
+    <string name="importui_clear">साफ़ करें</string>
+    <string name="importui_privacy_note">आप जो पंक्तियाँ पेस्ट करती हैं, वे इस फ़ोन पर रहती हैं। Willow उन्हें पढ़ता है और कुछ सहेजने से पहले झलक दिखाता है।</string>
+    <string name="importui_step2_label">चरण 2 · कॉलम जाँचें</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">ऐसा लगता है: %1$s · %2$d पंक्ति · विभाजक %3$s</item>
+        <item quantity="other">ऐसा लगता है: %1$s · %2$d पंक्तियाँ · विभाजक %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">टैब</string>
+    <string name="importui_separator_semicolon">सेमीकोलन</string>
+    <string name="importui_separator_comma">कॉमा</string>
+    <string name="importui_no_app_name">हेडर में ऐप का नाम नहीं था। कोई बात नहीं: नीचे कॉलम ख़ुद चुनें।</string>
+    <string name="importui_date_column">तारीख़ कॉलम</string>
+    <string name="importui_flow_column">फ़्लो कॉलम</string>
+    <string name="importui_note_column">नोट कॉलम (वैकल्पिक)</string>
+    <string name="importui_none">कोई नहीं</string>
+    <string name="importui_step3_label">चरण 3 · झलक</string>
+    <string name="importui_pick_date">झलक देखने के लिए तारीख़ कॉलम चुनें।</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">%1$d दिन इम्पोर्ट होगा</item>
+        <item quantity="other">%1$d दिन इम्पोर्ट होंगे</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · %1$d पंक्ति छोड़ी गई</item>
+        <item quantity="other"> · %1$d पंक्तियाँ छोड़ी गईं</item>
+    </plurals>
+    <string name="importui_skipped_note">छोड़ी गई पंक्तियों में पढ़ने योग्य तारीख़ नहीं है, वे भविष्य में हैं, या उनमें कोई फ़्लो या नोट नहीं है। जो दिन आपने पहले लॉग किए हैं, उनके विवरण बने रहते हैं; इम्पोर्ट किया फ़्लो सिर्फ़ उस दिन भरता है जिसमें अभी फ़्लो नहीं है।</string>
+    <string name="importui_flow_entry">%1$s फ़्लो</string>
+    <string name="importui_note_entry">नोट</string>
+    <string name="importui_more">… और %1$d</string>
+</resources>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">Apprendre</string>
+    <string name="learn_subtitle">De courts articles santé et un guide simple. Fonctionne hors ligne.</string>
+    <string name="learn_ask_guide">Interroger le guide</string>
+    <string name="learn_ask_guide_subtitle">Choisissez une question. Le guide pose 3 questions courtes et donne une réponse. Pas d’IA, pas d’Internet.</string>
+    <string name="learn_cd_open">Ouvrir</string>
+    <string name="learn_cd_read">Lire</string>
+    <string name="learn_health_library">Bibliothèque santé</string>
+    <plurals name="learn_article_count">
+        <item quantity="one">%1$d court article, rédigé en français simple.</item>
+        <item quantity="many">%1$d courts articles, rédigés en français simple.</item>
+        <item quantity="other">%1$d courts articles, rédigés en français simple.</item>
+    </plurals>
+    <string name="learn_sources_line">Sources : %1$s. Les liens s’ouvrent dans votre navigateur.</string>
+    <string name="learn_sources_for_page">Sources de cette page</string>
+    <string name="learn_back_to_learn">Retour à Apprendre</string>
+    <string name="learn_guide_title">Guide</string>
+    <string name="learn_question_progress">Question %1$d sur %2$d</string>
+    <string name="learn_see_answer">Voir la réponse</string>
+    <string name="learn_answer_first">Répondez d’abord aux questions</string>
+    <string name="learn_what_this_can_mean">Ce que cela peut signifier</string>
+    <string name="learn_what_to_watch">Ce qu’il faut surveiller</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">Quand consulter un médecin</string>
+    <string name="learn_read_on_web">Lire %1$s sur le web</string>
+    <string name="learn_start_again">Recommencer</string>
+    <string name="learn_rules_note">Vos réponses sont comparées à des règles fixes sur ce téléphone. Rien n’est envoyé nulle part.</string>
+    <string name="learn_source_links_note">Les liens s’ouvrent dans votre navigateur. Willow elle-même n’ouvre jamais Internet pour ces pages.</string>
+    <string name="learn_no_browser">Aucun navigateur trouvé pour ouvrir %1$s</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">Masquer la réponse</string>
+    <string name="helpscreen_show_answer">Afficher la réponse</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Confidentialité</string>
+    <string name="privacy_subtitle">Ce qui reste sur votre téléphone et la seule chose qui utilise Internet.</string>
+    <string name="privacy_intro">Willow n’a ni compte, ni publicités, ni suivi, ni analyse d’utilisation. Vos notes sont stockées uniquement dans cette application, sur ce téléphone.</string>
+    <string name="privacy_card_phone_heading">Ce qui reste sur le téléphone</string>
+    <string name="privacy_card_phone_line1">Chaque note quotidienne : flux, symptômes, humeurs, pertes, rapports, eau, température, poids, tests d’ovulation et notes.</string>
+    <string name="privacy_card_phone_line2">Vos réglages de cycle, vos rappels, le hachage de votre code PIN et vos réglages de sauvegarde.</string>
+    <string name="privacy_card_phone_line3">Votre historique de cycle et vos prédictions, calculés sur le téléphone.</string>
+    <string name="privacy_card_phone_line4">Un court journal d’erreurs récent conservé uniquement sur ce téléphone. Il contient des versions et des lignes d’erreurs, sans aucun détail de cycle.</string>
+    <string name="privacy_card_phone_line5">Rien n’est envoyé, vendu ou partagé. Il n’existe aucun serveur Willow.</string>
+    <string name="privacy_card_internet_heading">La seule chose qui utilise Internet</string>
+    <string name="privacy_card_internet_line1">La recherche de mise à jour. Willow demande la dernière version de Willow à GitHub Releases une fois par jour à l’ouverture de l’application, et quand vous touchez Rechercher des mises à jour.</string>
+    <string name="privacy_card_internet_line2">Elle n’envoie rien sur vous ni sur votre cycle. GitHub voit une requête d’application normale, comme une visite de page web.</string>
+    <string name="privacy_card_internet_line3">Si vous touchez Mettre à jour, Willow télécharge le nouvel APK depuis GitHub. Rien n’est installé tant que vous ne touchez pas Installer la mise à jour.</string>
+    <string name="privacy_card_internet_line4">Aucune autre fonction n’utilise Internet. Les notes, les prédictions, les rappels, les sauvegardes, les imports, le PDF pour le médecin et Health Connect fonctionnent sans réseau.</string>
+    <string name="privacy_open_updates">Ouvrir les mises à jour de l’application</string>
+    <string name="privacy_card_hc_heading">Health Connect (désactivé par défaut)</string>
+    <string name="privacy_card_hc_line1">Quand vous activez Health Connect et l’autorisez, Willow lit et écrit uniquement ces types dans Health Connect sur ce téléphone : flux et jours de règles, spotting, pertes, tests d’ovulation, rapports, température basale (les deux mesures de température de la journée), poids, eau, sommeil et séances d’exercice.</string>
+    <string name="privacy_card_hc_line2">Entrée : flux et périodes de règles, spotting, pertes, tests d’ovulation, rapports, température, poids, eau, sommeil et séances d’exercice enregistrés par d’autres applications dans Health Connect.</string>
+    <string name="privacy_card_hc_line3">Sortie : les mêmes types depuis vos notes Willow. Chaque jour et chaque type est remplacé, pas ajouté deux fois, pour qu’une nouvelle synchronisation ne crée jamais de doublon.</string>
+    <string name="privacy_card_hc_line4">Les symptômes, les humeurs et les notes restent uniquement dans Willow.</string>
+    <string name="privacy_card_hc_line5">Health Connect est un stockage de santé sur ce téléphone, pas un serveur. Willow n’envoie rien sur Internet par son intermédiaire.</string>
+    <string name="privacy_card_hc_line6">Désactivez l’interrupteur dans les réglages pour arrêter le partage et retirer l’accès de Willow dans Health Connect.</string>
+    <string name="privacy_card_notif_heading">Notifications</string>
+    <string name="privacy_card_notif_line1">Par défaut, les rappels n’affichent aucun détail de cycle sur l’écran de verrouillage. Ils disent seulement qu’il y a un rappel Willow.</string>
+    <string name="privacy_card_notif_line2">Vous pouvez changer ce qui s’affiche dans Réglages → Rappels → Détail des notifications.</string>
+    <string name="privacy_card_notif_line3">Les rappels sont des notifications locales de ce téléphone. Aucun serveur de notification n’intervient.</string>
+    <string name="privacy_card_lock_heading">Verrouillage de l’application</string>
+    <string name="privacy_card_lock_line1">Le verrouillage est facultatif. Quand il est activé, Willow demande un code PIN, ou votre empreinte ou votre visage si vous activez cette option.</string>
+    <string name="privacy_card_lock_line2">Willow n’enregistre qu’un hachage salé du code PIN, jamais le code lui-même. Les vérifications d’empreinte et de visage sont faites par Android.</string>
+    <string name="privacy_card_lock_line3">Si vous oubliez le code PIN, Willow ne peut pas le récupérer. Vous pouvez effacer les données de l’application dans les réglages Android pour recommencer.</string>
+    <string name="privacy_card_backup_heading">Sauvegardes et exports</string>
+    <string name="privacy_card_backup_line1">Une sauvegarde JSON simple ou un fichier CSV n’est créé que lorsque vous touchez le bouton. Il ne va que là où vous l’envoyez via le menu de partage.</string>
+    <string name="privacy_card_backup_line2">Une sauvegarde chiffrée est protégée par votre phrase secrète. Willow garde la phrase secrète scellée sur ce téléphone pour que la sauvegarde programmée puisse s’exécuter. Si vous perdez la phrase secrète, la sauvegarde ne peut pas être ouverte.</string>
+    <string name="privacy_card_backup_line3">Le PDF du résumé pour le médecin est créé sur le téléphone et n’est partagé que lorsque vous touchez le bouton de partage.</string>
+    <string name="privacy_card_backup_line4">Les imports venant d’autres applications sont collés ou ouverts par vous et lus sur le téléphone. Rien n’est envoyé.</string>
+    <string name="privacy_updates_heading">Les mises à jour en une phrase</string>
+    <string name="privacy_updates_line">Internet n’est utilisé que pour vérifier sur GitHub Releases s’il existe une nouvelle version de Willow et pour télécharger la mise à jour quand vous le demandez.</string>
+    <string name="privacy_back_to_settings">Retour aux réglages</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">Importer depuis une autre application</string>
+    <string name="importui_subtitle">Collé sur ce téléphone. Rien n’est envoyé.</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="one">%1$d jour importé</item>
+        <item quantity="many">%1$d jours importés</item>
+        <item quantity="other">%1$d jours importés</item>
+    </plurals>
+    <string name="importui_import_days">Importer les jours</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="one">Importer %1$d jour</item>
+        <item quantity="many">Importer %1$d jours</item>
+        <item quantity="other">Importer %1$d jours</item>
+    </plurals>
+    <string name="importui_step1_label">Étape 1 · Collez le CSV</string>
+    <string name="importui_step1_help">Exportez votre historique depuis Flo, Clue, Apple Health ou Google Health History, ouvrez le fichier, copiez tout son contenu et collez-le ici. Un fichier avec une colonne de date et une colonne de flux fonctionne aussi.</string>
+    <string name="importui_placeholder">Date,Flux\n2026-11-28,Moyen\n…</string>
+    <string name="importui_clear">Effacer</string>
+    <string name="importui_privacy_note">Les lignes que vous collez restent sur ce téléphone. Willow les lit et affiche un aperçu avant que quoi que ce soit soit enregistré.</string>
+    <string name="importui_step2_label">Étape 2 · Vérifiez les colonnes</string>
+    <plurals name="importui_looks_like">
+        <item quantity="one">Ressemble à %1$s · %2$d ligne · séparateur %3$s</item>
+        <item quantity="many">Ressemble à %1$s · %2$d lignes · séparateur %3$s</item>
+        <item quantity="other">Ressemble à %1$s · %2$d lignes · séparateur %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">tabulation</string>
+    <string name="importui_separator_semicolon">point-virgule</string>
+    <string name="importui_separator_comma">virgule</string>
+    <string name="importui_no_app_name">Le nom de l’application n’était pas dans l’en-tête. Ce n’est pas grave : choisissez vous-même les colonnes ci-dessous.</string>
+    <string name="importui_date_column">Colonne de date</string>
+    <string name="importui_flow_column">Colonne de flux</string>
+    <string name="importui_note_column">Colonne de note (facultatif)</string>
+    <string name="importui_none">Aucune</string>
+    <string name="importui_step3_label">Étape 3 · Aperçu</string>
+    <string name="importui_pick_date">Choisissez une colonne de date pour voir l’aperçu.</string>
+    <plurals name="importui_preview_count">
+        <item quantity="one">%1$d jour sera importé</item>
+        <item quantity="many">%1$d jours seront importés</item>
+        <item quantity="other">%1$d jours seront importés</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="one"> · %1$d ligne ignorée</item>
+        <item quantity="many"> · %1$d lignes ignorées</item>
+        <item quantity="other"> · %1$d lignes ignorées</item>
+    </plurals>
+    <string name="importui_skipped_note">Les lignes ignorées n’ont pas de date lisible, sont dans le futur, ou n’ont ni flux ni note. Les jours que vous avez déjà notés gardent leurs détails ; un flux importé ne remplit qu’un jour qui n’a pas encore de flux.</string>
+    <string name="importui_flow_entry">Flux %1$s</string>
+    <string name="importui_note_entry">note</string>
+    <string name="importui_more">… et %1$d de plus</string>
+</resources>

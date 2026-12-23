@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">कोई दिन नहीं चुना</string>
+    <string name="rplan_every_day">हर दिन</string>
+    <string name="rplan_weekdays">कार्यदिवस</string>
+    <string name="rplan_weekends">सप्ताहांत</string>
+    <string name="rplan_next_suffix">, अगला %1$s को %2$s पर</string>
+    <string name="rplan_schedule">%1$s, %2$s%3$s</string>
+    <string name="rplan_silenced">सभी रिमाइंडर शांत किए गए हैं। जब तक आप उन्हें फिर चालू न करें, कुछ नहीं बजेगा।</string>
+    <string name="rplan_quiet_range">%1$s से %2$s</string>
+    <string name="rplan_period_line">पीरियड की संभावना: %1$s, %2$s पर (हर सुबह जाँचा जाता है) · %3$s</string>
+    <string name="rplan_daily_line">दैनिक लॉग का याद दिलाना: %1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · लॉग पहले से होने पर छोड़ दिया जाता है</string>
+    <string name="rplan_pill_line">गोली या गर्भनिरोधक: %1$s</string>
+    <string name="rplan_appointment_line">अपॉइंटमेंट: %1$s</string>
+    <string name="rplan_backup_line">बैकअप रिमाइंडर: %1$s</string>
+    <string name="rplan_none_on">कोई रिमाइंडर चालू नहीं है।</string>
+    <string name="rplan_quiet_line">शांत समय: %1$s। शांत समय में आने वाले रिमाइंडर अवधि के अंत तक खिसक जाते हैं।</string>
+    <string name="rplan_when_today">आज</string>
+    <string name="rplan_when_tomorrow">कल</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="one">%1$d दिन में</item>
+        <item quantity="other">%1$d दिन में</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="one">%1$d साइकिल</item>
+        <item quantity="other">%1$d साइकिलें</item>
+    </plurals>
+    <string name="insight_trend_not_enough">पर्याप्त डेटा नहीं</string>
+    <string name="insight_trend_shorter">छोटी हो रही हैं</string>
+    <string name="insight_trend_longer">लंबी हो रही हैं</string>
+    <string name="insight_trend_steady">स्थिर</string>
+    <string name="insight_phase_period">पीरियड के दौरान</string>
+    <string name="insight_phase_before">पीरियड से पहले के दिनों में</string>
+    <string name="insight_phase_ovulation">ओव्युलेशन के आसपास</string>
+    <string name="insight_phase_middle">साइकिल के बीच में</string>
+    <string name="insight_basis_based_on">%1$s के आधार पर।</string>
+    <string name="insight_basis_last_cycles">आपकी आख़िरी %1$s के आधार पर।</string>
+    <string name="insight_not_enough_title">अभी पर्याप्त इतिहास नहीं</string>
+    <string name="insight_avg_title">आपकी औसत साइकिल %1$s दिन की है</string>
+    <string name="insight_avg_body">आपकी साइकिलें %1$d दिन से %2$d दिन तक रही हैं। सबसे छोटी साइकिल %3$s को शुरू हुई। सबसे लंबी साइकिल %4$s को शुरू हुई।</string>
+    <string name="insight_avg_not_enough_body">औसत और सीमा दिखाने के लिए Willow को कम से कम 2 पूरी साइकिलें चाहिए। अभी अनुमान आपकी %1$d दिन की सेटिंग इस्तेमाल करते हैं।</string>
+    <string name="insight_var_title">आपकी साइकिलें %1$s हैं</string>
+    <string name="insight_var_very_steady">बहुत स्थिर</string>
+    <string name="insight_var_fairly_steady">काफ़ी स्थिर</string>
+    <string name="insight_var_changeable">बदलती हुई</string>
+    <string name="insight_var_quite_variable">काफ़ी उतार-चढ़ाव वाली</string>
+    <plurals name="insight_var_body">
+        <item quantity="one">आपकी हाल की साइकिलों में सबसे लंबी और सबसे छोटी में %1$d दिन का अंतर है।</item>
+        <item quantity="other">आपकी हाल की साइकिलों में सबसे लंबी और सबसे छोटी में %1$d दिन का अंतर है।</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">अपनी साइकिल की लंबाई में बदलाव देखने के लिए 2 पूरी साइकिलें लॉग करें।</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="one">%1$d पूरी साइकिल</item>
+        <item quantity="other">%1$d पूरी साइकिलें</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">कुछ कहने के लिए Willow को कम से कम %1$s चाहिए। आपके पास अब तक %2$s हैं।</string>
+    <string name="insight_trend_title_not_enough">%1$s: पर्याप्त इतिहास नहीं</string>
+    <string name="insight_trend_title_with_word">%1$s: %2$s</string>
+    <string name="insight_trend_title6">आपकी आख़िरी 6 साइकिलों का रुझान</string>
+    <string name="insight_trend_title12">आपकी आख़िरी 12 साइकिलों का रुझान</string>
+    <string name="insight_period_trend_title">पीरियड की लंबाई का रुझान</string>
+    <string name="insight_unit_days">दिन</string>
+    <string name="insight_trend_steady_cycle">आपकी साइकिल की लंबाई लगभग %1$s %2$s पर स्थिर है।</string>
+    <string name="insight_trend_steady_period">आपके पीरियड की लंबाई लगभग %1$s दिन पर स्थिर है।</string>
+    <string name="insight_trend_body">आपकी साइकिल की लंबाई %1$s है: पहले लगभग %2$s %3$s और हाल में %4$s %5$s।</string>
+    <string name="insight_symptom_pattern">%1$s सबसे ज़्यादा बार %2$s लॉग हुआ (%3$d में से %4$d लॉग किए दिन)।</string>
+    <string name="insight_symptoms_title">लक्षण और साइकिल में उनकी जगह</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="one">आपकी लॉग की गई साइकिलों में लक्षण वाले %1$d दिन के आधार पर।</item>
+        <item quantity="other">आपकी लॉग की गई साइकिलों में लक्षण वाले %1$d दिनों के आधार पर।</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">अभी कोई लक्षण पैटर्न नहीं</string>
+    <string name="insight_no_symptom_patterns_body">कुछ दिनों में लक्षण, सिरदर्द, कमर दर्द या स्तनों में कोमलता लॉग करें। लक्षणों को आपकी साइकिल के उस भाग से मिलाया जाता है जिसमें वे आए।</string>
+    <string name="insight_basis_zero_symptom_days">0 लक्षण वाले दिनों के आधार पर।</string>
+    <string name="insight_no_clear_pattern_title">अभी कोई स्पष्ट लक्षण पैटर्न नहीं</string>
+    <string name="insight_no_clear_pattern_body">कोई एक लक्षण आपकी साइकिल के किसी एक भाग में इतनी बार लॉग नहीं हुआ कि उसे पैटर्न कहा जा सके। लॉग करती रहें, या और दिनों में लॉग करें।</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="one">लक्षण वाले %1$d दिन के आधार पर।</item>
+        <item quantity="other">लक्षण वाले %1$d दिनों के आधार पर।</item>
+    </plurals>
+    <string name="insight_symptom_headache">सिरदर्द</string>
+    <string name="insight_symptom_back_pain">कमर दर्द</string>
+    <string name="insight_symptom_breast_tenderness">स्तनों में कोमलता</string>
+    <string name="insight_range_early">%1$d जल्दी</string>
+    <string name="insight_range_late">%1$d देर से</string>
+    <plurals name="insight_range_title">
+        <item quantity="one">आपका पीरियड %2$d में से %1$d साइकिल में अनुमानित सीमा से बाहर आया</item>
+        <item quantity="other">आपका पीरियड %2$d में से %1$d साइकिलों में अनुमानित सीमा से बाहर आया</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">इस इतिहास में हर पीरियड उस समय Willow द्वारा दी गई अनुमान सीमा के अंदर शुरू हुआ।</string>
+    <string name="insight_range_body_outside">यह सीमा से बाहर शुरू हुआ (%1$s)। सीमा एक अनुमान है, इसलिए कभी-कभी चूक होना सामान्य है। अगर कई साइकिलें सीमा से बाहर हों, तो डॉक्टर से बात करें।</string>
+    <string name="insight_range_basis">उन %1$s के आधार पर जहाँ अनुमान उपलब्ध था।</string>
+    <string name="insight_range_not_enough_body">यह जाँचने के लिए कि आपका पीरियड अनुमानित सीमा में आता है या नहीं, Willow को कम से कम 2 पूरी साइकिलें चाहिए।</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">पहले हफ़्ते। कई लोगों को अभी पता नहीं होता कि वे गर्भवती हैं।</string>
+    <string name="preg_note_2">शुरुआती हफ़्ते। थकान और मतली आम हैं। जब हो सके, आराम करें।</string>
+    <string name="preg_note_3">कई लोगों का पहला प्रसवपूर्व अपॉइंटमेंट इसी समय के आसपास होता है।</string>
+    <string name="preg_note_4">कुछ लोगों में ऊर्जा लौटने लगती है। भोजन और आराम नियमित रखें।</string>
+    <string name="preg_note_5">इस समय के आसपास कई लोगों को पहली बार बच्चे की हलचल महसूस होती है।</string>
+    <string name="preg_note_6">अपॉइंटमेंट में आपकी मिडवाइफ़ आपका ब्लड प्रेशर और बच्चे की वृद्धि जाँचती हैं।</string>
+    <string name="preg_note_7">आराम और नींद कठिन हो सकती है। ऐसी दिनचर्या रखें जो आपकी मदद करे।</string>
+    <string name="preg_note_8">तीसरी तिमाही। अपॉइंटमेंट ज़्यादा बार होने लगते हैं।</string>
+    <string name="preg_note_9">अपने बर्थ प्लान और प्रसव की जगह के बारे में सोचें।</string>
+    <string name="preg_note_10">बच्चे का जन्म जल्द होने वाला है। प्रसव के संकेत सीखें और सवालों के लिए अपनी मिडवाइफ़ से संपर्क करें।</string>
+    <string name="preg_note_11">नियत तारीख़ बीत चुकी है। आपकी मिडवाइफ़ आपकी और बच्चे की जाँच करेंगी। चिंता हो तो अपनी मैटरनिटी यूनिट से संपर्क करें।</string>
+    <string name="preg_week_zero">सप्ताह 0</string>
+    <string name="preg_week_day">सप्ताह %1$d · दिन %2$d</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="one">%1$d दिन बाकी</item>
+        <item quantity="other">%1$d दिन बाकी</item>
+    </plurals>
+    <string name="preg_due_tomorrow">नियत तारीख़ कल</string>
+    <string name="preg_due_today">नियत तारीख़ आज</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="one">नियत तारीख़ से %1$d दिन आगे</item>
+        <item quantity="other">नियत तारीख़ से %1$d दिन आगे</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Willow डायग्नोस्टिक्स</string>
+    <string name="diag_report_app_version">ऐप वर्शन: %1$s (बिल्ड %2$d)</string>
+    <string name="diag_report_android">Android: %1$s (SDK %2$d)</string>
+    <string name="diag_report_device">डिवाइस: %1$s</string>
+    <string name="diag_report_db_version">डेटाबेस वर्शन: %1$d</string>
+    <string name="diag_report_rows">दैनिक लॉग पंक्तियाँ: %1$d</string>
+    <string name="diag_report_period_days">लॉग किए पीरियड दिन: %1$d</string>
+    <string name="diag_report_simple_mode">सरल मोड: %1$s</string>
+    <string name="diag_report_app_lock">ऐप लॉक: %1$s</string>
+    <string name="diag_report_auto_backup">स्वचालित एन्क्रिप्टेड बैकअप: %1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">स्विच: %1$s</string>
+    <string name="diag_report_available">उपलब्ध: %1$s</string>
+    <string name="diag_report_permission">अनुमति मिली: %1$s</string>
+    <string name="diag_report_reminders">रिमाइंडर</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">हाल की गलतियाँ (सिर्फ़ इस फ़ोन पर रखी गई)</string>
+    <string name="diag_report_none_recorded">कोई दर्ज नहीं।</string>
+    <string name="diag_report_footer">इस रिपोर्ट में साइकिल की कोई जानकारी नहीं है। यह फ़ोन पर बनी और सिर्फ़ आपके द्वारा साझा की जाती है।</string>
+    <string name="diag_on">चालू</string>
+    <string name="diag_off">बंद</string>
+    <string name="diag_yes">हाँ</string>
+    <string name="diag_no">नहीं</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow पीरियड ट्रैकर – डेटा सारांश</string>
+    <string name="dsum_created">बनाया गया: %1$s</string>
+    <string name="dsum_goal">लक्ष्य: %1$s</string>
+    <string name="dsum_last_period_start">आख़िरी पीरियड की शुरुआत: %1$s</string>
+    <string name="dsum_avg_cycle">औसत साइकिल की लंबाई: %1$d दिन</string>
+    <string name="dsum_avg_period">औसत पीरियड की लंबाई: %1$d दिन</string>
+    <string name="dsum_next_period">अनुमानित अगला पीरियड: %1$s</string>
+    <string name="dsum_ovulation">अनुमानित ओव्युलेशन: %1$s</string>
+    <string name="dsum_fertile_window">अनुमानित उर्वरता अवधि: %1$s</string>
+    <string name="dsum_cycle_history">साइकिल इतिहास (%1$d दर्ज)</string>
+    <string name="dsum_no_cycles">- अभी कोई साइकिल दर्ज नहीं</string>
+    <string name="dsum_cycle_line">- शुरुआत %1$s · साइकिल %2$s · पीरियड %3$d दिन</string>
+    <string name="dsum_cycle_length_days">%1$d दिन</string>
+    <string name="dsum_ongoing">जारी</string>
+    <string name="dsum_daily_logs">दैनिक लॉग (%1$d)</string>
+    <string name="dsum_no_days">- अभी कोई दिन लॉग नहीं हुआ</string>
+    <string name="dsum_log_line">- %1$s: %2$s</string>
+    <string name="dsum_part_flow">फ़्लो: %1$s</string>
+    <string name="dsum_part_symptoms">लक्षण: %1$s</string>
+    <string name="dsum_part_mood">मनोदशा: %1$s</string>
+    <string name="dsum_part_discharge">स्राव: %1$s</string>
+    <string name="dsum_part_sex">सेक्स: %1$s</string>
+    <string name="dsum_part_ovulation_test">ओव्युलेशन टेस्ट: %1$s</string>
+    <string name="dsum_part_water">पानी: %1$s</string>
+    <string name="dsum_part_temperature">तापमान: %1$s °C</string>
+    <string name="dsum_part_weight">वज़न: %1$s kg</string>
+    <string name="dsum_part_sleep">नींद: %1$s घं</string>
+    <string name="dsum_part_exercise">व्यायाम: %1$s</string>
+    <string name="dsum_part_cravings">खाने की इच्छा: %1$s</string>
+    <string name="dsum_part_appetite">भूख: %1$s</string>
+    <string name="dsum_part_headache">सिरदर्द: %1$s</string>
+    <string name="dsum_part_back_pain">कमर दर्द: %1$s</string>
+    <string name="dsum_part_breast_tenderness">स्तनों में कोमलता: %1$s</string>
+    <string name="dsum_part_skin">त्वचा: %1$s</string>
+    <string name="dsum_part_digestion">पाचन: %1$s</string>
+    <string name="dsum_part_libido">कामेच्छा: %1$s</string>
+    <string name="dsum_part_medication">दवा: %1$s</string>
+    <string name="dsum_part_evening_temperature">शाम का तापमान: %1$s °C</string>
+    <string name="dsum_part_perimenopause">पेरिमेनोपॉज़ के संकेत: %1$s</string>
+    <string name="dsum_part_appointment">अपॉइंटमेंट: %1$s</string>
+    <string name="dsum_part_note">नोट: %1$s</string>
+    <string name="dsum_footer_1">अनुमान लॉग की गई तारीख़ों पर आधारित अंदाज़े हैं। Willow चिकित्सीय सलाह नहीं है</string>
+    <string name="dsum_footer_2">और इसे गर्भनिरोधक के रूप में इस्तेमाल नहीं किया जाना चाहिए।</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">सारांश</string>
+    <string name="clin_section_timeline">समयरेखा (P = पीरियड दिन, . = अन्य दिन)</string>
+    <string name="clin_section_symptoms">लक्षण पैटर्न</string>
+    <string name="clin_section_insights">साइकिल की जानकारी</string>
+    <string name="clin_section_notes">उपयोगकर्ता द्वारा चुने नोट्स</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · साइकिल की लंबाई %1$d दिन</string>
+    <string name="clin_timeline_next_not_in_range"> · अगला पीरियड सीमा में नहीं</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="one">पीरियड %1$s · %2$d दिन%3$s</item>
+        <item quantity="other">पीरियड %1$s · %2$d दिन%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">इस तारीख़ सीमा में कोई पीरियड लॉग नहीं हुआ।</string>
+    <plurals name="clin_date_range">
+        <item quantity="one">तारीख़ सीमा: %1$s से %2$s (%3$d दिन)</item>
+        <item quantity="other">तारीख़ सीमा: %1$s से %2$s (%3$d दिन)</item>
+    </plurals>
+    <string name="clin_goal_in_app">ऐप में लक्ष्य: %1$s</string>
+    <string name="clin_cycles_complete">सीमा में पूरी साइकिलें: %1$d</string>
+    <string name="clin_average_cycle_range">सीमा में औसत साइकिल: %1$s दिन (सबसे छोटी %2$d, सबसे लंबी %3$d, बदलाव %4$d दिन)</string>
+    <string name="clin_period_length_range">सीमा में पीरियड की लंबाई: %1$s दिन</string>
+    <string name="clin_not_enough_cycles">औसत निकालने के लिए इस सीमा में पर्याप्त पूरी साइकिलें नहीं हैं। कम से कम 2 पीरियड लॉग करें।</string>
+    <string name="clin_avg_cycle_used">अनुमान के लिए औसत साइकिल: %1$d दिन (%2$s)</string>
+    <string name="clin_learned_from_logged">लॉग की गई साइकिलों से सीखा गया</string>
+    <string name="clin_app_setting">ऐप सेटिंग</string>
+    <string name="clin_avg_period_used">अनुमान के लिए औसत पीरियड: %1$d दिन</string>
+    <string name="clin_symptoms_days_logged">लक्षण (लॉग किए दिन): %1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="one">सिरदर्द %1$d दिन</item>
+        <item quantity="other">सिरदर्द %1$d दिन</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="one">कमर दर्द %1$d दिन</item>
+        <item quantity="other">कमर दर्द %1$d दिन</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="one">स्तनों में कोमलता %1$d दिन</item>
+        <item quantity="other">स्तनों में कोमलता %1$d दिन</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="one">नींद का औसत %1$s घंटे, %2$d दिन</item>
+        <item quantity="other">नींद का औसत %1$s घंटे, %2$d दिन</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="one">व्यायाम का औसत %1$d मिनट, %2$d दिन</item>
+        <item quantity="other">व्यायाम का औसत %1$d मिनट, %2$d दिन</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">पेरिमेनोपॉज़ के संकेत: %1$s</string>
+    <string name="clin_no_symptoms_in_range">इस सीमा में कोई लक्षण या विस्तृत लॉग फ़ील्ड नहीं।</string>
+    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
+    <string name="clin_note_line">%1$s: %2$s</string>
+    <string name="clin_no_notes_in_range">इस सीमा में कोई नोट नहीं।</string>
+    <string name="clin_older_periods_not_shown">(पुराने पीरियड नहीं दिखाए गए)</string>
+    <string name="clin_title">Willow क्लिनिशियन सारांश</string>
+    <string name="clin_subtitle">डॉक्टर या स्त्रीरोग विशेषज्ञ के अपॉइंटमेंट के लिए · %1$s से %2$s</string>
+    <string name="clin_footer_1">Willow में अनुमान लॉग की गई तारीख़ों पर आधारित अंदाज़े हैं। ये चिकित्सीय सलाह नहीं हैं और इन्हें गर्भनिरोधक के रूप में इस्तेमाल नहीं किया जाना चाहिए।</string>
+    <string name="clin_footer_2">यह सारांश फ़ोन पर Willow द्वारा बनाया गया। कहीं कोई डेटा नहीं भेजा गया।</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">तारीख़ तक: %1$s</string>
+    <string name="clinic_goal_in_app">ऐप में लक्ष्य: %1$s</string>
+    <string name="clinic_last_period_started">आख़िरी पीरियड कब शुरू हुआ: %1$s</string>
+    <string name="clinic_avg_cycle">औसत साइकिल: %1$d दिन (%2$s)</string>
+    <string name="clinic_learned_from_logged">लॉग की गई साइकिलों से सीखा गया</string>
+    <string name="clinic_app_setting">ऐप सेटिंग</string>
+    <string name="clinic_avg_period">औसत पीरियड: %1$d दिन</string>
+    <string name="clinic_variation">साइकिल में बदलाव: %1$d दिन (आख़िरी %2$d लॉग की गई साइकिलों में सबसे लंबी घटा सबसे छोटी)</string>
+    <string name="clinic_variation_not_enough">साइकिल में बदलाव: अभी पर्याप्त साइकिलें लॉग नहीं हुईं</string>
+    <string name="clinic_logged_cycles">लॉग की गई साइकिलें: %1$d</string>
+    <string name="clinic_next_period_estimate">अगले पीरियड का अनुमान: %1$s (मध्य अनुमान %2$s)</string>
+    <string name="clinic_fertile_estimate">अनुमानित उर्वरता अवधि: %1$s, अनुमानित ओव्युलेशन %2$s</string>
+    <string name="clinic_estimate_confidence">अनुमान का भरोसा: %1$s</string>
+    <string name="clinic_note_prefix">नोट: %1$s</string>
+    <string name="clinic_no_cycles">अभी कोई साइकिल लॉग नहीं हुई।</string>
+    <string name="clinic_cycle_line">शुरुआत %1$s · साइकिल की लंबाई %2$s · पीरियड %3$d दिन</string>
+    <string name="clinic_cycle_length_days">%1$d दिन</string>
+    <string name="clinic_ongoing">जारी</string>
+    <string name="clinic_older_cycles_not_shown">(पुरानी साइकिलें नहीं दिखाई गईं)</string>
+    <string name="clinic_no_symptoms">कोई लक्षण या मनोदशा लॉग नहीं हुई।</string>
+    <string name="clinic_symptoms_days_logged">लक्षण (लॉग किए दिन): %1$s</string>
+    <string name="clinic_moods_days_logged">मनोदशा (लॉग किए दिन): %1$s</string>
+    <string name="clinic_discharge">स्राव: %1$s</string>
+    <string name="clinic_temperature">तापमान %1$d दिन लॉग हुआ (%2$s–%3$s °C)</string>
+    <string name="clinic_weight">वज़न %1$d दिन लॉग हुआ (%2$s–%3$s kg)</string>
+    <string name="clinic_positive_ovulation">पॉज़िटिव ओव्युलेशन टेस्ट: %1$d दिन</string>
+    <string name="clinic_sleep">नींद %1$d दिन लॉग हुई (औसत %2$s घंटे)</string>
+    <string name="clinic_exercise">व्यायाम %1$d दिन लॉग हुआ (औसत %2$d मिनट)</string>
+    <string name="clinic_headache_logged">सिरदर्द %1$d दिन लॉग हुआ</string>
+    <string name="clinic_back_pain_logged">कमर दर्द %1$d दिन लॉग हुआ</string>
+    <string name="clinic_tenderness_logged">स्तनों में कोमलता %1$d दिन लॉग हुई</string>
+    <string name="clinic_cravings">खाने की इच्छा: %1$s</string>
+    <string name="clinic_perimenopause">पेरिमेनोपॉज़ के संकेत (लॉग किए दिन): %1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="one">दवा %1$d दिन लॉग हुई: %2$s</item>
+        <item quantity="other">दवा %1$d दिन लॉग हुई: %2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">अगला अपॉइंटमेंट: %1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s: %2$s</string>
+    <string name="clinic_no_notes">कोई नोट लॉग नहीं हुआ।</string>
+    <string name="clinic_title">Willow साइकिल सारांश</string>
+    <string name="clinic_subtitle">डॉक्टर या स्त्रीरोग विशेषज्ञ के अपॉइंटमेंट के लिए · तैयार %1$s</string>
+    <string name="clinic_section_summary">सारांश</string>
+    <string name="clinic_section_history">साइकिल इतिहास</string>
+    <string name="clinic_section_symptoms">समय के साथ लक्षण और मनोदशा</string>
+    <string name="clinic_section_notes">हाल के नोट्स</string>
+    <string name="clinic_footer_1">Willow में अनुमान लॉग की गई तारीख़ों पर आधारित अंदाज़े हैं। ये चिकित्सीय सलाह नहीं हैं और इन्हें गर्भनिरोधक के रूप में इस्तेमाल नहीं किया जाना चाहिए।</string>
+    <string name="clinic_footer_2">यह सारांश फ़ोन पर Willow द्वारा बनाया गया। कहीं कोई डेटा नहीं भेजा गया।</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">Willow में आपका एक रिमाइंडर है।</string>
+    <string name="notif_generic_title">Willow रिमाइंडर</string>
+    <string name="notif_generic_text">अपना रिमाइंडर देखने के लिए Willow खोलें।</string>
+    <string name="notif_daily_title">आज आप कैसी हैं?</string>
+    <string name="notif_daily_text">Willow में अपना फ़्लो, मनोदशा या लक्षण लॉग करने के लिए एक पल निकालें।</string>
+    <string name="notif_period_partner_title">आप जिसका पीरियड ट्रैक कर रही हैं, वह %1$s अपेक्षित है</string>
+    <string name="notif_period_title">आपका पीरियड %1$s अपेक्षित है</string>
+    <string name="notif_period_text">%1$s के लिए अनुमान। यह एक अनुमान है, गर्भनिरोधक नहीं। पैड, टैम्पॉन या कप पास रखें।</string>
+    <string name="notif_pill_title">गर्भनिरोधक रिमाइंडर</string>
+    <string name="notif_pill_text">आपकी गोली या गर्भनिरोधक का समय। Willow सिर्फ़ रिमाइंडर है और आपको सुरक्षित नहीं रखता।</string>
+    <string name="notif_appointment_title">अपॉइंटमेंट %1$s</string>
+    <string name="notif_appointment_text">इस अपॉइंटमेंट के लिए आपने जो विवरण लॉग किए हैं, वे देखने के लिए Willow खोलें।</string>
+    <string name="notif_backup_title">बैकअप का समय</string>
+    <string name="notif_backup_text">Willow खोलें और नवीनतम एन्क्रिप्टेड बैकअप शेयर करें, या सेटिंग्स से सादा बैकअप सहेजें।</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">दैनिक लॉग रिमाइंडर</string>
+    <string name="chan_daily_desc">अपना मन कैसा है, यह लॉग करने की हल्की याद।</string>
+    <string name="chan_period_name">पीरियड जल्द आने वाला है</string>
+    <string name="chan_period_desc">अनुमानित पीरियड से पहले एक इशारा।</string>
+    <string name="chan_pill_name">गोली या गर्भनिरोधक रिमाइंडर</string>
+    <string name="chan_pill_desc">आपके सेट किए समय पर एक रिमाइंडर।</string>
+    <string name="chan_appointment_name">अपॉइंटमेंट रिमाइंडर</string>
+    <string name="chan_appointment_desc">आपके लॉग किए अपॉइंटमेंट की याद।</string>
+    <string name="chan_backup_name">बैकअप रिमाइंडर</string>
+    <string name="chan_backup_desc">बैकअप देय होने पर एक याद।</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">वर्शन %1$s डाउनलोड के लिए तैयार है।</string>
+    <string name="vm_update_up_to_date">आपका ऐप अद्यतित है।</string>
+    <string name="vm_update_downloading">अपडेट डाउनलोड हो रहा है…</string>
+    <string name="vm_update_downloaded">अपडेट डाउनलोड हो गया। Android इंस्टॉलर खोलने के लिए अपडेट इंस्टॉल करें पर टैप करें।</string>
+    <string name="vm_update_follow_installer">अपडेट पूरा करने के लिए Android इंस्टॉलर का पालन करें।</string>
+    <string name="vm_install_permission_ready">इंस्टॉल अनुमति चालू है। Android इंस्टॉलर खोलने के लिए अपडेट इंस्टॉल करें पर टैप करें।</string>
+    <string name="vm_install_permission_on">इंस्टॉल अनुमति चालू है।</string>
+    <string name="vm_install_permission_off">इंस्टॉल अनुमति अभी भी बंद है। अपडेट इंस्टॉल करने के लिए Willow को इसकी ज़रूरत है।</string>
+    <string name="vm_hc_not_connected">नहीं जुड़ा। स्वास्थ्य डेटा पढ़ने और लिखने के लिए Willow को अनुमति चाहिए। कुछ भी साझा नहीं हुआ।</string>
+    <string name="vm_hc_needs_permission">Health Connect को फिर अनुमति चाहिए। अनुमति देने के लिए स्विच बंद करके चालू करें।</string>
+    <string name="vm_hc_off">Health Connect बंद है। Willow ने डेटा साझा करना रोक दिया।</string>
+    <plurals name="vm_hc_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">Health Connect से %1$s इम्पोर्ट हुए। आपके लॉग Health Connect के साथ साझा नहीं हो सके।</string>
+    <string name="vm_hc_connected_no_new">जुड़ गया। Willow ने %1$s Health Connect के साथ साझा किए। इम्पोर्ट करने के लिए कोई नया रिकॉर्ड नहीं।</string>
+    <string name="vm_hc_connected_both">जुड़ गया। Health Connect से %1$s इम्पोर्ट हुए और %2$s साझा किए।</string>
+</resources>

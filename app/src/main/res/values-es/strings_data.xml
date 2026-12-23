@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_enc_min_length">La contraseña necesita al menos %1$d caracteres.</string>
+    <string name="backup_enc_too_large">Este archivo es demasiado grande para ser una copia de seguridad de Willow.</string>
+    <string name="backup_enc_enter_passphrase">Introduce la contraseña de esta copia de seguridad.</string>
+    <string name="backup_enc_not_encrypted">Este archivo no es una copia de seguridad cifrada de Willow.</string>
+    <string name="backup_enc_no_version">Esta copia de seguridad no tiene un número de versión válido.</string>
+    <string name="backup_enc_newer_version">Esta copia de seguridad se hizo con una versión más nueva de Willow. Actualiza la app e inténtalo de nuevo.</string>
+    <string name="backup_enc_damaged">Esta copia de seguridad está dañada y no se puede abrir.</string>
+    <string name="backup_enc_wrong_passphrase">Esa contraseña no abrió la copia de seguridad, o el archivo cambió. Revisa la contraseña e inténtalo de nuevo.</string>
+</resources>

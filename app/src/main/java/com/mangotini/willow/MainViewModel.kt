@@ -44,6 +44,7 @@ import com.mangotini.willow.health.HealthConnectMapper
 import com.mangotini.willow.notifications.Reminders
 import com.mangotini.willow.security.PassphraseVault
 import com.mangotini.willow.security.PinLock
+import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.updates.UpdateCheck
 import com.mangotini.willow.updates.UpdateInfo
 import com.mangotini.willow.updates.UpdateManager
@@ -701,11 +702,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (UpdateCheck.isNewer(info, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)) {
                         repo.clearDismissedUpdateKey()
                         updateFlow.update {
-                            it.copy(checking = false, info = info, message = "Version ${info.versionName} is ready to download.")
+                            it.copy(
+                                checking = false,
+                                info = info,
+                                message = AppStrings.get(R.string.vm_update_ready, info.versionName)
+                            )
                         }
                     } else {
                         updateFlow.update {
-                            it.copy(checking = false, info = null, message = "You are up to date.")
+                            it.copy(
+                                checking = false,
+                                info = null,
+                                message = AppStrings.get(R.string.vm_update_up_to_date)
+                            )
                         }
                     }
                 }
@@ -730,13 +739,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val info = updateFlow.value.info ?: return
         if (updateFlow.value.downloading) return
         viewModelScope.launch {
-            updateFlow.update { it.copy(downloading = true, message = "Downloading the update…") }
+            updateFlow.update {
+                it.copy(downloading = true, message = AppStrings.get(R.string.vm_update_downloading))
+            }
             when (val result = updates.downloadApk(info.apkUrl)) {
                 is UpdateResult.Ok -> updateFlow.update {
                     it.copy(
                         downloading = false,
                         downloadedPath = result.value.absolutePath,
-                        message = "Update downloaded. Tap Install update to open the Android installer."
+                        message = AppStrings.get(R.string.vm_update_downloaded)
                     )
                 }
                 is UpdateResult.Error -> updateFlow.update {
@@ -754,7 +765,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val path = updateFlow.value.downloadedPath ?: return
         when (val result = updates.install(File(path))) {
             is UpdateResult.Ok -> updateFlow.update {
-                it.copy(message = "Follow the Android installer to finish the update.")
+                it.copy(message = AppStrings.get(R.string.vm_update_follow_installer))
             }
             is UpdateResult.Error -> updateFlow.update {
                 it.copy(message = result.message)
@@ -771,9 +782,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         updateFlow.update {
             it.copy(
                 message = when {
-                    granted && it.downloadedPath != null -> "Install permission is on. Tap Install update to open the Android installer."
-                    granted -> "Install permission is on."
-                    else -> "Install permission is still off. Willow needs it to install an update."
+                    granted && it.downloadedPath != null -> AppStrings.get(R.string.vm_install_permission_ready)
+                    granted -> AppStrings.get(R.string.vm_install_permission_on)
+                    else -> AppStrings.get(R.string.vm_install_permission_off)
                 }
             )
         }
@@ -818,7 +829,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         connected = false,
                         needsPermission = false,
                         busy = false,
-                        message = "Not connected. Willow needs permission to read and write health data. Nothing was shared."
+                        message = AppStrings.get(R.string.vm_hc_not_connected)
                     )
                 }
                 return@launch
@@ -842,7 +853,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 healthFlow.update {
                     it.copy(
                         busy = false,
-                        message = "Health Connect needs permission again. Turn the switch off and on to allow it."
+                        message = AppStrings.get(R.string.vm_hc_needs_permission)
                     )
                 }
                 return@launch
@@ -863,7 +874,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     connected = false,
                     needsPermission = false,
                     busy = false,
-                    message = "Health Connect is off. Willow stopped sharing data."
+                    message = AppStrings.get(R.string.vm_hc_off)
                 )
             }
         }
@@ -887,9 +898,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val imported = changed.size
         val shared = merged.size
         return when {
-            !pushed -> "Imported $imported ${dayWord(imported)} from Health Connect. Could not share your logs with Health Connect."
-            imported == 0 -> "Connected. Willow shared $shared ${dayWord(shared)} with Health Connect. No new records to import."
-            else -> "Connected. Imported $imported ${dayWord(imported)} from Health Connect and shared $shared ${dayWord(shared)}."
+            !pushed -> AppStrings.get(R.string.vm_hc_imported_not_pushed, dayPhrase(imported))
+            imported == 0 -> AppStrings.get(R.string.vm_hc_connected_no_new, dayPhrase(shared))
+            else -> AppStrings.get(R.string.vm_hc_connected_both, dayPhrase(imported), dayPhrase(shared))
         }
     }
 
@@ -897,7 +908,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         dao.upsertAll(logs.map { it.toEntity() })
     }
 
-    private fun dayWord(count: Int): String = if (count == 1) "day" else "days"
+    private fun dayPhrase(count: Int): String = AppStrings.plural(R.plurals.vm_hc_days, count, count)
 
     companion object {
         fun factory(application: Application): ViewModelProvider.Factory = viewModelFactory {

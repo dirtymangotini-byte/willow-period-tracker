@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Atrás</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_not_now">Ahora no</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_set_time">Elegir hora</string>
+    <string name="action_log_period">Registrar periodo</string>
+    <string name="action_open_settings">Abrir ajustes</string>
+    <string name="action_see_patterns">Ver patrones</string>
+    <string name="action_today">Hoy</string>
+    <!-- Help -->
+    <string name="help_title">Ayuda</string>
+    <string name="help_subtitle">Las respuestas funcionan sin conexión. Nada se envía a ningún sitio.</string>
+    <string name="help_search_label">Buscar en la ayuda</string>
+    <string name="help_count_all">%1$d respuestas</string>
+    <string name="help_count_results">%1$d respuestas encontradas</string>
+    <string name="help_no_results">No se encontró ninguna respuesta</string>
+    <string name="help_no_results_hint">Prueba con una palabra más sencilla, por ejemplo copia de seguridad, recordatorios, importar o Health Connect.</string>
+    <string name="help_storage_label">Qué guarda Willow</string>
+    <string name="help_storage_short">Nada sale de este teléfono.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Diagnóstico</string>
+    <string name="diagnostics_subtitle">Datos de esta instalación. Solo se guardan en este teléfono.</string>
+    <string name="diagnostics_report_label">Informe de diagnóstico</string>
+    <string name="diagnostics_share">Compartir diagnóstico</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Empezar de cero</string>
+    <string name="start_fresh_explainer">Borra todos los registros, ciclos y ajustes de este teléfono. Tienes que escribir una palabra para confirmar.</string>
+    <string name="start_fresh_button">Empezar de cero…</string>
+    <string name="start_fresh_title">¿Empezar de cero?</string>
+    <string name="start_fresh_dialog_text">Esto borra todos los registros, ciclos, recordatorios y ajustes de este teléfono. No se puede deshacer. Escribe %1$s para confirmar.</string>
+    <string name="start_fresh_confirm">Borrar todo</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Resumen para el médico</string>
+    <string name="clinician_subtitle">Elige un rango de fechas y compártelo como texto o PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Resumen para el médico</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Recordatorios</string>
+    <string name="settings_reminders_title">Recordatorios discretos y flexibles</string>
+    <string name="settings_identity_label">Identidad</string>
+    <string name="settings_identity_title">Cómo se dirige Willow a ti</string>
+    <string name="settings_identity_explainer">Elige pronombres o un estilo con \'tú\', oculta palabras con género y di quién lleva el seguimiento.</string>
+    <string name="settings_identity_how">Cómo se dirige Willow a ti</string>
+    <string name="settings_identity_hide_title">Ocultar palabras con género</string>
+    <string name="settings_identity_hide_desc">Usa \"persona\" y \"personas\" en lugar de mujer o femenino.</string>
+    <string name="settings_identity_example">Ejemplo: %1$s</string>
+    <string name="settings_identity_who">Quién lleva el seguimiento</string>
+    <string name="settings_identity_note">El texto cambia en Hoy, en Aprender y en el resumen para el médico. Nada de lo que registras cambia.</string>
+    <string name="settings_simple_label">Accesibilidad</string>
+    <string name="settings_simple_title">Modo sencillo</string>
+    <string name="settings_simple_explainer">Texto más grande, menos tarjetas y las pantallas extra detrás de un botón.</string>
+    <string name="settings_simple_note">El tamaño del texto sigue el ajuste de fuente de tu teléfono en ambos modos, hasta el tamaño más grande.</string>
+    <string name="settings_help_label">Ayuda y diagnóstico</string>
+    <string name="settings_help_title">Ayuda y diagnóstico</string>
+    <string name="settings_help_note">La ayuda responde preguntas frecuentes sin conexión. El diagnóstico muestra datos de la app y un registro breve de errores que solo se guarda en este teléfono.</string>
+    <string name="action_open_help">Abrir ayuda</string>
+    <string name="action_open_diagnostics">Abrir diagnóstico</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">Todos los recordatorios están desactivados hasta que los actives. Por defecto, las notificaciones no muestran detalles del ciclo en la pantalla de bloqueo.</string>
+    <string name="reminders_turn_on">Volver a activar los recordatorios</string>
+    <string name="reminders_silence_all">Silenciar todos los recordatorios</string>
+    <string name="reminder_period_title">Periodo previsto</string>
+    <string name="reminder_period_sub">Se comprueba cada mañana. Avisa de que el periodo está cerca. Solo es una estimación.</string>
+    <string name="reminder_daily_title">Aviso diario de registro</string>
+    <string name="reminder_daily_sub">Un recordatorio suave para registrar cómo te sientes.</string>
+    <string name="reminder_skip_title">Omitir si ya registré</string>
+    <string name="reminder_skip_sub">No avisa si ese día ya tiene un registro.</string>
+    <string name="reminder_pill_title">Píldora o anticoncepción</string>
+    <string name="reminder_pill_sub">Un recordatorio a la hora que elijas. Willow solo recuerda; no es un método anticonceptivo.</string>
+    <string name="reminder_appointment_title">Cita</string>
+    <string name="reminder_appointment_sub">Avisa el día antes y el mismo día de una cita que hayas registrado.</string>
+    <string name="reminder_backup_title">Recordatorio de copia de seguridad</string>
+    <string name="reminder_backup_sub">Avisa cuando toca tu copia de seguridad cifrada automática. Requiere tener activada la copia de seguridad local cifrada.</string>
+    <string name="reminder_quiet_title">Horas de silencio</string>
+    <string name="reminder_quiet_sub">Un recordatorio dentro de las horas de silencio pasa al final de ese periodo.</string>
+    <string name="reminder_from">De %1$s</string>
+    <string name="reminder_to">A %1$s</string>
+    <string name="reminder_time_button">Hora: %1$s</string>
+    <string name="reminder_no_days">Ningún día elegido</string>
+    <string name="reminder_every_day">Todos los días</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d de días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d día antes</item>
+        <item quantity="many">%1$d de días antes</item>
+        <item quantity="other">%1$d días antes</item>
+    </plurals>
+    <string name="reminder_time_period">Hora del recordatorio de periodo</string>
+    <string name="reminder_time_daily">Hora del aviso diario de registro</string>
+    <string name="reminder_time_pill">Hora del recordatorio de píldora</string>
+    <string name="reminder_time_appointment">Hora del recordatorio de cita</string>
+    <string name="reminder_time_backup">Hora del recordatorio de copia de seguridad</string>
+    <string name="reminder_time_quiet_start">Inicio de las horas de silencio</string>
+    <string name="reminder_time_quiet_end">Fin de las horas de silencio</string>
+    <string name="reminder_day_mon">L</string>
+    <string name="reminder_day_tue">M</string>
+    <string name="reminder_day_wed">X</string>
+    <string name="reminder_day_thu">J</string>
+    <string name="reminder_day_fri">V</string>
+    <string name="reminder_day_sat">S</string>
+    <string name="reminder_day_sun">D</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow está bloqueada</string>
+    <string name="lock_subtitle">Introduce tu PIN para ver tus registros. No se muestra nada hasta que desbloquees.</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_unlock_biometric">Desbloquear con huella o cara</string>
+    <string name="lock_wrong_pin">El PIN no es correcto. Inténtalo de nuevo.</string>
+    <string name="lock_forgot">¿Olvidaste tu PIN? Willow no puede recuperarlo. Borra los datos de la app en los ajustes de Android para empezar de nuevo.</string>
+    <string name="lock_biometric_title">Desbloquear Willow</string>
+    <string name="lock_biometric_subtitle">Usa tu huella o tu cara</string>
+    <string name="lock_biometric_negative">Usar PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Registrar un periodo pasado</string>
+    <string name="log_past_explainer">Elige el primer día del periodo. Willow marca ese día y los siguientes hasta la duración de tu periodo como días de periodo. Puedes cambiarlos o borrarlos después.</string>
+    <string name="log_past_one_month">Hace 1 mes</string>
+    <string name="log_past_one_year">Hace 1 año</string>
+    <string name="log_past_start_date">Fecha de inicio: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">Cómo se calcula</string>
+    <string name="prediction_basis_ranges">Próximo periodo estimado: %1$s. Ventana fértil estimada: %2$s.</string>
+    <string name="prediction_basis_late">Hoy ya pasó la estimación central. Es habitual cuando los ciclos varían. Un nuevo periodo empieza cuando lo registras.</string>
+    <string name="prediction_basis_footer">Estas fechas son estimaciones, no hechos. Willow no es un método anticonceptivo.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Duración del ciclo</string>
+    <string name="cycle_source_history">Según tu historial: ciclo de %1$d días, periodo de %2$d días</string>
+    <string name="cycle_source_history_note">Aprendido de tus últimos periodos completos registrados. Se ignoran los huecos que parecen registros olvidados.</string>
+    <string name="cycle_source_use_settings">Usar mis ajustes</string>
+    <string name="cycle_source_settings">Según tus ajustes: ciclo de %1$d días, periodo de %2$d días</string>
+    <string name="cycle_source_logs_average">Tus registros dan un promedio de ciclo de %1$d días y periodo de %2$d días.</string>
+    <string name="cycle_source_use_history">Usar mi historial</string>
+    <string name="cycle_source_needs_two">Después de 2 ciclos completos registrados, Willow aprenderá aquí la duración de tu ciclo y de tu periodo.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Embarazo · trimestre %1$d</string>
+    <string name="pregnancy_due">Fecha prevista %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">Esta fecha prevista se calcula desde el inicio de tu último periodo (%1$s). Puedes cambiarla en Ajustes.</string>
+    <string name="pregnancy_disclaimer">Información general, no es consejo médico. Tu matrona o médico de cabecera es la mejor fuente para tu cuidado.</string>
+    <string name="appointments_label">Citas</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">Para añadir o cambiar una cita, abre ese día en el calendario y usa el campo Cita del registro detallado.</string>
+    <string name="appointment_none">Aún no hay citas registradas.</string>
+    <string name="appointment_add_hint">Registra un día futuro, abre su registro detallado y añade una nota de cita (por ejemplo \"Matrona, 10:30\"). Aparecerá aquí.</string>
+    <string name="perimenopause_label">Perimenopausia</string>
+    <string name="perimenopause_vary_many">Tus ciclos varían %1$d días. Que cambie la duración del ciclo es común en la perimenopausia.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">Tus ciclos recientes varían %1$d día.</item>
+        <item quantity="many">Tus ciclos recientes varían %1$d de días.</item>
+        <item quantity="other">Tus ciclos recientes varían %1$d días.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Registra dos ciclos completos para ver cuánto cambia tu ciclo.</string>
+    <string name="perimenopause_no_signs">Aún no hay signos de perimenopausia registrados. Añádelos en el registro detallado de un día: sofocos, sudores nocturnos, sueño, estado de ánimo y más.</string>
+    <string name="perimenopause_most_signs">Signos más registrados: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d día)</item>
+        <item quantity="many">%1$s (%2$d de días)</item>
+        <item quantity="other">%1$s (%2$d días)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Las predicciones usan las fechas que registras y son menos estables cuando el ciclo cambia. Es lo esperado, no un error.</string>
+    <string name="contraception_label">Modo anticoncepción</string>
+    <string name="contraception_body">Este modo solo registra tus periodos y recordatorios. No muestra ventana fértil ni probabilidad de embarazo.</string>
+    <string name="contraception_note">Willow no es un método anticonceptivo. Habla con tu médico de cabecera, un centro de salud sexual o una farmacia sobre el método anticonceptivo que te conviene.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Calendario</string>
+    <string name="calendar_subtitle">Toca cualquier día pasado o presente para abrir su registro.</string>
+    <string name="legend_period">Periodo</string>
+    <string name="legend_predicted">Previsto</string>
+    <string name="legend_fertile">Fértil (estimación)</string>
+    <string name="legend_range">Rango estimado</string>
+    <string name="legend_ovulation">Ovulación</string>
+    <string name="calendar_day_status_period">día de periodo</string>
+    <string name="calendar_day_status_predicted">periodo previsto</string>
+    <string name="calendar_day_status_fertile">día fértil, estimación</string>
+    <string name="calendar_day_status_ovulation">ovulación estimada</string>
+    <string name="calendar_day_status_logged">tiene registro</string>
+    <string name="calendar_day_status_today">hoy</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">Este mes</string>
+    <string name="calendar_month_summary">%1$d días de periodo previsto y %2$d días fértiles en %3$s.</string>
+    <string name="calendar_month_empty">No hay días de periodo previsto ni fértiles en %1$s. Mira un mes más cercano a hoy.</string>
+    <string name="calendar_coming_up">Próximamente</string>
+    <string name="calendar_next_periods">Próximos periodos previstos</string>
+    <string name="calendar_estimate_fertility">Estimación %1$s · ovulación cerca del %2$s</string>
+    <string name="calendar_estimate">Estimación %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Mes anterior</string>
+    <string name="cd_next_month">Mes siguiente</string>
+    <string name="cd_decrease">Disminuir</string>
+    <string name="cd_increase">Aumentar</string>
+    <string name="cd_date_selected">seleccionado</string>
+    <string name="ring_label">Día del ciclo</string>
+    <string name="ring_day">Día %1$d</string>
+    <string name="ring_late">El periodo va con retraso</string>
+    <string name="ring_late_sub">%1$s después de lo previsto</string>
+    <string name="ring_ovulation_in">Ovulación en %1$d días</string>
+    <string name="ring_ovulation_tomorrow">Ovulación mañana</string>
+    <string name="ring_ovulation_today">Ovulación hoy</string>
+    <string name="ring_ovulation_peak">Punto máximo de la ventana fértil</string>
+    <string name="ring_period_today">Periodo previsto para hoy</string>
+    <string name="ring_period_today_sub">Tómatelo con calma</string>
+    <string name="ring_period_in">Periodo en %1$d días</string>
+</resources>

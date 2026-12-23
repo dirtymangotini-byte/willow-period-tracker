@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReminderPlan -->
+    <string name="rplan_no_days">未选择日期</string>
+    <string name="rplan_every_day">每天</string>
+    <string name="rplan_weekdays">工作日</string>
+    <string name="rplan_weekends">周末</string>
+    <string name="rplan_next_suffix">，下次 %1$s %2$s</string>
+    <string name="rplan_schedule">%1$s，%2$s%3$s</string>
+    <string name="rplan_silenced">所有提醒已静音。在你重新打开前不会响铃。</string>
+    <string name="rplan_quiet_range">%1$s 至 %2$s</string>
+    <string name="rplan_period_line">预计经期：%1$s，时间 %2$s（每天早上检查）· %3$s</string>
+    <string name="rplan_daily_line">每日记录提醒：%1$s%2$s</string>
+    <string name="rplan_skipped_suffix"> · 已记录时跳过</string>
+    <string name="rplan_pill_line">药片或避孕：%1$s</string>
+    <string name="rplan_appointment_line">预约：%1$s</string>
+    <string name="rplan_backup_line">备份提醒：%1$s</string>
+    <string name="rplan_none_on">没有打开的提醒。</string>
+    <string name="rplan_quiet_line">免打扰时段：%1$s。免打扰时段内的提醒会移到时段结束时。</string>
+    <string name="rplan_when_today">今天</string>
+    <string name="rplan_when_tomorrow">明天</string>
+    <plurals name="rplan_when_in_days">
+        <item quantity="other">%1$d 天后</item>
+    </plurals>
+
+    <!-- CycleInsightEngine -->
+    <plurals name="insight_cycle_word">
+        <item quantity="other">%1$d 个周期</item>
+    </plurals>
+    <string name="insight_trend_not_enough">数据不足</string>
+    <string name="insight_trend_shorter">变短</string>
+    <string name="insight_trend_longer">变长</string>
+    <string name="insight_trend_steady">稳定</string>
+    <string name="insight_phase_period">在经期</string>
+    <string name="insight_phase_before">在经期前几天</string>
+    <string name="insight_phase_ovulation">在排卵前后</string>
+    <string name="insight_phase_middle">在周期中间</string>
+    <string name="insight_basis_based_on">基于 %1$s。</string>
+    <string name="insight_basis_last_cycles">基于你最近 %1$s。</string>
+    <string name="insight_not_enough_title">历史记录还不够</string>
+    <string name="insight_avg_title">你的平均周期为 %1$s 天</string>
+    <string name="insight_avg_body">你的周期在 %1$d 天到 %2$d 天之间。最短周期开始于 %3$s。最长周期开始于 %4$s。</string>
+    <string name="insight_avg_not_enough_body">Willow 至少需要 2 个完整周期才能显示平均值和范围。目前预测使用你设置的 %1$d 天。</string>
+    <string name="insight_var_title">你的周期%1$s</string>
+    <string name="insight_var_very_steady">非常稳定</string>
+    <string name="insight_var_fairly_steady">相当稳定</string>
+    <string name="insight_var_changeable">有变化</string>
+    <string name="insight_var_quite_variable">变化较大</string>
+    <plurals name="insight_var_body">
+        <item quantity="other">你最近周期中最长与最短相差 %1$d 天。</item>
+    </plurals>
+    <string name="insight_var_not_enough_body">记录 2 个完整周期，看看你的周期长度变化有多大。</string>
+    <plurals name="insight_complete_cycles">
+        <item quantity="other">%1$d 个完整周期</item>
+    </plurals>
+    <string name="insight_trend_not_enough_body">Willow 至少需要 %1$s 才能说明。你目前有 %2$s。</string>
+    <string name="insight_trend_title_not_enough">%1$s：历史记录不足</string>
+    <string name="insight_trend_title_with_word">%1$s：%2$s</string>
+    <string name="insight_trend_title6">最近 6 个周期的趋势</string>
+    <string name="insight_trend_title12">最近 12 个周期的趋势</string>
+    <string name="insight_period_trend_title">经期长度趋势</string>
+    <string name="insight_unit_days">天</string>
+    <string name="insight_trend_steady_cycle">你的周期长度稳定在约 %1$s %2$s。</string>
+    <string name="insight_trend_steady_period">你的经期长度稳定在约 %1$s 天。</string>
+    <string name="insight_trend_body">你的周期长度%1$s：较早约 %2$s %3$s，最近约 %4$s %5$s。</string>
+    <string name="insight_symptom_pattern">%1$s最常记录在%2$s（%3$d/%4$d 个记录日）。</string>
+    <string name="insight_symptoms_title">症状及其在周期中的位置</string>
+    <plurals name="insight_basis_symptom_days">
+        <item quantity="other">基于你已记录周期中有症状的 %1$d 天。</item>
+    </plurals>
+    <string name="insight_no_symptom_patterns_title">还没有症状规律</string>
+    <string name="insight_no_symptom_patterns_body">在几天里记录症状、头痛、背痛或乳房胀痛。症状会对应到它们出现的周期阶段。</string>
+    <string name="insight_basis_zero_symptom_days">基于 0 个症状日。</string>
+    <string name="insight_no_clear_pattern_title">还没有明显的症状规律</string>
+    <string name="insight_no_clear_pattern_body">还没有任何单一症状在某阶段记录得足够频繁，可以称为规律。请继续记录，或在更多天记录。</string>
+    <plurals name="insight_basis_symptom_simple">
+        <item quantity="other">基于有症状的 %1$d 天。</item>
+    </plurals>
+    <string name="insight_symptom_headache">头痛</string>
+    <string name="insight_symptom_back_pain">背痛</string>
+    <string name="insight_symptom_breast_tenderness">乳房胀痛</string>
+    <string name="insight_range_early">提前 %1$d</string>
+    <string name="insight_range_late">推迟 %1$d</string>
+    <plurals name="insight_range_title">
+        <item quantity="other">在 %2$d 个周期中，有 %1$d 个周期的经期落在预测范围之外</item>
+    </plurals>
+    <string name="insight_range_body_all_inside">这段历史中的每次经期都在 Willow 当时给出的估计范围内开始。</string>
+    <string name="insight_range_body_outside">它在范围外开始（%1$s）。范围是估计，偶尔偏差是正常的。如果很多周期都在范围外，请咨询全科医生。</string>
+    <string name="insight_range_basis">基于 %1$s（当时有预测可用）。</string>
+    <string name="insight_range_not_enough_body">Willow 至少需要 2 个完整周期，才能检查经期是否落在预测范围内。</string>
+
+    <!-- Pregnancy -->
+    <string name="preg_note_1">最初的几周。许多人还不知道自己怀孕了。</string>
+    <string name="preg_note_2">孕早期。疲倦和恶心很常见。能休息时就休息。</string>
+    <string name="preg_note_3">大约现在，许多人会进行第一次产前检查。</string>
+    <string name="preg_note_4">有些人开始恢复精力。保持规律饮食和休息。</string>
+    <string name="preg_note_5">大约在这个阶段，许多人第一次感觉到胎动。</string>
+    <string name="preg_note_6">助产士会在预约时检查你的血压和宝宝的生长情况。</string>
+    <string name="preg_note_7">休息和睡眠可能变得更困难。保持对你有效的作息。</string>
+    <string name="preg_note_8">孕晚期。检查会更加频繁。</string>
+    <string name="preg_note_9">考虑你的分娩计划以及在哪里分娩。</string>
+    <string name="preg_note_10">宝宝快出生了。了解分娩的征兆，有疑问请联系助产士。</string>
+    <string name="preg_note_11">已超过预产期。助产士会检查你和宝宝。如果有担心，请联系产科。</string>
+    <string name="preg_week_zero">第 0 周</string>
+    <string name="preg_week_day">第 %1$d 周 · 第 %2$d 天</string>
+    <plurals name="preg_days_to_go">
+        <item quantity="other">还有 %1$d 天</item>
+    </plurals>
+    <string name="preg_due_tomorrow">明天到预产期</string>
+    <string name="preg_due_today">今天到预产期</string>
+    <plurals name="preg_days_overdue">
+        <item quantity="other">超过预产期 %1$d 天</item>
+    </plurals>
+
+    <!-- DiagnosticsReport -->
+    <string name="diag_report_title">Willow 诊断</string>
+    <string name="diag_report_app_version">应用版本：%1$s（构建 %2$d）</string>
+    <string name="diag_report_android">Android：%1$s（SDK %2$d）</string>
+    <string name="diag_report_device">设备：%1$s</string>
+    <string name="diag_report_db_version">数据库版本：%1$d</string>
+    <string name="diag_report_rows">每日记录行数：%1$d</string>
+    <string name="diag_report_period_days">已记录经期日：%1$d</string>
+    <string name="diag_report_simple_mode">简洁模式：%1$s</string>
+    <string name="diag_report_app_lock">应用锁：%1$s</string>
+    <string name="diag_report_auto_backup">自动加密备份：%1$s</string>
+    <string name="diag_report_health_connect">Health Connect</string>
+    <string name="diag_report_switch">开关：%1$s</string>
+    <string name="diag_report_available">可用性：%1$s</string>
+    <string name="diag_report_permission">已授予权限：%1$s</string>
+    <string name="diag_report_reminders">提醒</string>
+    <string name="diag_report_bullet">- %1$s</string>
+    <string name="diag_report_recent_errors">最近的错误（仅保存在这部手机上）</string>
+    <string name="diag_report_none_recorded">没有记录。</string>
+    <string name="diag_report_footer">此报告没有周期详情。它在这部手机上生成，仅由你分享。</string>
+    <string name="diag_on">开</string>
+    <string name="diag_off">关</string>
+    <string name="diag_yes">是</string>
+    <string name="diag_no">否</string>
+
+    <!-- DataSummary -->
+    <string name="dsum_title">Willow 经期记录 – 数据摘要</string>
+    <string name="dsum_created">创建时间：%1$s</string>
+    <string name="dsum_goal">目标：%1$s</string>
+    <string name="dsum_last_period_start">上次经期开始：%1$s</string>
+    <string name="dsum_avg_cycle">平均周期长度：%1$d 天</string>
+    <string name="dsum_avg_period">平均经期长度：%1$d 天</string>
+    <string name="dsum_next_period">预测下次经期：%1$s</string>
+    <string name="dsum_ovulation">预测排卵：%1$s</string>
+    <string name="dsum_fertile_window">预测易孕期：%1$s</string>
+    <string name="dsum_cycle_history">周期历史（已记录 %1$d 个）</string>
+    <string name="dsum_no_cycles">- 尚未记录周期</string>
+    <string name="dsum_cycle_line">- 开始 %1$s · 周期 %2$s · 经期 %3$d 天</string>
+    <string name="dsum_cycle_length_days">%1$d 天</string>
+    <string name="dsum_ongoing">进行中</string>
+    <string name="dsum_daily_logs">每日记录（%1$d）</string>
+    <string name="dsum_no_days">- 尚未记录任何一天</string>
+    <string name="dsum_log_line">- %1$s：%2$s</string>
+    <string name="dsum_part_flow">经量：%1$s</string>
+    <string name="dsum_part_symptoms">症状：%1$s</string>
+    <string name="dsum_part_mood">心情：%1$s</string>
+    <string name="dsum_part_discharge">分泌物：%1$s</string>
+    <string name="dsum_part_sex">性行为：%1$s</string>
+    <string name="dsum_part_ovulation_test">排卵测试：%1$s</string>
+    <string name="dsum_part_water">饮水：%1$s</string>
+    <string name="dsum_part_temperature">体温：%1$s °C</string>
+    <string name="dsum_part_weight">体重：%1$s kg</string>
+    <string name="dsum_part_sleep">睡眠：%1$s 小时</string>
+    <string name="dsum_part_exercise">运动：%1$s</string>
+    <string name="dsum_part_cravings">嘴馋：%1$s</string>
+    <string name="dsum_part_appetite">食欲：%1$s</string>
+    <string name="dsum_part_headache">头痛：%1$s</string>
+    <string name="dsum_part_back_pain">背痛：%1$s</string>
+    <string name="dsum_part_breast_tenderness">乳房胀痛：%1$s</string>
+    <string name="dsum_part_skin">皮肤：%1$s</string>
+    <string name="dsum_part_digestion">消化：%1$s</string>
+    <string name="dsum_part_libido">性欲：%1$s</string>
+    <string name="dsum_part_medication">用药：%1$s</string>
+    <string name="dsum_part_evening_temperature">晚间体温：%1$s °C</string>
+    <string name="dsum_part_perimenopause">围绝经期症状：%1$s</string>
+    <string name="dsum_part_appointment">预约：%1$s</string>
+    <string name="dsum_part_note">备注：%1$s</string>
+    <string name="dsum_footer_1">预测是根据已记录日期做出的估计。Willow 不是医疗建议，</string>
+    <string name="dsum_footer_2">也不能用作避孕方法。</string>
+
+    <!-- ClinicianSummary -->
+    <string name="clin_section_summary">摘要</string>
+    <string name="clin_section_timeline">时间线（P = 经期日，. = 其他日）</string>
+    <string name="clin_section_symptoms">症状模式</string>
+    <string name="clin_section_insights">周期洞察</string>
+    <string name="clin_section_notes">用户选择的备注</string>
+    <string name="clin_range_short_full">%1$s - %2$s</string>
+    <string name="clin_timeline_cycle_length"> · 周期长度 %1$d 天</string>
+    <string name="clin_timeline_next_not_in_range"> · 下次经期不在范围内</string>
+    <plurals name="clin_timeline_line">
+        <item quantity="other">经期 %1$s · %2$d 天%3$s</item>
+    </plurals>
+    <string name="clin_timeline_bar">  %1$s</string>
+    <string name="clin_no_periods_in_range">此日期范围内没有记录的经期。</string>
+    <plurals name="clin_date_range">
+        <item quantity="other">日期范围：%1$s 至 %2$s（%3$d 天）</item>
+    </plurals>
+    <string name="clin_goal_in_app">应用中的目标：%1$s</string>
+    <string name="clin_cycles_complete">范围内完整周期：%1$d</string>
+    <string name="clin_average_cycle_range">范围内平均周期：%1$s 天（最短 %2$d，最长 %3$d，变化 %4$d 天）</string>
+    <string name="clin_period_length_range">范围内经期长度：%1$s 天</string>
+    <string name="clin_not_enough_cycles">此范围内没有足够的完整周期来计算平均值。请至少记录 2 次经期。</string>
+    <string name="clin_avg_cycle_used">用于预测的平均周期：%1$d 天（%2$s）</string>
+    <string name="clin_learned_from_logged">来自已记录周期</string>
+    <string name="clin_app_setting">应用设置</string>
+    <string name="clin_avg_period_used">用于预测的平均经期：%1$d 天</string>
+    <string name="clin_symptoms_days_logged">症状（记录天数）：%1$s</string>
+    <plurals name="clin_headache_days">
+        <item quantity="other">头痛 %1$d 天</item>
+    </plurals>
+    <plurals name="clin_back_pain_days">
+        <item quantity="other">背痛 %1$d 天</item>
+    </plurals>
+    <plurals name="clin_breast_tenderness_days">
+        <item quantity="other">乳房胀痛 %1$d 天</item>
+    </plurals>
+    <plurals name="clin_sleep_average">
+        <item quantity="other">睡眠平均 %1$s 小时，共 %2$d 天</item>
+    </plurals>
+    <plurals name="clin_exercise_average">
+        <item quantity="other">运动平均 %1$d 分钟，共 %2$d 天</item>
+    </plurals>
+    <string name="clin_perimenopause_signs">围绝经期症状：%1$s</string>
+    <string name="clin_no_symptoms_in_range">此范围内没有症状或详细记录字段。</string>
+    <string name="clin_insight_line">%1$s。%2$s（%3$s）</string>
+    <string name="clin_note_line">%1$s：%2$s</string>
+    <string name="clin_no_notes_in_range">此范围内没有备注。</string>
+    <string name="clin_older_periods_not_shown">（未显示更早的经期）</string>
+    <string name="clin_title">Willow 就诊摘要</string>
+    <string name="clin_subtitle">用于全科医生或妇科医生就诊 · %1$s 至 %2$s</string>
+    <string name="clin_footer_1">Willow 中的预测是根据已记录日期做出的估计。它们不是医疗建议，不能用作避孕方法。</string>
+    <string name="clin_footer_2">此摘要由 Willow 在这部手机上生成。没有向任何地方发送数据。</string>
+
+    <!-- ClinicSummary -->
+    <string name="clinic_as_of">截至：%1$s</string>
+    <string name="clinic_goal_in_app">应用中的目标：%1$s</string>
+    <string name="clinic_last_period_started">上次经期开始：%1$s</string>
+    <string name="clinic_avg_cycle">平均周期：%1$d 天（%2$s）</string>
+    <string name="clinic_learned_from_logged">来自已记录周期</string>
+    <string name="clinic_app_setting">应用设置</string>
+    <string name="clinic_avg_period">平均经期：%1$d 天</string>
+    <string name="clinic_variation">周期变化：%1$d 天（最近 %2$d 个已记录周期的最长减最短）</string>
+    <string name="clinic_variation_not_enough">周期变化：已记录周期还不够</string>
+    <string name="clinic_logged_cycles">已记录周期：%1$d</string>
+    <string name="clinic_next_period_estimate">下次经期估计：%1$s（中间估计 %2$s）</string>
+    <string name="clinic_fertile_estimate">估计易孕期：%1$s，估计排卵 %2$s</string>
+    <string name="clinic_estimate_confidence">估计可信度：%1$s</string>
+    <string name="clinic_note_prefix">备注：%1$s</string>
+    <string name="clinic_no_cycles">尚未记录周期。</string>
+    <string name="clinic_cycle_line">开始于 %1$s · 周期长度 %2$s · 经期 %3$d 天</string>
+    <string name="clinic_cycle_length_days">%1$d 天</string>
+    <string name="clinic_ongoing">进行中</string>
+    <string name="clinic_older_cycles_not_shown">（未显示更早的周期）</string>
+    <string name="clinic_no_symptoms">没有记录症状或心情。</string>
+    <string name="clinic_symptoms_days_logged">症状（记录天数）：%1$s</string>
+    <string name="clinic_moods_days_logged">心情（记录天数）：%1$s</string>
+    <string name="clinic_discharge">分泌物：%1$s</string>
+    <string name="clinic_temperature">在 %1$d 天记录了体温（%2$s–%3$s °C）</string>
+    <string name="clinic_weight">在 %1$d 天记录了体重（%2$s–%3$s kg）</string>
+    <string name="clinic_positive_ovulation">排卵测试阳性：%1$d 天</string>
+    <string name="clinic_sleep">在 %1$d 天记录了睡眠（平均 %2$s 小时）</string>
+    <string name="clinic_exercise">在 %1$d 天记录了运动（平均 %2$d 分钟）</string>
+    <string name="clinic_headache_logged">记录了头痛 %1$d 天</string>
+    <string name="clinic_back_pain_logged">记录了背痛 %1$d 天</string>
+    <string name="clinic_tenderness_logged">记录了乳房胀痛 %1$d 天</string>
+    <string name="clinic_cravings">嘴馋：%1$s</string>
+    <string name="clinic_perimenopause">围绝经期症状（记录天数）：%1$s</string>
+    <plurals name="clinic_medication">
+        <item quantity="other">在 %1$d 天记录了用药：%2$s</item>
+    </plurals>
+    <string name="clinic_next_appointment">下次预约：%1$s · %2$s</string>
+    <string name="clinic_note_line">%1$s：%2$s</string>
+    <string name="clinic_no_notes">没有记录备注。</string>
+    <string name="clinic_title">Willow 周期摘要</string>
+    <string name="clinic_subtitle">用于全科医生或妇科医生就诊 · 制作于 %1$s</string>
+    <string name="clinic_section_summary">摘要</string>
+    <string name="clinic_section_history">周期历史</string>
+    <string name="clinic_section_symptoms">症状和心情变化</string>
+    <string name="clinic_section_notes">近期备注</string>
+    <string name="clinic_footer_1">Willow 中的预测是根据已记录日期做出的估计。它们不是医疗建议，不能用作避孕方法。</string>
+    <string name="clinic_footer_2">此摘要由 Willow 在这部手机上生成。没有向任何地方发送数据。</string>
+
+    <!-- NotificationText -->
+    <string name="notif_title_willow">Willow</string>
+    <string name="notif_hidden_text">你在 Willow 中有一条提醒。</string>
+    <string name="notif_generic_title">Willow 提醒</string>
+    <string name="notif_generic_text">打开 Willow 查看提醒。</string>
+    <string name="notif_daily_title">你今天好吗？</string>
+    <string name="notif_daily_text">花一点时间在 Willow 中记录你的经量、心情或症状。</string>
+    <string name="notif_period_partner_title">你记录的经期预计在%1$s到来</string>
+    <string name="notif_period_title">你的经期预计在%1$s到来</string>
+    <string name="notif_period_text">预计日期 %1$s。这是估计，不是避孕。请备好卫生巾、卫生棉条或月经杯。</string>
+    <string name="notif_pill_title">避孕提醒</string>
+    <string name="notif_pill_text">该吃药片或避孕用品了。Willow 只是提醒，不能保护你。</string>
+    <string name="notif_appointment_title">预约%1$s</string>
+    <string name="notif_appointment_text">打开 Willow 查看你为此预约记录的详情。</string>
+    <string name="notif_backup_title">该备份了</string>
+    <string name="notif_backup_text">打开 Willow 并分享最新的加密备份，或在设置中保存普通备份。</string>
+
+    <!-- Reminder notification channels -->
+    <string name="chan_daily_name">每日记录提醒</string>
+    <string name="chan_daily_desc">温和提醒你记录今天的感受。</string>
+    <string name="chan_period_name">经期即将到来</string>
+    <string name="chan_period_desc">在你预测的经期前提前提醒。</string>
+    <string name="chan_pill_name">药片或避孕提醒</string>
+    <string name="chan_pill_desc">在你设置的时间提醒。</string>
+    <string name="chan_appointment_name">预约提醒</string>
+    <string name="chan_appointment_desc">关于你记录的预约的提醒。</string>
+    <string name="chan_backup_name">备份提醒</string>
+    <string name="chan_backup_desc">备份到期时的提醒。</string>
+
+    <!-- MainViewModel messages -->
+    <string name="vm_update_ready">版本 %1$s 已可下载。</string>
+    <string name="vm_update_up_to_date">已是最新版本。</string>
+    <string name="vm_update_downloading">正在下载更新…</string>
+    <string name="vm_update_downloaded">更新已下载。点按\"安装更新\"打开 Android 安装程序。</string>
+    <string name="vm_update_follow_installer">请按照 Android 安装程序的提示完成更新。</string>
+    <string name="vm_install_permission_ready">安装权限已打开。点按\"安装更新\"打开 Android 安装程序。</string>
+    <string name="vm_install_permission_on">安装权限已打开。</string>
+    <string name="vm_install_permission_off">安装权限仍然关闭。Willow 需要它才能安装更新。</string>
+    <string name="vm_hc_not_connected">未连接。Willow 需要权限才能读写健康数据。没有分享任何内容。</string>
+    <string name="vm_hc_needs_permission">Health Connect 需要重新授权。请关闭再打开开关以允许。</string>
+    <string name="vm_hc_off">Health Connect 已关闭。Willow 停止了数据分享。</string>
+    <plurals name="vm_hc_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="vm_hc_imported_not_pushed">已从 Health Connect 导入 %1$s。无法将你的记录分享到 Health Connect。</string>
+    <string name="vm_hc_connected_no_new">已连接。Willow 已向 Health Connect 分享 %1$s。没有新记录可导入。</string>
+    <string name="vm_hc_connected_both">已连接。已从 Health Connect 导入 %1$s，并分享了 %2$s。</string>
+</resources>

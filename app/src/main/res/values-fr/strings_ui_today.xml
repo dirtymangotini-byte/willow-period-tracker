@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Today screen -->
+    <string name="today_next_period">Prochaines règles</string>
+    <string name="today_days_late">%1$s de retard</string>
+    <string name="today_estimate_range">Estimation %1$s – %2$s</string>
+    <string name="today_in_days">dans %1$d jours</string>
+    <string name="today_tomorrow">demain</string>
+    <string name="today_today">aujourd’hui</string>
+    <plurals name="today_days_ago">
+        <item quantity="one">il y a %1$d jour</item>
+        <item quantity="many">il y a %1$d jours</item>
+        <item quantity="other">il y a %1$d jours</item>
+    </plurals>
+    <string name="today_fertile">Fécond</string>
+    <string name="today_footer">Les prédictions de Willow sont des estimations fondées sur les dates que vous notez. Ce ne sont pas des conseils médicaux, et Willow n’est pas une contraception.</string>
+    <string name="today_update_available">Mise à jour disponible</string>
+    <string name="today_update_ready">Willow %1$s est prête.</string>
+    <string name="today_update_hint">Ouvrez les réglages et touchez Rechercher des mises à jour pour la télécharger et l’installer.</string>
+    <string name="today_action_update">Mettre à jour</string>
+    <string name="today_greeting_morning">Bonjour</string>
+    <string name="today_greeting_afternoon">Bon après-midi</string>
+    <string name="today_greeting_evening">Bonsoir</string>
+    <string name="today_header_date">%1$s %2$d</string>
+    <string name="today_chance_of_pregnancy">Risque de grossesse : %1$s</string>
+    <string name="today_ttc_fertile_now">Aujourd’hui se situe dans votre fenêtre féconde estimée. Des rapports tous les 1 à 2 jours donnent les meilleures chances.</string>
+    <string name="today_ttc_window">Votre fenêtre féconde est estimée à %1$s.</string>
+    <string name="today_phase_pill">Phase %1$s</string>
+    <string name="today_fertile_window_estimate">Fenêtre féconde · estimation</string>
+    <string name="today_most_likely">Plus probable : %1$s · ovulation estimée vers %2$s.</string>
+    <string name="today_chance_est">Risque %1$s (est.)</string>
+    <string name="today_fertile_ttc_note">Les jours les plus féconds sont les trois jours avant l’ovulation et le jour de l’ovulation. C’est une estimation, pas une contraception.</string>
+    <string name="today_fertile_note">Les jours féconds sont une estimation d’après vos dates notées. Ils ne sont jamais certains, et Willow n’est pas une contraception.</string>
+    <string name="today_daily_log_label">Note du jour</string>
+    <string name="today_todays_log">La note d’aujourd’hui</string>
+    <string name="today_how_are_you">Comment allez-vous aujourd’hui ?</string>
+    <string name="today_tap_to_change">Touchez pour modifier ce que vous avez noté.</string>
+    <string name="today_log_prompt_sub">Notez votre flux, votre humeur et vos symptômes en moins d’une minute.</string>
+    <string name="today_flow_chip">Flux %1$s</string>
+    <string name="today_discharge_chip">Pertes %1$s</string>
+    <string name="today_sex_chip">Rapports : %1$s</string>
+    <string name="today_temperature">%1$s °C</string>
+    <string name="today_weight">%1$s kg</string>
+    <string name="today_note_added">Note ajoutée</string>
+    <string name="today_more_chips">+%1$d de plus</string>
+    <string name="today_edit_todays_log">Modifier la note d’aujourd’hui</string>
+    <string name="today_log_today">Noter aujourd’hui</string>
+    <string name="today_log_past_period">Noter des règles passées</string>
+    <string name="today_daily_tip">Conseil du jour · phase %1$s</string>
+    <string name="today_my_cycles">Mes cycles</string>
+    <string name="today_regular">Régulier</string>
+    <string name="today_varies">Variable</string>
+    <string name="today_getting_started">Pour commencer</string>
+    <string name="today_days_short">%1$d j</string>
+    <string name="today_avg_cycle">Cycle moyen</string>
+    <string name="today_avg_period">Règles moyennes</string>
+    <string name="today_from_logs">d’après les notes</string>
+    <string name="today_your_setting">votre réglage</string>
+    <string name="today_variation_value">±%1$d j</string>
+    <string name="today_variation">Variation</string>
+    <string name="today_max_min">max − min</string>
+    <string name="today_needs_two_cycles">2 cycles nécessaires</string>
+    <string name="today_open_calendar">Ouvrir le calendrier</string>
+    <string name="today_view_cycle_history">Voir l’historique des cycles</string>
+    <string name="today_more_screens">Plus d’écrans</string>
+    <string name="today_more_sub">Calendrier, Cycles, Tendances, Apprendre, Aide et Diagnostic sont ici.</string>
+    <string name="today_open_more">Ouvrir Plus</string>
+    <!-- Insight cards -->
+    <string name="insightcard_label">Analyse</string>
+    <string name="insightcard_not_enough_history">Pas assez d’historique</string>
+</resources>

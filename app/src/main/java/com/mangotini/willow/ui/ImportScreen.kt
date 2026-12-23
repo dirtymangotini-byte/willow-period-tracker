@@ -40,7 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.ImportSource
@@ -85,12 +88,12 @@ fun ImportScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Import from another tracker",
+                            text = stringResource(R.string.importui_title),
                             style = MaterialTheme.typography.titleLarge,
                             color = WillowColors.Ink
                         )
                         Text(
-                            text = "Pasted on this phone. Nothing is uploaded.",
+                            text = stringResource(R.string.importui_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
@@ -100,7 +103,7 @@ fun ImportScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.action_back),
                             tint = WillowColors.Ink
                         )
                     }
@@ -117,7 +120,7 @@ fun ImportScreen(
                             onImport(logs)
                             Toast.makeText(
                                 context,
-                                "Imported ${logs.size} ${if (logs.size == 1) "day" else "days"}",
+                                context.resources.getQuantityString(R.plurals.importui_imported_toast, logs.size, logs.size),
                                 Toast.LENGTH_SHORT
                             ).show()
                             onBack()
@@ -132,8 +135,8 @@ fun ImportScreen(
                         .height(54.dp)
                 ) {
                     Text(
-                        if (preview == null || preview.logs.isEmpty()) "Import days"
-                        else "Import ${preview.logs.size} ${if (preview.logs.size == 1) "day" else "days"}"
+                        if (preview == null || preview.logs.isEmpty()) stringResource(R.string.importui_import_days)
+                        else pluralStringResource(R.plurals.importui_import_n_days, preview.logs.size, preview.logs.size)
                     )
                 }
             }
@@ -146,9 +149,9 @@ fun ImportScreen(
         ) {
             item {
                 WillowCard {
-                    SectionLabel(text = "Step 1 · Paste the CSV", color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.importui_step1_label), color = WillowColors.Plum)
                     Text(
-                        text = "Export your history from Flo, Clue, Apple Health or Google Health History, open the file, copy all of it, and paste it here. A file with a date column and a flow column works too.",
+                        text = stringResource(R.string.importui_step1_help),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 4.dp)
@@ -156,14 +159,14 @@ fun ImportScreen(
                     OutlinedTextField(
                         value = text,
                         onValueChange = { if (it.length <= 200_000) text = it },
-                        placeholder = { Text("Date,Flow\n2026-11-28,Medium\n…") },
+                        placeholder = { Text(stringResource(R.string.importui_placeholder)) },
                         minLines = 5,
                         maxLines = 9,
                         modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                     )
                     if (text.isNotBlank()) {
                         TextButton(onClick = { text = "" }) {
-                            Text("Clear", color = WillowColors.Plum)
+                            Text(stringResource(R.string.importui_clear), color = WillowColors.Plum)
                         }
                     }
                 }
@@ -172,7 +175,7 @@ fun ImportScreen(
             if (table == null) {
                 item {
                     Text(
-                        text = "Rows you paste stay on this phone. Willow reads them and shows a preview before anything is saved.",
+                        text = stringResource(R.string.importui_privacy_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(horizontal = 6.dp)
@@ -181,21 +184,23 @@ fun ImportScreen(
             } else {
                 item {
                     WillowCard {
-                        SectionLabel(text = "Step 2 · Check the columns", color = WillowColors.Plum)
+                        SectionLabel(text = stringResource(R.string.importui_step2_label), color = WillowColors.Plum)
+                        val separator = stringResource(
+                            when (table.delimiter) {
+                                '\t' -> R.string.importui_separator_tab
+                                ';' -> R.string.importui_separator_semicolon
+                                else -> R.string.importui_separator_comma
+                            }
+                        )
                         Text(
-                            text = "Looks like ${source.label} · ${table.rows.size} ${if (table.rows.size == 1) "row" else "rows"} · separator " +
-                                when (table.delimiter) {
-                                    '\t' -> "tab"
-                                    ';' -> "semicolon"
-                                    else -> "comma"
-                                },
+                            text = pluralStringResource(R.plurals.importui_looks_like, table.rows.size, source.label, table.rows.size, separator),
                             style = MaterialTheme.typography.titleSmall,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 4.dp)
                         )
                         if (source == ImportSource.GENERIC) {
                             Text(
-                                text = "The app name was not in the header. That is fine: pick the columns below yourself.",
+                                text = stringResource(R.string.importui_no_app_name),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WillowColors.Muted,
                                 modifier = Modifier.padding(top = 2.dp)
@@ -203,7 +208,7 @@ fun ImportScreen(
                         }
 
                         Text(
-                            text = "Date column",
+                            text = stringResource(R.string.importui_date_column),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 12.dp)
@@ -223,7 +228,7 @@ fun ImportScreen(
                         }
 
                         Text(
-                            text = "Flow column",
+                            text = stringResource(R.string.importui_flow_column),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 12.dp)
@@ -234,7 +239,7 @@ fun ImportScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             ChoiceChip(
-                                label = "None",
+                                label = stringResource(R.string.importui_none),
                                 selected = flowColumn == null,
                                 onClick = { flowColumn = null }
                             )
@@ -248,7 +253,7 @@ fun ImportScreen(
                         }
 
                         Text(
-                            text = "Note column (optional)",
+                            text = stringResource(R.string.importui_note_column),
                             style = MaterialTheme.typography.titleMedium,
                             color = WillowColors.Ink,
                             modifier = Modifier.padding(top = 12.dp)
@@ -259,7 +264,7 @@ fun ImportScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             ChoiceChip(
-                                label = "None",
+                                label = stringResource(R.string.importui_none),
                                 selected = noteColumn == null,
                                 onClick = { noteColumn = null }
                             )
@@ -277,24 +282,24 @@ fun ImportScreen(
                 item {
                     val current = preview
                     WillowCard {
-                        SectionLabel(text = "Step 3 · Preview", color = WillowColors.Plum)
+                        SectionLabel(text = stringResource(R.string.importui_step3_label), color = WillowColors.Plum)
                         if (current == null) {
                             Text(
-                                text = "Pick a date column to see the preview.",
+                                text = stringResource(R.string.importui_pick_date),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = WillowColors.Muted,
                                 modifier = Modifier.padding(top = 6.dp)
                             )
                         } else {
                             Text(
-                                text = "${current.logs.size} ${if (current.logs.size == 1) "day" else "days"} will be imported" +
-                                    if (current.skipped > 0) " · ${current.skipped} ${if (current.skipped == 1) "row" else "rows"} skipped" else "",
+                                text = pluralStringResource(R.plurals.importui_preview_count, current.logs.size, current.logs.size) +
+                                    if (current.skipped > 0) pluralStringResource(R.plurals.importui_preview_skipped, current.skipped, current.skipped) else "",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = WillowColors.Ink,
                                 modifier = Modifier.padding(top = 4.dp)
                             )
                             Text(
-                                text = "Skipped rows have no readable date, are in the future, or have no flow or note. Days you already logged keep their details; an imported flow only fills a day that has no flow yet.",
+                                text = stringResource(R.string.importui_skipped_note),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WillowColors.Muted,
                                 modifier = Modifier.padding(top = 2.dp)
@@ -314,8 +319,8 @@ fun ImportScreen(
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
                                             text = buildList {
-                                                log.flow?.let { add("${it.label} flow") }
-                                                if (log.note.isNotBlank()) add("note")
+                                                log.flow?.let { add(stringResource(R.string.importui_flow_entry, it.label)) }
+                                                if (log.note.isNotBlank()) add(stringResource(R.string.importui_note_entry))
                                             }.joinToString(" · ").ifEmpty { "–" },
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = WillowColors.Ink
@@ -324,7 +329,7 @@ fun ImportScreen(
                                 }
                                 if (current.logs.size > 14) {
                                     Text(
-                                        text = "… and ${current.logs.size - 14} more",
+                                        text = stringResource(R.string.importui_more, current.logs.size - 14),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = WillowColors.Muted,
                                         modifier = Modifier.padding(top = 8.dp)

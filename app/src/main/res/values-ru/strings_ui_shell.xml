@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation tabs -->
+    <string name="root_tab_today">Сегодня</string>
+    <string name="root_tab_calendar">Календарь</string>
+    <string name="root_tab_cycles">Циклы</string>
+    <string name="root_tab_settings">Настройки</string>
+    <!-- Diagnostics screen -->
+    <string name="diagui_subject">Диагностика Willow</string>
+    <!-- Health Connect rationale screen -->
+    <string name="healthrat_title">Зачем Willow использует Health Connect</string>
+    <string name="healthrat_intro">Willow запрашивает доступ к Health Connect только когда вы включаете переключатель в настройках. Здесь перечислены типы данных, которые приложение читает и записывает, и зачем они нужны.</string>
+    <!-- Clinician summary screen -->
+    <string name="clinscreen_date_range">Период</string>
+    <string name="clinscreen_from">С</string>
+    <string name="clinscreen_to">По</string>
+    <string name="clinscreen_3_months">3 месяца</string>
+    <string name="clinscreen_6_months">6 месяцев</string>
+    <string name="clinscreen_12_months">12 месяцев</string>
+    <string name="clinscreen_include_notes">Включить мои заметки</string>
+    <string name="clinscreen_include_notes_sub">Заметки добавляются только когда вы включаете этот параметр.</string>
+    <string name="clinscreen_not_enough_title">Данных пока недостаточно</string>
+    <string name="clinscreen_not_enough_body">Сначала запишите несколько дней, затем вернитесь, чтобы сделать сводку для врача.</string>
+    <string name="clinscreen_share">Отправить</string>
+    <string name="clinscreen_share_text_title">Отправить текстом</string>
+    <string name="clinscreen_share_text_sub">Отправляет сводку обычным текстом через меню «Поделиться».</string>
+    <string name="clinscreen_share_subject">Сводка Willow для врача</string>
+    <string name="clinscreen_share_chooser">Отправить сводку для врача</string>
+    <string name="clinscreen_share_sheet_failed">Не удалось открыть меню «Поделиться»</string>
+    <string name="clinscreen_share_text_button">Отправить текст</string>
+    <string name="clinscreen_pdf_failed">Не удалось создать PDF</string>
+    <string name="clinscreen_share_pdf_button">Отправить PDF</string>
+    <string name="clinscreen_preview">Предпросмотр</string>
+    <string name="clinscreen_picker_from">Сводка начинается</string>
+    <string name="clinscreen_picker_to">Сводка заканчивается</string>
+    <string name="clinscreen_change_date">Изменить дату %1$s</string>
+</resources>

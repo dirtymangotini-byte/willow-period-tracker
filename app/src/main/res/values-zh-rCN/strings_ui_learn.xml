@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Learn -->
+    <string name="learn_title">学习</string>
+    <string name="learn_subtitle">简短的健康文章和简单的指南。可离线使用。</string>
+    <string name="learn_ask_guide">咨询指南</string>
+    <string name="learn_ask_guide_subtitle">选一个问题。指南会问 3 个简短问题并给出一个答案。没有 AI，不用网络。</string>
+    <string name="learn_cd_open">打开</string>
+    <string name="learn_cd_read">阅读</string>
+    <string name="learn_health_library">健康文库</string>
+    <plurals name="learn_article_count">
+        <item quantity="other">%1$d 篇短文，用通俗中文编写。</item>
+    </plurals>
+    <string name="learn_sources_line">来源：%1$s。链接会在浏览器中打开。</string>
+    <string name="learn_sources_for_page">本页来源</string>
+    <string name="learn_back_to_learn">返回学习</string>
+    <string name="learn_guide_title">指南</string>
+    <string name="learn_question_progress">第 %1$d 题，共 %2$d 题</string>
+    <string name="learn_see_answer">查看答案</string>
+    <string name="learn_answer_first">请先回答问题</string>
+    <string name="learn_what_this_can_mean">这可能意味着什么</string>
+    <string name="learn_what_to_watch">需要注意什么</string>
+    <string name="learn_bullet">• %1$s</string>
+    <string name="learn_when_see_gp">何时看全科医生</string>
+    <string name="learn_read_on_web">在网上阅读 %1$s</string>
+    <string name="learn_start_again">重新开始</string>
+    <string name="learn_rules_note">你的答案会在这部手机上按固定规则检查。不会发送到任何地方。</string>
+    <string name="learn_source_links_note">链接会在浏览器中打开。Willow 本身从不为这些页面连接互联网。</string>
+    <string name="learn_no_browser">没有找到可打开 %1$s 的浏览器</string>
+
+    <!-- Help screen -->
+    <string name="helpscreen_hide_answer">隐藏答案</string>
+    <string name="helpscreen_show_answer">显示答案</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">隐私</string>
+    <string name="privacy_subtitle">哪些内容留在你的手机上，以及唯一会使用互联网的功能。</string>
+    <string name="privacy_intro">Willow 没有账户、广告、追踪或分析。你的记录只保存在这部手机上的此应用中。</string>
+    <string name="privacy_card_phone_heading">留在手机上的内容</string>
+    <string name="privacy_card_phone_line1">每日记录：经量、症状、心情、分泌物、性行为、饮水、体温、体重、排卵测试和备注。</string>
+    <string name="privacy_card_phone_line2">你的周期设置、提醒、应用锁 PIN 哈希和备份设置。</string>
+    <string name="privacy_card_phone_line3">你的周期历史和预测，都在手机上计算。</string>
+    <string name="privacy_card_phone_line4">仅保存在这部手机上的简短近期错误日志。它包含版本和错误行，不含周期详情。</string>
+    <string name="privacy_card_phone_line5">这里的任何内容都不会被上传、出售或分享。Willow 没有服务器。</string>
+    <string name="privacy_card_internet_heading">唯一使用互联网的功能</string>
+    <string name="privacy_card_internet_line1">更新检查。应用打开时每天一次，以及你点按\"检查更新\"时，Willow 会向 GitHub Releases 询问最新的 Willow 版本。</string>
+    <string name="privacy_card_internet_line2">它不会发送关于你或你周期的任何信息。GitHub 看到的只是普通的应用请求，就像访问网页。</string>
+    <string name="privacy_card_internet_line3">如果你点按\"更新\"，Willow 会从 GitHub 下载新的 APK。除非你点按\"安装更新\"，否则不会安装任何内容。</string>
+    <string name="privacy_card_internet_line4">没有其他功能使用互联网。记录、预测、提醒、备份、导入、诊所 PDF 和 Health Connect 都可无网络使用。</string>
+    <string name="privacy_open_updates">打开应用更新</string>
+    <string name="privacy_card_hc_heading">Health Connect（默认关闭）</string>
+    <string name="privacy_card_hc_line1">当你打开 Health Connect 并允许后，Willow 只在这部手机的 Health Connect 中读写这些类型：经量和经期日、点滴出血、分泌物、排卵测试、性行为、基础体温（当天的两次体温读数）、体重、饮水、睡眠和运动记录。</string>
+    <string name="privacy_card_hc_line2">读入：其他应用保存在 Health Connect 中的经量和经期、点滴出血、分泌物、排卵测试、性行为、体温、体重、饮水、睡眠和运动记录。</string>
+    <string name="privacy_card_hc_line3">写出：你的 Willow 记录中的相同类型。每天每种类型会被替换，而不是重复添加，所以重新同步不会产生重复。</string>
+    <string name="privacy_card_hc_line4">症状、心情和备注只留在 Willow 中。</string>
+    <string name="privacy_card_hc_line5">Health Connect 是这部手机上的健康存储，不是服务器。Willow 不会通过它向互联网发送任何内容。</string>
+    <string name="privacy_card_hc_line6">在设置中关闭开关即可停止分享，并移除 Willow 在 Health Connect 中的访问权限。</string>
+    <string name="privacy_card_notif_heading">通知</string>
+    <string name="privacy_card_notif_line1">默认情况下，提醒不会在锁定屏幕上显示周期详情。它们只说有一条 Willow 提醒。</string>
+    <string name="privacy_card_notif_line2">你可以在设置 → 提醒 → 通知详情中更改显示内容。</string>
+    <string name="privacy_card_notif_line3">提醒是来自这部手机的本地通知。没有推送服务器参与。</string>
+    <string name="privacy_card_lock_heading">应用锁</string>
+    <string name="privacy_card_lock_line1">应用锁是可选的。打开后，Willow 会要求输入 PIN；如果你打开指纹或面容，也会要求验证。</string>
+    <string name="privacy_card_lock_line2">Willow 只保存 PIN 的加盐哈希，从不保存 PIN 本身。指纹和面容验证由 Android 完成。</string>
+    <string name="privacy_card_lock_line3">如果你忘记 PIN，Willow 无法找回。你可以在 Android 设置中清除应用数据以重新开始。</string>
+    <string name="privacy_card_backup_heading">备份和导出</string>
+    <string name="privacy_card_backup_line1">只有当你点按按钮时才会创建纯 JSON 备份或 CSV 文件。它只会去往你在分享面板中选择的地方。</string>
+    <string name="privacy_card_backup_line2">加密备份用你的密码短语锁定。Willow 会将密码短语密封保存在这部手机上，以便定时备份运行。如果丢失密码短语，备份将无法打开。</string>
+    <string name="privacy_card_backup_line3">诊所摘要 PDF 在手机上制作，只有你点按分享按钮时才会分享。</string>
+    <string name="privacy_card_backup_line4">从其他追踪应用导入的数据由你粘贴或打开，并在手机上读取。不会上传任何内容。</string>
+    <string name="privacy_updates_heading">用一句话说明更新</string>
+    <string name="privacy_updates_line">互联网只用于检查 GitHub Releases 是否有新的 Willow 版本，以及在你要求时下载更新。</string>
+    <string name="privacy_back_to_settings">返回设置</string>
+    <string name="privacy_bullet">• %1$s</string>
+
+    <!-- Import screen -->
+    <string name="importui_title">从其他追踪应用导入</string>
+    <string name="importui_subtitle">在这部手机上粘贴。不会上传任何内容。</string>
+    <plurals name="importui_imported_toast">
+        <item quantity="other">已导入 %1$d 天</item>
+    </plurals>
+    <string name="importui_import_days">导入天数</string>
+    <plurals name="importui_import_n_days">
+        <item quantity="other">导入 %1$d 天</item>
+    </plurals>
+    <string name="importui_step1_label">第 1 步 · 粘贴 CSV</string>
+    <string name="importui_step1_help">从 Flo、Clue、Apple Health 或 Google Health History 导出你的历史记录，打开文件，复制全部内容，然后粘贴到这里。有日期列和经量列的文件也可以。</string>
+    <string name="importui_placeholder">日期,经量\n2026-11-28,中量\n…</string>
+    <string name="importui_clear">清空</string>
+    <string name="importui_privacy_note">你粘贴的行只留在这部手机上。Willow 会读取它们并在保存任何内容前显示预览。</string>
+    <string name="importui_step2_label">第 2 步 · 检查列</string>
+    <plurals name="importui_looks_like">
+        <item quantity="other">看起来像 %1$s · %2$d 行 · 分隔符 %3$s</item>
+    </plurals>
+    <string name="importui_separator_tab">制表符</string>
+    <string name="importui_separator_semicolon">分号</string>
+    <string name="importui_separator_comma">逗号</string>
+    <string name="importui_no_app_name">表头中没有应用名称。没关系：请在下面自行选择列。</string>
+    <string name="importui_date_column">日期列</string>
+    <string name="importui_flow_column">经量列</string>
+    <string name="importui_note_column">备注列（可选）</string>
+    <string name="importui_none">无</string>
+    <string name="importui_step3_label">第 3 步 · 预览</string>
+    <string name="importui_pick_date">选择一个日期列以查看预览。</string>
+    <plurals name="importui_preview_count">
+        <item quantity="other">将导入 %1$d 天</item>
+    </plurals>
+    <plurals name="importui_preview_skipped">
+        <item quantity="other"> · 跳过 %1$d 行</item>
+    </plurals>
+    <string name="importui_skipped_note">被跳过的行没有可读日期、在未来，或没有经量或备注。你已记录的日子会保留原来的详细信息；导入的经量只会填入尚无经量的日子。</string>
+    <string name="importui_flow_entry">%1$s经量</string>
+    <string name="importui_note_entry">备注</string>
+    <string name="importui_more">… 还有 %1$d 个</string>
+</resources>

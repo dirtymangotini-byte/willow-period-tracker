@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HealthLibrary.kt -->
+    <string name="health_disclaimer">Bu genel bilgidir, tıbbi tavsiye değildir. Kendi sağlığınız için bir hekime, hemşireye, eczacıya veya cinsel sağlık kliniğine danışın.</string>
+    <string name="health_note_not_medical">Bu genel bilgidir, tıbbi tavsiye değildir.</string>
+    <string name="health_src_nhs_periods">NHS – Adetler</string>
+    <string name="health_src_nhs_heavy_periods">NHS – Yoğun adetler</string>
+    <string name="health_src_nhs_pms">NHS – PMS (adet öncesi sendromu)</string>
+    <string name="health_src_nhs_period_pain">NHS – Adet ağrısı</string>
+    <string name="health_src_nhs_contraception">NHS – Doğum kontrolü</string>
+    <string name="health_src_nhs_trying">NHS – Bebek sahibi olmaya çalışmak</string>
+    <string name="health_src_nhs_menopause">NHS – Menopoz</string>
+    <string name="health_src_nhs_pcos">NHS – Polikistik over sendromu (PCOS)</string>
+    <string name="health_src_nhs_endometriosis">NHS – Endometriozis</string>
+    <string name="health_src_nhs_fibroids">NHS – Miomlar</string>
+    <string name="health_src_nhs_anaemia">NHS – Demir eksikliği anemisi</string>
+    <string name="health_src_nice_heavy_bleeding">NICE kılavuzu NG88 – Yoğun adet kanaması</string>
+    <string name="health_src_nice_menopause">NICE kılavuzu NG23 – Menopoz</string>
+    <string name="health_src_acog_abnormal_bleeding">ACOG – Anormal rahim kanaması</string>
+    <string name="health_src_acog_dysmenorrhea">ACOG – Dismenore (adet ağrısı)</string>
+    <string name="health_src_acog_obesity_pcos">ACOG – Polikistik over sendromu</string>
+    <string name="health_src_acog_perimenopause">ACOG – Perimenopoz</string>
+    <string name="health_src_who_contraception">WHO – Aile planlaması ve doğum kontrolü</string>
+
+    <string name="health_cycle_title">Adet döngüsü ve evreleri</string>
+    <string name="health_cycle_summary">Bir döngü boyunca vücutta neler olur ve adetinizin başladığı gün neden 1. gündür.</string>
+    <string name="health_cycle_p1">Adet döngüsü adetinizin ilk günü başlar. 1. gün gerçek kanamanın ilk günüdür. Döngü, sonraki adetiniz başlamadan önceki gün biter.</string>
+    <string name="health_cycle_p2">İlk bölüm adetin kendisidir. Rahim duvarı parçalanır ve vücuttan atılır. Birçok kişide bu birkaç gün sürer.</string>
+    <string name="health_cycle_p3">Sonra foliküler evre gelir. Vücut salınacak bir yumurta hazırlar. Döngünün bu bölümünde enerji genellikle yükselir.</string>
+    <string name="health_cycle_p4">Döngünün ortalarında yumurtlama olur: yumurtalıklardan biri bir yumurta bırakır. Yumurta yaklaşık bir gün yaşar. Yumurtlamadan hemen önceki günler doğurgan olabilir.</string>
+    <string name="health_cycle_p5">Yumurtlamadan sonra luteal evre gelir. Vücut olası bir gebeliği bekler. Hormon seviyeleri değişir ve birçok kişi ruh hali değişimleri, aşermeler, hassas memeler veya yorgunluk fark eder. Gebelik başlamazsa sonraki adet başlar ve yeni bir döngü başlar.</string>
+    <string name="health_cycle_p6">Yukarıdaki hormonal örüntüler tipik bir döngü için anlatılmıştır. Kendi döngünüz farklı olabilir ve bu yine de normal sayılabilir.</string>
+
+    <string name="health_normal_range_title">Normal bir döngü nasıl görünür</string>
+    <string name="health_normal_range_summary">Döngü uzunluğu, adet uzunluğu ve ne kadar değişimin olağan olduğu.</string>
+    <string name="health_normal_range_p1">Yaygın bir döngü uzunluğu yaklaşık 28 gündür, ancak geniş bir aralık normaldir. Resmi rehberlik, adetler 21 günden daha sık gelirse sık, aralık 35 günden uzunsa seyrek olarak tanımlar. Bu nedenle 21 ile 35 gün arasındaki bir döngü genellikle düzenli sayılır.</string>
+    <string name="health_normal_range_p2">Adet genellikle 2 ile 7 gün sürer. Bazı kişiler bir iki gün daha az veya çok kanar ve bu onlar için yine de normal olabilir.</string>
+    <string name="health_normal_range_p3">Döngü uzunluğu aydan aya değişebilir. Birkaç günlük küçük değişimler yaygındır. Uzunluk yaklaşık 7 günden fazla değiştiğinde veya adetler kaçırıldığında döngü genellikle düzensiz sayılır.</string>
+    <string name="health_normal_range_p4">Döngüler adetlerinizin başladığı dönemde, gebelik veya emzirmeden sonra, perimenopoz civarında ve stres ya da hastalık dönemlerinde farklı olabilir. Çok zayıf olmak, aşırı egzersiz yapmak veya hızlı kilo vermek de döngüleri değiştirebilir.</string>
+    <string name="health_normal_range_p5">Kan rengi ve pıhtılar: başlangıçta veya sonda daha koyu kan yaygındır. Küçük pıhtılar normal olabilir. Pıhtılar 10 peni madeni paradan büyükse veya kanamanız çok yoğunsa ya da yoğunlaşıyorsa bir hekime görünün.</string>
+    <string name="health_normal_range_p6">Ne zaman yardım istemeli: yoğunlaşan, çok ağrılı veya 35 günden daha seyrek gelen adetler; adetler arası kanama; veya cinsellik sonrası kanama.</string>
+
+    <string name="health_symptoms_title">Yaygın belirtiler ve ne anlama gelebilecekleri</string>
+    <string name="health_symptoms_summary">Döngü boyunca kramplar, baş ağrıları, şişkinlik, meme hassasiyeti, aşermeler ve yorgunluk.</string>
+    <string name="health_symptoms_p1">Birçok belirti döngünün hormonal değişimlerini izler. Bunları kaydetmek kendi örüntünüzü görmenize ve bir hekimle konuşmaya karar verirseniz ona yardımcı olur.</string>
+    <string name="health_symptoms_p2">Kramplar rahmin kasılmasından kaynaklanır. Ilık bir banyo, sıcak su torbası veya nazik hareket birçok kişiye iyi gelir. İbuprofen gibi ağrı kesiciler, sizin için güvenliyse bazı kişilere yardımcı olabilir. Normal işlerinizi yapmanızı engelleyen çok ağrılı adetler katlanmanız gereken bir şey değildir.</string>
+    <string name="health_symptoms_p3">Baş ağrıları ve migren her zaman olabilir ama sıklıkla adetten hemen önce ortaya çıkar. Şişkinlik, sıvı değişimleri ve hassas memeler de kanama başlamadan önceki günlerde yaygındır. Genellikle adet başlayınca hafifler.</string>
+    <string name="health_symptoms_p4">Aşermeler ve iştah değişimleri adetten önce yaygındır. Bazı kişiler daha aç, bazıları daha az aç hisseder. Düzenli öğünler ve yeterli uyku aşermelere yardımcı olabilir.</string>
+    <string name="health_symptoms_p5">Lekelenme veya akıntı: yumurtlama yakınında çiğ yumurta akı gibi berrak, kaygan akıntı yaygındır. Beyaz veya sarımsı daha koyu akıntı da normal olabilir. Güçlü kokan, kaşıntı yapan veya ağrıyla gelen her akıntıyı kontrol ettirmek gerekir.</string>
+    <string name="health_symptoms_p6">Bir belirti yeni ve ani ise, çok ağrılıysa, her ay kötüleşiyorsa veya çalışmanızı, ders çalışmanızı ya da uyumanızı engelliyorsa bir hekime görünün.</string>
+
+    <string name="health_pms_pmdd_title">PMS ve PMDD</string>
+    <string name="health_pms_pmdd_summary">Adet öncesi sendromu ve daha ciddi biçimi olan PMDD.</string>
+    <string name="health_pms_pmdd_p1">PMS, adet öncesi sendromu demektir. Adetten önceki günlerde fiziksel ve duygusal belirtilerin bir karışımıdır ve genellikle adet başlayınca veya kısa süre sonra hafifler.</string>
+    <string name="health_pms_pmdd_p2">Yaygın PMS belirtileri: ruh hali dalgalanmaları, sinirlilik, düşük ruh hali, kaygı, yorgunluk, şişkinlik, hassas memeler, baş ağrıları ve yemek aşermeleri. Belirtiler hafiften günlük yaşamı etkileyecek kadar güçlüye kadar değişebilir.</string>
+    <string name="health_pms_pmdd_p3">PMDD, adet öncesi disforik bozukluk demektir. Çok daha az yaygın ve daha ciddi bir biçimdir. Ruh hali belirtileri güçlüdür ve adetten önceki bir hafta kadar sürede belirgin üzüntü, öfke, kaygı veya umutsuzluk içerebilir. Genellikle adet başlayınca geçer. PMDD bir zayıflık değildir ve tedavi edilebilir.</string>
+    <string name="health_pms_pmdd_p4">Neler yardımcı olur: düzenli uyku, nazik egzersiz, daha az alkol ve kafein ve güvendiğiniz kişilerle konuşmak. Bir hekim veya kadın doğum uzmanı size uygun doğum kontrolü veya diğer tedaviler gibi seçenekleri görüşebilir.</string>
+    <string name="health_pms_pmdd_p5">Hekime ne götürmeli: birkaç aylık kayıtlar. Willow\'un Döngüler ekranı ve klinik özeti örüntüyü gösterebilir. Hem PMS hem PMDD tedavisi tek bir kötü güne değil, döngülerinizdeki örüntüye dayanır.</string>
+    <string name="health_pms_pmdd_p6">Kendinizi umutsuz hissediyorsanız veya kendinize zarar verme düşünceleriniz varsa ya da PMS çalışmanızı veya kendinize bakmanızı zorlaştırıyorsa daha erken yardım alın. Hekiminiz yardımcı olabilir; acil yardım için yerel acil hattınızı (Birleşik Krallık\'ta NHS 111) arayın.</string>
+
+    <string name="health_contraception_title">Doğum kontrolü temelleri</string>
+    <string name="health_contraception_summary">Doğum kontrolü hakkında net bilgiler ve bir adet uygulamasının neden doğum kontrolü olmadığı.</string>
+    <string name="health_contraception_p1">Willow doğum kontrol yöntemi değildir. Bir adet uygulaması gebeliği önleyemez. Bu uygulamadaki doğurgan pencere kaydettiğiniz tarihlerden yapılan bir tahmindir ve yanlış olabilir. Döngüler birçok nedenle değişir.</string>
+    <string name="health_contraception_p2">Birçok yöntem vardır. Bazıları hormonaldir (örneğin hap, implant, iğne, bant, halka veya hormonal spiral). Bazıları değildir (örneğin prezervatif, bakır spiral veya kadın ve erkek sterilizasyonu). Cinsellikten kısa süre sonra ihtiyacınız olursa acil doğum kontrolü vardır.</string>
+    <string name="health_contraception_p3">Yöntemler etkinlik ve yan etkiler bakımından farklıdır. Bir klinik sağlığınıza, rutininize ve planlarınıza uygun olanı seçmenize yardımcı olabilir. NHS\'te birçok yöntem ücretsizdir.</string>
+    <string name="health_contraception_p4">Cinsel yolla bulaşan enfeksiyonlara karşı korunmaya da yardımcı olan tek yöntem prezervatiftir.</string>
+    <string name="health_contraception_p5">Nasıl alınır: bir hekim muayenehanesi, cinsel sağlık kliniği, toplum doğum kontrol kliniği veya eczane. Bazı bölgeler çevrimiçi hizmet sunar. Aşağıdaki NHS sayfası tüm seçenekleri listeler.</string>
+    <string name="health_contraception_p6">NHS doğum kontrolü rehberliğine aşağıda bağlantı verilmiştir.</string>
+
+    <string name="health_fertility_title">Doğurganlık ve yumurtlama temelleri</string>
+    <string name="health_fertility_summary">Yumurtlama nasıl çalışır, doğurgan pencere ne anlama gelir ve uygulama neden bunun bir tahmin olduğunu söyler.</string>
+    <string name="health_fertility_p1">Yalnızca yumurtlama civarındaki günlerde hamile kalabilirsiniz. Yumurtlama, bir yumurtalığın yumurta bırakmasıdır. Yumurta yaklaşık bir gün yaşar, ancak sperm vücutta birkaç gün yaşayabilir. Bu nedenle yumurtlamadan hemen önceki günler de önemlidir.</string>
+    <string name="health_fertility_p2">Uygulama, kaydettiğiniz tarihleri kullanarak doğurgan pencereniz hakkında en iyi tahminini yapar. Tipik bir luteal faz kullanarak beklenen sonraki adetinizden geriye doğru sayar. Döngüleriniz değiştiğinde tek bir gün yerine bir aralık gösterir.</string>
+    <string name="health_fertility_p3">Bu tarihler tahmindir, kesin bilgi değildir. Özellikle döngüleriniz düzensizse, hastaysanız veya stresliyseniz ya da adetleriniz yeni başlıyor veya bitiyorsa yanlış olabilir. Bunları yalnızca bir kılavuz olarak kullanın ve asla doğum kontrolü olarak kullanmayın.</string>
+    <string name="health_fertility_p4">Kendiniz fark edebileceğiniz belirtiler: yumurtlama yakınında çiğ yumurta akı gibi berrak, kaygan akıntı. Bir LH testi birçok kişide yumurtlamadan yaklaşık 1 ila 2 gün önce pozitif olur. Vücut sıcaklığı yumurtlamadan sonra genellikle biraz yükselir, ancak gebelik planlamak için bu geç bir işarettir.</string>
+    <string name="health_fertility_p5">Hamile kalmaya çalışıyorsanız NHS düzenli cinsellik önerir. Her iki partner için sağlık önerileri arasında sigara içmemek, alkolü sınırlamak ve size uygun sağlıklı bir kiloda kalmak vardır. Bir yıl boyunca (35 yaşında veya daha büyükseniz altı ay) hamile kalmadıysanız ya da adetleriniz çok düzensiz, çok ağrılı veya kesilmişse daha erken bir hekimden tavsiye alabilirsiniz.</string>
+    <string name="health_fertility_p6">Uygulamanın doğurgan penceresi bir tahmindir. Tıbbi tavsiye değildir ve bir doğurganlık testi değildir.</string>
+
+    <string name="health_see_gp_title">Ne zaman bir hekime görünmeli</string>
+    <string name="health_see_gp_summary">Kontrol ettirmeye değer işaretler: yoğun kanama, çok ağrılı adetler, adetler arası kanama ve daha fazlası.</string>
+    <string name="health_see_gp_p1">Adetler değişir ve birçok değişim zararsızdır. Yine de bazı işaretleri bir hekim veya hemşireye kontrol ettirmeye değer. Kontrol, ciddi bir sorun olduğu anlamına gelmez. Yalnızca doğru yardımı erken almanızı sağlar.</string>
+    <string name="health_see_gp_p2">Yoğun kanama. Rehberlik, kanama yaşamınızı etkileyecek kadar yoğunsa bir doktora görünmenizi söyler; örneğin her 1–2 saatte bir ped veya tampon değiştirmeniz gerekiyorsa, büyük pıhtılar (10 peni madeni paradan büyük) geçiriyorsanız, kanama 7 günden fazla sürüyorsa veya bununla birlikte çok yorgun ya da nefes nefese kalıyorsanız.</string>
+    <string name="health_see_gp_p3">Çok ağrılı adetler. Kramplar yaygındır, ancak çalışmanızı, ders çalışmanızı veya uyumanızı engelleyen ya da her ay kötüleşen ağrı kontrol ettirmeye değerdir.</string>
+    <string name="health_see_gp_p4">Adetler arası veya cinsellik sonrası kanama. Düzenli adetler arasındaki her türlü kanama, özellikle cinsellikten veya menopozdan sonra, kontrol edilmelidir.</string>
+    <string name="health_see_gp_p5">Adet gecikmesi. Bir adet gecikmesinin gebelik, stres, kilo değişimi, egzersiz veya hormonlar dahil birçok nedeni olabilir. Hamile değilseniz ve adetleriniz 35 gün veya daha seyrek geliyorsa ya da 3 ay veya daha uzun süredir yoksa bir hekime görünün.</string>
+    <string name="health_see_gp_p6">Ani değişimler. Aniden çok daha yoğun, çok daha sık veya normalden çok daha ağrılı hale gelen adetler. Adet sırasında başınız dönüyorsa, çok yorgunsanız veya nefes nefese kalıyorsanız da bir hekimle konuşun.</string>
+    <string name="health_see_gp_p7">Acil durumda: şiddetli ağrıyla birlikte çok yoğun kanama, bayılma veya göğüs ağrısı ve nefes darlığı acil bakım gerektirir. 112\'yi arayın veya acil servise gidin.</string>
+
+    <string name="health_pcos_endometriosis_fibroids_title">PCOS, endometriozis ve miomlar basitçe</string>
+    <string name="health_pcos_endometriosis_fibroids_summary">Adetleri etkileyebilen üç yaygın durum ve ne yaptıkları.</string>
+    <string name="health_pcos_endometriosis_fibroids_p1">PCOS (polikistik over sendromu) hormon seviyeleriyle bağlantılı yaygın bir durumdur. Düzensiz veya kesilen adetlere, sivilceye, kilo değişimlerine ve aşırı tüylenmeye neden olabilir. PCOS\'lu birçok kişi, bazen yardımla, yine de hamile kalır. PCOS sıklıkla size uygun doğum kontrolü, beslenme ve hareket değişiklikleri veya diğer ilaçlarla yönetilir. Bir hekim testler düzenleyebilir.</string>
+    <string name="health_pcos_endometriosis_fibroids_p2">Endometriozis, rahim iç zarına benzer dokunun vücudun başka yerlerinde büyümesidir. Çok ağrılı adetlere, cinsellik sırasında veya sonrasında ağrıya, tuvalete giderken ağrıya, şişkinliğe ve yorgunluğa neden olabilir. Teşhis yıllar sürebilir, bu nedenle ağrınızı açıkça anlatmak ve günlük tutmak yardımcı olur. Willow\'un klinik özeti örüntüyü göstermenize yardımcı olabilir.</string>
+    <string name="health_pcos_endometriosis_fibroids_p3">Miomlar rahim kasındaki kanser olmayan büyümelerdir. Birçok kişide belirti olmaz. Bazılarında yoğun veya uzun adetler, pelvik baskı veya ağrı olur. Birkaç tedavi vardır ve bir hekim veya kadın doğum uzmanı bunları görüşebilir.</string>
+    <string name="health_pcos_endometriosis_fibroids_p4">Bunların hiçbiri bir uygulamadan teşhis edilemez. Adetleriniz düzenli olarak çok ağrılı veya yoğunsa ya da döngüleriniz çok düzensizse bir hekime sorun. Kontrol edilmek istediğinizi söylemekten çekinmeyin.</string>
+
+    <string name="health_perimenopause_title">Perimenopoz ve menopoz temelleri</string>
+    <string name="health_perimenopause_summary">Adetler sona ererken neler değişir ve hangi belirtileri takip etmeli.</string>
+    <string name="health_perimenopause_p1">Menopoz, adetlerin 12 ay üst üste durduğu ve başka bir neden bulunmadığı noktadır. Birleşik Krallık\'ta genellikle 45 ile 55 yaşları arasında olur. Perimenopoz bundan önceki dönemdir; adetler değişebilir ve belirtiler başlayabilir. Birkaç yıl sürebilir.</string>
+    <string name="health_perimenopause_p2">Fark edebileceğiniz belirtiler: sıklaşan veya seyrekleşen adetler, daha hafif veya daha yoğun kanama, birkaç ay adet olmama, sıcak basmaları, gece terlemeleri, uyku sorunları, ruh hali değişimleri, beyin sisi, vajinal kuruluk, düşük cinsel istek ve eklem ağrıları.</string>
+    <string name="health_perimenopause_p3">Willow\'un menopoz modu sıcak basmalarını, gece terlemelerini, uykuyu, ruh halini ve döngü değişimlerini kaydetmenize olanak tanır ve zaman içindeki eğilimleri gösterir. Döngü tahminleri hâlâ kaydettiğiniz tarihleri kullanır, ancak döngüler değiştiğinde daha az sabit olacaktır. Bu beklenen bir durumdur, hata değildir.</string>
+    <string name="health_perimenopause_p4">Neler yardımcı olabilir: kat kat giysiler, serin bir yatak odası, düzenli hareket ve uyku rutinleri. Birçok kişide hormon replasman tedavisi (HRT) ve diğer tedaviler belirtileri hafifletebilir. Bir hekim veya menopoz kliniği sizin için riskleri ve yararları sizinle konuşabilir.</string>
+    <string name="health_perimenopause_p5">Menopoz sonrası kanama, adetler arası kanama, çok yoğun adetler veya yaşamınızı ciddi biçimde etkileyen belirtileriniz varsa bir hekime görünün.</string>
+
+    <string name="health_iron_tiredness_title">Demir ve adete bağlı yorgunluk</string>
+    <string name="health_iron_tiredness_summary">Yoğun adetler neden düşük demire yol açabilir ve hangi belirtilere dikkat etmeli.</string>
+    <string name="health_iron_tiredness_p1">Adet sırasındaki kanama vücuttan demir uzaklaştırır. Çoğu kişi bunu besinlerle kolayca yerine koyabilir. Adetleriniz yoğun veya uzunsa demir seviyeleri yavaşça düşebilir ve demir eksikliği anemisi gelişebilir.</string>
+    <string name="health_iron_tiredness_p2">Belirtiler arasında çok yorgun hissetme, olağandışı nefes darlığı, hızlı veya düzensiz kalp atışı, soluk cilt, baş ağrıları ve konsantre olmakta zorlanma sayılabilir. Bazı kişiler buz veya kâğıt gibi besin olmayan şeylere aşerer; buna pika denir ve bundan bahsetmeye değer.</string>
+    <string name="health_iron_tiredness_p3">Demir açısından zengin besinler arasında yağsız et, koyu yeşil yapraklılar, fasulye ve mercimek, kuruyemişler ve demir eklenmiş kahvaltılık gevrekler vardır. C vitamini (örneğin meyve veya sebzelerden) vücudun bitkisel besinlerdeki demiri almasına yardımcı olur. Yemekle birlikte çay ve kahve içmek alınan demir miktarını azaltabilir.</string>
+    <string name="health_iron_tiredness_p4">Demir hapları yalnızca bazı kişiler için güvenlidir ve fazla demir zararlı olabilir. Adetlerinizin sizi yorgun bıraktığını düşünüyorsanız bir hekime görünün. Kan testi demir seviyelerinizi kontrol edebilir ve hekim takviye alıp almamanız gerektiğini söyleyebilir.</string>
+    <string name="health_iron_tiredness_p5">Willow demirinizi test edemez. Adetlerinizin ne kadar yoğun ve ne kadar uzun olduğunu bir hekime göstermenize yardımcı olabilir.</string>
+
+    <string name="health_what_your_data_can_tell_you_title">Verileriniz size ne söyleyebilir, ne söyleyemez</string>
+    <string name="health_what_your_data_can_tell_you_summary">Uygulama kaydettiğiniz günlerden çalışır. Neler gösterebileceği ve sınırlarının nerede olduğu aşağıdadır.</string>
+    <string name="health_what_your_data_can_tell_you_p1">Willow\'un size söyleyebilecekleri: adet kaydettiğiniz günler, döngülerinizin ne kadar uzun olduğu, ortalama ve değişim, her tahmin için sade dille nedenler ve bir tahmin aralığı. Ayrıca belirti, uyku, ağrı ve ruh halindeki eğilimleri gösterebilir ve bir hekimle paylaşabileceğiniz bir özet oluşturabilir.</string>
+    <string name="health_what_your_data_can_tell_you_p2">Söyleyemeyecekleri: yumurtlayıp yumurtlamadığınız, bugün doğurgan olup olmadığınız, hamile olup olmadığınız, bir sağlık durumunuz olup olmadığı veya hormon seviyelerinizin ne olduğu. Hiçbir şeyi teşhis edemez. Vücudunuza, test sonuçlarınıza veya tıbbi kayıtlarınıza erişimi yoktur.</string>
+    <string name="health_what_your_data_can_tell_you_p3">Daha fazla kayıtla tahminler iyileşir, ancak hiçbir zaman kesin değildir. Döngüler stres, hastalık, seyahat, kilo, uyku ve yaşam evreleriyle değişir. Geçmiş çok düzensizse uygulama emin görünmek yerine bunu söyler.</string>
+    <string name="health_what_your_data_can_tell_you_p4">Uygulama doğum kontrol yöntemi değildir ve gebelik testi değildir. Bir sunucuda veri toplamaz. Kayıtlarınız bu telefonda kalır ve siz bir dosyayı kendiniz paylaşmadıkça telefondan hiçbir şey çıkmaz.</string>
+    <string name="health_what_your_data_can_tell_you_p5">Bir şey yanlış geliyorsa kendi vücudunuza güvenebilir ve uygulama olağandışı bir şey göstermese bile bir sağlık uzmanıyla konuşabilirsiniz.</string>
+</resources>

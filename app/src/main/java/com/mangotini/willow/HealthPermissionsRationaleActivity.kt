@@ -1,11 +1,13 @@
 package com.mangotini.willow
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.mangotini.willow.text.AppLanguage
 import com.mangotini.willow.ui.HealthPermissionsRationaleScreen
 import com.mangotini.willow.ui.theme.WillowTheme
 
@@ -16,6 +18,10 @@ import com.mangotini.willow.ui.theme.WillowTheme
  * androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE. It does not collect or share any data.
  */
 class HealthPermissionsRationaleActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(

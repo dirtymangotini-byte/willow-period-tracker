@@ -36,7 +36,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.CycleRecord
@@ -67,12 +70,12 @@ fun CyclesScreen(
         item {
             Column(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp)) {
                 Text(
-                    text = "Your cycles",
+                    text = stringResource(R.string.cycles_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = WillowColors.Ink
                 )
                 Text(
-                    text = "Statistics and history from the period days you log.",
+                    text = stringResource(R.string.cycles_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -89,14 +92,14 @@ fun CyclesScreen(
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).height(48.dp)
                 ) {
-                    Text("Log past period")
+                    Text(stringResource(R.string.cycles_log_past_period))
                 }
                 androidx.compose.material3.FilledTonalButton(
                     onClick = onOpenPatterns,
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).height(48.dp)
                 ) {
-                    Text("Patterns")
+                    Text(stringResource(R.string.cycles_patterns))
                 }
             }
         }
@@ -117,19 +120,27 @@ fun CyclesScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     InsightStat(
-                        value = "${prediction.effectiveCycleLength} d",
-                        label = "Average cycle",
-                        caption = if (prediction.usingHistory) "last ${minOf(insights.cycleCount - 1, CyclePredictor.HISTORY_WINDOW).coerceAtLeast(1)} cycles" else "your setting"
+                        value = stringResource(R.string.cycles_value_days, prediction.effectiveCycleLength),
+                        label = stringResource(R.string.cycles_average_cycle),
+                        caption = if (prediction.usingHistory) {
+                            pluralStringResource(
+                                R.plurals.cycles_caption_last_cycles,
+                                minOf(insights.cycleCount - 1, CyclePredictor.HISTORY_WINDOW).coerceAtLeast(1),
+                                minOf(insights.cycleCount - 1, CyclePredictor.HISTORY_WINDOW).coerceAtLeast(1)
+                            )
+                        } else {
+                            stringResource(R.string.cycles_caption_your_setting)
+                        }
                     )
                     InsightStat(
-                        value = "${prediction.effectivePeriodLength} d",
-                        label = "Average period",
-                        caption = if (prediction.usingHistory) "from logs" else "your setting"
+                        value = stringResource(R.string.cycles_value_days, prediction.effectivePeriodLength),
+                        label = stringResource(R.string.cycles_average_period),
+                        caption = if (prediction.usingHistory) stringResource(R.string.cycles_caption_from_logs) else stringResource(R.string.cycles_caption_your_setting)
                     )
                     InsightStat(
-                        value = insights.variationDays?.let { "±$it d" } ?: "–",
-                        label = "Variation",
-                        caption = if (insights.variationDays != null) "longest − shortest" else "needs 2 cycles"
+                        value = insights.variationDays?.let { stringResource(R.string.cycles_value_variation, it) } ?: stringResource(R.string.cycles_value_none),
+                        label = stringResource(R.string.cycles_variation),
+                        caption = if (insights.variationDays != null) stringResource(R.string.cycles_caption_longest_shortest) else stringResource(R.string.cycles_caption_needs_two)
                     )
                 }
                 Row(
@@ -144,7 +155,7 @@ fun CyclesScreen(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Typical cycle: 21–35 days. Typical period: 2–7 days. Regular usually means a variation of 7 days or less.",
+                        text = stringResource(R.string.cycles_typical_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
@@ -155,20 +166,20 @@ fun CyclesScreen(
         item {
             val (title, body, tint, background) = when (insights.isRegular) {
                 true -> Quad(
-                    "Your cycles look regular",
-                    "Your last cycles vary by ${insights.variationDays} ${if (insights.variationDays == 1) "day" else "days"}. A variation of 7 days or less is usually called regular.",
+                    stringResource(R.string.cycles_regular_title),
+                    pluralStringResource(R.plurals.cycles_regular_body, insights.variationDays ?: 0, insights.variationDays ?: 0),
                     WillowColors.Sage,
                     WillowColors.SageSoft
                 )
                 false -> Quad(
-                    "Your cycles vary more than usual",
-                    "Your recent cycles vary by ${insights.variationDays} days. Logging every period makes predictions better. Talk to a doctor if cycles are often shorter than 21 days, longer than 35 days, or very irregular.",
+                    stringResource(R.string.cycles_vary_title),
+                    stringResource(R.string.cycles_vary_body, insights.variationDays ?: 0),
                     WillowColors.Amber,
                     WillowColors.AmberSoft
                 )
                 null -> Quad(
-                    "Keep logging to see your pattern",
-                    "After two recorded periods, Willow shows your average cycle, average period and how much your cycle length varies.",
+                    stringResource(R.string.cycles_keep_logging_title),
+                    stringResource(R.string.cycles_keep_logging_body),
                     WillowColors.Plum,
                     WillowColors.PlumSoft
                 )
@@ -199,16 +210,20 @@ fun CyclesScreen(
 
         item {
             WillowCard {
-                SectionLabel(text = "Cycle history")
+                SectionLabel(text = stringResource(R.string.cycles_history_label))
                 Text(
-                    text = if (prediction.cycles.isEmpty()) "No periods logged yet" else "${prediction.cycles.size} ${if (prediction.cycles.size == 1) "cycle" else "cycles"} recorded",
+                    text = if (prediction.cycles.isEmpty()) {
+                        stringResource(R.string.cycles_none_logged)
+                    } else {
+                        pluralStringResource(R.plurals.cycles_count_recorded, prediction.cycles.size, prediction.cycles.size)
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 2.dp)
                 )
                 if (prediction.cycles.isEmpty()) {
                     Text(
-                        text = "When your period starts, open the day in the calendar and set your flow. That first day becomes the start of a new cycle.",
+                        text = stringResource(R.string.cycles_none_logged_hint),
                         style = MaterialTheme.typography.bodyMedium,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
@@ -237,7 +252,7 @@ fun CyclesScreen(
 
         item {
             Text(
-                text = "Cycle history is built from your logged period days only. Predictions are estimates and are not medical advice.",
+                text = stringResource(R.string.cycles_footer),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(horizontal = 6.dp)
@@ -259,23 +274,20 @@ fun CyclesScreen(
     pendingDelete?.let { cycle ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete this period?") },
+            title = { Text(stringResource(R.string.cycles_delete_title)) },
             text = {
-                Text(
-                    "This removes the period that started on ${DateMath.formatFull(cycle.start)} from your logs. " +
-                        "Predictions update straight away. This cannot be undone."
-                )
+                Text(stringResource(R.string.cycles_delete_body, DateMath.formatFull(cycle.start)))
             },
             confirmButton = {
                 TextButton(onClick = {
                     pendingDelete = null
                     onDeleteCycle(cycle.start)
                 }) {
-                    Text("Delete period", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.cycles_delete_confirm), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -297,16 +309,16 @@ private fun CycleLengthChart(cycles: List<CycleRecord>) {
     val lengths = cycles.mapNotNull { it.cycleLengthDays }.take(CyclePredictor.HISTORY_WINDOW).reversed()
     val starts = cycles.filter { it.cycleLengthDays != null }.take(CyclePredictor.HISTORY_WINDOW).reversed()
     WillowCard {
-        SectionLabel(text = "Cycle length")
+        SectionLabel(text = stringResource(R.string.cycles_chart_label))
         Text(
-            text = "Your last ${lengths.size.coerceAtLeast(1)} ${if (lengths.size == 1) "cycle" else "cycles"}",
+            text = pluralStringResource(R.plurals.cycles_last_cycles, lengths.size.coerceAtLeast(1), lengths.size.coerceAtLeast(1)),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 2.dp)
         )
         if (lengths.isEmpty()) {
             Text(
-                text = "A small chart appears here once you have logged two period starts.",
+                text = stringResource(R.string.cycles_chart_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
@@ -325,7 +337,7 @@ private fun CycleLengthChart(cycles: List<CycleRecord>) {
                         verticalArrangement = Arrangement.Bottom
                     ) {
                         Text(
-                            text = "$length",
+                            text = length.toString(),
                             style = MaterialTheme.typography.labelMedium,
                             color = WillowColors.Ink
                         )
@@ -353,7 +365,7 @@ private fun CycleLengthChart(cycles: List<CycleRecord>) {
                 }
             }
             Text(
-                text = "Amber bars are outside the typical 21–35 day range.",
+                text = stringResource(R.string.cycles_chart_amber_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
@@ -383,15 +395,15 @@ private fun CycleHistoryRow(
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Started ${DateMath.formatFull(cycle.start)}",
+                text = stringResource(R.string.cycles_started, DateMath.formatFull(cycle.start)),
                 style = MaterialTheme.typography.titleSmall,
                 color = WillowColors.Ink
             )
             Text(
                 text = if (cycle.cycleLengthDays != null) {
-                    "Cycle ${cycle.cycleLengthDays} days · Period ${cycle.periodLengthDays} days"
+                    stringResource(R.string.cycles_length_summary, cycle.cycleLengthDays, cycle.periodLengthDays)
                 } else {
-                    "Current cycle · Period ${cycle.periodLengthDays} ${if (cycle.periodLengthDays == 1) "day" else "days"} so far"
+                    pluralStringResource(R.plurals.cycles_current_summary, cycle.periodLengthDays, cycle.periodLengthDays)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted
@@ -400,7 +412,7 @@ private fun CycleHistoryRow(
         if (isCurrent) {
             Surface(color = WillowColors.PlumSoft, shape = CircleShape) {
                 Text(
-                    text = "Now",
+                    text = stringResource(R.string.cycles_now),
                     style = MaterialTheme.typography.labelMedium,
                     color = WillowColors.Plum,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
@@ -409,7 +421,7 @@ private fun CycleHistoryRow(
             Spacer(modifier = Modifier.width(4.dp))
         }
         TextButton(onClick = onDelete) {
-            Text("Delete", color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.cycles_delete), color = MaterialTheme.colorScheme.error)
         }
     }
 }

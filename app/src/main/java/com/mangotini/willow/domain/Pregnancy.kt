@@ -1,5 +1,7 @@
 package com.mangotini.willow.domain
 
+import com.mangotini.willow.R
+import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -55,29 +57,36 @@ object Pregnancy {
 
     /** Short plain-English note for each stage. General information only. */
     fun weekNote(week: Int): String = when {
-        week < 4 -> "The first weeks. Many people do not know they are pregnant yet."
-        week < 9 -> "Early weeks. Tiredness and nausea are common. Rest when you can."
-        week < 13 -> "Many people have their first antenatal appointment around now."
-        week < 17 -> "Energy often starts to come back for some people. Keep meals and rest steady."
-        week < 21 -> "Many people feel the baby move for the first time around this time."
-        week < 25 -> "Your midwife checks your blood pressure and the baby's growth at appointments."
-        week < 29 -> "Rest and sleep can get harder. Keep to a routine that helps you."
-        week < 33 -> "The third trimester. Appointments become more frequent."
-        week < 37 -> "Think about your birth plan and where you will give birth."
-        week < 41 -> "The baby is due soon. Learn the signs of labour and contact your midwife with questions."
-        else -> "Past the due date. Your midwife will check on you and the baby. Contact your maternity unit if you have concerns."
+        week < 4 -> AppStrings.get(R.string.preg_note_1)
+        week < 9 -> AppStrings.get(R.string.preg_note_2)
+        week < 13 -> AppStrings.get(R.string.preg_note_3)
+        week < 17 -> AppStrings.get(R.string.preg_note_4)
+        week < 21 -> AppStrings.get(R.string.preg_note_5)
+        week < 25 -> AppStrings.get(R.string.preg_note_6)
+        week < 29 -> AppStrings.get(R.string.preg_note_7)
+        week < 33 -> AppStrings.get(R.string.preg_note_8)
+        week < 37 -> AppStrings.get(R.string.preg_note_9)
+        week < 41 -> AppStrings.get(R.string.preg_note_10)
+        else -> AppStrings.get(R.string.preg_note_11)
     }
 
     /** Plain label such as "Week 22 · day 3" or "Week 0". */
     fun weekLabel(progress: PregnancyProgress): String =
-        if (progress.week <= 0) "Week 0" else "Week ${progress.week} · day ${progress.dayOfWeek + 1}"
+        if (progress.week <= 0) {
+            AppStrings.get(R.string.preg_week_zero)
+        } else {
+            AppStrings.get(R.string.preg_week_day, progress.week, progress.dayOfWeek + 1)
+        }
 
     /** Days until the due date, in words. */
     fun dueText(progress: PregnancyProgress): String = when {
-        progress.daysToGo > 1 -> "${progress.daysToGo} days to go"
-        progress.daysToGo == 1L -> "Due tomorrow"
-        progress.daysToGo == 0L -> "Due today"
-        else -> "${-progress.daysToGo} ${if (-progress.daysToGo == 1L) "day" else "days"} past the due date"
+        progress.daysToGo > 1 -> AppStrings.plural(R.plurals.preg_days_to_go, progress.daysToGo.toInt(), progress.daysToGo.toInt())
+        progress.daysToGo == 1L -> AppStrings.get(R.string.preg_due_tomorrow)
+        progress.daysToGo == 0L -> AppStrings.get(R.string.preg_due_today)
+        else -> {
+            val days = (-progress.daysToGo).toInt()
+            AppStrings.plural(R.plurals.preg_days_overdue, days, days)
+        }
     }
 
     /** The next logged antenatal appointment on or after [today], if one is logged. */

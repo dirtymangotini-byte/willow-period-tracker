@@ -34,6 +34,7 @@ import com.mangotini.willow.data.UserProfile
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.Pregnancy
 import com.mangotini.willow.domain.Trends
 import com.mangotini.willow.ui.components.SectionLabel
@@ -197,7 +198,7 @@ fun PerimenopauseCard(
             )
         }
         val signParts = signs.map { sign ->
-            pluralStringResource(R.plurals.perimenopause_sign_days, sign.count, sign.label, sign.count)
+            pluralStringResource(R.plurals.perimenopause_sign_days, sign.count, LogOptions.menopauseSignLabel(sign.label), sign.count)
         }
         Text(
             text = if (signs.isEmpty()) {
