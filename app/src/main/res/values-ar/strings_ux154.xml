@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">ما الذي يُشارك؟</string>
+    <string name="settail_privacy_row_sub">ما يبقى على هذا الهاتف وما يستخدم الإنترنت</string>
+    <string name="set_language_row">لغة التطبيق</string>
+    <string name="set_learn_row_sub">مقالات صحية والدليل المبسط</string>
+
+    <string name="patterns_findings_title">ما لاحظه Willow</string>
+    <string name="patterns_findings_sub">من سجلاتك. كل اكتشاف يعرض الأرقام والدورات التي يستند إليها وما يعنيه.</string>
+    <string name="patterns_more_findings">عرض %1$d اكتشافات أخرى</string>
+    <string name="patterns_fewer_findings">عرض اكتشافات أقل</string>
+    <string name="patterns_needs_toggle">ما يحتاج إلى مزيد من البيانات</string>
+    <string name="patterns_needs_sub">مزيد من التسجيل يفتح هذه الاكتشافات:</string>
+    <string name="patterns_findings_empty_body">يحتاج Willow إلى أيام مسجلة أكثر قبل أن يعرض اكتشافات موثوقة. لا شيء هنا تخمين أو اختلاق.</string>
+    <string name="patterns_basis_days">استنادًا إلى %1$d يومًا مسجلًا.</string>
+    <string name="patterns_basis_days_cycles">استنادًا إلى %1$d يومًا مسجلًا خلال %2$d دورة.</string>
+    <string name="patterns_footer_findings">هذه الاكتشافات مبنية فقط على الأيام التي سجلتها. ليست تشخيصًا ولا نصيحة طبية.</string>
+
+    <string name="patterns_num_earlier">الدورات السابقة</string>
+    <string name="patterns_num_recent">الدورات الأخيرة</string>
+    <string name="patterns_num_change">التغير</string>
+    <string name="patterns_num_cycles">دورات</string>
+    <string name="patterns_num_most_common_day">اليوم الأكثر شيوعًا</string>
+    <string name="patterns_num_heavy_cycles">دورات بنزيف غزير</string>
+    <string name="patterns_num_same_day">اليوم نفسه</string>
+    <string name="patterns_num_logged_days">أيام مسجلة</string>
+    <string name="patterns_num_in_phase">في هذه المرحلة</string>
+    <string name="patterns_num_with_spotting">دورات مع تبقع</string>
+    <string name="patterns_num_other_cycles">دورات أخرى</string>
+    <string name="patterns_num_difference">الفرق</string>
+    <string name="patterns_num_per_long">أيام لكل دورة أطول</string>
+    <string name="patterns_num_per_short">أيام لكل دورة أقصر</string>
+    <string name="patterns_num_more_often">أضعاف التكرار</string>
+    <string name="patterns_num_period_days">أيام الدورة الشهرية</string>
+    <string name="patterns_num_other_days">أيام أخرى</string>
+    <string name="patterns_num_nights">ليالٍ</string>
+    <string name="patterns_num_after_ovulation">بعد الإباضة</string>
+    <string name="patterns_num_before_ovulation">قبل الإباضة</string>
+    <string name="patterns_num_readings">قراءات</string>
+    <string name="patterns_num_least_day">اليوم الأقل تسجيلًا</string>
+    <string name="patterns_num_best_day">اليوم الأكثر تسجيلًا</string>
+    <string name="patterns_num_8_weeks">أيام مسجلة خلال 8 أسابيع</string>
+
+    <string name="patterns_cycle_label">طول الدورة</string>
+    <string name="patterns_cycle_long_title">دوراتك تزداد طولًا</string>
+    <string name="patterns_cycle_short_title">دوراتك تزداد قصرًا</string>
+    <string name="patterns_cycle_long_meaning">متوسط الدورات الأخيرة أطول بـ %1$s يوم من الدورات السابقة.</string>
+    <string name="patterns_cycle_short_meaning">متوسط الدورات الأخيرة أقصر بـ %1$s يوم من الدورات السابقة.</string>
+    <string name="patterns_need_cycle_drift">يحتاج اتجاه طول الدورة إلى %1$d دورات مكتملة؛ لديك %2$d.</string>
+
+    <string name="patterns_period_label">طول الدورة الشهرية</string>
+    <string name="patterns_period_long_title">دورتك الشهرية تزداد طولًا</string>
+    <string name="patterns_period_short_title">دورتك الشهرية تزداد قصرًا</string>
+    <string name="patterns_period_long_meaning">متوسط الدورات الشهرية الأخيرة أطول بـ %1$s يوم من السابقة.</string>
+    <string name="patterns_period_short_meaning">متوسط الدورات الشهرية الأخيرة أقصر بـ %1$s يوم من السابقة.</string>
+    <string name="patterns_need_period_drift">يحتاج اتجاه طول الدورة الشهرية إلى %1$d دورات مكتملة؛ لديك %2$d.</string>
+
+    <string name="patterns_flow_label">توقيت النزيف</string>
+    <string name="patterns_flow_title">النزيف الغزير يبدأ عادة في اليوم %1$d</string>
+    <string name="patterns_flow_meaning">في معظم الدورات التي تسجل فيها نزيفًا غزيرًا، يبدأ في اليوم نفسه من الدورة الشهرية.</string>
+    <string name="patterns_need_flow">يحتاج توقيت النزيف الغزير إلى نزيف غزير مسجل في %1$d دورات؛ لديك %2$d.</string>
+
+    <string name="patterns_symptom_label">توقيت الأعراض</string>
+    <string name="patterns_cluster_title">%1$s يظهر غالبًا %2$s</string>
+    <string name="patterns_cluster_meaning">معظم الأيام التي تسجله فيها تقع في هذا الجزء من دورتك.</string>
+    <string name="patterns_need_symptom">يحتاج توقيت الأعراض إلى عرض واحد مسجل في %1$d أيام خلال %2$d دورة؛ لديك %3$d أيام في %4$d دورة.</string>
+
+    <string name="patterns_mood_label">توقيت المزاج</string>
+    <string name="patterns_need_mood">يحتاج توقيت المزاج إلى مزاج واحد مسجل في %1$d أيام خلال %2$d دورة؛ لديك %3$d أيام في %4$d دورة.</string>
+
+    <string name="patterns_spotting_label">التبقع</string>
+    <string name="patterns_spotting_title">التبقع يسبق الدورات الأقصر</string>
+    <string name="patterns_spotting_meaning">الدورات التي يظهر فيها تبقع في الأيام الأخيرة أقصر من غيرها.</string>
+    <string name="patterns_need_spotting">يحتاج توقيت التبقع إلى تبقع قبل الدورة في %1$d دورة و%2$d دورة أخرى؛ لديك %3$d و%4$d.</string>
+
+    <string name="patterns_long_short_label">الأعراض وطول الدورة</string>
+    <string name="patterns_long_short_title">%1$s يظهر أكثر في الدورات الطويلة</string>
+    <string name="patterns_long_short_meaning">يُسجل أكثر لكل دورة في دوراتك الطويلة منه في القصيرة.</string>
+    <string name="patterns_need_long_short">مقارنة الأعراض في الدورات الطويلة والقصيرة تحتاج إلى %1$d دورات مكتملة، منها دورتان من كل نوع على الأقل؛ لديك %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">النوم والدورة</string>
+    <string name="patterns_sleep_title_less">ينخفض النوم في أيام الدورة الشهرية</string>
+    <string name="patterns_sleep_title_more">يرتفع النوم في أيام الدورة الشهرية</string>
+    <string name="patterns_sleep_meaning">تنام %1$s ساعة %2$s في أيام الدورة الشهرية مقارنة بالأيام الأخرى.</string>
+    <string name="patterns_less">أقل</string>
+    <string name="patterns_more">أكثر</string>
+    <string name="patterns_need_sleep">يحتاج النوم والدورة إلى %1$d ليالٍ مسجلة في أيام الدورة الشهرية و%2$d في أيام أخرى؛ لديك %3$d و%4$d.</string>
+
+    <string name="patterns_water_label">الماء والدورة</string>
+    <string name="patterns_water_title_less">تشرب ماءً أقل في أيام الدورة الشهرية</string>
+    <string name="patterns_water_title_more">تشرب ماءً أكثر في أيام الدورة الشهرية</string>
+    <string name="patterns_water_meaning">تسجل %1$d مل %2$s في أيام الدورة الشهرية مقارنة بالأيام الأخرى.</string>
+    <string name="patterns_need_water">يحتاج الماء والدورة إلى %1$d أيام مسجلة في أيام الدورة الشهرية و%2$d في أيام أخرى؛ لديك %3$d و%4$d.</string>
+
+    <string name="patterns_temp_label">الحرارة والدورة</string>
+    <string name="patterns_temp_title_higher">ترتفع الحرارة بعد الإباضة</string>
+    <string name="patterns_temp_title_lower">تنخفض الحرارة بعد الإباضة</string>
+    <string name="patterns_temp_meaning">متوسط الحرارات المسجلة %1$s °C %2$s في النصف الثاني من الدورة مقارنة بالنصف الأول.</string>
+    <string name="patterns_need_temp">تحتاج الحرارة والدورة إلى %1$d قراءات قبل الإباضة و%2$d بعدها؛ لديك %3$d و%4$d.</string>
+
+    <string name="patterns_logging_label">أيام التسجيل</string>
+    <string name="patterns_logging_title">أقل تسجيل لديك يوم %1$s</string>
+    <string name="patterns_logging_meaning">الأكثر تسجيلًا: %1$s. الأقل تسجيلًا: %2$s.</string>
+    <string name="patterns_need_logging">يحتاج نمط أيام التسجيل إلى %1$d يومًا مسجلًا خلال آخر 8 أسابيع؛ لديك %2$d.</string>
+    <string name="patterns_more_trends">المزيد من الاتجاهات</string>
+</resources>

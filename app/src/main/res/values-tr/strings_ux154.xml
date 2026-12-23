@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">Neler paylaşılır?</string>
+    <string name="settail_privacy_row_sub">Bu telefonda kalanlar ve interneti kullananlar</string>
+    <string name="set_language_row">Uygulama dili</string>
+    <string name="set_learn_row_sub">Sağlık makaleleri ve basit rehber</string>
+
+    <string name="patterns_findings_title">Willow’un fark ettikleri</string>
+    <string name="patterns_findings_sub">Kayıtlarınızdan. Her bulgu sayıları, dayandığı döngüleri ve ne anlama geldiğini gösterir.</string>
+    <string name="patterns_more_findings">%1$d bulgu daha göster</string>
+    <string name="patterns_fewer_findings">Daha az bulgu göster</string>
+    <string name="patterns_needs_toggle">Daha fazla veri gerekenler</string>
+    <string name="patterns_needs_sub">Daha fazla kayıt bu bulguları açar:</string>
+    <string name="patterns_findings_empty_body">Willow’un arkasında durabileceği bulguları göstermesi için daha fazla kayıtlı güne ihtiyacı var. Burada hiçbir şey tahmin edilmez veya uydurulmaz.</string>
+    <string name="patterns_basis_days">%1$d kayıtlı güne dayanıyor.</string>
+    <string name="patterns_basis_days_cycles">%2$d döngüde %1$d kayıtlı güne dayanıyor.</string>
+    <string name="patterns_footer_findings">Bu bulgular yalnızca kaydettiğiniz günlerden gelir. Teşhis veya tıbbi tavsiye değildir.</string>
+
+    <string name="patterns_num_earlier">önceki döngüler</string>
+    <string name="patterns_num_recent">son döngüler</string>
+    <string name="patterns_num_change">değişim</string>
+    <string name="patterns_num_cycles">döngü</string>
+    <string name="patterns_num_most_common_day">en sık görülen gün</string>
+    <string name="patterns_num_heavy_cycles">yoğun akıntılı döngüler</string>
+    <string name="patterns_num_same_day">aynı gün</string>
+    <string name="patterns_num_logged_days">kayıtlı gün</string>
+    <string name="patterns_num_in_phase">bu evrede</string>
+    <string name="patterns_num_with_spotting">lekelenmeli döngüler</string>
+    <string name="patterns_num_other_cycles">diğer döngüler</string>
+    <string name="patterns_num_difference">fark</string>
+    <string name="patterns_num_per_long">uzun döngü başına gün</string>
+    <string name="patterns_num_per_short">kısa döngü başına gün</string>
+    <string name="patterns_num_more_often">kat daha sık</string>
+    <string name="patterns_num_period_days">adet günleri</string>
+    <string name="patterns_num_other_days">diğer günler</string>
+    <string name="patterns_num_nights">gece</string>
+    <string name="patterns_num_after_ovulation">yumurtlamadan sonra</string>
+    <string name="patterns_num_before_ovulation">yumurtlamadan önce</string>
+    <string name="patterns_num_readings">ölçüm</string>
+    <string name="patterns_num_least_day">en az kaydedilen gün</string>
+    <string name="patterns_num_best_day">en çok kaydedilen gün</string>
+    <string name="patterns_num_8_weeks">8 haftadaki kayıtlı gün</string>
+
+    <string name="patterns_cycle_label">Döngü uzunluğu</string>
+    <string name="patterns_cycle_long_title">Döngüleriniz uzuyor</string>
+    <string name="patterns_cycle_short_title">Döngüleriniz kısalıyor</string>
+    <string name="patterns_cycle_long_meaning">Son döngüler öncekilere göre ortalama %1$s gün daha uzun.</string>
+    <string name="patterns_cycle_short_meaning">Son döngüler öncekilere göre ortalama %1$s gün daha kısa.</string>
+    <string name="patterns_need_cycle_drift">Döngü uzunluğu eğilimi için %1$d tamamlanmış döngü gerekir; sizde %2$d var.</string>
+
+    <string name="patterns_period_label">Adet uzunluğu</string>
+    <string name="patterns_period_long_title">Adetleriniz uzuyor</string>
+    <string name="patterns_period_short_title">Adetleriniz kısalıyor</string>
+    <string name="patterns_period_long_meaning">Son adetler öncekilere göre ortalama %1$s gün daha uzun.</string>
+    <string name="patterns_period_short_meaning">Son adetler öncekilere göre ortalama %1$s gün daha kısa.</string>
+    <string name="patterns_need_period_drift">Adet uzunluğu eğilimi için %1$d tamamlanmış döngü gerekir; sizde %2$d var.</string>
+
+    <string name="patterns_flow_label">Akıntı zamanı</string>
+    <string name="patterns_flow_title">Yoğun akıntı genellikle %1$d. günde gelir</string>
+    <string name="patterns_flow_meaning">Yoğun akıntı kaydettiğiniz çoğu döngüde adetinizin aynı gününde başlar.</string>
+    <string name="patterns_need_flow">Yoğun akıntı zamanı için %1$d döngüde yoğun akıntı kaydı gerekir; sizde %2$d var.</string>
+
+    <string name="patterns_symptom_label">Belirti zamanı</string>
+    <string name="patterns_cluster_title">%1$s sıklıkla %2$s ortaya çıkar</string>
+    <string name="patterns_cluster_meaning">Kaydettiğiniz günlerin çoğu döngünüzün bu bölümüne düşer.</string>
+    <string name="patterns_need_symptom">Belirti zamanı için bir belirtinin %2$d döngüde %1$d gün kaydedilmesi gerekir; sizde %4$d döngüde %3$d gün var.</string>
+
+    <string name="patterns_mood_label">Ruh hali zamanı</string>
+    <string name="patterns_need_mood">Ruh hali zamanı için bir ruh halinin %2$d döngüde %1$d gün kaydedilmesi gerekir; sizde %4$d döngüde %3$d gün var.</string>
+
+    <string name="patterns_spotting_label">Lekelenme</string>
+    <string name="patterns_spotting_title">Lekelenme daha kısa döngülerden önce gelir</string>
+    <string name="patterns_spotting_meaning">Son günlerde lekelenme olduğu döngüler, olmayanlardan daha kısadır.</string>
+    <string name="patterns_need_spotting">Lekelenme zamanı için %1$d döngüde adet öncesi lekelenme ve %2$d başka döngü gerekir; sizde %3$d ve %4$d var.</string>
+
+    <string name="patterns_long_short_label">Belirti ve döngü uzunluğu</string>
+    <string name="patterns_long_short_title">%1$s uzun döngülerde daha sık görülür</string>
+    <string name="patterns_long_short_meaning">Uzun döngülerinizde kısa döngülerinize göre döngü başına daha sık kaydedilir.</string>
+    <string name="patterns_need_long_short">Uzun ve kısa döngülerdeki belirtileri karşılaştırmak için her birinden en az 2 olmak üzere %1$d tamamlanmış döngü gerekir; sizde %2$d var.</string>
+
+    <string name="patterns_sleep_finding_label">Uyku ve döngü</string>
+    <string name="patterns_sleep_title_less">Adet günlerinde uyku azalır</string>
+    <string name="patterns_sleep_title_more">Adet günlerinde uyku artar</string>
+    <string name="patterns_sleep_meaning">Adet günlerinde diğer günlere göre %1$s saat %2$s uyuyorsunuz.</string>
+    <string name="patterns_less">daha az</string>
+    <string name="patterns_more">daha fazla</string>
+    <string name="patterns_need_sleep">Uyku ve döngü için adet günlerinde %1$d ve diğer günlerde %2$d kayıtlı gece gerekir; sizde %3$d ve %4$d var.</string>
+
+    <string name="patterns_water_label">Su ve döngü</string>
+    <string name="patterns_water_title_less">Adet günlerinde daha az su içiyorsunuz</string>
+    <string name="patterns_water_title_more">Adet günlerinde daha çok su içiyorsunuz</string>
+    <string name="patterns_water_meaning">Adet günlerinde diğer günlere göre %1$d ml %2$s kaydediyorsunuz.</string>
+    <string name="patterns_need_water">Su ve döngü için adet günlerinde %1$d ve diğer günlerde %2$d kayıtlı gün gerekir; sizde %3$d ve %4$d var.</string>
+
+    <string name="patterns_temp_label">Sıcaklık ve döngü</string>
+    <string name="patterns_temp_title_higher">Sıcaklık yumurtlamadan sonra yükselir</string>
+    <string name="patterns_temp_title_lower">Sıcaklık yumurtlamadan sonra daha düşüktür</string>
+    <string name="patterns_temp_meaning">Kayıtlı sıcaklıklar döngünün ikinci yarısında ilk yarısına göre ortalama %1$s °C %2$s.</string>
+    <string name="patterns_need_temp">Sıcaklık ve döngü için yumurtlamadan önce %1$d ve sonra %2$d ölçüm gerekir; sizde %3$d ve %4$d var.</string>
+
+    <string name="patterns_logging_label">Kayıt günleri</string>
+    <string name="patterns_logging_title">En az kayıt yaptığınız gün: %1$s</string>
+    <string name="patterns_logging_meaning">En çok kayıt: %1$s. En az kayıt: %2$s.</string>
+    <string name="patterns_need_logging">Kayıt günü örüntüsü için son 8 haftada %1$d kayıtlı gün gerekir; sizde %2$d var.</string>
+    <string name="patterns_more_trends">Daha fazla eğilim</string>
+</resources>

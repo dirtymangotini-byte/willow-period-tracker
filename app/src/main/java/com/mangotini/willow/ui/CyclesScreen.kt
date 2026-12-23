@@ -340,12 +340,12 @@ private fun YourCyclesSummaryCard(
             true -> Triple(
                 stringResource(R.string.cycles_regular_title),
                 pluralStringResource(R.plurals.cycles_regular_body, insights.variationDays ?: 0, insights.variationDays ?: 0),
-                WillowColors.Sage
+                WillowColors.SageText
             )
             false -> Triple(
                 stringResource(R.string.cycles_vary_title),
                 stringResource(R.string.cycles_vary_body, insights.variationDays ?: 0),
-                WillowColors.Amber
+                WillowColors.AmberText
             )
             null -> Triple(
                 stringResource(R.string.cycles_keep_logging_title),

@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
@@ -32,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -66,7 +69,8 @@ fun LazyListScope.settingsBatch3Items(
     state: WillowUiState,
     viewModel: MainViewModel,
     onOpenHelp: () -> Unit,
-    onOpenDiagnostics: () -> Unit
+    onOpenDiagnostics: () -> Unit,
+    onOpenLearn: () -> Unit = {}
 ) {
     // ------------------------------------------------------------------ Flexible reminders
     if (section == "REMINDERS") item(key = "batch3_reminders") {
@@ -89,14 +93,8 @@ fun LazyListScope.settingsBatch3Items(
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 2.dp)
             )
-            Text(
-                text = stringResource(R.string.settings_identity_how),
-                style = MaterialTheme.typography.titleSmall,
-                color = WillowColors.Ink,
-                modifier = Modifier.padding(top = 12.dp)
-            )
             FlowRow(
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -222,16 +220,28 @@ fun LazyListScope.settingsBatch3Items(
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 2.dp)
             )
-            Button(
+            WillowRow(
+                title = stringResource(R.string.action_open_help),
                 onClick = onOpenHelp,
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
-            ) { Text(stringResource(R.string.action_open_help)) }
-            OutlinedButton(
-                onClick = onOpenDiagnostics,
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
-            ) { Text(stringResource(R.string.action_open_diagnostics)) }
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            WillowRow(
+                title = stringResource(R.string.action_open_diagnostics),
+                onClick = onOpenDiagnostics
+            )
+        }
+    }
+
+    // ------------------------------------------------------------------ Learn
+    if (section == "ABOUT_DIAG") item(key = "batch3_learn") {
+        WillowCard {
+            SectionLabel(text = stringResource(R.string.settail_learn_label), color = WillowColors.Plum)
+            WillowRow(
+                title = stringResource(R.string.settail_learn_label),
+                subtitle = stringResource(R.string.set_learn_row_sub),
+                onClick = onOpenLearn,
+                modifier = Modifier.padding(top = 4.dp)
+            )
         }
     }
 
@@ -388,7 +398,14 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
         )
         if (settings.dailyLogEnabled) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp)
+                    .heightIn(min = 56.dp)
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable {
+                        viewModel.updateReminderSettings { current -> current.copy(skipDailyWhenLogged = !current.skipDailyWhenLogged) }
+                    },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -556,7 +573,12 @@ private fun ReminderRow(
     onDaysChange: (Set<DayOfWeek>) -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .heightIn(min = 56.dp)
+            .clip(MaterialTheme.shapes.small)
+            .clickable { onCheckedChange(!checked) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {

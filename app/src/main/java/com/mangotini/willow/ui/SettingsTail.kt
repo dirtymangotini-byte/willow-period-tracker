@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,7 +24,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -41,7 +45,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -96,7 +106,6 @@ internal fun LazyListScope.settingsTailItems(
     doAskNotificationPermission: () -> Unit,
     onOpenImport: () -> Unit,
     onOpenLearn: () -> Unit,
-    onOpenPatterns: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onShowTimeDialog: () -> Unit,
     onShowHealthRationale: () -> Unit,
@@ -139,14 +148,14 @@ internal fun LazyListScope.settingsTailItems(
                         Button(
                             onClick = { viewModel.lockNow() },
                             shape = CircleShape,
-                            modifier = Modifier.weight(1f).height(44.dp)
+                            modifier = Modifier.weight(1f).height(48.dp)
                         ) {
                             Text(stringResource(R.string.settail_lock_now))
                         }
                         FilledTonalButton(
                             onClick = onChangePin,
                             shape = CircleShape,
-                            modifier = Modifier.weight(1f).height(44.dp)
+                            modifier = Modifier.weight(1f).height(48.dp)
                         ) {
                             Text(stringResource(R.string.settail_change_pin))
                         }
@@ -205,6 +214,7 @@ internal fun LazyListScope.settingsTailItems(
 
         // ------------------------------------------------------------------ Health Connect
         if (section == "PRIVACY_LOCK") item {
+            var showHcShared by rememberSaveable { mutableStateOf(false) }
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_hc_label), color = WillowColors.Plum)
                 SwitchRow(
@@ -239,7 +249,7 @@ internal fun LazyListScope.settingsTailItems(
                         Text(
                             text = stringResource(R.string.settail_hc_connected),
                             style = MaterialTheme.typography.titleSmall,
-                            color = WillowColors.Sage
+                            color = WillowColors.SageText
                         )
                     }
                     hc.needsPermission -> Row(
@@ -256,7 +266,7 @@ internal fun LazyListScope.settingsTailItems(
                         Text(
                             text = stringResource(R.string.settail_hc_permission_needed),
                             style = MaterialTheme.typography.bodySmall,
-                            color = WillowColors.Amber
+                            color = WillowColors.AmberText
                         )
                     }
                 }
@@ -291,25 +301,54 @@ internal fun LazyListScope.settingsTailItems(
                         onClick = { viewModel.syncHealthConnect() },
                         enabled = !hc.busy,
                         shape = CircleShape,
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                     ) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.settail_hc_sync_now))
                     }
                 }
-                Text(
-                    text = stringResource(R.string.settail_hc_shared_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 10.dp)
-                )
-                Text(
-                    text = stringResource(R.string.settail_hc_off_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 6.dp)
+                        .heightIn(min = 56.dp)
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable { showHcShared = !showHcShared },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.settail_hc_what_shared),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = WillowColors.Plum,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = if (showHcShared) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = null,
+                        tint = WillowColors.Plum
+                    )
+                }
+                if (showHcShared) {
+                    Text(
+                        text = stringResource(R.string.settail_hc_shared_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.settail_hc_off_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    TextButton(
+                        onClick = onOpenPrivacy,
+                        modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.settail_open_privacy), color = WillowColors.Plum)
+                    }
+                }
             }
         }
 
@@ -317,19 +356,12 @@ internal fun LazyListScope.settingsTailItems(
         if (section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
-                Text(
-                    text = stringResource(R.string.settail_privacy_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
-                Button(
+                WillowRow(
+                    title = stringResource(R.string.settail_open_privacy),
+                    subtitle = stringResource(R.string.settail_privacy_row_sub),
                     onClick = onOpenPrivacy,
-                    shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
-                ) {
-                    Text(stringResource(R.string.settail_open_privacy))
-                }
+                    modifier = Modifier.padding(top = 4.dp)
+                )
             }
         }
 
@@ -404,7 +436,7 @@ internal fun LazyListScope.settingsTailItems(
                     FilledTonalButton(
                         onClick = { doShareLatestAutoBackup() },
                         shape = CircleShape,
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
@@ -554,52 +586,68 @@ internal fun LazyListScope.settingsTailItems(
             }
         }
 
-        // ------------------------------------------------------------------ Learn
+        // ------------------------------------------------------------------ About
         if (section == "ABOUT_DIAG") item {
             WillowCard {
-                SectionLabel(text = stringResource(R.string.settail_learn_label), color = WillowColors.Plum)
-                Text(
-                    text = stringResource(R.string.settail_learn_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        onClick = onOpenLearn,
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(44.dp)
-                    ) {
-                        Text(stringResource(R.string.settail_open_learn))
-                    }
-                    FilledTonalButton(
-                        onClick = onOpenPatterns,
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(44.dp)
-                    ) {
-                        Text(stringResource(R.string.settail_patterns))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    LogoMark(modifier = Modifier.size(44.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = stringResource(R.string.settail_app_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = if (BuildConfig.BUILD_NUMBER > 0) {
+                                stringResource(R.string.settail_version_build, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+                            } else {
+                                stringResource(R.string.settail_version, BuildConfig.VERSION_NAME)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
                     }
                 }
+                Text(
+                    text = stringResource(R.string.settail_about_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 12.dp)
+                )
+                Surface(
+                    color = WillowColors.AmberSoft,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = stringResource(R.string.settail_important),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = stringResource(R.string.settail_important_text),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.settail_no_account_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 12.dp)
+                )
             }
         }
+
 
         // ------------------------------------------------------------------ Updates
         if (section == "ABOUT_DIAG") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_updates_label), color = WillowColors.Plum)
-                Text(
-                    text = if (BuildConfig.BUILD_NUMBER > 0) {
-                        stringResource(R.string.settail_version_build, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
-                    } else {
-                        stringResource(R.string.settail_version, BuildConfig.VERSION_NAME)
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
                 Text(
                     text = stringResource(R.string.settail_updates_text),
                     style = MaterialTheme.typography.bodySmall,
@@ -610,7 +658,7 @@ internal fun LazyListScope.settingsTailItems(
                     onClick = { viewModel.checkForUpdates() },
                     enabled = !update.checking && !update.downloading,
                     shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                 ) {
                     if (update.checking) {
                         CircularProgressIndicator(
@@ -661,7 +709,7 @@ internal fun LazyListScope.settingsTailItems(
                         },
                         enabled = !update.downloading,
                         shape = CircleShape,
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                     ) {
                         if (update.downloading) {
                             CircularProgressIndicator(
@@ -693,56 +741,4 @@ internal fun LazyListScope.settingsTailItems(
             }
         }
 
-        // ------------------------------------------------------------------ About
-        if (section == "ABOUT_DIAG") item {
-            WillowCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    LogoMark(modifier = Modifier.size(44.dp))
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.settail_app_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = WillowColors.Ink
-                        )
-                        Text(
-                            text = stringResource(R.string.settail_version_plain, BuildConfig.VERSION_NAME),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = WillowColors.Muted
-                        )
-                    }
-                }
-                Text(
-                    text = stringResource(R.string.settail_about_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 12.dp)
-                )
-                Surface(
-                    color = WillowColors.AmberSoft,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(
-                            text = stringResource(R.string.settail_important),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = WillowColors.Ink
-                        )
-                        Text(
-                            text = stringResource(R.string.settail_important_text),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = WillowColors.Ink,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
-                    }
-                }
-                Text(
-                    text = stringResource(R.string.settail_no_account_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 12.dp)
-                )
-            }
-        }
 }

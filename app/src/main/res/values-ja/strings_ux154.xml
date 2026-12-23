@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">共有されるものは？</string>
+    <string name="settail_privacy_row_sub">このスマホに残るものとインターネットを使うもの</string>
+    <string name="set_language_row">アプリの言語</string>
+    <string name="set_learn_row_sub">健康記事とやさしいガイド</string>
+
+    <string name="patterns_findings_title">Willow が気づいたこと</string>
+    <string name="patterns_findings_sub">記録から見つけたことです。各項目には数字、根拠となる周期、そして意味を表示します。</string>
+    <string name="patterns_more_findings">他に %1$d 件の気づきを表示</string>
+    <string name="patterns_fewer_findings">表示を減らす</string>
+    <string name="patterns_needs_toggle">もっとデータが必要なこと</string>
+    <string name="patterns_needs_sub">記録が増えると次の気づきが表示されます:</string>
+    <string name="patterns_findings_empty_body">Willow が信頼できる気づきを表示するには、もっと記録した日が必要です。ここでは推測も作り話もしません。</string>
+    <string name="patterns_basis_days">%1$d 日分の記録に基づく。</string>
+    <string name="patterns_basis_days_cycles">%2$d 周期・%1$d 日分の記録に基づく。</string>
+    <string name="patterns_footer_findings">この気づきは記録した日だけに基づきます。診断や医療アドバイスではありません。</string>
+
+    <string name="patterns_num_earlier">以前の周期</string>
+    <string name="patterns_num_recent">最近の周期</string>
+    <string name="patterns_num_change">変化</string>
+    <string name="patterns_num_cycles">周期</string>
+    <string name="patterns_num_most_common_day">最も多い日</string>
+    <string name="patterns_num_heavy_cycles">多い出血の周期</string>
+    <string name="patterns_num_same_day">同じ日</string>
+    <string name="patterns_num_logged_days">記録した日</string>
+    <string name="patterns_num_in_phase">この時期</string>
+    <string name="patterns_num_with_spotting">スポッティングがあった周期</string>
+    <string name="patterns_num_other_cycles">他の周期</string>
+    <string name="patterns_num_difference">差</string>
+    <string name="patterns_num_per_long">長い周期あたりの日数</string>
+    <string name="patterns_num_per_short">短い周期あたりの日数</string>
+    <string name="patterns_num_more_often">倍の頻度</string>
+    <string name="patterns_num_period_days">生理中の日</string>
+    <string name="patterns_num_other_days">ほかの日</string>
+    <string name="patterns_num_nights">夜</string>
+    <string name="patterns_num_after_ovulation">排卵後</string>
+    <string name="patterns_num_before_ovulation">排卵前</string>
+    <string name="patterns_num_readings">計測値</string>
+    <string name="patterns_num_least_day">最も記録が少ない日</string>
+    <string name="patterns_num_best_day">最も記録が多い日</string>
+    <string name="patterns_num_8_weeks">8週間の記録日数</string>
+
+    <string name="patterns_cycle_label">周期の長さ</string>
+    <string name="patterns_cycle_long_title">周期が長くなっています</string>
+    <string name="patterns_cycle_short_title">周期が短くなっています</string>
+    <string name="patterns_cycle_long_meaning">最近の周期は以前より平均 %1$s 日長いです。</string>
+    <string name="patterns_cycle_short_meaning">最近の周期は以前より平均 %1$s 日短いです。</string>
+    <string name="patterns_need_cycle_drift">周期の長さの傾向には完了した周期が %1$d 回必要です。現在 %2$d 回です。</string>
+
+    <string name="patterns_period_label">生理の長さ</string>
+    <string name="patterns_period_long_title">生理が長くなっています</string>
+    <string name="patterns_period_short_title">生理が短くなっています</string>
+    <string name="patterns_period_long_meaning">最近の生理は以前より平均 %1$s 日長いです。</string>
+    <string name="patterns_period_short_meaning">最近の生理は以前より平均 %1$s 日短いです。</string>
+    <string name="patterns_need_period_drift">生理の長さの傾向には完了した周期が %1$d 回必要です。現在 %2$d 回です。</string>
+
+    <string name="patterns_flow_label">出血のタイミング</string>
+    <string name="patterns_flow_title">多い出血は %1$d 日目に来やすい</string>
+    <string name="patterns_flow_meaning">多い出血を記録した周期の多くで、生理の同じ日に始まっています。</string>
+    <string name="patterns_need_flow">多い出血のタイミングには %1$d 周期分の多い出血の記録が必要です。現在 %2$d 周期です。</string>
+
+    <string name="patterns_symptom_label">症状のタイミング</string>
+    <string name="patterns_cluster_title">%1$s は %2$s に現れやすい</string>
+    <string name="patterns_cluster_meaning">記録した日の多くが周期のこの時期に当たります。</string>
+    <string name="patterns_need_symptom">症状のタイミングには、1つの症状を %2$d 周期で %1$d 日記録する必要があります。現在 %4$d 周期で %3$d 日です。</string>
+
+    <string name="patterns_mood_label">気分のタイミング</string>
+    <string name="patterns_need_mood">気分のタイミングには、1つの気分を %2$d 周期で %1$d 日記録する必要があります。現在 %4$d 周期で %3$d 日です。</string>
+
+    <string name="patterns_spotting_label">スポッティング</string>
+    <string name="patterns_spotting_title">スポッティングは短い周期の前に出やすい</string>
+    <string name="patterns_spotting_meaning">終盤にスポッティングがある周期は、ない周期より短いです。</string>
+    <string name="patterns_need_spotting">スポッティングのタイミングには、生理前のスポッティングが %1$d 周期と比較用の %2$d 周期必要です。現在 %3$d と %4$d です。</string>
+
+    <string name="patterns_long_short_label">症状と周期の長さ</string>
+    <string name="patterns_long_short_title">%1$s は長い周期で多く出ます</string>
+    <string name="patterns_long_short_meaning">短い周期より長い周期のほうが1周期あたりの記録が多くなっています。</string>
+    <string name="patterns_need_long_short">長い周期と短い周期での症状の比較には、それぞれ2周期以上を含む %1$d 完了周期が必要です。現在 %2$d 周期です。</string>
+
+    <string name="patterns_sleep_finding_label">睡眠と周期</string>
+    <string name="patterns_sleep_title_less">生理中は睡眠が減る</string>
+    <string name="patterns_sleep_title_more">生理中は睡眠が増える</string>
+    <string name="patterns_sleep_meaning">生理中はほかの日より %1$s 時間 %2$s 眠っています。</string>
+    <string name="patterns_less">少なく</string>
+    <string name="patterns_more">多く</string>
+    <string name="patterns_need_sleep">睡眠と周期には、生理中 %1$d 夜とほかの日 %2$d 夜の記録が必要です。現在 %3$d 夜と %4$d 夜です。</string>
+
+    <string name="patterns_water_label">水分と周期</string>
+    <string name="patterns_water_title_less">生理中は水分が少なめ</string>
+    <string name="patterns_water_title_more">生理中は水分が多め</string>
+    <string name="patterns_water_meaning">生理中はほかの日より %1$d ml %2$s 記録しています。</string>
+    <string name="patterns_need_water">水分と周期には、生理中 %1$d 日とほかの日 %2$d 日の記録が必要です。現在 %3$d 日と %4$d 日です。</string>
+
+    <string name="patterns_temp_label">体温と周期</string>
+    <string name="patterns_temp_title_higher">排卵後に体温が上がる</string>
+    <string name="patterns_temp_title_lower">排卵後に体温が下がる</string>
+    <string name="patterns_temp_meaning">記録した体温は周期の後半が前半より平均 %1$s °C %2$s です。</string>
+    <string name="patterns_need_temp">体温と周期には、排卵前 %1$d 回と排卵後 %2$d 回の計測が必要です。現在 %3$d 回と %4$d 回です。</string>
+
+    <string name="patterns_logging_label">記録する日</string>
+    <string name="patterns_logging_title">記録が最も少ないのは %1$s</string>
+    <string name="patterns_logging_meaning">記録が多い日: %1$s。記録が少ない日: %2$s。</string>
+    <string name="patterns_need_logging">記録する日の傾向には、直近8週間で %1$d 日の記録が必要です。現在 %2$d 日です。</string>
+    <string name="patterns_more_trends">その他の傾向</string>
+</resources>

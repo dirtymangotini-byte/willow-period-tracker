@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">क्या साझा होता है?</string>
+    <string name="settail_privacy_row_sub">इस फ़ोन पर क्या रहता है और इंटरनेट क्या उपयोग करता है</string>
+    <string name="set_language_row">ऐप की भाषा</string>
+    <string name="set_learn_row_sub">स्वास्थ्य लेख और सरल गाइड</string>
+
+    <string name="patterns_findings_title">Willow ने क्या देखा</string>
+    <string name="patterns_findings_sub">आपके लॉग से। हर निष्कर्ष संख्याएँ, उसके पीछे के साइकिल और उसका मतलब दिखाता है।</string>
+    <string name="patterns_more_findings">%1$d और निष्कर्ष दिखाएँ</string>
+    <string name="patterns_fewer_findings">कम निष्कर्ष दिखाएँ</string>
+    <string name="patterns_needs_toggle">किसे और डेटा चाहिए</string>
+    <string name="patterns_needs_sub">और लॉग करने पर ये निष्कर्ष खुलेंगे:</string>
+    <string name="patterns_findings_empty_body">भरोसेमंद निष्कर्ष दिखाने से पहले Willow को और लॉग किए दिन चाहिए। यहाँ कुछ भी अनुमान या मनगढ़ंत नहीं है।</string>
+    <string name="patterns_basis_days">%1$d लॉग किए दिनों के आधार पर।</string>
+    <string name="patterns_basis_days_cycles">%2$d साइकिल में %1$d लॉग किए दिनों के आधार पर।</string>
+    <string name="patterns_footer_findings">ये निष्कर्ष केवल उन्हीं दिनों से हैं जो आपने लॉग किए। ये निदान या चिकित्सीय सलाह नहीं हैं।</string>
+
+    <string name="patterns_num_earlier">पिछले साइकिल</string>
+    <string name="patterns_num_recent">हाल के साइकिल</string>
+    <string name="patterns_num_change">बदलाव</string>
+    <string name="patterns_num_cycles">साइकिल</string>
+    <string name="patterns_num_most_common_day">सबसे आम दिन</string>
+    <string name="patterns_num_heavy_cycles">भारी रक्तस्राव वाले साइकिल</string>
+    <string name="patterns_num_same_day">वही दिन</string>
+    <string name="patterns_num_logged_days">लॉग किए दिन</string>
+    <string name="patterns_num_in_phase">इस चरण में</string>
+    <string name="patterns_num_with_spotting">स्पॉटिंग वाले साइकिल</string>
+    <string name="patterns_num_other_cycles">अन्य साइकिल</string>
+    <string name="patterns_num_difference">अंतर</string>
+    <string name="patterns_num_per_long">लंबे साइकिल प्रति दिन</string>
+    <string name="patterns_num_per_short">छोटे साइकिल प्रति दिन</string>
+    <string name="patterns_num_more_often">गुना अधिक</string>
+    <string name="patterns_num_period_days">पीरियड के दिन</string>
+    <string name="patterns_num_other_days">अन्य दिन</string>
+    <string name="patterns_num_nights">रातें</string>
+    <string name="patterns_num_after_ovulation">ओव्युलेशन के बाद</string>
+    <string name="patterns_num_before_ovulation">ओव्युलेशन से पहले</string>
+    <string name="patterns_num_readings">रीडिंग</string>
+    <string name="patterns_num_least_day">सबसे कम लॉग वाला दिन</string>
+    <string name="patterns_num_best_day">सबसे ज़्यादा लॉग वाला दिन</string>
+    <string name="patterns_num_8_weeks">8 हफ़्तों में लॉग किए दिन</string>
+
+    <string name="patterns_cycle_label">साइकिल की लंबाई</string>
+    <string name="patterns_cycle_long_title">आपके साइकिल लंबे हो रहे हैं</string>
+    <string name="patterns_cycle_short_title">आपके साइकिल छोटे हो रहे हैं</string>
+    <string name="patterns_cycle_long_meaning">हाल के साइकिल पिछले साइकिल से औसतन %1$s दिन लंबे हैं।</string>
+    <string name="patterns_cycle_short_meaning">हाल के साइकिल पिछले साइकिल से औसतन %1$s दिन छोटे हैं।</string>
+    <string name="patterns_need_cycle_drift">साइकिल लंबाई के रुझान के लिए %1$d पूरे साइकिल चाहिए; आपके पास %2$d हैं।</string>
+
+    <string name="patterns_period_label">पीरियड की लंबाई</string>
+    <string name="patterns_period_long_title">आपके पीरियड लंबे हो रहे हैं</string>
+    <string name="patterns_period_short_title">आपके पीरियड छोटे हो रहे हैं</string>
+    <string name="patterns_period_long_meaning">हाल के पीरियड पिछले पीरियड से औसतन %1$s दिन लंबे हैं।</string>
+    <string name="patterns_period_short_meaning">हाल के पीरियड पिछले पीरियड से औसतन %1$s दिन छोटे हैं।</string>
+    <string name="patterns_need_period_drift">पीरियड लंबाई के रुझान के लिए %1$d पूरे साइकिल चाहिए; आपके पास %2$d हैं।</string>
+
+    <string name="patterns_flow_label">रक्तस्राव का समय</string>
+    <string name="patterns_flow_title">भारी रक्तस्राव आमतौर पर दिन %1$d पर आता है</string>
+    <string name="patterns_flow_meaning">जिन साइकिल में आप भारी रक्तस्राव लॉग करते हैं, उनमें से अधिकतर में यह पीरियड के उसी दिन शुरू होता है।</string>
+    <string name="patterns_need_flow">भारी रक्तस्राव के समय के लिए %1$d साइकिल में भारी रक्तस्राव का लॉग चाहिए; आपके पास %2$d हैं।</string>
+
+    <string name="patterns_symptom_label">लक्षणों का समय</string>
+    <string name="patterns_cluster_title">%1$s अक्सर %2$s दिखता है</string>
+    <string name="patterns_cluster_meaning">जिन दिनों आप इसे लॉग करते हैं, उनमें से अधिकतर आपके साइकिल के इस हिस्से में आते हैं।</string>
+    <string name="patterns_need_symptom">लक्षणों के समय के लिए एक लक्षण को %2$d साइकिल में %1$d दिन लॉग करना चाहिए; आपके पास %4$d साइकिल में %3$d दिन हैं।</string>
+
+    <string name="patterns_mood_label">मूड का समय</string>
+    <string name="patterns_need_mood">मूड के समय के लिए एक मूड को %2$d साइकिल में %1$d दिन लॉग करना चाहिए; आपके पास %4$d साइकिल में %3$d दिन हैं।</string>
+
+    <string name="patterns_spotting_label">स्पॉटिंग</string>
+    <string name="patterns_spotting_title">स्पॉटिंग छोटे साइकिल से पहले आती है</string>
+    <string name="patterns_spotting_meaning">जिन साइकिल के आख़िरी दिनों में स्पॉटिंग होती है, वे बिना स्पॉटिंग वाले साइकिल से छोटे होते हैं।</string>
+    <string name="patterns_need_spotting">स्पॉटिंग के समय के लिए %1$d साइकिल में पीरियड से पहले स्पॉटिंग और %2$d अन्य साइकिल चाहिए; आपके पास %3$d और %4$d हैं।</string>
+
+    <string name="patterns_long_short_label">लक्षण और साइकिल की लंबाई</string>
+    <string name="patterns_long_short_title">%1$s लंबे साइकिल में ज़्यादा दिखता है</string>
+    <string name="patterns_long_short_meaning">यह आपके लंबे साइकिल में हर साइकिल पर छोटे साइकिल की तुलना में ज़्यादा लॉग होता है।</string>
+    <string name="patterns_need_long_short">लंबे और छोटे साइकिल में लक्षणों की तुलना के लिए %1$d पूरे साइकिल चाहिए, जिनमें हर तरह के कम से कम 2 हों; आपके पास %2$d हैं।</string>
+
+    <string name="patterns_sleep_finding_label">नींद और साइकिल</string>
+    <string name="patterns_sleep_title_less">पीरियड के दिनों में नींद घटती है</string>
+    <string name="patterns_sleep_title_more">पीरियड के दिनों में नींद बढ़ती है</string>
+    <string name="patterns_sleep_meaning">आप पीरियड के दिनों में अन्य दिनों से %1$s घंटे %2$s सोते हैं।</string>
+    <string name="patterns_less">कम</string>
+    <string name="patterns_more">ज़्यादा</string>
+    <string name="patterns_need_sleep">नींद और साइकिल के लिए पीरियड के दिनों में %1$d और अन्य दिनों में %2$d लॉग की गई रातें चाहिए; आपके पास %3$d और %4$d हैं।</string>
+
+    <string name="patterns_water_label">पानी और साइकिल</string>
+    <string name="patterns_water_title_less">पीरियड के दिनों में आप कम पानी पीते हैं</string>
+    <string name="patterns_water_title_more">पीरियड के दिनों में आप ज़्यादा पानी पीते हैं</string>
+    <string name="patterns_water_meaning">आप पीरियड के दिनों में अन्य दिनों से %1$d ml %2$s दर्ज करते हैं।</string>
+    <string name="patterns_need_water">पानी और साइकिल के लिए पीरियड के दिनों में %1$d और अन्य दिनों में %2$d लॉग किए दिन चाहिए; आपके पास %3$d और %4$d हैं।</string>
+
+    <string name="patterns_temp_label">तापमान और साइकिल</string>
+    <string name="patterns_temp_title_higher">ओव्युलेशन के बाद तापमान बढ़ता है</string>
+    <string name="patterns_temp_title_lower">ओव्युलेशन के बाद तापमान कम रहता है</string>
+    <string name="patterns_temp_meaning">लॉग किया गया तापमान साइकिल के दूसरे हिस्से में पहले की तुलना में औसतन %1$s °C %2$s रहता है।</string>
+    <string name="patterns_need_temp">तापमान और साइकिल के लिए ओव्युलेशन से पहले %1$d और बाद में %2$d रीडिंग चाहिए; आपके पास %3$d और %4$d हैं।</string>
+
+    <string name="patterns_logging_label">लॉग के दिन</string>
+    <string name="patterns_logging_title">%1$s को आप सबसे कम लॉग करते हैं</string>
+    <string name="patterns_logging_meaning">सबसे ज़्यादा लॉग: %1$s। सबसे कम लॉग: %2$s।</string>
+    <string name="patterns_need_logging">लॉग के दिनों के पैटर्न के लिए पिछले 8 हफ़्तों में %1$d लॉग किए दिन चाहिए; आपके पास %2$d हैं।</string>
+    <string name="patterns_more_trends">अधिक रुझान</string>
+</resources>

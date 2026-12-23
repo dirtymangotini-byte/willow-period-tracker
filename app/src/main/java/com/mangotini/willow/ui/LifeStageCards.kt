@@ -65,7 +65,7 @@ fun PregnancyCard(
         WillowCard(contentPadding = PaddingValues(18.dp), containerColor = WillowColors.SageSoft) {
             SectionLabel(
                 text = stringResource(R.string.pregnancy_label, progress.trimester),
-                color = WillowColors.Sage,
+                color = WillowColors.SageText,
                 modifier = Modifier.semantics { heading() }
             )
             Text(

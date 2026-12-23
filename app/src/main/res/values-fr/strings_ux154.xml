@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">Qu’est-ce qui est partagé ?</string>
+    <string name="settail_privacy_row_sub">Ce qui reste sur ce téléphone et ce qui utilise Internet</string>
+    <string name="set_language_row">Langue de l’application</string>
+    <string name="set_learn_row_sub">Articles santé et le guide simple</string>
+
+    <string name="patterns_findings_title">Ce que Willow a remarqué</string>
+    <string name="patterns_findings_sub">À partir de vos saisies. Chaque constat montre les chiffres, les cycles concernés et ce que cela signifie.</string>
+    <string name="patterns_more_findings">Afficher %1$d constats de plus</string>
+    <string name="patterns_fewer_findings">Afficher moins de constats</string>
+    <string name="patterns_needs_toggle">Ce qui demande plus de données</string>
+    <string name="patterns_needs_sub">Plus de saisies débloquent ces constats :</string>
+    <string name="patterns_findings_empty_body">Willow a besoin de plus de jours saisis avant de montrer des constats fiables. Rien ici n’est deviné ni inventé.</string>
+    <string name="patterns_basis_days">D’après %1$d jours saisis.</string>
+    <string name="patterns_basis_days_cycles">D’après %1$d jours saisis sur %2$d cycles.</string>
+    <string name="patterns_footer_findings">Ces constats viennent uniquement des jours que vous avez saisis. Ce ne sont ni un diagnostic ni un avis médical.</string>
+
+    <string name="patterns_num_earlier">cycles précédents</string>
+    <string name="patterns_num_recent">cycles récents</string>
+    <string name="patterns_num_change">changement</string>
+    <string name="patterns_num_cycles">cycles</string>
+    <string name="patterns_num_most_common_day">jour le plus fréquent</string>
+    <string name="patterns_num_heavy_cycles">cycles de flux abondant</string>
+    <string name="patterns_num_same_day">même jour</string>
+    <string name="patterns_num_logged_days">jours saisis</string>
+    <string name="patterns_num_in_phase">dans cette phase</string>
+    <string name="patterns_num_with_spotting">cycles avec spotting</string>
+    <string name="patterns_num_other_cycles">autres cycles</string>
+    <string name="patterns_num_difference">écart</string>
+    <string name="patterns_num_per_long">jours par cycle long</string>
+    <string name="patterns_num_per_short">jours par cycle court</string>
+    <string name="patterns_num_more_often">fois plus souvent</string>
+    <string name="patterns_num_period_days">jours de règles</string>
+    <string name="patterns_num_other_days">autres jours</string>
+    <string name="patterns_num_nights">nuits</string>
+    <string name="patterns_num_after_ovulation">après l’ovulation</string>
+    <string name="patterns_num_before_ovulation">avant l’ovulation</string>
+    <string name="patterns_num_readings">mesures</string>
+    <string name="patterns_num_least_day">jour le moins saisi</string>
+    <string name="patterns_num_best_day">jour le plus saisi</string>
+    <string name="patterns_num_8_weeks">jours saisis en 8 semaines</string>
+
+    <string name="patterns_cycle_label">Durée du cycle</string>
+    <string name="patterns_cycle_long_title">Vos cycles s’allongent</string>
+    <string name="patterns_cycle_short_title">Vos cycles raccourcissent</string>
+    <string name="patterns_cycle_long_meaning">Les cycles récents durent en moyenne %1$s jours de plus que les précédents.</string>
+    <string name="patterns_cycle_short_meaning">Les cycles récents durent en moyenne %1$s jours de moins que les précédents.</string>
+    <string name="patterns_need_cycle_drift">La tendance de durée du cycle demande %1$d cycles complets ; vous en avez %2$d.</string>
+
+    <string name="patterns_period_label">Durée des règles</string>
+    <string name="patterns_period_long_title">Vos règles s’allongent</string>
+    <string name="patterns_period_short_title">Vos règles raccourcissent</string>
+    <string name="patterns_period_long_meaning">Les règles récentes durent en moyenne %1$s jours de plus que les précédentes.</string>
+    <string name="patterns_period_short_meaning">Les règles récentes durent en moyenne %1$s jours de moins que les précédentes.</string>
+    <string name="patterns_need_period_drift">La tendance de durée des règles demande %1$d cycles complets ; vous en avez %2$d.</string>
+
+    <string name="patterns_flow_label">Moment du flux</string>
+    <string name="patterns_flow_title">Le flux abondant arrive souvent au jour %1$d</string>
+    <string name="patterns_flow_meaning">Dans la plupart des cycles où vous notez un flux abondant, il commence le même jour de vos règles.</string>
+    <string name="patterns_need_flow">Le moment du flux abondant demande un flux abondant noté sur %1$d cycles ; vous en avez %2$d.</string>
+
+    <string name="patterns_symptom_label">Moment des symptômes</string>
+    <string name="patterns_cluster_title">%1$s apparaît souvent %2$s</string>
+    <string name="patterns_cluster_meaning">La plupart des jours où vous le notez tombent dans cette partie du cycle.</string>
+    <string name="patterns_need_symptom">Le moment des symptômes demande un symptôme noté %1$d jours sur %2$d cycles ; vous avez %3$d jours sur %4$d cycles.</string>
+
+    <string name="patterns_mood_label">Moment de l’humeur</string>
+    <string name="patterns_need_mood">Le moment de l’humeur demande une humeur notée %1$d jours sur %2$d cycles ; vous avez %3$d jours sur %4$d cycles.</string>
+
+    <string name="patterns_spotting_label">Spotting</string>
+    <string name="patterns_spotting_title">Le spotting précède les cycles plus courts</string>
+    <string name="patterns_spotting_meaning">Les cycles où vous avez un spotting les derniers jours sont plus courts que les autres.</string>
+    <string name="patterns_need_spotting">Le moment du spotting demande un spotting avant les règles sur %1$d cycles et %2$d autres cycles ; vous en avez %3$d et %4$d.</string>
+
+    <string name="patterns_long_short_label">Symptômes et durée du cycle</string>
+    <string name="patterns_long_short_title">%1$s apparaît plus dans les cycles longs</string>
+    <string name="patterns_long_short_meaning">Il est noté plus souvent par cycle dans vos cycles longs que dans les courts.</string>
+    <string name="patterns_need_long_short">Comparer les symptômes des cycles longs et courts demande %1$d cycles complets, dont au moins 2 de chaque ; vous en avez %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">Sommeil et cycle</string>
+    <string name="patterns_sleep_title_less">Le sommeil baisse les jours de règles</string>
+    <string name="patterns_sleep_title_more">Le sommeil augmente les jours de règles</string>
+    <string name="patterns_sleep_meaning">Vous dormez %1$s heures %2$s les jours de règles que les autres jours.</string>
+    <string name="patterns_less">de moins</string>
+    <string name="patterns_more">de plus</string>
+    <string name="patterns_need_sleep">Sommeil et cycle demande %1$d nuits notées les jours de règles et %2$d les autres jours ; vous en avez %3$d et %4$d.</string>
+
+    <string name="patterns_water_label">Eau et cycle</string>
+    <string name="patterns_water_title_less">Vous buvez moins d’eau les jours de règles</string>
+    <string name="patterns_water_title_more">Vous buvez plus d’eau les jours de règles</string>
+    <string name="patterns_water_meaning">Vous notez %1$d ml %2$s les jours de règles que les autres jours.</string>
+    <string name="patterns_need_water">Eau et cycle demande %1$d jours notés les jours de règles et %2$d les autres jours ; vous en avez %3$d et %4$d.</string>
+
+    <string name="patterns_temp_label">Température et cycle</string>
+    <string name="patterns_temp_title_higher">La température monte après l’ovulation</string>
+    <string name="patterns_temp_title_lower">La température est plus basse après l’ovulation</string>
+    <string name="patterns_temp_meaning">Les températures notées font en moyenne %1$s °C %2$s en seconde moitié de cycle qu’en première.</string>
+    <string name="patterns_need_temp">Température et cycle demande %1$d mesures avant l’ovulation et %2$d après ; vous en avez %3$d et %4$d.</string>
+
+    <string name="patterns_logging_label">Jours de saisie</string>
+    <string name="patterns_logging_title">Vous notez le moins le %1$s</string>
+    <string name="patterns_logging_meaning">Le plus noté : %1$s. Le moins noté : %2$s.</string>
+    <string name="patterns_need_logging">Le rythme de saisie demande %1$d jours notés ces 8 dernières semaines ; vous en avez %2$d.</string>
+    <string name="patterns_more_trends">Plus de tendances</string>
+</resources>

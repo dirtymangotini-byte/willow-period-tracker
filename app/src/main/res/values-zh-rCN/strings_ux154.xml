@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">会共享什么？</string>
+    <string name="settail_privacy_row_sub">哪些留在这部手机上，哪些会使用网络</string>
+    <string name="set_language_row">应用语言</string>
+    <string name="set_learn_row_sub">健康文章和简明指南</string>
+
+    <string name="patterns_findings_title">Willow 注意到的规律</string>
+    <string name="patterns_findings_sub">来自你的记录。每条发现都会列出数字、依据的周期以及含义。</string>
+    <string name="patterns_more_findings">再显示 %1$d 条发现</string>
+    <string name="patterns_fewer_findings">显示更少发现</string>
+    <string name="patterns_needs_toggle">哪些还需要更多数据</string>
+    <string name="patterns_needs_sub">多记录一些就会解锁这些发现：</string>
+    <string name="patterns_findings_empty_body">Willow 需要更多已记录的天数，才能给出有依据的发现。这里没有猜测或编造的内容。</string>
+    <string name="patterns_basis_days">基于 %1$d 个已记录的日子。</string>
+    <string name="patterns_basis_days_cycles">基于 %2$d 个周期中的 %1$d 个已记录日子。</string>
+    <string name="patterns_footer_findings">这些发现只来自你记录过的日子。它们不是诊断，也不是医疗建议。</string>
+
+    <string name="patterns_num_earlier">较早周期</string>
+    <string name="patterns_num_recent">最近周期</string>
+    <string name="patterns_num_change">变化</string>
+    <string name="patterns_num_cycles">周期</string>
+    <string name="patterns_num_most_common_day">最常见的一天</string>
+    <string name="patterns_num_heavy_cycles">量多的周期</string>
+    <string name="patterns_num_same_day">同一天</string>
+    <string name="patterns_num_logged_days">已记录天数</string>
+    <string name="patterns_num_in_phase">在这个阶段</string>
+    <string name="patterns_num_with_spotting">有点滴出血的周期</string>
+    <string name="patterns_num_other_cycles">其他周期</string>
+    <string name="patterns_num_difference">差值</string>
+    <string name="patterns_num_per_long">较长周期每天</string>
+    <string name="patterns_num_per_short">较短周期每天</string>
+    <string name="patterns_num_more_often">倍</string>
+    <string name="patterns_num_period_days">经期天数</string>
+    <string name="patterns_num_other_days">其他日子</string>
+    <string name="patterns_num_nights">夜晚</string>
+    <string name="patterns_num_after_ovulation">排卵后</string>
+    <string name="patterns_num_before_ovulation">排卵前</string>
+    <string name="patterns_num_readings">读数</string>
+    <string name="patterns_num_least_day">记录最少的日子</string>
+    <string name="patterns_num_best_day">记录最多的日子</string>
+    <string name="patterns_num_8_weeks">8 周内已记录天数</string>
+
+    <string name="patterns_cycle_label">周期长度</string>
+    <string name="patterns_cycle_long_title">你的周期正在变长</string>
+    <string name="patterns_cycle_short_title">你的周期正在变短</string>
+    <string name="patterns_cycle_long_meaning">最近周期平均比之前周期长 %1$s 天。</string>
+    <string name="patterns_cycle_short_meaning">最近周期平均比之前周期短 %1$s 天。</string>
+    <string name="patterns_need_cycle_drift">周期长度趋势需要 %1$d 个完整周期；你目前有 %2$d 个。</string>
+
+    <string name="patterns_period_label">经期长度</string>
+    <string name="patterns_period_long_title">你的经期正在变长</string>
+    <string name="patterns_period_short_title">你的经期正在变短</string>
+    <string name="patterns_period_long_meaning">最近经期平均比之前经期长 %1$s 天。</string>
+    <string name="patterns_period_short_meaning">最近经期平均比之前经期短 %1$s 天。</string>
+    <string name="patterns_need_period_drift">经期长度趋势需要 %1$d 个完整周期；你目前有 %2$d 个。</string>
+
+    <string name="patterns_flow_label">流量时间</string>
+    <string name="patterns_flow_title">量多的日子通常在经期第 %1$d 天</string>
+    <string name="patterns_flow_meaning">在大多数记录到量多的周期里，它都从经期的同一天开始。</string>
+    <string name="patterns_need_flow">流量时间分析需要 %1$d 个周期记录到量多；你目前有 %2$d 个。</string>
+
+    <string name="patterns_symptom_label">症状时间</string>
+    <string name="patterns_cluster_title">%1$s 往往%2$s出现</string>
+    <string name="patterns_cluster_meaning">你记录它的多数日子都落在这个阶段。</string>
+    <string name="patterns_need_symptom">症状时间分析需要同一症状在 %2$d 个周期中记录 %1$d 天；你目前是 %4$d 个周期中 %3$d 天。</string>
+
+    <string name="patterns_mood_label">心情时间</string>
+    <string name="patterns_need_mood">心情时间分析需要同一种心情在 %2$d 个周期中记录 %1$d 天；你目前是 %4$d 个周期中 %3$d 天。</string>
+
+    <string name="patterns_spotting_label">点滴出血</string>
+    <string name="patterns_spotting_title">点滴出血常出现在较短周期之前</string>
+    <string name="patterns_spotting_meaning">最后几天有点滴出血的周期比没有的周期短。</string>
+    <string name="patterns_need_spotting">点滴出血时间分析需要 %1$d 个周期有经前点滴出血，以及 %2$d 个其他周期作对比；你目前是 %3$d 个和 %4$d 个。</string>
+
+    <string name="patterns_long_short_label">症状与周期长度</string>
+    <string name="patterns_long_short_title">较长周期中 %1$s 出现更多</string>
+    <string name="patterns_long_short_meaning">在较长周期里，每个周期记录到它的次数比短周期多。</string>
+    <string name="patterns_need_long_short">比较长短周期中的症状需要 %1$d 个完整周期，且每种至少 2 个；你目前有 %2$d 个。</string>
+
+    <string name="patterns_sleep_finding_label">睡眠与周期</string>
+    <string name="patterns_sleep_title_less">经期睡眠减少</string>
+    <string name="patterns_sleep_title_more">经期睡眠增加</string>
+    <string name="patterns_sleep_meaning">你在经期比在其他日子睡得%2$s，相差 %1$s 小时。</string>
+    <string name="patterns_less">少</string>
+    <string name="patterns_more">多</string>
+    <string name="patterns_need_sleep">睡眠与周期分析需要经期 %1$d 晚和其他日子 %2$d 晚的记录；你目前是 %3$d 晚和 %4$d 晚。</string>
+
+    <string name="patterns_water_label">饮水与周期</string>
+    <string name="patterns_water_title_less">经期喝水更少</string>
+    <string name="patterns_water_title_more">经期喝水更多</string>
+    <string name="patterns_water_meaning">你在经期比其他日子%2$s记 %1$d 毫升。</string>
+    <string name="patterns_need_water">饮水与周期分析需要经期 %1$d 天和其他日子 %2$d 天的记录；你目前是 %3$d 天和 %4$d 天。</string>
+
+    <string name="patterns_temp_label">体温与周期</string>
+    <string name="patterns_temp_title_higher">排卵后体温升高</string>
+    <string name="patterns_temp_title_lower">排卵后体温较低</string>
+    <string name="patterns_temp_meaning">记录到的体温在下半周期比上半周期平均%2$s %1$s °C。</string>
+    <string name="patterns_need_temp">体温与周期分析需要排卵前 %1$d 次和排卵后 %2$d 次读数；你目前是 %3$d 次和 %4$d 次。</string>
+
+    <string name="patterns_logging_label">记录日期</string>
+    <string name="patterns_logging_title">你最少记录的是%1$s</string>
+    <string name="patterns_logging_meaning">记录最多：%1$s。记录最少：%2$s。</string>
+    <string name="patterns_need_logging">记录日期规律需要最近 8 周内有 %1$d 天记录；你目前有 %2$d 天。</string>
+    <string name="patterns_more_trends">更多趋势</string>
+</resources>

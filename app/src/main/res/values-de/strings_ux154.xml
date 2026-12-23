@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">Was wird geteilt?</string>
+    <string name="settail_privacy_row_sub">Was auf diesem Telefon bleibt und was das Internet nutzt</string>
+    <string name="set_language_row">App-Sprache</string>
+    <string name="set_learn_row_sub">Gesundheitsartikel und die einfache Anleitung</string>
+
+    <string name="patterns_findings_title">Was Willow aufgefallen ist</string>
+    <string name="patterns_findings_sub">Aus deinen Einträgen. Jedes Ergebnis zeigt die Zahlen, die Zyklen dahinter und was es bedeutet.</string>
+    <string name="patterns_more_findings">%1$d weitere Ergebnisse anzeigen</string>
+    <string name="patterns_fewer_findings">Weniger Ergebnisse anzeigen</string>
+    <string name="patterns_needs_toggle">Wofür mehr Daten nötig sind</string>
+    <string name="patterns_needs_sub">Mehr Einträge ermöglichen diese Ergebnisse:</string>
+    <string name="patterns_findings_empty_body">Willow braucht mehr eingetragene Tage, bevor es Ergebnisse zeigen kann, hinter denen es steht. Hier wird nichts geraten oder erfunden.</string>
+    <string name="patterns_basis_days">Basierend auf %1$d eingetragenen Tagen.</string>
+    <string name="patterns_basis_days_cycles">Basierend auf %1$d eingetragenen Tagen in %2$d Zyklen.</string>
+    <string name="patterns_footer_findings">Diese Ergebnisse stammen nur aus den Tagen, die du eingetragen hast. Sie sind keine Diagnose und keine medizinische Beratung.</string>
+
+    <string name="patterns_num_earlier">frühere Zyklen</string>
+    <string name="patterns_num_recent">letzte Zyklen</string>
+    <string name="patterns_num_change">Veränderung</string>
+    <string name="patterns_num_cycles">Zyklen</string>
+    <string name="patterns_num_most_common_day">häufigster Tag</string>
+    <string name="patterns_num_heavy_cycles">Zyklen mit starker Blutung</string>
+    <string name="patterns_num_same_day">gleicher Tag</string>
+    <string name="patterns_num_logged_days">eingetragene Tage</string>
+    <string name="patterns_num_in_phase">in dieser Phase</string>
+    <string name="patterns_num_with_spotting">Zyklen mit Schmierblutung</string>
+    <string name="patterns_num_other_cycles">andere Zyklen</string>
+    <string name="patterns_num_difference">Unterschied</string>
+    <string name="patterns_num_per_long">Tage pro längerem Zyklus</string>
+    <string name="patterns_num_per_short">Tage pro kürzerem Zyklus</string>
+    <string name="patterns_num_more_often">Mal so oft</string>
+    <string name="patterns_num_period_days">Periodentage</string>
+    <string name="patterns_num_other_days">andere Tage</string>
+    <string name="patterns_num_nights">Nächte</string>
+    <string name="patterns_num_after_ovulation">nach dem Eisprung</string>
+    <string name="patterns_num_before_ovulation">vor dem Eisprung</string>
+    <string name="patterns_num_readings">Messwerte</string>
+    <string name="patterns_num_least_day">seltenster Eintragtag</string>
+    <string name="patterns_num_best_day">häufigster Eintragtag</string>
+    <string name="patterns_num_8_weeks">Eintragstage in 8 Wochen</string>
+
+    <string name="patterns_cycle_label">Zykluslänge</string>
+    <string name="patterns_cycle_long_title">Deine Zyklen werden länger</string>
+    <string name="patterns_cycle_short_title">Deine Zyklen werden kürzer</string>
+    <string name="patterns_cycle_long_meaning">Die letzten Zyklen sind im Schnitt %1$s Tage länger als frühere.</string>
+    <string name="patterns_cycle_short_meaning">Die letzten Zyklen sind im Schnitt %1$s Tage kürzer als frühere.</string>
+    <string name="patterns_need_cycle_drift">Für den Zykluslängen-Trend braucht es %1$d abgeschlossene Zyklen; du hast %2$d.</string>
+
+    <string name="patterns_period_label">Periodenlänge</string>
+    <string name="patterns_period_long_title">Deine Perioden werden länger</string>
+    <string name="patterns_period_short_title">Deine Perioden werden kürzer</string>
+    <string name="patterns_period_long_meaning">Die letzten Perioden sind im Schnitt %1$s Tage länger als frühere.</string>
+    <string name="patterns_period_short_meaning">Die letzten Perioden sind im Schnitt %1$s Tage kürzer als frühere.</string>
+    <string name="patterns_need_period_drift">Für den Periodenlängen-Trend braucht es %1$d abgeschlossene Zyklen; du hast %2$d.</string>
+
+    <string name="patterns_flow_label">Blutungsverlauf</string>
+    <string name="patterns_flow_title">Starke Blutung beginnt meist an Tag %1$d</string>
+    <string name="patterns_flow_meaning">In den meisten Zyklen mit starker Blutung beginnt sie am selben Tag deiner Periode.</string>
+    <string name="patterns_need_flow">Für den Zeitpunkt starker Blutung braucht es starke Blutung in %1$d Zyklen; du hast %2$d.</string>
+
+    <string name="patterns_symptom_label">Symptom-Zeitpunkt</string>
+    <string name="patterns_cluster_title">%1$s tritt oft %2$s auf</string>
+    <string name="patterns_cluster_meaning">Die meisten Tage, an denen du es einträgst, liegen in diesem Teil deines Zyklus.</string>
+    <string name="patterns_need_symptom">Für den Symptom-Zeitpunkt braucht es ein Symptom an %1$d Tagen in %2$d Zyklen; du hast %3$d Tage in %4$d Zyklen.</string>
+
+    <string name="patterns_mood_label">Stimmungs-Zeitpunkt</string>
+    <string name="patterns_need_mood">Für den Stimmungs-Zeitpunkt braucht es eine Stimmung an %1$d Tagen in %2$d Zyklen; du hast %3$d Tage in %4$d Zyklen.</string>
+
+    <string name="patterns_spotting_label">Schmierblutung</string>
+    <string name="patterns_spotting_title">Schmierblutung kommt vor kürzeren Zyklen</string>
+    <string name="patterns_spotting_meaning">Zyklen mit Schmierblutung an den letzten Tagen sind kürzer als Zyklen ohne.</string>
+    <string name="patterns_need_spotting">Für den Zeitpunkt der Schmierblutung braucht es Schmierblutung vor der Periode in %1$d Zyklen und %2$d anderen Zyklen; du hast %3$d und %4$d.</string>
+
+    <string name="patterns_long_short_label">Symptom und Zykluslänge</string>
+    <string name="patterns_long_short_title">%1$s kommt häufiger in längeren Zyklen vor</string>
+    <string name="patterns_long_short_meaning">Es wird pro Zyklus häufiger in deinen längeren Zyklen eingetragen als in deinen kürzeren.</string>
+    <string name="patterns_need_long_short">Für den Vergleich von Symptomen in langen und kurzen Zyklen braucht es %1$d abgeschlossene Zyklen, mit mindestens 2 von jeder Art; du hast %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">Schlaf und Zyklus</string>
+    <string name="patterns_sleep_title_less">Schlaf sinkt an Periodentagen</string>
+    <string name="patterns_sleep_title_more">Schlaf steigt an Periodentagen</string>
+    <string name="patterns_sleep_meaning">Du schläfst an Periodentagen %1$s Stunden %2$s als an anderen Tagen.</string>
+    <string name="patterns_less">weniger</string>
+    <string name="patterns_more">mehr</string>
+    <string name="patterns_need_sleep">Für Schlaf und Zyklus braucht es %1$d eingetragene Nächte an Periodentagen und %2$d an anderen Tagen; du hast %3$d und %4$d.</string>
+
+    <string name="patterns_water_label">Wasser und Zyklus</string>
+    <string name="patterns_water_title_less">Du trinkst an Periodentagen weniger Wasser</string>
+    <string name="patterns_water_title_more">Du trinkst an Periodentagen mehr Wasser</string>
+    <string name="patterns_water_meaning">Du trägst an Periodentagen %1$d ml %2$s ein als an anderen Tagen.</string>
+    <string name="patterns_need_water">Für Wasser und Zyklus braucht es %1$d eingetragene Tage an Periodentagen und %2$d an anderen Tagen; du hast %3$d und %4$d.</string>
+
+    <string name="patterns_temp_label">Temperatur und Zyklus</string>
+    <string name="patterns_temp_title_higher">Temperatur steigt nach dem Eisprung</string>
+    <string name="patterns_temp_title_lower">Temperatur ist nach dem Eisprung niedriger</string>
+    <string name="patterns_temp_meaning">Eingetragene Temperaturen liegen im Schnitt %1$s °C %2$s in der zweiten Zyklushälfte als in der ersten.</string>
+    <string name="patterns_need_temp">Für Temperatur und Zyklus braucht es %1$d Messwerte vor dem Eisprung und %2$d danach; du hast %3$d und %4$d.</string>
+
+    <string name="patterns_logging_label">Eintragstage</string>
+    <string name="patterns_logging_title">Am wenigsten trägst du am %1$s ein</string>
+    <string name="patterns_logging_meaning">Meist eingetragen: %1$s. Meist ohne Eintrag: %2$s.</string>
+    <string name="patterns_need_logging">Für das Eintragsmuster braucht es %1$d eingetragene Tage in den letzten 8 Wochen; du hast %2$d.</string>
+    <string name="patterns_more_trends">Mehr Trends</string>
+</resources>

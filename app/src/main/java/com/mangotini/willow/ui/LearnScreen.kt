@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -95,7 +97,7 @@ private fun LearnHome(
     ) {
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
@@ -149,6 +151,7 @@ private fun LearnHome(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 10.dp)
+                            .heightIn(min = 48.dp)
                             .clickable { onOpenFlow(flow) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -181,6 +184,7 @@ private fun LearnHome(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 12.dp)
+                            .heightIn(min = 48.dp)
                             .clickable { onOpenArticle(article) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -219,7 +223,7 @@ private fun ArticleView(article: HealthArticle, onBack: () -> Unit) {
     ) {
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
@@ -281,7 +285,7 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
     ) {
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
@@ -410,7 +414,7 @@ private fun GuideFlowView(flow: GuideFlow, onBack: () -> Unit) {
                         submitted = false
                     },
                     shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().height(46.dp)
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) {
                     Text(stringResource(R.string.learn_start_again))
                 }

@@ -40,9 +40,9 @@ fun PredictionBasisCard(prediction: CyclePrediction, modifier: Modifier = Modifi
             modifier = Modifier.padding(top = 4.dp)
         )
         val (badgeColor, badgeText) = when (prediction.certainty) {
-            PredictionCertainty.STEADY -> WillowColors.SageSoft to WillowColors.Sage
-            PredictionCertainty.VARIABLE -> WillowColors.AmberSoft to WillowColors.Amber
-            PredictionCertainty.IRREGULAR -> WillowColors.AmberSoft to WillowColors.Amber
+            PredictionCertainty.STEADY -> WillowColors.SageSoft to WillowColors.SageText
+            PredictionCertainty.VARIABLE -> WillowColors.AmberSoft to WillowColors.AmberText
+            PredictionCertainty.IRREGULAR -> WillowColors.AmberSoft to WillowColors.AmberText
             PredictionCertainty.SETTINGS -> WillowColors.Sand to WillowColors.Plum
         }
         Surface(

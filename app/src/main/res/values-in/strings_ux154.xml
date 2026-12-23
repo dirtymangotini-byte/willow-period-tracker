@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">Apa yang dibagikan?</string>
+    <string name="settail_privacy_row_sub">Yang tetap di ponsel ini dan yang memakai internet</string>
+    <string name="set_language_row">Bahasa aplikasi</string>
+    <string name="set_learn_row_sub">Artikel kesehatan dan panduan sederhana</string>
+
+    <string name="patterns_findings_title">Yang Willow perhatikan</string>
+    <string name="patterns_findings_sub">Dari catatan Anda. Setiap temuan menunjukkan angkanya, siklus di baliknya, dan artinya.</string>
+    <string name="patterns_more_findings">Tampilkan %1$d temuan lagi</string>
+    <string name="patterns_fewer_findings">Tampilkan lebih sedikit temuan</string>
+    <string name="patterns_needs_toggle">Yang butuh lebih banyak data</string>
+    <string name="patterns_needs_sub">Lebih banyak catatan membuka temuan ini:</string>
+    <string name="patterns_findings_empty_body">Willow butuh lebih banyak hari tercatat sebelum bisa menampilkan temuan yang bisa dipertanggungjawabkan. Tidak ada yang ditebak atau dikarang di sini.</string>
+    <string name="patterns_basis_days">Berdasarkan %1$d hari tercatat.</string>
+    <string name="patterns_basis_days_cycles">Berdasarkan %1$d hari tercatat di %2$d siklus.</string>
+    <string name="patterns_footer_findings">Temuan ini hanya berasal dari hari yang Anda catat. Ini bukan diagnosis atau saran medis.</string>
+
+    <string name="patterns_num_earlier">siklus sebelumnya</string>
+    <string name="patterns_num_recent">siklus terbaru</string>
+    <string name="patterns_num_change">perubahan</string>
+    <string name="patterns_num_cycles">siklus</string>
+    <string name="patterns_num_most_common_day">hari paling sering</string>
+    <string name="patterns_num_heavy_cycles">siklus dengan darah deras</string>
+    <string name="patterns_num_same_day">hari yang sama</string>
+    <string name="patterns_num_logged_days">hari tercatat</string>
+    <string name="patterns_num_in_phase">di fase ini</string>
+    <string name="patterns_num_with_spotting">siklus dengan bercak</string>
+    <string name="patterns_num_other_cycles">siklus lain</string>
+    <string name="patterns_num_difference">selisih</string>
+    <string name="patterns_num_per_long">hari per siklus panjang</string>
+    <string name="patterns_num_per_short">hari per siklus pendek</string>
+    <string name="patterns_num_more_often">kali lebih sering</string>
+    <string name="patterns_num_period_days">hari haid</string>
+    <string name="patterns_num_other_days">hari lain</string>
+    <string name="patterns_num_nights">malam</string>
+    <string name="patterns_num_after_ovulation">setelah ovulasi</string>
+    <string name="patterns_num_before_ovulation">sebelum ovulasi</string>
+    <string name="patterns_num_readings">pengukuran</string>
+    <string name="patterns_num_least_day">hari paling jarang dicatat</string>
+    <string name="patterns_num_best_day">hari paling sering dicatat</string>
+    <string name="patterns_num_8_weeks">hari tercatat dalam 8 minggu</string>
+
+    <string name="patterns_cycle_label">Panjang siklus</string>
+    <string name="patterns_cycle_long_title">Siklus Anda makin panjang</string>
+    <string name="patterns_cycle_short_title">Siklus Anda makin pendek</string>
+    <string name="patterns_cycle_long_meaning">Siklus terbaru rata-rata %1$s hari lebih panjang dari siklus sebelumnya.</string>
+    <string name="patterns_cycle_short_meaning">Siklus terbaru rata-rata %1$s hari lebih pendek dari siklus sebelumnya.</string>
+    <string name="patterns_need_cycle_drift">Tren panjang siklus butuh %1$d siklus lengkap; Anda punya %2$d.</string>
+
+    <string name="patterns_period_label">Panjang haid</string>
+    <string name="patterns_period_long_title">Haid Anda makin panjang</string>
+    <string name="patterns_period_short_title">Haid Anda makin pendek</string>
+    <string name="patterns_period_long_meaning">Haid terbaru rata-rata %1$s hari lebih panjang dari sebelumnya.</string>
+    <string name="patterns_period_short_meaning">Haid terbaru rata-rata %1$s hari lebih pendek dari sebelumnya.</string>
+    <string name="patterns_need_period_drift">Tren panjang haid butuh %1$d siklus lengkap; Anda punya %2$d.</string>
+
+    <string name="patterns_flow_label">Waktu darah deras</string>
+    <string name="patterns_flow_title">Darah deras cenderung datang di hari %1$d</string>
+    <string name="patterns_flow_meaning">Di sebagian besar siklus saat Anda mencatat darah deras, darah deras mulai di hari yang sama dari haid.</string>
+    <string name="patterns_need_flow">Waktu darah deras butuh darah deras tercatat di %1$d siklus; Anda punya %2$d.</string>
+
+    <string name="patterns_symptom_label">Waktu gejala</string>
+    <string name="patterns_cluster_title">%1$s cenderung muncul %2$s</string>
+    <string name="patterns_cluster_meaning">Sebagian besar hari saat Anda mencatatnya jatuh di bagian siklus ini.</string>
+    <string name="patterns_need_symptom">Waktu gejala butuh satu gejala tercatat di %1$d hari dalam %2$d siklus; Anda punya %3$d hari dalam %4$d siklus.</string>
+
+    <string name="patterns_mood_label">Waktu suasana hati</string>
+    <string name="patterns_need_mood">Waktu suasana hati butuh satu suasana hati tercatat di %1$d hari dalam %2$d siklus; Anda punya %3$d hari dalam %4$d siklus.</string>
+
+    <string name="patterns_spotting_label">Bercak</string>
+    <string name="patterns_spotting_title">Bercak muncul sebelum siklus yang lebih pendek</string>
+    <string name="patterns_spotting_meaning">Siklus dengan bercak di hari-hari terakhir lebih pendek daripada siklus tanpa bercak.</string>
+    <string name="patterns_need_spotting">Waktu bercak butuh bercak sebelum haid di %1$d siklus dan %2$d siklus lain; Anda punya %3$d dan %4$d.</string>
+
+    <string name="patterns_long_short_label">Gejala dan panjang siklus</string>
+    <string name="patterns_long_short_title">%1$s lebih sering muncul di siklus panjang</string>
+    <string name="patterns_long_short_meaning">Gejala ini dicatat lebih sering per siklus di siklus panjang Anda daripada siklus pendek.</string>
+    <string name="patterns_need_long_short">Membandingkan gejala di siklus panjang dan pendek butuh %1$d siklus lengkap, minimal 2 dari masing-masing; Anda punya %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">Tidur dan siklus</string>
+    <string name="patterns_sleep_title_less">Tidur turun di hari haid</string>
+    <string name="patterns_sleep_title_more">Tidur naik di hari haid</string>
+    <string name="patterns_sleep_meaning">Anda tidur %1$s jam %2$s di hari haid dibanding hari lain.</string>
+    <string name="patterns_less">lebih sedikit</string>
+    <string name="patterns_more">lebih banyak</string>
+    <string name="patterns_need_sleep">Tidur dan siklus butuh %1$d malam tercatat di hari haid dan %2$d di hari lain; Anda punya %3$d dan %4$d.</string>
+
+    <string name="patterns_water_label">Air dan siklus</string>
+    <string name="patterns_water_title_less">Anda minum lebih sedikit air di hari haid</string>
+    <string name="patterns_water_title_more">Anda minum lebih banyak air di hari haid</string>
+    <string name="patterns_water_meaning">Anda mencatat %1$d ml %2$s di hari haid dibanding hari lain.</string>
+    <string name="patterns_need_water">Air dan siklus butuh %1$d hari tercatat di hari haid dan %2$d di hari lain; Anda punya %3$d dan %4$d.</string>
+
+    <string name="patterns_temp_label">Suhu dan siklus</string>
+    <string name="patterns_temp_title_higher">Suhu naik setelah ovulasi</string>
+    <string name="patterns_temp_title_lower">Suhu lebih rendah setelah ovulasi</string>
+    <string name="patterns_temp_meaning">Suhu tercatat rata-rata %1$s °C %2$s di paruh kedua siklus dibanding paruh pertama.</string>
+    <string name="patterns_need_temp">Suhu dan siklus butuh %1$d pengukuran sebelum ovulasi dan %2$d sesudahnya; Anda punya %3$d dan %4$d.</string>
+
+    <string name="patterns_logging_label">Hari mencatat</string>
+    <string name="patterns_logging_title">Anda paling sedikit mencatat pada hari %1$s</string>
+    <string name="patterns_logging_meaning">Paling sering dicatat: %1$s. Paling jarang dicatat: %2$s.</string>
+    <string name="patterns_need_logging">Pola hari mencatat butuh %1$d hari tercatat dalam 8 minggu terakhir; Anda punya %2$d.</string>
+    <string name="patterns_more_trends">Tren lainnya</string>
+</resources>

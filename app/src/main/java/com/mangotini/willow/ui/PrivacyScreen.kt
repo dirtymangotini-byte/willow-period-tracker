@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -49,7 +51,7 @@ fun PrivacyScreen(
     ) {
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
@@ -163,31 +165,6 @@ fun PrivacyScreen(
                 )
             )
         }
-
-        item {
-            WillowCard {
-                SectionLabel(text = stringResource(R.string.privacy_updates_heading), color = WillowColors.Plum)
-                Text(
-                    text = stringResource(R.string.privacy_updates_line),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
-                Button(
-                    onClick = onOpenUpdates,
-                    shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(44.dp)
-                ) {
-                    Text(stringResource(R.string.privacy_open_updates))
-                }
-                TextButton(
-                    onClick = onBack,
-                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
-                ) {
-                    Text(stringResource(R.string.privacy_back_to_settings), color = WillowColors.Plum)
-                }
-            }
-        }
     }
 }
 
@@ -209,7 +186,7 @@ private fun PrivacyCard(
             )
         }
         if (actionLabel != null && onAction != null) {
-            TextButton(onClick = onAction, modifier = Modifier.padding(top = 6.dp)) {
+            TextButton(onClick = onAction, modifier = Modifier.padding(top = 6.dp).heightIn(min = 48.dp)) {
                 Text(actionLabel, color = WillowColors.Plum)
             }
         }

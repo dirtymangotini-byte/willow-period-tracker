@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_hc_what_shared">Что передаётся?</string>
+    <string name="settail_privacy_row_sub">Что остаётся на этом телефоне, а что использует интернет</string>
+    <string name="set_language_row">Язык приложения</string>
+    <string name="set_learn_row_sub">Статьи о здоровье и простое руководство</string>
+
+    <string name="patterns_findings_title">Что заметил Willow</string>
+    <string name="patterns_findings_sub">По вашим записям. Каждая находка показывает цифры, циклы, на которых она основана, и что это значит.</string>
+    <string name="patterns_more_findings">Показать ещё %1$d находок</string>
+    <string name="patterns_fewer_findings">Показать меньше находок</string>
+    <string name="patterns_needs_toggle">Чему нужно больше данных</string>
+    <string name="patterns_needs_sub">Больше записей откроет эти находки:</string>
+    <string name="patterns_findings_empty_body">Willow нужно больше записанных дней, прежде чем показывать надёжные находки. Здесь ничего не угадывается и не выдумывается.</string>
+    <string name="patterns_basis_days">На основе %1$d записанных дней.</string>
+    <string name="patterns_basis_days_cycles">На основе %1$d записанных дней в %2$d циклах.</string>
+    <string name="patterns_footer_findings">Эти находки основаны только на днях, которые вы записали. Это не диагноз и не медицинский совет.</string>
+
+    <string name="patterns_num_earlier">предыдущие циклы</string>
+    <string name="patterns_num_recent">последние циклы</string>
+    <string name="patterns_num_change">изменение</string>
+    <string name="patterns_num_cycles">циклы</string>
+    <string name="patterns_num_most_common_day">самый частый день</string>
+    <string name="patterns_num_heavy_cycles">циклы с обильными выделениями</string>
+    <string name="patterns_num_same_day">тот же день</string>
+    <string name="patterns_num_logged_days">записанные дни</string>
+    <string name="patterns_num_in_phase">в этой фазе</string>
+    <string name="patterns_num_with_spotting">циклы с мазней</string>
+    <string name="patterns_num_other_cycles">другие циклы</string>
+    <string name="patterns_num_difference">разница</string>
+    <string name="patterns_num_per_long">дней на длинный цикл</string>
+    <string name="patterns_num_per_short">дней на короткий цикл</string>
+    <string name="patterns_num_more_often">раз чаще</string>
+    <string name="patterns_num_period_days">дни месячных</string>
+    <string name="patterns_num_other_days">другие дни</string>
+    <string name="patterns_num_nights">ночей</string>
+    <string name="patterns_num_after_ovulation">после овуляции</string>
+    <string name="patterns_num_before_ovulation">до овуляции</string>
+    <string name="patterns_num_readings">измерений</string>
+    <string name="patterns_num_least_day">день с минимумом записей</string>
+    <string name="patterns_num_best_day">день с максимумом записей</string>
+    <string name="patterns_num_8_weeks">записанные дни за 8 недель</string>
+
+    <string name="patterns_cycle_label">Длина цикла</string>
+    <string name="patterns_cycle_long_title">Ваши циклы удлиняются</string>
+    <string name="patterns_cycle_short_title">Ваши циклы укорачиваются</string>
+    <string name="patterns_cycle_long_meaning">Последние циклы в среднем на %1$s дня длиннее предыдущих.</string>
+    <string name="patterns_cycle_short_meaning">Последние циклы в среднем на %1$s дня короче предыдущих.</string>
+    <string name="patterns_need_cycle_drift">Для тренда длины цикла нужно %1$d завершённых циклов; у вас %2$d.</string>
+
+    <string name="patterns_period_label">Длина месячных</string>
+    <string name="patterns_period_long_title">Ваши месячные удлиняются</string>
+    <string name="patterns_period_short_title">Ваши месячные укорачиваются</string>
+    <string name="patterns_period_long_meaning">Последние месячные в среднем на %1$s дня дольше предыдущих.</string>
+    <string name="patterns_period_short_meaning">Последние месячные в среднем на %1$s дня короче предыдущих.</string>
+    <string name="patterns_need_period_drift">Для тренда длины месячных нужно %1$d завершённых циклов; у вас %2$d.</string>
+
+    <string name="patterns_flow_label">Время обильных выделений</string>
+    <string name="patterns_flow_title">Обильные выделения обычно начинаются на %1$d-й день</string>
+    <string name="patterns_flow_meaning">В большинстве циклов, где вы отмечаете обильные выделения, они начинаются в тот же день месячных.</string>
+    <string name="patterns_need_flow">Для времени обильных выделений нужны обильные выделения в %1$d циклах; у вас %2$d.</string>
+
+    <string name="patterns_symptom_label">Время симптомов</string>
+    <string name="patterns_cluster_title">%1$s часто появляется %2$s</string>
+    <string name="patterns_cluster_meaning">Большинство дней, когда вы это отмечаете, приходятся на эту часть цикла.</string>
+    <string name="patterns_need_symptom">Для времени симптомов нужен один симптом, отмеченный %1$d дней в %2$d циклах; у вас %3$d дней в %4$d циклах.</string>
+
+    <string name="patterns_mood_label">Время настроения</string>
+    <string name="patterns_need_mood">Для времени настроения нужно одно настроение, отмеченное %1$d дней в %2$d циклах; у вас %3$d дней в %4$d циклах.</string>
+
+    <string name="patterns_spotting_label">Мазня</string>
+    <string name="patterns_spotting_title">Мазня бывает перед более короткими циклами</string>
+    <string name="patterns_spotting_meaning">Циклы, в конце которых вы отмечаете мазню, короче, чем циклы без неё.</string>
+    <string name="patterns_need_spotting">Для времени мазни нужна мазня перед месячными в %1$d циклах и %2$d других циклах; у вас %3$d и %4$d.</string>
+
+    <string name="patterns_long_short_label">Симптомы и длина цикла</string>
+    <string name="patterns_long_short_title">%1$s чаще встречается в длинных циклах</string>
+    <string name="patterns_long_short_meaning">В длинных циклах он отмечается чаще на цикл, чем в коротких.</string>
+    <string name="patterns_need_long_short">Для сравнения симптомов в длинных и коротких циклах нужно %1$d завершённых циклов, не менее 2 каждого типа; у вас %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">Сон и цикл</string>
+    <string name="patterns_sleep_title_less">Сон сокращается в дни месячных</string>
+    <string name="patterns_sleep_title_more">Сон увеличивается в дни месячных</string>
+    <string name="patterns_sleep_meaning">В дни месячных вы спите на %1$s ч %2$s, чем в другие дни.</string>
+    <string name="patterns_less">меньше</string>
+    <string name="patterns_more">больше</string>
+    <string name="patterns_need_sleep">Для сна и цикла нужно %1$d записанных ночей в дни месячных и %2$d в другие дни; у вас %3$d и %4$d.</string>
+
+    <string name="patterns_water_label">Вода и цикл</string>
+    <string name="patterns_water_title_less">В дни месячных вы пьёте меньше воды</string>
+    <string name="patterns_water_title_more">В дни месячных вы пьёте больше воды</string>
+    <string name="patterns_water_meaning">В дни месячных вы записываете на %1$d мл %2$s, чем в другие дни.</string>
+    <string name="patterns_need_water">Для воды и цикла нужно %1$d записанных дней в дни месячных и %2$d в другие дни; у вас %3$d и %4$d.</string>
+
+    <string name="patterns_temp_label">Температура и цикл</string>
+    <string name="patterns_temp_title_higher">Температура растёт после овуляции</string>
+    <string name="patterns_temp_title_lower">Температура ниже после овуляции</string>
+    <string name="patterns_temp_meaning">Записанные температуры в среднем на %1$s °C %2$s во второй половине цикла, чем в первой.</string>
+    <string name="patterns_need_temp">Для температуры и цикла нужно %1$d измерений до овуляции и %2$d после; у вас %3$d и %4$d.</string>
+
+    <string name="patterns_logging_label">Дни записей</string>
+    <string name="patterns_logging_title">Минимум записей: %1$s</string>
+    <string name="patterns_logging_meaning">Чаще всего записано: %1$s. Реже всего: %2$s.</string>
+    <string name="patterns_need_logging">Для картины дней записей нужно %1$d записанных дней за последние 8 недель; у вас %2$d.</string>
+    <string name="patterns_more_trends">Больше тенденций</string>
+</resources>

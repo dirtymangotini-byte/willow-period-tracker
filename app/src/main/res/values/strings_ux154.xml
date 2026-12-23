@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: Privacy and lock, Language and About (1.5.4) -->
+    <string name="settail_hc_what_shared">What is shared?</string>
+    <string name="settail_privacy_row_sub">What stays on this phone, and what uses the internet</string>
+    <string name="set_language_row">App language</string>
+    <string name="set_learn_row_sub">Health articles and the simple guide</string>
+
+    <!-- Patterns findings (1.5.4) -->
+    <string name="patterns_findings_title">What Willow noticed</string>
+    <string name="patterns_findings_sub">From your logs. Each finding shows the numbers, the cycles behind it and what it means.</string>
+    <string name="patterns_more_findings">Show %1$d more findings</string>
+    <string name="patterns_fewer_findings">Show fewer findings</string>
+    <string name="patterns_needs_toggle">What needs more data</string>
+    <string name="patterns_needs_sub">More logging unlocks these findings:</string>
+    <string name="patterns_findings_empty_body">Willow needs more logged days before it can show findings it stands behind. Nothing here is guessed or invented.</string>
+    <string name="patterns_basis_days">Based on %1$d logged days.</string>
+    <string name="patterns_basis_days_cycles">Based on %1$d logged days across %2$d cycles.</string>
+    <string name="patterns_footer_findings">These findings come only from the days you logged. They are not a diagnosis and not medical advice.</string>
+
+    <string name="patterns_num_earlier">earlier cycles</string>
+    <string name="patterns_num_recent">recent cycles</string>
+    <string name="patterns_num_change">change</string>
+    <string name="patterns_num_cycles">cycles</string>
+    <string name="patterns_num_most_common_day">most common day</string>
+    <string name="patterns_num_heavy_cycles">cycles with heavy flow</string>
+    <string name="patterns_num_same_day">same day</string>
+    <string name="patterns_num_logged_days">logged days</string>
+    <string name="patterns_num_in_phase">in this phase</string>
+    <string name="patterns_num_with_spotting">cycles with spotting</string>
+    <string name="patterns_num_other_cycles">other cycles</string>
+    <string name="patterns_num_difference">difference</string>
+    <string name="patterns_num_per_long">days per longer cycle</string>
+    <string name="patterns_num_per_short">days per shorter cycle</string>
+    <string name="patterns_num_more_often">times as often</string>
+    <string name="patterns_num_period_days">period days</string>
+    <string name="patterns_num_other_days">other days</string>
+    <string name="patterns_num_nights">nights</string>
+    <string name="patterns_num_after_ovulation">after ovulation</string>
+    <string name="patterns_num_before_ovulation">before ovulation</string>
+    <string name="patterns_num_readings">readings</string>
+    <string name="patterns_num_least_day">least logged day</string>
+    <string name="patterns_num_best_day">most logged day</string>
+    <string name="patterns_num_8_weeks">logged days in 8 weeks</string>
+
+    <string name="patterns_cycle_label">Cycle length</string>
+    <string name="patterns_cycle_long_title">Your cycles are getting longer</string>
+    <string name="patterns_cycle_short_title">Your cycles are getting shorter</string>
+    <string name="patterns_cycle_long_meaning">Recent cycles average %1$s days longer than earlier cycles.</string>
+    <string name="patterns_cycle_short_meaning">Recent cycles average %1$s days shorter than earlier cycles.</string>
+    <string name="patterns_need_cycle_drift">Cycle length trend needs %1$d complete cycles; you have %2$d.</string>
+
+    <string name="patterns_period_label">Period length</string>
+    <string name="patterns_period_long_title">Your periods are getting longer</string>
+    <string name="patterns_period_short_title">Your periods are getting shorter</string>
+    <string name="patterns_period_long_meaning">Recent periods average %1$s days longer than earlier periods.</string>
+    <string name="patterns_period_short_meaning">Recent periods average %1$s days shorter than earlier periods.</string>
+    <string name="patterns_need_period_drift">Period length trend needs %1$d complete cycles; you have %2$d.</string>
+
+    <string name="patterns_flow_label">Flow timing</string>
+    <string name="patterns_flow_title">Heavy flow tends to land on day %1$d</string>
+    <string name="patterns_flow_meaning">In most cycles where you log heavy flow, it starts on the same day of your period.</string>
+    <string name="patterns_need_flow">Heavy-day timing needs heavy flow logged in %1$d cycles; you have %2$d.</string>
+
+    <string name="patterns_symptom_label">Symptom timing</string>
+    <string name="patterns_cluster_title">%1$s tends to show up %2$s</string>
+    <string name="patterns_cluster_meaning">Most days you log it fall in this part of your cycle.</string>
+    <string name="patterns_need_symptom">Symptom timing needs one symptom logged on %1$d days across %2$d cycles; you have %3$d days in %4$d cycles.</string>
+
+    <string name="patterns_mood_label">Mood timing</string>
+    <string name="patterns_need_mood">Mood timing needs one mood logged on %1$d days across %2$d cycles; you have %3$d days in %4$d cycles.</string>
+
+    <string name="patterns_spotting_label">Spotting</string>
+    <string name="patterns_spotting_title">Spotting comes before shorter cycles</string>
+    <string name="patterns_spotting_meaning">Cycles where you spot in the last days are shorter than the cycles where you do not.</string>
+    <string name="patterns_need_spotting">Spotting timing needs pre-period spotting in %1$d cycles and %2$d other cycles; you have %3$d and %4$d.</string>
+
+    <string name="patterns_long_short_label">Symptom and cycle length</string>
+    <string name="patterns_long_short_title">%1$s shows up more in longer cycles</string>
+    <string name="patterns_long_short_meaning">It is logged more often per cycle in your longer cycles than in your shorter ones.</string>
+    <string name="patterns_need_long_short">Comparing symptoms in long and short cycles needs %1$d complete cycles, with at least 2 of each; you have %2$d.</string>
+
+    <string name="patterns_sleep_finding_label">Sleep and cycle</string>
+    <string name="patterns_sleep_title_less">Sleep drops on period days</string>
+    <string name="patterns_sleep_title_more">Sleep rises on period days</string>
+    <string name="patterns_sleep_meaning">You sleep %1$s hours %2$s on period days than on other days.</string>
+    <string name="patterns_less">less</string>
+    <string name="patterns_more">more</string>
+    <string name="patterns_need_sleep">Sleep and cycle needs %1$d logged nights on period days and %2$d on other days; you have %3$d and %4$d.</string>
+
+    <string name="patterns_water_label">Water and cycle</string>
+    <string name="patterns_water_title_less">You drink less water on period days</string>
+    <string name="patterns_water_title_more">You drink more water on period days</string>
+    <string name="patterns_water_meaning">You log %1$d ml %2$s on period days than on other days.</string>
+    <string name="patterns_need_water">Water and cycle needs %1$d logged days on period days and %2$d on other days; you have %3$d and %4$d.</string>
+
+    <string name="patterns_temp_label">Temperature and cycle</string>
+    <string name="patterns_temp_title_higher">Temperature rises after ovulation</string>
+    <string name="patterns_temp_title_lower">Temperature is lower after ovulation</string>
+    <string name="patterns_temp_meaning">Logged temperatures average %1$s °C %2$s in the second half of your cycle than the first.</string>
+    <string name="patterns_need_temp">Temperature and cycle needs %1$d readings before ovulation and %2$d after; you have %3$d and %4$d.</string>
+
+    <string name="patterns_logging_label">Logging days</string>
+    <string name="patterns_logging_title">You log least on %1$s</string>
+    <string name="patterns_logging_meaning">%1$s are mostly logged, while most %2$s have no log.</string>
+    <string name="patterns_need_logging">Logging day pattern needs %1$d logged days in the last 8 weeks; you have %2$d.</string>
+    <string name="patterns_more_trends">More trends</string>
+</resources>

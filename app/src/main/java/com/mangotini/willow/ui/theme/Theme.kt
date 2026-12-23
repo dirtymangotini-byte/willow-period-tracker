@@ -29,6 +29,10 @@ object WillowColors {
     val SageSoft = Color(0xFFCDEFE5)
     val Amber = Color(0xFFB97A12)
     val AmberSoft = Color(0xFFFFE9C2)
+    /** Darker text colours on white and soft tints. At least 4.5:1 contrast. */
+    val RoseText = Color(0xFFA8234F)
+    val AmberText = Color(0xFF7A4E00)
+    val SageText = Color(0xFF236454)
     /** Light blue band for pregnant dates. Different from period rose, fertile sage and plum. */
     val Pregnancy = Color(0xFF2E5E9E)
     val PregnancySoft = Color(0xFFD6E6FA)

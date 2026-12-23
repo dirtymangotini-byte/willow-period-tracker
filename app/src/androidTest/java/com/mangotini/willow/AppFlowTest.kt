@@ -233,6 +233,21 @@ class AppFlowTest {
         scrollToText("Patterns — trends and insights")
         waitForText("Patterns — trends and insights")
         shot("14-charts-lower")
+
+        // ------------------------------------------------------------ Patterns findings
+        tapText("Patterns — trends and insights")
+        waitForText("What Willow noticed")
+        waitForText("What needs more data")
+        waitForText("Cycle length trend needs", substring = true)
+        shot("22-patterns-top")
+        scrollToText("More trends")
+        waitForText("More trends")
+        shot("23-patterns-lower")
+        scrollToText("Clinician summary")
+        waitForText("Clinician summary")
+        pressBack()
+        waitForText("Charts from your logged days.")
+
         tapText("Your cycles")
         waitForText("How this is predicted")
         waitForText("Statistics and history from the period days you log.")
@@ -301,7 +316,7 @@ class AppFlowTest {
         waitForText(" · 28 days", substring = true)
         waitForText("App lock off · Health Connect off")
         waitForText("Automatic backup off")
-        waitForText("Willow version 1.5.3 (build ", substring = true)
+        waitForText("Willow version 1.5.4 (build ", substring = true)
         assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
@@ -330,6 +345,36 @@ class AppFlowTest {
             }
             if (group == "Privacy and lock") {
                 waitForText("Notification detail")
+                waitForText("App lock")
+                scrollToText("What is shared?")
+                waitForText("What is shared?")
+                tapText("What is shared?")
+                rule.waitForIdle()
+                shot("17b-settings-privacy-shared")
+                tapText("What is shared?")
+                rule.waitForIdle()
+                scrollToText("Open privacy screen")
+                tapText("Open privacy screen")
+                waitForText("Privacy")
+                waitForText("Open app updates")
+                if (countText("Open app updates") != 1) {
+                    throw AssertionError("Expected exactly one Open app updates link on Privacy")
+                }
+                assertTextAbsent("Back to settings")
+                shot("26-privacy")
+                pressBack()
+                scrollToText("Notification detail")
+                waitForText("Notification detail")
+            }
+            if (group == "Language and identity") {
+                if (countText("How Willow refers to you") != 1) {
+                    throw AssertionError("Expected one How Willow refers to you heading")
+                }
+                tapText("App language")
+                waitForText("Deutsch")
+                shot("17c-settings-language-dialog")
+                tapText("Cancel")
+                rule.waitForIdle()
             }
             if (group == "Logging") {
                 // Everyday numbers first; prediction controls and log groups stay folded.
@@ -379,6 +424,19 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
+        waitForText("Willow version 1.5.4 (build ", substring = true)
+        assertTextAbsent("Patterns")
+        assertTextAbsent("Clinician summary")
+        scrollToText("Open Help")
+        waitForText("Open Help")
+        tapText("Open Help")
+        waitForText("Help")
+        shot("27-help")
+        pressBack()
+        scrollToText("App updates")
+        waitForText("App updates")
+        scrollToText("Open diagnostics")
+        waitForText("Open diagnostics")
         tapText("Open diagnostics")
         waitForText("Diagnostics")
         waitForText("Recent errors", substring = true)
@@ -386,5 +444,16 @@ class AppFlowTest {
         waitForText("Clear error log")
         assertTextAbsent("Erase all data and start over")
         shot("21-diagnostics-errors")
+        pressBack()
+        scrollToText("App updates")
+        waitForText("App updates")
+        scrollToText("Learn")
+        waitForText("Learn")
+        tapText("Learn")
+        waitForText("Health library")
+        shot("24-learn-home")
+        pressBack()
+        scrollToText("App updates")
+        waitForText("App updates")
     }
 }

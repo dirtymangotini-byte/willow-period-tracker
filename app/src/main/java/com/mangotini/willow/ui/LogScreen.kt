@@ -890,7 +890,7 @@ private fun PeriodFlowCard(
 ) {
     var lastPeriodFlow by remember { mutableStateOf(flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM) }
     WillowCard {
-        SectionLabel(text = stringResource(R.string.log_period), color = WillowColors.Rose)
+        SectionLabel(text = stringResource(R.string.log_period), color = WillowColors.RoseText)
         if (!quick) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),

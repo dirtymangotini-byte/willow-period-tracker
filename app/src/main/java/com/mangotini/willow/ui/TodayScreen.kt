@@ -169,7 +169,7 @@ fun TodayScreen(
                                 DateMath.formatDayMonth(prediction.nextPeriodEarliest),
                                 DateMath.formatDayMonth(prediction.nextPeriodLatest)
                             ),
-                            accent = WillowColors.Rose,
+                            accent = WillowColors.RoseText,
                             modifier = Modifier.weight(1f)
                         )
                         if (goal.showsFertility) {
@@ -188,7 +188,7 @@ fun TodayScreen(
                                     DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd),
                                     DateMath.formatLong(prediction.ovulation)
                                 ),
-                                accent = WillowColors.Sage,
+                                accent = WillowColors.SageText,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -404,10 +404,10 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
 @Composable
 private fun PhasePill(phase: Phase) {
     val (background, foreground) = when (phase) {
-        Phase.PERIOD -> WillowColors.RoseSoft to WillowColors.Rose
+        Phase.PERIOD -> WillowColors.RoseSoft to WillowColors.RoseText
         Phase.FOLLICULAR -> WillowColors.Sand to WillowColors.Plum
-        Phase.OVULATION -> WillowColors.SageSoft to WillowColors.Sage
-        Phase.LUTEAL -> WillowColors.AmberSoft to WillowColors.Amber
+        Phase.OVULATION -> WillowColors.SageSoft to WillowColors.SageText
+        Phase.LUTEAL -> WillowColors.AmberSoft to WillowColors.AmberText
     }
     Surface(color = background, shape = CircleShape) {
         Text(

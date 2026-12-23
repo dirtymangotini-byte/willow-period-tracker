@@ -40,6 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ExpandLess
@@ -60,6 +61,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -156,6 +158,7 @@ fun SettingsScreen(
     var openGroup by rememberSaveable { mutableStateOf<String?>(null) }
     var showLogGroups by rememberSaveable { mutableStateOf(false) }
     var showPrediction by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(initialGroup) {
         if (initialGroup != null) openGroup = initialGroup
     }
@@ -454,35 +457,39 @@ fun SettingsScreen(
         if (openGroup == SettingsGroup.LANGUAGE_IDENTITY.name) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_language_label), color = WillowColors.Plum)
-                Text(
-                    text = stringResource(R.string.set_language_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 6.dp)
+                        .heightIn(min = 56.dp)
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable { showLanguageDialog = true },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.set_language_row),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = currentLanguageName,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Plum
+                        )
+                    }
+                    Icon(
+                        Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = WillowColors.Muted
+                    )
+                }
                 Text(
                     text = stringResource(R.string.set_language_explainer),
                     style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 4.dp)
                 )
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    languageOptions.forEach { (tag, labelRes) ->
-                        ChoiceChip(
-                            label = stringResource(labelRes),
-                            selected = currentLanguageTag == tag,
-                            onClick = {
-                                AppLanguage.setTag(context, tag)
-                                AppLanguage.applyDefaultLocale(tag)
-                                AppStrings.useAndroid(context)
-                                context.findActivity()?.recreate()
-                            }
-                        )
-                    }
-                }
             }
         }
 
@@ -687,7 +694,6 @@ fun SettingsScreen(
             doAskNotificationPermission = { askNotificationPermissionIfNeeded() },
             onOpenImport = onOpenImport,
             onOpenLearn = onOpenLearn,
-            onOpenPatterns = onOpenPatterns,
             onOpenPrivacy = onOpenPrivacy,
             onShowTimeDialog = { showTimeDialog = true },
             onShowHealthRationale = { showHealthRationale = true },
@@ -727,13 +733,63 @@ fun SettingsScreen(
                 state = state,
                 viewModel = viewModel,
                 onOpenHelp = onOpenHelp,
-                onOpenDiagnostics = onOpenDiagnostics
+                onOpenDiagnostics = onOpenDiagnostics,
+                onOpenLearn = onOpenLearn
             )
         }
 
         item {
             Spacer(modifier = Modifier.height(4.dp).navigationBarsPadding())
         }
+    }
+
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(stringResource(R.string.set_language_row)) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    languageOptions.forEach { (tag, labelRes) ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable {
+                                    AppLanguage.setTag(context, tag)
+                                    AppLanguage.applyDefaultLocale(tag)
+                                    AppStrings.useAndroid(context)
+                                    showLanguageDialog = false
+                                    context.findActivity()?.recreate()
+                                },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = currentLanguageTag == tag,
+                                onClick = null,
+                                modifier = Modifier.padding(horizontal = 8.dp)
+                            )
+                            Text(
+                                text = stringResource(labelRes),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = WillowColors.Ink
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
     }
 
     if (showDateDialog) {
@@ -1247,7 +1303,12 @@ internal fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp)
+            .heightIn(min = 56.dp)
+            .clip(MaterialTheme.shapes.small)
+            .clickable { onCheckedChange(!checked) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
