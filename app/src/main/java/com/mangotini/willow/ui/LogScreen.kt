@@ -53,6 +53,8 @@ import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
@@ -75,6 +77,16 @@ fun LogScreen(
     val existing = state.logs[date]
     val isFuture = date.isAfter(today)
     val status = CyclePredictor.statusFor(prediction, date)
+    val goal = state.profile.goal
+    val visibleGroups = state.privacy.logGroups
+    val favouriteGroups = state.privacy.favouriteLogGroups
+    // Favourites first, then the other visible groups. Perimenopause signs show in that mode.
+    val shownGroups = remember(visibleGroups, favouriteGroups, goal) {
+        val groups = LogGroup.entries.filter { group ->
+            group in visibleGroups && (group != LogGroup.PERIMENOPAUSE || goal == Goal.PERIMENOPAUSE)
+        }
+        groups.filter { it in favouriteGroups } + groups.filterNot { it in favouriteGroups }
+    }
 
     // The log opens as a quick view. The detailed view holds the extra fields.
     var detailed by remember(date) { mutableStateOf(false) }
@@ -91,6 +103,21 @@ fun LogScreen(
     var tempText by remember(date) { mutableStateOf(existing?.temperatureC?.let { formatNumber(it) } ?: "") }
     var weightText by remember(date) { mutableStateOf(existing?.weightKg?.let { formatNumber(it) } ?: "") }
     var note by remember(date) { mutableStateOf(existing?.note ?: "") }
+    // Optional rich-log fields. All are optional and stay empty unless the user fills them.
+    var sleepText by remember(date) { mutableStateOf(existing?.sleepHours?.let { formatNumber(it) } ?: "") }
+    var exerciseMinutes by remember(date) { mutableStateOf(existing?.exerciseMinutes) }
+    var cravings by remember(date) { mutableStateOf(existing?.cravings) }
+    var appetite by remember(date) { mutableStateOf(existing?.appetite) }
+    var headache by remember(date) { mutableStateOf(existing?.headache) }
+    var backPain by remember(date) { mutableStateOf(existing?.backPain) }
+    var breastTenderness by remember(date) { mutableStateOf(existing?.breastTenderness) }
+    var skin by remember(date) { mutableStateOf(existing?.skin) }
+    var digestion by remember(date) { mutableStateOf(existing?.digestion) }
+    var libido by remember(date) { mutableStateOf(existing?.libido) }
+    var medication by remember(date) { mutableStateOf(existing?.medication ?: "") }
+    var tempEveningText by remember(date) { mutableStateOf(existing?.temperatureEveningC?.let { formatNumber(it) } ?: "") }
+    var menopauseSigns by remember(date) { mutableStateOf(existing?.menopauseSigns ?: emptySet()) }
+    var appointment by remember(date) { mutableStateOf(existing?.appointment ?: "") }
 
     var showRemoveStartDialog by remember(date) { mutableStateOf(false) }
     var showDeletePeriodDialog by remember(date) { mutableStateOf(false) }
@@ -117,8 +144,22 @@ fun LogScreen(
         sex = sex,
         ovulationTest = ovulationTest,
         waterMl = waterMl.takeIf { it > 0 },
-        temperatureC = tempText.toDoubleOrNull(),
-        weightKg = weightText.toDoubleOrNull(),
+        temperatureC = tempText.toDoubleOrNull()?.takeIf { it in 30.0..45.0 },
+        weightKg = weightText.toDoubleOrNull()?.takeIf { it in 20.0..400.0 },
+        sleepHours = sleepText.toDoubleOrNull()?.takeIf { it in 0.0..24.0 },
+        exerciseMinutes = exerciseMinutes?.takeIf { it in 0..LogOptions.EXERCISE_MAX_MINUTES },
+        cravings = cravings,
+        appetite = appetite,
+        headache = headache,
+        backPain = backPain,
+        breastTenderness = breastTenderness,
+        skin = skin,
+        digestion = digestion,
+        libido = libido,
+        medication = medication.trim().ifBlank { null },
+        temperatureEveningC = tempEveningText.toDoubleOrNull()?.takeIf { it in 30.0..45.0 },
+        menopauseSigns = menopauseSigns,
+        appointment = appointment.trim().ifBlank { null },
         note = note.trim()
     )
 
@@ -235,7 +276,11 @@ fun LogScreen(
                 item {
                     WillowCard {
                         Text(
-                            text = "Symptoms, mood, discharge, sex, water, temperature, weight, ovulation test and your note are on the detailed view.",
+                            text = if (goal.showsFertilityLog) {
+                                "Symptoms, mood, discharge, sex, water, temperature, weight, ovulation test and your note are on the detailed view. Sleep, exercise, pain and more are there too."
+                            } else {
+                                "Symptoms, mood, water, temperature, weight and your note are on the detailed view. Sleep, exercise, pain and more are optional there too."
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
@@ -316,6 +361,7 @@ fun LogScreen(
                         }
                     }
                 }
+                if (goal.showsFertilityLog) {
                 item {
                     WillowCard {
                         SectionLabel(text = "Discharge")
@@ -382,6 +428,7 @@ fun LogScreen(
                         }
                     }
                 }
+                }
                 item {
                     WillowCard {
                         SectionLabel(text = "Water")
@@ -445,6 +492,70 @@ fun LogScreen(
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+                shownGroups.forEach { group ->
+                    item(key = "group-${group.name}") {
+                        when (group) {
+                            LogGroup.SLEEP -> SleepMovementCard(
+                                sleepText = sleepText,
+                                onSleepChange = { input -> if (isDecimalInput(input)) sleepText = input.replace(',', '.') },
+                                exerciseMinutes = exerciseMinutes,
+                                onExercise = { exerciseMinutes = it }
+                            )
+                            LogGroup.FOOD -> FoodCard(
+                                cravings = cravings,
+                                onCravings = { cravings = if (cravings == it) null else it },
+                                appetite = appetite,
+                                onAppetite = { appetite = if (appetite == it) null else it }
+                            )
+                            LogGroup.PAIN -> PainCard(
+                                headache = headache,
+                                onHeadache = { headache = it },
+                                backPain = backPain,
+                                onBackPain = { backPain = it },
+                                breastTenderness = breastTenderness,
+                                onBreastTenderness = { breastTenderness = it }
+                            )
+                            LogGroup.BODY -> BodyDetailsCard(
+                                skin = skin,
+                                onSkin = { skin = if (skin == it) null else it },
+                                digestion = digestion,
+                                onDigestion = { digestion = if (digestion == it) null else it },
+                                libido = libido,
+                                onLibido = { libido = if (libido == it) null else it }
+                            )
+                            LogGroup.MEDICATION -> MedicationCard(
+                                medication = medication,
+                                onMedicationChange = { if (it.length <= 200) medication = it },
+                                tempEveningText = tempEveningText,
+                                onTempEveningChange = { input -> if (isDecimalInput(input)) tempEveningText = input.replace(',', '.') }
+                            )
+                            LogGroup.PERIMENOPAUSE -> MenopauseSignsCard(
+                                signs = menopauseSigns,
+                                onToggle = { sign -> menopauseSigns = toggle(menopauseSigns, sign) }
+                            )
+                        }
+                    }
+                }
+                if (goal == Goal.PREGNANCY) {
+                    item {
+                        WillowCard {
+                            SectionLabel(text = "Pregnancy appointment")
+                            OutlinedTextField(
+                                value = appointment,
+                                onValueChange = { if (it.length <= 200) appointment = it },
+                                placeholder = { Text("For example: Midwife, 10:30") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                            )
+                            Text(
+                                text = "Shown on Today in pregnancy mode as your next appointment.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WillowColors.Muted,
+                                modifier = Modifier.padding(top = 8.dp)
                             )
                         }
                     }
@@ -647,3 +758,233 @@ private fun formatNumber(value: Double): String =
 
 @Suppress("unused")
 private fun formatForDisplay(value: Double): String = String.format(Locale.UK, "%.1f", value)
+
+// ---------------------------------------------------------------- Optional rich-log cards
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SleepMovementCard(
+    sleepText: String,
+    onSleepChange: (String) -> Unit,
+    exerciseMinutes: Int?,
+    onExercise: (Int?) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = "Sleep & movement · optional")
+        OutlinedTextField(
+            value = sleepText,
+            onValueChange = onSleepChange,
+            label = { Text("Sleep") },
+            suffix = { Text("hours") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        )
+        Text(
+            text = "Exercise",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ChoiceChip(
+                label = "No exercise",
+                selected = exerciseMinutes == 0,
+                onClick = { onExercise(if (exerciseMinutes == 0) null else 0) }
+            )
+            listOf(15, 30, 45, 60, 90).forEach { minutes ->
+                ChoiceChip(
+                    label = if (minutes >= 90) "90+ min" else "$minutes min",
+                    selected = exerciseMinutes == minutes,
+                    onClick = { onExercise(if (exerciseMinutes == minutes) null else minutes) }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FoodCard(
+    cravings: String?,
+    onCravings: (String) -> Unit,
+    appetite: String?,
+    onAppetite: (String) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = "Cravings & appetite · optional")
+        Text(
+            text = "Cravings",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.cravings.forEach { option ->
+                ChoiceChip(label = option, selected = cravings == option, onClick = { onCravings(option) })
+            }
+        }
+        Text(
+            text = "Appetite",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.appetite.forEach { option ->
+                ChoiceChip(label = option, selected = appetite == option, onClick = { onAppetite(option) })
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PainCard(
+    headache: Int?,
+    onHeadache: (Int?) -> Unit,
+    backPain: Int?,
+    onBackPain: (Int?) -> Unit,
+    breastTenderness: Int?,
+    onBreastTenderness: (Int?) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = "Pain & headaches · optional")
+        SeverityPicker(label = "Headache", value = headache, onChange = onHeadache)
+        SeverityPicker(label = "Back pain", value = backPain, onChange = onBackPain)
+        SeverityPicker(label = "Breast tenderness", value = breastTenderness, onChange = onBreastTenderness)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SeverityPicker(label: String, value: Int?, onChange: (Int?) -> Unit) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.titleMedium,
+        color = WillowColors.Ink,
+        modifier = Modifier.padding(top = 10.dp)
+    )
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        LogOptions.severity.forEachIndexed { index, name ->
+            val level = index + 1
+            ChoiceChip(
+                label = name,
+                selected = value == level,
+                onClick = { onChange(if (value == level) null else level) }
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BodyDetailsCard(
+    skin: String?,
+    onSkin: (String) -> Unit,
+    digestion: String?,
+    onDigestion: (String) -> Unit,
+    libido: String?,
+    onLibido: (String) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = "Skin, digestion & libido · optional")
+        PickRow(title = "Skin", options = LogOptions.skin, value = skin, onPick = onSkin)
+        PickRow(title = "Digestion", options = LogOptions.digestion, value = digestion, onPick = onDigestion)
+        PickRow(title = "Libido", options = LogOptions.libido, value = libido, onPick = onLibido)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PickRow(title: String, options: List<String>, value: String?, onPick: (String) -> Unit) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleMedium,
+        color = WillowColors.Ink,
+        modifier = Modifier.padding(top = 10.dp)
+    )
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        options.forEach { option ->
+            ChoiceChip(label = option, selected = value == option, onClick = { onPick(option) })
+        }
+    }
+}
+
+@Composable
+private fun MedicationCard(
+    medication: String,
+    onMedicationChange: (String) -> Unit,
+    tempEveningText: String,
+    onTempEveningChange: (String) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = "Medication & evening temperature · optional")
+        OutlinedTextField(
+            value = medication,
+            onValueChange = onMedicationChange,
+            label = { Text("Medication taken") },
+            placeholder = { Text("For example: Ibuprofen 200 mg") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        )
+        OutlinedTextField(
+            value = tempEveningText,
+            onValueChange = onTempEveningChange,
+            label = { Text("Second temperature") },
+            suffix = { Text("°C") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        )
+        Text(
+            text = "Use this for a second reading later in the day. It is kept separate from the morning temperature.",
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MenopauseSignsCard(signs: Set<String>, onToggle: (String) -> Unit) {
+    WillowCard {
+        SectionLabel(text = "Perimenopause signs · optional")
+        Text(
+            text = "Which signs do you notice today?",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.menopauseSigns.forEach { sign ->
+                ChoiceChip(label = sign, selected = sign in signs, onClick = { onToggle(sign) })
+            }
+        }
+    }
+}
