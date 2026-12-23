@@ -110,8 +110,13 @@ internet connection, so Willow's "no internet permission" rule still holds.
 **It is off by default.** Willow keeps working exactly as before until you turn it on in
 Settings → **Health Connect** → **Sync with Health Connect**.
 
-When you turn the switch on, Willow opens the Health Connect permission screen and asks for read
-and write access to the record types it uses. Nothing is shared before you allow it. If you refuse
+When you turn the switch on, Willow first shows a plain-English rationale screen. It lists each data
+type that Willow reads or writes, what that data is used for, that symptoms, moods and notes stay in
+Willow only, and that Health Connect is a store on this phone where nothing is sent to a server.
+Press **Not now** and nothing happens; press **Continue** and Willow opens the Health Connect
+permission screen and asks for read and write access to the record types it uses. The same rationale
+is the activity that Health Connect opens when the user taps the privacy policy link on its
+permission screen (see the Play Store notes below). Nothing is shared before you allow it. If you refuse
 or allow only some types, the switch stays off, Willow shows "Not connected" with a short note, and
 nothing is shared or read. If Health Connect is not installed (Android 8 to 13) or needs an update,
 Willow shows a dialog with a Play Store button and keeps working without it. On Android 14 and
@@ -167,7 +172,7 @@ Plugin 8.9.1. Android Studio Meerkat Feature Drop (2024.3.2) or newer also opens
 is.
 
 ```bash
-gradle testDebugUnitTest     # 87 JVM unit tests
+gradle testDebugUnitTest     # 91 JVM unit tests
 gradle assembleDebug         # APK at app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -196,26 +201,33 @@ That writes PNG files into `docs/screenshots/`.
 - `HealthConnectMapperTest` (22 tests) — every record type in both directions, spotting as
   intermenstrual bleeding, period runs, the 12:00 local write time, water sums, unknown values,
   local values winning during a merge, and changed-day detection.
+- `HealthConnectRationaleTest` (4 tests) — every Health Connect permission Willow asks for has a
+  plain-English explanation, permission names map to their type, and every rationale item has a
+  title and a purpose.
 - `DayLogEntityTest` (2 tests) — a daily log survives the trip to the database row and back,
   including the new ovulation test field.
 
-Total: 87 JVM unit tests. They run on every push.
+Total: 91 JVM unit tests. They run on every push.
 
 ## Project structure
 
 ```
 app/src/main/java/com/mangotini/willow/
+  HealthPermissionsRationaleActivity.kt   rationale screen opened by Health Connect (Android 14+
+                 and older)
   domain/        pure Kotlin: models, CyclePredictor, DateMath, Tips, LogOptions, DataSummary, CsvExport
   data/          Room entity/DAO/database (v2 with a migration), DataStore repository, JSON backup
                  encoder and decoder
-  health/        HealthConnectMapper (pure mapping, unit tested) and HealthConnectManager (safe
-                 wrapper around the Health Connect client)
+  health/        HealthConnectMapper (pure mapping, unit tested), HealthConnectRationale (plain-
+                 English reasons, unit tested) and HealthConnectManager (safe wrapper around the
+                 Health Connect client)
   notifications/ alarm scheduling, notification channels, receivers (reminders and boot)
-  ui/            Compose screens: Onboarding, Today, Calendar, Log, Cycles, Settings, WillowRoot
+  ui/            Compose screens: Onboarding, Today, Calendar, Log, Cycles, Settings,
+                 HealthPermissionsRationale, WillowRoot
   ui/components shared cards, chips, stepper, picker calendar and the cycle wheel
   ui/theme/      Willow colours, typography and shapes
 app/src/test/    CyclePredictorTest, DateMathTest, CsvExportTest, BackupCodecTest, DayLogEntityTest,
-                 HealthConnectMapperTest, screenshots/ScreenshotTest
+                 HealthConnectMapperTest, HealthConnectRationaleTest, screenshots/ScreenshotTest
 .github/workflows/android.yml   tests, debug APK build, artifact upload, android-latest release
 ```
 
@@ -234,11 +246,13 @@ Google Play.
 
 - Health Connect apps must complete the Health Connect declaration in Play Console and link a
   privacy policy. Health Connect data is sensitive, so Google reviews each app that declares it.
-- Google Play expects a permissions rationale screen for health permissions. On Android 14 and
-  newer, add an intent filter for `android.intent.action.VIEW_PERMISSION_USAGE` with the
-  `android.intent.category.HEALTH_PERMISSIONS` category on an activity that explains how Willow
-  uses each data type. Older Android versions use
-  `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`. This is not added yet.
+- Google Play expects a permissions rationale screen for health permissions. Willow has one:
+  `HealthPermissionsRationaleActivity`. It explains in plain English what each data type is used
+  for and that the data stays on the phone. `AndroidManifest.xml` declares both intent filters that
+  Health Connect uses to open it: on Android 14 and newer `android.intent.action.VIEW_PERMISSION_USAGE`
+  with the `android.intent.category.HEALTH_PERMISSIONS` category, and on Android 8 to 13
+  `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`. The same text is shown in Settings before the
+  permission screen when the user turns the switch on.
 - Health Connect cannot be exercised on an emulator without the Health Connect app. Test on a real
   Android 14+ phone, or install Health Connect from the Play Store on an Android 8 to 13 phone.
 - The debug APK is signed with the debug key and installs beside other builds only if the signing
