@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -83,11 +84,12 @@ class AppFlowTest {
         rule.waitForIdle()
     }
 
+    // Bottom navigation items expose their label as text (the icon description is merged away).
     private fun tapTab(label: String) {
         rule.waitUntil(20_000) {
-            rule.onAllNodesWithContentDescription(label).fetchSemanticsNodes().isNotEmpty()
+            rule.onAllNodesWithText(label, ignoreCase = true).fetchSemanticsNodes().isNotEmpty()
         }
-        rule.onAllNodesWithContentDescription(label).onFirst().performClick()
+        rule.onAllNodesWithText(label, ignoreCase = true).onLast().performClick()
         rule.waitForIdle()
     }
 
