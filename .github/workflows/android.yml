@@ -142,9 +142,16 @@ jobs:
             APK=$(ls apk/willow-*-debug.apk | head -1)
             ls -l "$APK"
             adb install -r "$APK"
-            gradle connectedDebugAndroidTest --no-daemon --console=plain
+            set +e
+            gradle connectedDebugAndroidTest --no-daemon --console=plain 2>&1 | tee /tmp/ui.log
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -ne 0 ]; then
+              echo "=== failure excerpt ==="
+              grep -E "FAILED|Assertion|Exception|Error|expected|Could not|tests completed|> Task" /tmp/ui.log | tail -40
+            fi
             mkdir -p emulator-screenshots
             adb pull /sdcard/Android/data/com.mangotini.willow/files/screenshots/. emulator-screenshots/ || true
+            exit "$rc"
 
       - uses: actions/upload-artifact@v4
         if: always()
