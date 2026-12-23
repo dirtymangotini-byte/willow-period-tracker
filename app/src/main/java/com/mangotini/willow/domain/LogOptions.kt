@@ -15,6 +15,8 @@ object LogOptions {
 
     val sex = listOf("Protected", "Unprotected", "Solo")
 
+    val ovulationTest = listOf("Negative", "Positive")
+
     const val WATER_STEP_ML = 250
     const val WATER_MAX_ML = 5000
 
