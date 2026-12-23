@@ -11,8 +11,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -26,7 +28,7 @@ import java.io.FileOutputStream
  * On-device journey through Willow, run on the KVM emulator in GitHub Actions.
  * Covers: onboarding, one-tap quick flow with Undo, a pregnant date range, the Charts tab and
  * its Cycles sub-page, every Settings group, saving an encrypted backup with a passphrase and
- * the Diagnostics screen. Screenshots are written to the app external files folder and pulled
+ * the Diagnostics screen. Screenshots are written to the app private files folder and pulled
  * by the workflow as an artifact.
  */
 @RunWith(AndroidJUnit4::class)
@@ -39,7 +41,7 @@ class AppFlowTest {
         rule.waitForIdle()
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
-        val dir = File(context.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
+        val dir = File(context.filesDir, "screenshots").apply { mkdirs() }
         FileOutputStream(File(dir, "$name.png")).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
@@ -58,7 +60,13 @@ class AppFlowTest {
             rule.waitForIdle()
             Thread.sleep(250)
         }
-        rule.onAllNodesWithText(text, substring = substring).onFirst().assertExists()
+        val dump = runCatching {
+            rule.onRoot().printToString(maxDepth = 100).lines()
+                .filter { "Text =" in it || "ContentDescription" in it }
+                .joinToString("\n") { it.trim() }
+                .take(2500)
+        }.getOrDefault("")
+        throw AssertionError("Text not found: '$text'. Screen:\n$dump")
     }
 
     private fun scrollToText(text: String, substring: Boolean = false) {
