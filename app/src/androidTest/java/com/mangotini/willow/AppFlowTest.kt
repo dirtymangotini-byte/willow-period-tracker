@@ -448,6 +448,8 @@ class AppFlowTest {
         scrollToText("Learn")
         waitForText("Learn")
         tapText("Learn")
+        waitForText("Learn")
+        scrollToText("Health library")
         waitForText("Health library")
         shot("24-learn-home")
         pressBack()
