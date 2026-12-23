@@ -1,6 +1,10 @@
 package com.mangotini.willow
 
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
 import android.view.KeyEvent
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -23,15 +27,13 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
-import java.io.FileOutputStream
 
 /**
  * On-device journey through Willow, run on the KVM emulator in GitHub Actions.
  * Covers: onboarding, one-tap quick flow with Undo, a pregnant date range, the Charts tab and
  * its Cycles sub-page, every Settings group, saving an encrypted backup with a passphrase and
- * the Diagnostics screen. Screenshots are written to the app private files folder and pulled
- * by the workflow as an artifact.
+ * the Diagnostics screen. Screenshots go to Pictures/Willow on the emulator and are pulled
+ * by the workflow as the emulator-screenshots artifact.
  */
 @RunWith(AndroidJUnit4::class)
 class AppFlowTest {
@@ -39,14 +41,27 @@ class AppFlowTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
 
+    // Screenshots go to shared storage (Pictures/Willow) through MediaStore so the workflow can
+    // pull them with adb after the instrumentation run, which uninstalls the app.
     private fun shot(name: String) {
         rule.waitForIdle()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
-        val dir = File(context.filesDir, "screenshots").apply { mkdirs() }
-        FileOutputStream(File(dir, "$name.png")).use { out ->
+        val values = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "$name.png")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Willow")
+            put(MediaStore.Images.Media.IS_PENDING, 1)
+        }
+        val resolver = context.contentResolver
+        val uri: Uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return
+        resolver.openOutputStream(uri)?.use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
+        values.clear()
+        values.put(MediaStore.Images.Media.IS_PENDING, 0)
+        resolver.update(uri, values, null, null)
         bitmap.recycle()
     }
 

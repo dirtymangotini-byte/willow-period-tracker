@@ -11,21 +11,14 @@ gradle connectedDebugAndroidTest --no-daemon --console=plain 2>&1 | tee /tmp/ui.
 rc=${PIPESTATUS[0]}
 if [ "$rc" -ne 0 ]; then
   echo "=== failure excerpt ==="
-  {
-    echo "rc=$rc"
-    grep -E "FAILED|Assertion|Exception|Error|expected|Could not|tests completed" /tmp/ui.log | tail -8
-    grep -h -A45 "<failure" app/build/outputs/androidTest-results/connected/debug/*.xml 2>/dev/null | head -70
-  } > /tmp/excerpt.txt
-  head -c 3600 /tmp/excerpt.txt
-  curl -s --max-time 30 -H "Title: willow-ui-fail" --data-binary @/tmp/excerpt.txt https://ntfy.sh/willow-ui-2f9c1x > /dev/null || true
+  grep -E "FAILED|Assertion|Exception|Error|expected|Could not|tests completed" /tmp/ui.log | tail -20
+  grep -h -A30 "<failure" app/build/outputs/androidTest-results/connected/debug/*.xml 2>/dev/null | head -50
 fi
-# The screenshots live in the app's private files folder, so read them with run-as (debug build).
+# The test saves its screenshots to shared storage (Pictures/Willow) so they survive the
+# uninstall that connectedAndroidTest does at the end of the run.
+rm -rf emulator-screenshots
 mkdir -p emulator-screenshots
-adb shell run-as com.mangotini.willow ls -l files/screenshots > /tmp/shots.ls 2>&1
-cat /tmp/shots.ls | head -8
-adb exec-out run-as com.mangotini.willow sh -c 'cd files/screenshots && tar -cf - .' > /tmp/shots.tar 2>/tmp/shots.err
-echo "tar bytes: $(wc -c < /tmp/shots.tar)"; head -3 /tmp/shots.err
-tar -xf /tmp/shots.tar -C emulator-screenshots 2>/dev/null || true
+adb pull /sdcard/Pictures/Willow/. emulator-screenshots/ || true
 echo "screenshots:"
 ls -l emulator-screenshots | head -30
 exit "$rc"
