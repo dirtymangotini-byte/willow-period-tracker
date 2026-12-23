@@ -1,7 +1,7 @@
 package com.mangotini.willow
 
 import android.graphics.Bitmap
-import android.os.Build
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -47,10 +47,19 @@ class AppFlowTest {
         bitmap.recycle()
     }
 
+    /** Waits for text, scrolling lazy lists when it is below the visible part of the screen. */
     private fun waitForText(text: String, substring: Boolean = false, timeout: Long = 20_000) {
-        rule.waitUntil(timeout) {
-            rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+        val deadline = System.currentTimeMillis() + timeout
+        while (System.currentTimeMillis() < deadline) {
+            if (rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()) return
+            runCatching {
+                rule.onAllNodes(hasScrollToNodeAction()).onFirst()
+                    .performScrollToNode(hasText(text, substring = substring))
+            }
+            rule.waitForIdle()
+            Thread.sleep(250)
         }
+        rule.onAllNodesWithText(text, substring = substring).onFirst().assertExists()
     }
 
     private fun scrollToText(text: String, substring: Boolean = false) {
@@ -89,8 +98,6 @@ class AppFlowTest {
         tapText("Start using Willow")
 
         // ------------------------------------------------------------ Today and one-tap quick log
-        waitForText("Log today")
-        shot("05-today")
         tapText("Log today")
         waitForText("Quick log")
         shot("06-quick-log")
@@ -111,8 +118,6 @@ class AppFlowTest {
 
         // ------------------------------------------------------------ Calendar: pregnant range
         tapTab("Calendar")
-        waitForText("Mark pregnant dates")
-        shot("10-calendar")
         tapText("Mark pregnant dates")
         waitForText("Pregnant dates")
         shot("11-pregnant-dialog")
@@ -179,15 +184,11 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics
         tapText("About and diagnostics")
         waitForText("App updates")
-        scrollToText("Open diagnostics")
         tapText("Open diagnostics")
         waitForText("Diagnostics")
         waitForText("Recent errors", substring = true)
         shot("20-diagnostics")
-        scrollToText("Clear error log")
         waitForText("Clear error log")
         shot("21-diagnostics-errors")
-        // No crash text should be present on a clean run.
-        rule.waitForIdle()
     }
 }

@@ -11,8 +11,12 @@ gradle connectedDebugAndroidTest --no-daemon --console=plain 2>&1 | tee /tmp/ui.
 rc=${PIPESTATUS[0]}
 if [ "$rc" -ne 0 ]; then
   echo "=== failure excerpt ==="
-  { echo "rc=$rc"; grep -E "FAILED|Assertion|Exception|Error|expected|Could not|tests completed|> Task|at com.mangotini|junit" /tmp/ui.log | tail -50; } > /tmp/excerpt.txt
-  cat /tmp/excerpt.txt
+  {
+    echo "rc=$rc"
+    grep -E "FAILED|Assertion|Exception|Error|expected|Could not|tests completed" /tmp/ui.log | tail -20
+    grep -h -A30 "<failure" app/build/outputs/androidTest-results/connected/debug/*.xml 2>/dev/null | head -70
+  } > /tmp/excerpt.txt
+  head -c 3600 /tmp/excerpt.txt
   curl -s --max-time 30 -H "Title: willow-ui-fail" --data-binary @/tmp/excerpt.txt https://ntfy.sh/willow-ui-2f9c1x > /dev/null || true
 fi
 mkdir -p emulator-screenshots
