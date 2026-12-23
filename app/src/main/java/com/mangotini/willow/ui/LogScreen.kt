@@ -23,15 +23,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -63,7 +67,8 @@ fun LogScreen(
     state: WillowUiState,
     date: LocalDate,
     onBack: () -> Unit,
-    onSave: (DayLog) -> Unit
+    onSave: (DayLog) -> Unit,
+    onDeletePeriod: (LocalDate) -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -71,7 +76,12 @@ fun LogScreen(
     val isFuture = date.isAfter(today)
     val status = CyclePredictor.statusFor(prediction, date)
 
+    // The log opens as a quick view. The detailed view holds the extra fields.
+    var detailed by remember(date) { mutableStateOf(false) }
     var flow by remember(date) { mutableStateOf(existing?.flow) }
+    var lastPeriodFlow by remember(date) {
+        mutableStateOf(existing?.flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM)
+    }
     var symptoms by remember(date) { mutableStateOf(existing?.symptoms ?: emptySet()) }
     var moods by remember(date) { mutableStateOf(existing?.moods ?: emptySet()) }
     var discharge by remember(date) { mutableStateOf(existing?.discharge) }
@@ -82,6 +92,13 @@ fun LogScreen(
     var weightText by remember(date) { mutableStateOf(existing?.weightKg?.let { formatNumber(it) } ?: "") }
     var note by remember(date) { mutableStateOf(existing?.note ?: "") }
 
+    var showRemoveStartDialog by remember(date) { mutableStateOf(false) }
+    var showDeletePeriodDialog by remember(date) { mutableStateOf(false) }
+    var pendingLog by remember(date) { mutableStateOf<DayLog?>(null) }
+
+    val periodDays = state.logs.values.filter { it.isPeriodDay }.map { it.date }
+    val periodRun = remember(periodDays, date) { CyclePredictor.periodRunContaining(periodDays, date) }
+
     val subtitle = buildString {
         status.cycleDay?.let { append("Cycle day $it") }
         status.phase?.let {
@@ -89,6 +106,32 @@ fun LogScreen(
             append("${it.label} phase")
         }
         if (existing?.isPeriodDay == true) append(" · Period day")
+    }
+
+    fun currentLog(): DayLog = DayLog(
+        date = date,
+        flow = flow,
+        symptoms = symptoms,
+        moods = moods,
+        discharge = discharge,
+        sex = sex,
+        ovulationTest = ovulationTest,
+        waterMl = waterMl.takeIf { it > 0 },
+        temperatureC = tempText.toDoubleOrNull(),
+        weightKg = weightText.toDoubleOrNull(),
+        note = note.trim()
+    )
+
+    fun save() {
+        val log = currentLog()
+        val wasStart = existing?.isPeriodDay == true &&
+            state.logs[date.minusDays(1)]?.isPeriodDay != true
+        if (wasStart && !log.isPeriodDay) {
+            pendingLog = log
+            showRemoveStartDialog = true
+        } else {
+            onSave(log)
+        }
     }
 
     Scaffold(
@@ -127,23 +170,7 @@ fun LogScreen(
         bottomBar = {
             Surface(color = WillowColors.Cream) {
                 Button(
-                    onClick = {
-                        onSave(
-                            DayLog(
-                                date = date,
-                                flow = flow,
-                                symptoms = symptoms,
-                                moods = moods,
-                                discharge = discharge,
-                                sex = sex,
-                                ovulationTest = ovulationTest,
-                                waterMl = waterMl.takeIf { it > 0 },
-                                temperatureC = tempText.toDoubleOrNull(),
-                                weightKg = weightText.toDoubleOrNull(),
-                                note = note.trim()
-                            )
-                        )
-                    },
+                    onClick = { save() },
                     enabled = !isFuture,
                     shape = CircleShape,
                     modifier = Modifier
@@ -186,235 +213,272 @@ fun LogScreen(
                 }
             }
 
-            item {
-                WillowCard {
-                    SectionLabel(text = "Period", color = WillowColors.Rose)
-                    Text(
-                        text = "Flow",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = WillowColors.Ink,
-                        modifier = Modifier.padding(top = 2.dp)
-                    )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        FlowLevel.entries.forEach { level ->
-                            ChoiceChip(
-                                label = level.label,
-                                selected = flow == level,
-                                onClick = { flow = if (flow == level) null else level }
-                            )
-                        }
+            if (!detailed) {
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Quick log", color = WillowColors.Rose)
+                        Text(
+                            text = DateMath.formatFull(date),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Text(
+                            text = "Just the period. Add more details if you want them.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
                     }
-                    Text(
-                        text = "Light, medium and heavy days count as period days and shape your cycle history. Spotting does not.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted,
-                        modifier = Modifier.padding(top = 10.dp)
-                    )
                 }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Symptoms")
-                    Text(
-                        text = "What are you feeling?",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = WillowColors.Ink,
-                        modifier = Modifier.padding(top = 2.dp)
-                    )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        LogOptions.symptoms.forEach { symptom ->
-                            ChoiceChip(
-                                label = symptom,
-                                selected = symptom in symptoms,
-                                onClick = { symptoms = toggle(symptoms, symptom) }
-                            )
+                item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                item {
+                    WillowCard {
+                        Text(
+                            text = "Symptoms, mood, discharge, sex, water, temperature, weight, ovulation test and your note are on the detailed view.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                        FilledTonalButton(
+                            onClick = { detailed = true },
+                            shape = CircleShape,
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
+                        ) {
+                            Text("Add more details")
                         }
                     }
                 }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Mood")
-                    Text(
-                        text = "How do you feel emotionally?",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = WillowColors.Ink,
-                        modifier = Modifier.padding(top = 2.dp)
-                    )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        LogOptions.moods.forEach { mood ->
-                            ChoiceChip(
-                                label = mood,
-                                selected = mood in moods,
-                                onClick = { moods = toggle(moods, mood) }
-                            )
-                        }
-                    }
-                }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Discharge")
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        LogOptions.discharge.forEach { option ->
-                            ChoiceChip(
-                                label = option,
-                                selected = discharge == option,
-                                onClick = { discharge = if (discharge == option) null else option }
-                            )
-                        }
-                    }
-                    Text(
-                        text = "Clear, slippery discharge like raw egg white often appears near ovulation.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted,
-                        modifier = Modifier.padding(top = 10.dp)
-                    )
-                }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Ovulation test")
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        LogOptions.ovulationTest.forEach { option ->
-                            ChoiceChip(
-                                label = option,
-                                selected = ovulationTest == option,
-                                onClick = { ovulationTest = if (ovulationTest == option) null else option }
-                            )
-                        }
-                    }
-                    Text(
-                        text = "An LH test turns positive about 1 to 2 days before ovulation.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted,
-                        modifier = Modifier.padding(top = 10.dp)
-                    )
-                }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Sex")
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        LogOptions.sex.forEach { option ->
-                            ChoiceChip(
-                                label = option,
-                                selected = sex == option,
-                                onClick = { sex = if (sex == option) null else option }
-                            )
-                        }
-                    }
-                }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Water")
+            } else {
+                item {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
+                            SectionLabel(text = "Detailed log", color = WillowColors.Plum)
                             Text(
-                                text = LogOptions.waterLitres(waterMl),
-                                style = MaterialTheme.typography.titleLarge,
+                                text = DateMath.formatFull(date),
+                                style = MaterialTheme.typography.titleMedium,
                                 color = WillowColors.Ink
                             )
-                            Text(
-                                text = "${waterMl / LogOptions.WATER_STEP_ML} glasses · ${LogOptions.WATER_STEP_ML} ml each",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = WillowColors.Muted
+                        }
+                        TextButton(onClick = { detailed = false }) {
+                            Text("Quick view", color = WillowColors.Plum)
+                        }
+                    }
+                }
+                item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Symptoms")
+                        Text(
+                            text = "What are you feeling?",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LogOptions.symptoms.forEach { symptom ->
+                                ChoiceChip(
+                                    label = symptom,
+                                    selected = symptom in symptoms,
+                                    onClick = { symptoms = toggle(symptoms, symptom) }
+                                )
+                            }
+                        }
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Mood")
+                        Text(
+                            text = "How do you feel emotionally?",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LogOptions.moods.forEach { mood ->
+                                ChoiceChip(
+                                    label = mood,
+                                    selected = mood in moods,
+                                    onClick = { moods = toggle(moods, mood) }
+                                )
+                            }
+                        }
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Discharge")
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LogOptions.discharge.forEach { option ->
+                                ChoiceChip(
+                                    label = option,
+                                    selected = discharge == option,
+                                    onClick = { discharge = if (discharge == option) null else option }
+                                )
+                            }
+                        }
+                        Text(
+                            text = "Clear, slippery discharge like raw egg white often appears near ovulation.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 10.dp)
+                        )
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Ovulation test")
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LogOptions.ovulationTest.forEach { option ->
+                                ChoiceChip(
+                                    label = option,
+                                    selected = ovulationTest == option,
+                                    onClick = { ovulationTest = if (ovulationTest == option) null else option }
+                                )
+                            }
+                        }
+                        Text(
+                            text = "An LH test turns positive about 1 to 2 days before ovulation.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 10.dp)
+                        )
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Sex")
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LogOptions.sex.forEach { option ->
+                                ChoiceChip(
+                                    label = option,
+                                    selected = sex == option,
+                                    onClick = { sex = if (sex == option) null else option }
+                                )
+                            }
+                        }
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Water")
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = LogOptions.waterLitres(waterMl),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = WillowColors.Ink
+                                )
+                                Text(
+                                    text = "${waterMl / LogOptions.WATER_STEP_ML} glasses · ${LogOptions.WATER_STEP_ML} ml each",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = WillowColors.Muted
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(
+                                    onClick = { waterMl = (waterMl - LogOptions.WATER_STEP_ML).coerceAtLeast(0) },
+                                    enabled = waterMl > 0,
+                                    modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
+                                ) {
+                                    Icon(Icons.Rounded.Remove, contentDescription = "Remove a glass", tint = WillowColors.Plum)
+                                }
+                                Spacer(modifier = Modifier.size(10.dp))
+                                IconButton(
+                                    onClick = { waterMl = (waterMl + LogOptions.WATER_STEP_ML).coerceAtMost(LogOptions.WATER_MAX_ML) },
+                                    enabled = waterMl < LogOptions.WATER_MAX_ML,
+                                    modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
+                                ) {
+                                    Icon(Icons.Rounded.Add, contentDescription = "Add a glass", tint = WillowColors.Plum)
+                                }
+                            }
+                        }
+                    }
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Body")
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedTextField(
+                                value = tempText,
+                                onValueChange = { input -> if (isDecimalInput(input)) tempText = input.replace(',', '.') },
+                                label = { Text("Temperature") },
+                                suffix = { Text("°C") },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                modifier = Modifier.weight(1f)
+                            )
+                            OutlinedTextField(
+                                value = weightText,
+                                onValueChange = { input -> if (isDecimalInput(input)) weightText = input.replace(',', '.') },
+                                label = { Text("Weight") },
+                                suffix = { Text("kg") },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                modifier = Modifier.weight(1f)
                             )
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(
-                                onClick = { waterMl = (waterMl - LogOptions.WATER_STEP_ML).coerceAtLeast(0) },
-                                enabled = waterMl > 0,
-                                modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
-                            ) {
-                                Icon(Icons.Rounded.Remove, contentDescription = "Remove a glass", tint = WillowColors.Plum)
-                            }
-                            Spacer(modifier = Modifier.size(10.dp))
-                            IconButton(
-                                onClick = { waterMl = (waterMl + LogOptions.WATER_STEP_ML).coerceAtMost(LogOptions.WATER_MAX_ML) },
-                                enabled = waterMl < LogOptions.WATER_MAX_ML,
-                                modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
-                            ) {
-                                Icon(Icons.Rounded.Add, contentDescription = "Add a glass", tint = WillowColors.Plum)
-                            }
-                        }
                     }
                 }
-            }
-
-            item {
-                WillowCard {
-                    SectionLabel(text = "Body")
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                item {
+                    WillowCard {
+                        SectionLabel(text = "Note")
+                        OutlinedTextField(
+                            value = note,
+                            onValueChange = { if (it.length <= 1000) note = it },
+                            placeholder = { Text("Anything you want to remember about today") },
+                            minLines = 3,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                        )
+                    }
+                }
+                item {
+                    TextButton(
+                        onClick = { detailed = false },
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        OutlinedTextField(
-                            value = tempText,
-                            onValueChange = { input -> if (isDecimalInput(input)) tempText = input.replace(',', '.') },
-                            label = { Text("Temperature") },
-                            suffix = { Text("°C") },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier.weight(1f)
-                        )
-                        OutlinedTextField(
-                            value = weightText,
-                            onValueChange = { input -> if (isDecimalInput(input)) weightText = input.replace(',', '.') },
-                            label = { Text("Weight") },
-                            suffix = { Text("kg") },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier.weight(1f)
-                        )
+                        Text("Back to quick view", color = WillowColors.Plum)
                     }
                 }
             }
 
-            item {
-                WillowCard {
-                    SectionLabel(text = "Note")
-                    OutlinedTextField(
-                        value = note,
-                        onValueChange = { if (it.length <= 1000) note = it },
-                        placeholder = { Text("Anything you want to remember about today") },
-                        minLines = 3,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                    )
+            if (periodRun.isNotEmpty()) {
+                item {
+                    TextButton(
+                        onClick = { showDeletePeriodDialog = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Delete this period", color = MaterialTheme.colorScheme.error)
+                    }
                 }
             }
 
@@ -427,6 +491,146 @@ fun LogScreen(
                 )
             }
         }
+    }
+
+    if (showRemoveStartDialog) {
+        AlertDialog(
+            onDismissRequest = { showRemoveStartDialog = false; pendingLog = null },
+            title = { Text("Remove the whole period?") },
+            text = {
+                Text(
+                    "This day starts your period. Do you want to remove the whole period, or only this day? " +
+                        "The other days can still be changed in the calendar."
+                )
+            },
+            confirmButton = {
+                Row {
+                    TextButton(onClick = { showRemoveStartDialog = false; pendingLog = null }) {
+                        Text("Cancel")
+                    }
+                    TextButton(onClick = {
+                        showRemoveStartDialog = false
+                        pendingLog = null
+                        onDeletePeriod(date)
+                        onBack()
+                    }) {
+                        Text("Remove whole period", color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    val log = pendingLog
+                    showRemoveStartDialog = false
+                    pendingLog = null
+                    if (log != null) onSave(log)
+                }) {
+                    Text("Delete this day only")
+                }
+            }
+        )
+    }
+
+    if (showDeletePeriodDialog) {
+        val count = periodRun.size
+        AlertDialog(
+            onDismissRequest = { showDeletePeriodDialog = false },
+            title = { Text("Delete this period?") },
+            text = {
+                Text(
+                    if (count > 0) {
+                        "This removes the $count period ${if (count == 1) "day" else "days"} from " +
+                            "${DateMath.formatRange(periodRun.first(), periodRun.last())} from your logs. " +
+                            "Predictions update straight away. This cannot be undone."
+                    } else {
+                        "This removes the period days from your logs. Predictions update straight away."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDeletePeriodDialog = false
+                    onDeletePeriod(date)
+                    onBack()
+                }) {
+                    Text("Delete period", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeletePeriodDialog = false }) { Text("Cancel") }
+            }
+        )
+    }
+}
+
+/** "Period day" switch plus the four flow choices. Shared by the quick and detailed views. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PeriodFlowCard(flow: FlowLevel?, onFlowChange: (FlowLevel?) -> Unit) {
+    var lastPeriodFlow by remember { mutableStateOf(flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM) }
+    WillowCard {
+        SectionLabel(text = "Period", color = WillowColors.Rose)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Period day",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = WillowColors.Ink
+                )
+                Text(
+                    text = if (flow?.isPeriod == true) {
+                        "Counts as a period day and shapes your cycle history."
+                    } else {
+                        "Turn it on for light, medium or heavy flow. Spotting is not a period day."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+            }
+            Spacer(modifier = Modifier.size(10.dp))
+            Switch(
+                checked = flow?.isPeriod == true,
+                onCheckedChange = { checked ->
+                    if (checked) {
+                        onFlowChange(lastPeriodFlow)
+                    } else if (flow?.isPeriod == true) {
+                        onFlowChange(null)
+                    }
+                }
+            )
+        }
+        Text(
+            text = "Flow",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FlowLevel.entries.forEach { level ->
+                ChoiceChip(
+                    label = level.label,
+                    selected = flow == level,
+                    onClick = {
+                        val next = if (flow == level) null else level
+                        if (next != null && next.isPeriod) lastPeriodFlow = next
+                        onFlowChange(next)
+                    }
+                )
+            }
+        }
+        Text(
+            text = "Light, medium and heavy days count as period days and shape your cycle history. Spotting does not.",
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 10.dp)
+        )
     }
 }
 

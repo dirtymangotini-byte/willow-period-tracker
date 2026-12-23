@@ -134,7 +134,11 @@ fun WillowRoot(viewModel: MainViewModel) {
                     state = state,
                     onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
                     onOpenCalendar = { navigateTab("calendar") },
-                    onOpenCycles = { navigateTab("cycles") }
+                    onOpenCycles = { navigateTab("cycles") },
+                    onOpenSettings = { navigateTab("settings") },
+                    onLogPastPeriod = { date -> viewModel.logPeriod(date) },
+                    onDismissUpdate = { viewModel.dismissUpdate() },
+                    onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) }
                 )
             }
             composable("calendar") {
@@ -150,7 +154,13 @@ fun WillowRoot(viewModel: MainViewModel) {
             composable("cycles") {
                 val prediction = state.prediction
                 if (prediction != null) {
-                    CyclesScreen(prediction = prediction)
+                    CyclesScreen(
+                        prediction = prediction,
+                        onLogPastPeriod = { date -> viewModel.logPeriod(date) },
+                        onDeleteCycle = { date -> viewModel.deletePeriod(date) },
+                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) }
+                    )
                 }
             }
             composable("settings") {
@@ -168,7 +178,8 @@ fun WillowRoot(viewModel: MainViewModel) {
                     onSave = { log ->
                         viewModel.saveLog(log)
                         navController.popBackStack()
-                    }
+                    },
+                    onDeletePeriod = { date -> viewModel.deletePeriod(date) }
                 )
             }
         }
