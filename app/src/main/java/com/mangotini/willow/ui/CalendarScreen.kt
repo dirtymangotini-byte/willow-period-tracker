@@ -2,6 +2,7 @@ package com.mangotini.willow.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -46,8 +48,8 @@ import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.DayStatus
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.ui.components.MonthHeader
-import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 import java.time.YearMonth
@@ -131,7 +133,7 @@ fun CalendarScreen(
                 CalendarLegend(modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp))
             }
         }
-        item { MonthNoteCard(month = month, prediction = prediction, today = today) }
+        item { MonthNoteCard(month = month, logs = logs, prediction = prediction) }
         item { ComingUpCard(prediction) }
     }
 }
@@ -264,12 +266,13 @@ private fun LegendSwatch(fill: Color, ring: Color, dashed: Boolean, label: Strin
 }
 
 @Composable
-private fun MonthNoteCard(month: YearMonth, prediction: CyclePrediction, today: LocalDate) {
+private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, prediction: CyclePrediction) {
     // Small summary of how many days in the visible month are predicted period or fertile days.
+    // Days already logged as period days are not counted as predicted.
     val statuses = remember(month, prediction) {
         DateMath.monthGrid(month).filterNotNull().map { it to CyclePredictor.statusFor(prediction, it) }
     }
-    val periodDays = statuses.count { it.second.isPredictedPeriod }
+    val periodDays = statuses.count { (date, status) -> status.isPredictedPeriod && logs[date]?.isPeriodDay != true }
     val fertileDays = statuses.count { it.second.isFertile }
 
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
