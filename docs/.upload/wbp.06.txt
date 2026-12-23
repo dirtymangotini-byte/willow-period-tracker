@@ -1,0 +1,100 @@
+- After a successful restore, update the reminder schedule and the on-screen state as today. Do not show old cycle data before the confirm tap.
+- Add the hint copy in C5 near the button.
+
+A user who reinstalls Willow starts with no folder choice and no passphrase. They tap Restore from backup, browse to the folder file, enter the passphrase, and confirm. This must work with no network.
+
+### C4. Reminder and Help consistency
+
+The backup reminder may still use `autoBackupLastDay`. Change the full-detail notification text to tell the user to open Willow and check or run the backup. If a folder is set and its copy is stale, the Settings card shows the warning. Do not add a new notification channel.
+
+### C5. Backup copy changes (exact)
+
+| Where / key | Old copy | New copy |
+|---|---|---|
+| `SettingsTail.kt` section label | `Encrypted local backup` | `Encrypted backup` |
+| `SettingsTail.kt` switch subtitle | `Saves an encrypted backup in Willow's private storage on this phone on a schedule. Copy or share it to another place yourself.` | `Saves an encrypted backup on this phone and, if you choose a folder, a second copy there. The folder copy can protect you if the phone is lost.` |
+| `SettingsTail.kt` local status | `Last automatic backup: <date>` / `No automatic backup has run yet.` | `On this phone: <date>` / `On this phone: No backup yet.` |
+| `SettingsTail.kt` folder status | — | No folder: `In your folder: No folder chosen.` With folder and no copy: `In your folder: No copy yet · <folder label>` With folder and copy: `In your folder: <date> · <folder label>` |
+| `SettingsTail.kt` folder failure warning | — | `The last copy to your folder failed on <date>. Check that the folder is available, then tap Back up now or choose the folder again.` Show in the warning color when `offPhoneBackupFailedDay != null`. |
+| `SettingsTail.kt` folder button | — | `Choose backup folder` when no folder is set; `Change backup folder` when one is set. |
+| `SettingsTail.kt` remove button | — | `Remove folder` text button when a folder is set. |
+| `SettingsTail.kt` manual button | — | `Back up now` |
+| `SettingsTail.kt` share button | `Share latest encrypted backup` | Keep. |
+| `SettingsTail.kt` share empty toast | `No automatic backup exists yet. Turn the backup on, or wait for the next scheduled one.` | `No automatic backup exists yet. Turn on automatic backup or tap Back up now.` |
+| `SettingsTail.kt` footer | `The backup is locked with your passphrase (PBKDF2 and AES-256-GCM). Willow keeps the passphrase sealed on this phone so the schedule can run. If you lose the passphrase, the backup cannot be opened. Restore from backup above asks for the passphrase.` | `Every backup is locked with your passphrase (PBKDF2 and AES-256-GCM). Willow keeps the passphrase sealed on this phone so automatic backups can run. You need the passphrase to restore on another phone or after a reinstall. If you lose the passphrase, the backup cannot be opened.` |
+| `SettingsTail.kt` second footer line | — | `A folder on this phone is still on this phone. To protect against phone loss, choose a folder on a memory card or in a cloud drive you control.` |
+| `SettingsScreen.kt` passphrase dialog footer | `Willow keeps the passphrase sealed on this phone so the automatic backup can run. On another phone you must type it to restore. Write it down somewhere safe.` | `Willow keeps the passphrase sealed on this phone so automatic backups can run. On another phone, or after you reinstall Willow, you must type it to restore. Write it down somewhere safe.` |
+| New folder prompt after the passphrase dialog closes | — | Title `Add an off-phone copy?` Body `Pick a folder for a second encrypted backup, such as a memory card or a cloud drive you control. If you skip this, the backup stays on this phone only.` Buttons `Choose folder` and `Not now`. Launch the folder picker for `Choose folder`. Show this only when no folder is set yet. |
+| New remove-folder dialog | — | Title `Remove backup folder?` Body `Willow will stop copying backups to this folder. Files already in the folder stay there. You can pick the folder again later.` Buttons `Remove folder` (error color) and `Cancel`. |
+| New folder toast | — | `Backup folder set. Willow will copy each encrypted backup there.` |
+| New folder permission error toast | — | `Could not keep access to that folder. Choose it again.` |
+| `SettingsScreen.kt` restore hint, second line (A7 adds the first line) | — | `To restore a copy from your folder, browse to the folder and pick the .willowbackup file.` |
+| `strings.xml` `reminder_backup_sub` | `Rings when your automatic encrypted backup is due. Needs Encrypted local backup turned on.` | `Rings when your automatic encrypted backup is due. Needs Encrypted backup turned on.` |
+| `NotificationText.kt` backup FULL text | `Open Willow and share the latest encrypted backup, or save a plain backup from Settings.` | `Open Willow to run or check your encrypted backup.` |
+| `HelpContent.kt` backup question | `How do I back up and restore?` | Keep. |
+| `HelpContent.kt` backup answer | Current answer in `HelpContent.kt` | `Settings, Your data, Save plain JSON creates an unencrypted JSON file through the system file picker. Use it only when you accept that the file is readable. Restore from backup opens a plain or encrypted file and asks before it replaces anything. For automatic backups, turn on Encrypted backup in Settings. Willow writes an encrypted file on this phone every 1, 3, 7 or 30 days. Tap Choose backup folder to add a second copy in a folder you pick, such as a memory card or a cloud drive you control. Tap Back up now to copy at any time. Keep your passphrase safe: Willow cannot recover it, and you need it to restore on another phone or after a reinstall.` |
+| `HelpContent.kt` backup keywords | `backup restore export json encrypted passphrase save file move phone` | `backup restore export json encrypted passphrase save file move phone folder cloud memory card off phone` |
+
+**New toast keys for `Back up now`:**
+
+| Key | Exact text | When |
+|---|---|---|
+| `backup_toast_local_only` | `Encrypted backup saved on this phone. Choose a folder to add an off-phone copy.` | Done, `folderNotChosen` |
+| `backup_toast_both` | `Encrypted backup saved on this phone and in your folder.` | Done, both written |
+| `backup_toast_folder_failed` | `Encrypted backup saved on this phone, but the folder copy failed. Check the folder and try again.` | Done, local written, folder failed |
+| `backup_toast_local_failed` | `The folder copy worked, but the on-phone copy failed. Check storage.` | Local failed, folder written |
+| `backup_toast_failed` | `Could not save the backup. Check storage and try again.` | Both failed, or local failed with no folder |
+| `backup_toast_no_passphrase` | `Turn automatic backup off and on again to set a passphrase.` | `NoPassphrase` |
+
+Keep the existing labels `How often`, `Every day`, `Every N days`, `Set a backup passphrase`, `Passphrase (at least N characters)`, `Repeat passphrase`, `Turn on backup`, `Cancel`, `Back up now` rules, and the existing restore dialog copy except where a row above changes them. Replace `Save backup` and `Backup saved` as listed in A7.
+
+### C6. Backup acceptance tests
+
+**New `OffPhoneBackupTest.kt` (pure JVM)**
+
+Require a pure helper `OffPhoneBackup.write(folder: BackupFolder, fileName: String, text: String): Boolean` that runs the temp file, verify, replace and prune steps. Test it with an in-memory fake `BackupFolder`.
+
+1. `fileName_usesDateOnly` — `2026-12-23` → `willow-backup-2026-12-23.willowbackup`. No cycle data or note text in the name.
+2. `filesToDelete_keepsNewestThreeOurs` — names include `willow-backup-2026-12-01.willowbackup` through `2026-12-05`, `notes.txt`, `willow-backup-x.willowbackup`, `willow-auto-2026-12-01.willowbackup` and `willow-backup-2026-12-01.tmp`. Expect only 2026-12-01 and 2026-12-02 deleted. Return empty for two or fewer matching files.
+3. `write_encryptedTextRoundTrip` — encrypt a real `BackupCodec` JSON with `EncryptedBackup.encrypt(plain, passphrase)`, call `OffPhoneBackup.write(fake, name, encrypted)`, assert true, final file exists, temp file is gone, and the stored text does not contain the plain note or the plain JSON. Decrypt with the passphrase and decode with `BackupCodec`: result is `Success` with the same log dates and note.
+4. `write_replacesSameDayAndKeepsOlder` — folder has today's final file with old content and two older files. Write new content. Expect the final file has the new content, old files remain, temp is gone.
+5. `write_keepsGoodFinalWhenTempFails` — fake fails the temp write or read-back. Expect false, today's old final file still exists with the old content, and no temp file remains. Also test a rename failure: the fallback copies the verified bytes, and the final file is correct.
+6. `write_prunesOnlyAfterSuccess` — folder has four old matching files. A failed write deletes none. A successful write leaves the newest three including today.
+
+**New `BackupRunnerTest.kt`**
+
+Use the internal overload with a fake `BackupFolder`, a fake profile/reminder/dao source, and a fixed `LocalDate`. Do not weaken `EncryptedBackupTest`; all its tests must still pass unchanged.
+
+1. `disabled_returnsDisabled` — `autoBackupEnabled = false` → `Disabled`, no writes.
+2. `notDue_returnsNotDue` — local and folder last day both within the interval → `NotDue`, no writes.
+3. `noFolder_due_writesLocalOnly` — no folder URI → local file written, `autoBackupLastDay` set, result `folderNotChosen == true`.
+4. `folderDue_writesBothAndUpdatesSeparateDays` — folder URI set, both due → local and folder written, both last days set, failed day cleared, result flags true.
+5. `folderWriteFails_localStillSucceedsAndWarningSet` — fake folder returns false → local written, `autoBackupLastDay` set, `offPhoneBackupLastDay` unchanged, `offPhoneBackupFailedDay == today`, result `folderFailed == true`. Next run with a working folder clears the failed day.
+6. `folderOnlyDue_writesFolderOnly` — local not due, folder due → local write count stays the same, folder written.
+7. `force_writesBothEvenWhenNotDue` → both written when `force = true`.
+8. `noPassphrase_returnsNoPassphrase` — sealed passphrase missing → `NoPassphrase`, no crash and no write.
+9. `intervalBoundary_usesAutoBackupIsDue` — 7-day interval: day 6 not due, day 7 due. Use `AutoBackup.isDue` directly as the source of truth.
+
+**New `OffPhoneBackupSchedulerTest.kt` (Robolectric, WorkManager test helper)**
+
+Add `testImplementation("androidx.work:work-testing:2.10.0")` and initialize `WorkManagerTestInitHelper`.
+
+1. `enableWithFolder_enqueuesUniquePeriodicWork` — call the scheduling function with folder set and interval 7. Assert one work item for unique name `willow-offphone-backup`, periodic, repeat interval 7 days.
+2. `changeInterval_reschedules` — interval 1 → 30 replaces the work with 30 days.
+3. `removeFolderOrDisable_cancelsWork` — after cancel, no unfinished work remains for that unique name.
+4. `enabledWithoutFolder_doesNotEnqueue` — no periodic work without a folder. The on-open local check still runs through `BackupRunner`.
+
+**New `BackupCopyTest.kt` (Robolectric)**
+
+Load and assert the exact new strings in C5 and A7:
+
+- `Encrypted local backup` is no longer the section label; the card uses `Encrypted backup`.
+- `reminder_backup_sub` equals the new sentence.
+- Switch subtitle, local status, folder status, folder failure warning, folder buttons, footer, passphrase footer, folder prompt, remove-folder dialog, folder toasts, backup toasts, restore hint, and Help backup answer match the tables.
+- `NotificationText.backup(NotificationStyle.FULL).text` equals `Open Willow to run or check your encrypted backup.`
+- The old sentences `Copy or share it to another place yourself.`, `Last automatic backup:`, `No automatic backup has run yet.`, `Needs Encrypted local backup turned on.`, and `share the latest encrypted backup, or save a plain backup` do not appear in the backup UI or notification resources.
+
+**Manual device or emulator checks:**
+
+1. Turn on automatic encrypted backup and set a passphrase. Confirm the "Add an off-phone copy?" dialog appears. Tap `Not now`. Confirm the dialog closes, does not reopen by itself, and the switch stays on. Use `Choose backup folder` from the card later. Pick a folder from Files, a memory card, or an installed cloud provider. Confirm the toast and that the URI permission survives an app restart.
+2. Tap `Back up now`. Check the chosen folder for `willow-backup-YYYY-MM-DD.willowbackup`. On a computer or a second phone, check that the file is JSON with format `willow-backup-encrypted` and contains no logged note or symptom text. Do not print the passphrase.
