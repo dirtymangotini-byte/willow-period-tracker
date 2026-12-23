@@ -1,0 +1,144 @@
+1. `clinicSummary_regular_usesRanges` — build a clinic report with steady cycles. Assert it contains `Next period estimate: `, `Fertile window estimate: ` and `Ovulation estimate: `, and does not contain `Estimated fertile window:` or `estimated ovulation `. Assert it contains the fertile range and the ovulation range.
+2. `clinicSummary_irregular_omitsFertileAndOvulation` — with an irregular prediction, assert it contains `Fertile window: not estimated (cycles vary too much)`, does not contain `Fertile window estimate:`, `Ovulation estimate:` or `Estimated fertile window:`.
+3. `dataSummary_irregularAndGoals` — goal TRACK_CYCLE + irregular: contains `Next period estimate: ` and `Fertile window: not estimated (cycles vary too much)`, and no `Ovulation estimate:` line. Goal CONTRACEPTION_ONLY + steady: no fertile or ovulation lines. Goal TRACK_CYCLE + steady: contains both range lines.
+4. `tryingToConceiveTip_hasNewWording` — `Tips` contains the new sentence and not `gives the best chance`.
+5. `helpPredictions_answerHasNoLateOrContraceptionClaim` — the predictions Help entry contains the new irregular sentence and ends with `Willow is not a contraceptive method.`; it does not contain `late` or `not contraception`.
+
+**Manual prediction checks (device or emulator):**
+
+- Today with steady cycles: no "Chance of pregnancy" label, no "X late", no "Most likely" text, no chance chip. The fertile card shows the fertile range and an ovulation range. The ring text says "Estimated ovulation ...".
+- Today with irregular cycles: the pill says "Irregular history"; the ring shows the period estimate and no sage arc, legend or ovulation countdown; the fertile card is replaced by the "not estimated" card; the prediction basis card shows the no-fertility range line and the new certainty badge. Rotate and use large font: no text overlap.
+- Today in contraception-only mode: still no fertile or ovulation UI, and no chance wording.
+- Switch to Trying to conceive: inside the fertile range the banner uses the new sentence; outside it uses the range sentence; with irregular cycles it shows the irregular sentence.
+- Calendar with steady cycles: legends and day descriptions use the new words. With irregular cycles: no fertile markers or fertility legend, no ovulation estimate in Coming up, and the month summary uses the no-fertility line.
+- Open Share summary and the clinician PDF for both steady and irregular cases. Check the plain-text lines in B1 step 13.
+
+---
+
+## 5. Workstream C: off-phone encrypted backup
+
+Goal: a second encrypted copy can live in a folder the user chooses. That folder can be on a memory card, a computer-mounted drive, or a cloud drive the user controls. The phone can be lost, stolen or reset, and the user can still restore. Willow still has no account and no cloud service of its own.
+
+### C1. State and shared backup runner
+
+Add to `PrivacySettings` and its DataStore mapping in `data/ProfileRepository.kt`:
+
+```kotlin
+val offPhoneBackupFolderUri: String? = null,
+val offPhoneBackupFolderLabel: String? = null,
+val offPhoneBackupLastDay: Long? = null,
+val offPhoneBackupFailedDay: Long? = null,
+```
+
+Add the matching DataStore keys and clear a key when its value is null, the same way the code handles `autoBackupLastDay`. Keep these rules:
+
+- `autoBackupLastDay` means the last successful copy in Willow's private storage on this phone.
+- `offPhoneBackupLastDay` means the last successful copy in the chosen folder.
+- `offPhoneBackupFailedDay` is the epoch day of the last failed folder copy. Clear it on the next success.
+- Never store the passphrase in DataStore or in a backup file. Keep using `PassphraseVault` and `EncryptedBackup`.
+- `BackupCodec` and `EncryptedBackup` formats do not change. The folder file is the same envelope and the same JSON as the local automatic backup. Its name is `willow-backup-YYYY-MM-DD.willowbackup`.
+
+Create `data/OffPhoneBackup.kt`:
+
+```kotlin
+object OffPhoneBackup {
+    const val FILE_PREFIX = "willow-backup-"
+    const val FILE_SUFFIX = ".willowbackup"
+    const val KEEP = 3
+    fun fileName(date: LocalDate): String
+    fun filesToDelete(existingNames: List<String>, keep: Int = KEEP): List<String>
+}
+```
+
+`filesToDelete` must only match names with the exact form `willow-backup-YYYY-MM-DD.willowbackup` and a valid date. A name such as `willow-backup-x.willowbackup` is not a match. Return the oldest names beyond the newest 3, sorted by name. Never touch any other file in the user's folder. Keep this pure logic in `OffPhoneBackup` so it is unit tested.
+
+Put folder file access behind a small interface so the pure logic can use a fake in tests:
+
+```kotlin
+interface BackupFolder {
+    fun listNames(): List<String>
+    fun writeText(fileName: String, text: String): Boolean
+    fun readText(fileName: String): String?
+    fun rename(fileName: String, newName: String): Boolean
+    fun delete(fileName: String): Boolean
+}
+```
+
+Implement `SafBackupFolder(context, treeUri)` with `DocumentFile.fromTreeUri`. Keep the write sequence in the pure helper `OffPhoneBackup.write(folder: BackupFolder, fileName: String, text: String): Boolean` so unit tests can call it with a fake folder. The write must be safe:
+
+1. Create or overwrite a temp file named `willow-backup-YYYY-MM-DD.tmp` in the folder. Write the UTF-8 encrypted text. Flush and close.
+2. Read back the temp file and check its byte count and content match. If not, delete the temp file and return failure. The old good copy must still exist.
+3. Delete an existing final file with today's name only after the temp file is verified. Rename the temp file to `willow-backup-YYYY-MM-DD.willowbackup`. If rename fails, copy the verified bytes into a new final file, then delete the temp file. If the copy fails, delete the partial final file and return failure.
+4. After a successful write, list the folder and delete only the old names from `OffPhoneBackup.filesToDelete`. Prune failure is not fatal to the backup itself.
+5. On any exception, delete only temp files Willow created and return failure. Never delete unrelated files.
+
+Create `data/BackupRunner.kt`. It is the one place that encrypts and writes a backup. Use it from the ViewModel, the worker and the manual button.
+
+```kotlin
+sealed interface BackupRunResult {
+    data object Disabled : BackupRunResult
+    data object NotDue : BackupRunResult
+    data object NoPassphrase : BackupRunResult
+    data class Done(
+        val localWritten: Boolean,
+        val folderWritten: Boolean,
+        val folderFailed: Boolean,
+        val folderNotChosen: Boolean
+    ) : BackupRunResult
+
+    data class LocalFailed(val folderWritten: Boolean) : BackupRunResult
+}
+```
+
+`suspend fun runIfDue(context: Context, container: AppContainer, force: Boolean = false): BackupRunResult` must:
+
+1. Read privacy settings from `container.repository.privacyFlow.first()`. Return `Disabled` when `autoBackupEnabled` is false.
+2. Compute `localDue = AutoBackup.isDue(privacy.autoBackupLastDay, today, interval)`. Compute `folderDue = folderUri != null && AutoBackup.isDue(privacy.offPhoneBackupLastDay, today, interval)`. Return `NotDue` when `!force && !localDue && !folderDue`.
+3. Unwrap the passphrase with `PassphraseVault.unwrap(context)`. If null, return `NoPassphrase` and do not crash.
+4. Build the backup JSON from the current database and profile with the same code the ViewModel uses today: `container.logDao.getAll()`, the profile and reminder settings from the repository, then `BackupCodec.encode(...)`. Use the existing Room entity mapping. Encrypt once with `EncryptedBackup.encrypt(json, passphrase)`.
+5. Write the local file when `force || localDue || folderUri == null` is true. Keep the current local directory, file name (`AutoBackup.fileName(today)`), and newest-3 rule. On success update `autoBackupLastDay` and save it through `container.repository.updatePrivacy`. If the local write fails, still try the folder copy when it is due, then return `LocalFailed`.
+6. If `folderUri != null` and `(force || folderDue)`, write the same encrypted text to the folder. On success update `offPhoneBackupLastDay = today.toEpochDay()` and clear `offPhoneBackupFailedDay`; on failure set `offPhoneBackupFailedDay = today.toEpochDay()` and leave `offPhoneBackupLastDay` unchanged. Return `Done` with the flags.
+7. Never throw to the caller. Never log the passphrase, the plain JSON or a note. Provide an internal overload of `runIfDue` that accepts a `BackupFolder`, a fixed `LocalDate`, and the settings, dao and profile sources. The public function calls it. `BackupRunnerTest` uses this overload.
+
+Replace the body of `MainViewModel.writeAutoBackup` and `runAutoBackupIfDue` with calls to `BackupRunner`. Keep the existing triggers: app foreground, onboarding and the log actions that call `runAutoBackupIfDue()`. Add a public `backUpNow()` that calls `BackupRunner.runIfDue(..., force = true)` on `Dispatchers.IO` and shows one toast from the C5 copy table.
+
+Put the schedule calls in `data/OffPhoneBackupScheduler.kt` with two functions: `sync(context, enabled, intervalDays, hasFolder)` and `cancel(context)`. `sync` enqueues the periodic work only when `enabled && hasFolder`; otherwise it cancels it. Call `sync` after every change to enabled state, interval, or folder, and call `cancel` on disable or folder removal. Tests call `sync` and `cancel` directly.
+
+Add `data/OffPhoneBackupWorker.kt` (`CoroutineWorker`):
+
+- In `doWork`, get `(applicationContext as WillowApp).container` and call `BackupRunner.runIfDue(applicationContext, container)`.
+- Return `Result.success()` for `Disabled`, `NotDue`, `NoPassphrase`, `LocalFailed`, and `Done` without a folder failure. Return `Result.retry()` only when `Done.folderFailed == true`. A missing folder is not a failure.
+- Schedule it only when automatic backup is on and a folder is set. Use unique work name `willow-offphone-backup` with `PeriodicWorkRequestBuilder<OffPhoneBackupWorker>(intervalDays.toLong(), TimeUnit.DAYS)` and `ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE`. Reschedule when the interval or folder changes. Cancel it when automatic backup turns off or the folder is removed. Do not add a new boot receiver; WorkManager handles reboot.
+- The existing on-open and after-log check stays as a catch-up. A folder copy can run on the same day as a local copy. The 3 local files and the 3 folder files are separate sets.
+
+`disableAutoBackup()` keeps its current behavior: clear the sealed passphrase, turn the flag off, and cancel the worker. Keep the folder URI and label so the user can turn backup on again without picking the folder again. Existing files stay in the folder.
+
+### C2. Folder picker UI
+
+In `ui/SettingsScreen.kt`, add:
+
+```kotlin
+val folderLauncher = rememberLauncherForActivityResult(
+    ActivityResultContracts.OpenDocumentTree()
+) { uri -> /* handle folder */ }
+```
+
+When a folder comes back:
+
+1. Call `contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)`. If this throws or fails, show the toast **"Could not keep access to that folder. Choose it again."** and do not save the URI.
+2. If an old folder URI exists and is different, release its persistable permission after the new one is saved.
+3. Get the label from `DocumentFile.fromTreeUri(context, uri)?.name`; fall back to `"Backup folder"`.
+4. Call `viewModel.setOffPhoneBackupFolder(uri.toString(), label)`. This stores the URI and label, reschedules the worker, and runs `backUpNow()` once when automatic backup is on. Show the toast **"Backup folder set. Willow will copy each encrypted backup there."**
+
+When the user removes the folder, show a confirmation dialog. On confirm, release the persisted URI permission, clear the folder URI, label, last-folder day and failure day, cancel the worker, and leave every file in the folder untouched. Do not delete user files.
+
+Add the folder choice after the automatic backup switch is on and a passphrase exists. The user can skip it. The status and buttons are in the Encrypted backup card.
+
+### C3. Restore from the folder
+
+The existing **Restore from backup** button already opens any file and handles both plain and encrypted backups. Keep that flow and its confirm dialog. It works for a file in the chosen folder because the system picker can browse that folder. Check these details:
+
+- The picker accepts `application/octet-stream` and `*/*`, so `.willowbackup` files are visible.
+- The existing size cap `BackupCodec.MAX_CHARS` stays.
+- A folder file opens with the passphrase dialog. A wrong passphrase shows the existing plain error and does not replace data.
+- Restoring replaces logs, profile and reminder settings, as today. It must not clear `offPhoneBackupFolderUri`, `offPhoneBackupFolderLabel`, `autoBackupEnabled`, the interval, or the sealed passphrase. The folder choice belongs to this phone, not to the backup file.
