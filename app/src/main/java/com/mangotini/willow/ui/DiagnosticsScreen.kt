@@ -44,6 +44,7 @@ import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.HelpContent
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.theme.WillowColors
 
 /**
@@ -55,7 +56,8 @@ import com.mangotini.willow.ui.theme.WillowColors
 fun DiagnosticsScreen(
     state: WillowUiState,
     viewModel: MainViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenPrivacy: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val shareSubject = stringResource(R.string.diagui_subject)
@@ -67,8 +69,6 @@ fun DiagnosticsScreen(
         refreshKey, state.logs.size, state.reminders, state.healthConnect, state.privacy.simpleMode,
         state.privacy.lockEnabled, state.privacy.autoBackupEnabled
     ) { viewModel.diagnosticsText() }
-    var showFreshDialog by remember { mutableStateOf(false) }
-    var typed by remember { mutableStateOf("") }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -138,69 +138,12 @@ fun DiagnosticsScreen(
             }
         }
         item {
-            WillowCard(containerColor = WillowColors.SageSoft) {
-                SectionLabel(text = stringResource(R.string.help_storage_label), color = WillowColors.Sage)
-                Text(
-                    text = HelpContent.STORAGE_STATEMENT,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 6.dp)
+            WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 6.dp)) {
+                WillowRow(
+                    title = stringResource(R.string.help_storage_label),
+                    onClick = onOpenPrivacy
                 )
             }
         }
-        item {
-            WillowCard {
-                SectionLabel(text = stringResource(R.string.start_fresh_label), color = WillowColors.Muted)
-                Text(
-                    text = stringResource(R.string.start_fresh_explainer),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-                TextButton(
-                    onClick = {
-                        typed = ""
-                        showFreshDialog = true
-                    },
-                    modifier = Modifier.fillMaxWidth().height(48.dp)
-                ) {
-                    Text(stringResource(R.string.start_fresh_button), color = MaterialTheme.colorScheme.error)
-                }
-            }
-        }
-    }
-
-    if (showFreshDialog) {
-        AlertDialog(
-            onDismissRequest = { showFreshDialog = false },
-            title = { Text(stringResource(R.string.start_fresh_title)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.start_fresh_dialog_text, HelpContent.START_FRESH_WORD))
-                    OutlinedTextField(
-                        value = typed,
-                        onValueChange = { typed = it },
-                        label = { Text(HelpContent.START_FRESH_WORD) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showFreshDialog = false
-                        viewModel.startFresh()
-                        onBack()
-                    },
-                    enabled = typed.trim() == HelpContent.START_FRESH_WORD
-                ) {
-                    Text(stringResource(R.string.start_fresh_confirm), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showFreshDialog = false }) { Text(stringResource(R.string.action_cancel)) }
-            }
-        )
     }
 }

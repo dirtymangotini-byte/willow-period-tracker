@@ -3,7 +3,7 @@
     <!-- Bottom navigation tabs -->
     <string name="root_tab_today">आज</string>
     <string name="root_tab_calendar">कैलेंडर</string>
-    <string name="root_tab_cycles">साइकिल</string>
+    <string name="root_tab_cycles">चार्ट</string>
     <string name="root_tab_settings">सेटिंग्स</string>
     <!-- Diagnostics screen -->
     <string name="diagui_subject">Willow डायग्नोस्टिक्स</string>

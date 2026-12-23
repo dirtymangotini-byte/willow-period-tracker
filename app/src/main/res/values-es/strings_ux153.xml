@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Actualización lista · %1$s (compilación %2$d)</string>
+    <string name="reminders_status_none">No hay recordatorios activados</string>
+    <string name="reminders_status_on">%1$d recordatorios activados</string>
+    <string name="charts_patterns_link">Patrones — tendencias y datos</string>
+    <string name="cycles_using_history_link">Usando tu historial (%1$d ciclos) · Cambiar en Ajustes</string>
+    <string name="cycles_using_settings_link">Usando tus ajustes · Cambiar en Ajustes</string>
+    <string name="log_flow_one_tap_short">Toca para guardar. El manchado no cuenta como día de periodo.</string>
+    <string name="log_add_details_short">Síntomas, ánimo, nota y grupos opcionales</string>
+    <string name="action_done">Hecho</string>
+    <string name="log_group_none">Ninguno</string>
+    <string name="log_group_added">%1$d añadidos</string>
+    <string name="settings_summary_reminders_none">Sin recordatorios activados</string>
+    <string name="settings_summary_reminders_on">%1$d recordatorios activados</string>
+    <string name="settings_summary_lock_off">Bloqueo de la app desactivado</string>
+    <string name="settings_summary_lock_on">Bloqueo de la app activado</string>
+    <string name="settings_summary_hc_off">Health Connect desactivado</string>
+    <string name="settings_summary_hc_on">Health Connect activado</string>
+    <string name="settings_summary_backup_off">Copia automática desactivada</string>
+    <string name="settings_summary_backup_on">Copia automática activada</string>
+    <string name="set_prediction_advanced">Ajustes de predicción</string>
+    <string name="set_log_groups_row">Grupos de registro</string>
+    <string name="set_log_groups_count">%1$d de %2$d activados</string>
+    <string name="settail_backup_short">Archivo JSON simple. Restaurar reemplaza todo en este teléfono.</string>
+    <string name="settail_share_short">Crea un archivo y envíalo con la hoja de compartir del teléfono.</string>
+    <string name="patterns_vitals">Signos vitales</string>
+</resources>

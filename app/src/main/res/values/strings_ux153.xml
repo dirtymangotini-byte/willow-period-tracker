@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Update ready · %1$s (build %2$d)</string>
+    <string name="reminders_status_none">No reminders on</string>
+    <string name="reminders_status_on">%1$d reminders on</string>
+    <string name="charts_patterns_link">Patterns — trends and insights</string>
+    <string name="cycles_using_history_link">Using your logged history (%1$d cycles) · Change in Settings</string>
+    <string name="cycles_using_settings_link">Using your settings · Change in Settings</string>
+    <string name="log_flow_one_tap_short">Tap to save. Spotting does not count as a period day.</string>
+    <string name="log_add_details_short">Symptoms, mood, note and optional groups</string>
+    <string name="action_done">Done</string>
+    <string name="log_group_none">None</string>
+    <string name="log_group_added">%1$d added</string>
+    <string name="settings_summary_reminders_none">No reminders on</string>
+    <string name="settings_summary_reminders_on">%1$d reminders on</string>
+    <string name="settings_summary_lock_off">App lock off</string>
+    <string name="settings_summary_lock_on">App lock on</string>
+    <string name="settings_summary_hc_off">Health Connect off</string>
+    <string name="settings_summary_hc_on">Health Connect on</string>
+    <string name="settings_summary_backup_off">Automatic backup off</string>
+    <string name="settings_summary_backup_on">Automatic backup on</string>
+    <string name="set_prediction_advanced">Prediction settings</string>
+    <string name="set_log_groups_row">Log groups</string>
+    <string name="set_log_groups_count">%1$d of %2$d on</string>
+    <string name="settail_backup_short">Plain JSON file. Restore replaces everything on this phone.</string>
+    <string name="settail_share_short">Make a file and send it with the phone\'s share sheet.</string>
+    <string name="patterns_vitals">Vitals</string>
+</resources>

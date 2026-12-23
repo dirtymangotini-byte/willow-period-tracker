@@ -3,7 +3,7 @@
     <!-- Bottom navigation tabs -->
     <string name="root_tab_today">Hari ini</string>
     <string name="root_tab_calendar">Kalender</string>
-    <string name="root_tab_cycles">Siklus</string>
+    <string name="root_tab_cycles">Grafik</string>
     <string name="root_tab_settings">Pengaturan</string>
     <!-- Diagnostics screen -->
     <string name="diagui_subject">Diagnostik Willow</string>

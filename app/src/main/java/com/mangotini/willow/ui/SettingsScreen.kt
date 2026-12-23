@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,6 +42,8 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -64,6 +67,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -114,6 +118,7 @@ import com.mangotini.willow.ui.components.PickerCalendar
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.Stepper
 import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.theme.WillowColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -143,12 +148,37 @@ fun SettingsScreen(
     onOpenPatterns: () -> Unit = {},
     onOpenHelp: () -> Unit = {},
     onOpenDiagnostics: () -> Unit = {},
-    onOpenClinician: () -> Unit = {}
+    onOpenClinician: () -> Unit = {},
+    initialGroup: String? = null
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var openGroup by rememberSaveable { mutableStateOf<String?>(null) }
-    BackHandler(enabled = openGroup != null) { openGroup = null }
+    var showLogGroups by rememberSaveable { mutableStateOf(false) }
+    var showPrediction by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(initialGroup) {
+        if (initialGroup != null) openGroup = initialGroup
+    }
+    BackHandler(enabled = openGroup != null || showLogGroups) {
+        if (showLogGroups) showLogGroups = false else openGroup = null
+    }
+    val currentLanguageTag = AppLanguage.savedTag(context)
+    val languageOptions = listOf(
+        "" to R.string.set_language_system,
+        "es" to R.string.set_language_name_es,
+        "fr" to R.string.set_language_name_fr,
+        "de" to R.string.set_language_name_de,
+        "pt-BR" to R.string.set_language_name_pt_br,
+        "hi" to R.string.set_language_name_hi,
+        "ar" to R.string.set_language_name_ar,
+        "in" to R.string.set_language_name_in,
+        "zh-CN" to R.string.set_language_name_zh_cn,
+        "ja" to R.string.set_language_name_ja,
+        "ru" to R.string.set_language_name_ru,
+        "tr" to R.string.set_language_name_tr,
+        "it" to R.string.set_language_name_it
+    )
+    val currentLanguageName = stringResource(languageOptions.firstOrNull { it.first == currentLanguageTag }?.second ?: R.string.set_language_system)
 
     val profile = state.profile
     val reminders = state.reminders
@@ -160,7 +190,6 @@ fun SettingsScreen(
     var draftDate by remember { mutableStateOf(shownLastStart) }
     var pickerMonthText by remember { mutableStateOf(YearMonth.from(shownLastStart).toString()) }
     var showTimeDialog by remember { mutableStateOf(false) }
-    var showResetDialog by remember { mutableStateOf(false) }
     var showHealthDialog by remember { mutableStateOf(false) }
     var showHealthRationale by remember { mutableStateOf(false) }
     var showInstallPermissionDialog by remember { mutableStateOf(false) }
@@ -326,7 +355,12 @@ fun SettingsScreen(
                     )
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { openGroup = null }, modifier = Modifier.size(48.dp)) {
+                        IconButton(
+                            onClick = {
+                                if (showLogGroups) showLogGroups = false else openGroup = null
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
                             Icon(
                                 Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = stringResource(R.string.action_back),
@@ -335,9 +369,13 @@ fun SettingsScreen(
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = stringResource(
-                                SettingsGroup.entries.firstOrNull { it.name == openGroup }?.titleRes ?: R.string.set_title
-                            ),
+                            text = if (showLogGroups) {
+                                stringResource(R.string.set_log_groups_row)
+                            } else {
+                                stringResource(
+                                    SettingsGroup.entries.firstOrNull { it.name == openGroup }?.titleRes ?: R.string.set_title
+                                )
+                            },
                             style = MaterialTheme.typography.headlineMedium,
                             color = WillowColors.Ink
                         )
@@ -346,30 +384,61 @@ fun SettingsScreen(
             }
         }
         if (openGroup == null) {
-            item {
-                Text(
-                    text = stringResource(R.string.settings_groups_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted
-                )
-            }
             SettingsGroup.entries.forEach { group ->
                 item(key = "settings_group_${group.name}") {
-                    WillowCard {
+                    val summary = when (group) {
+                        SettingsGroup.LOGGING -> {
+                            val cycleLength = prediction?.effectiveCycleLength ?: profile.averageCycleLength
+                            profile.goal.title + " · " + pluralStringResource(R.plurals.set_days, cycleLength, cycleLength)
+                        }
+                        SettingsGroup.REMINDERS -> {
+                            val count = listOf(
+                                reminders.periodEnabled,
+                                reminders.dailyLogEnabled,
+                                reminders.pillEnabled,
+                                reminders.appointmentEnabled,
+                                reminders.backupEnabled
+                            ).count { it }
+                            if (count == 0) stringResource(R.string.settings_summary_reminders_none)
+                            else stringResource(R.string.settings_summary_reminders_on, count)
+                        }
+                        SettingsGroup.PRIVACY_LOCK ->
+                            stringResource(if (state.privacy.lockEnabled) R.string.settings_summary_lock_on else R.string.settings_summary_lock_off) +
+                                " · " +
+                                stringResource(if (hc.enabled) R.string.settings_summary_hc_on else R.string.settings_summary_hc_off)
+                        SettingsGroup.DATA_BACKUP ->
+                            stringResource(if (state.privacy.autoBackupEnabled) R.string.settings_summary_backup_on else R.string.settings_summary_backup_off)
+                        SettingsGroup.LANGUAGE_IDENTITY ->
+                            currentLanguageName + " · " + state.privacy.pronouns.label
+                        SettingsGroup.ABOUT_DIAG ->
+                            if (BuildConfig.BUILD_NUMBER > 0) {
+                                stringResource(R.string.settail_version_build, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+                            } else {
+                                stringResource(R.string.settail_version, BuildConfig.VERSION_NAME)
+                            }
+                    }
+                    WillowCard(
+                        modifier = Modifier.clickable { openGroup = group.name },
+                        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)
+                    ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MaterialTheme.shapes.small)
-                                .clickable { openGroup = group.name }
-                                .padding(vertical = 4.dp),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = stringResource(group.titleRes),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = WillowColors.Ink,
-                                modifier = Modifier.weight(1f)
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(group.titleRes),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = WillowColors.Ink
+                                )
+                                Text(
+                                    text = summary,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = WillowColors.Muted,
+                                    modifier = Modifier.padding(top = 2.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
                             Icon(
                                 Icons.AutoMirrored.Rounded.ArrowForward,
                                 contentDescription = null,
@@ -401,26 +470,10 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val currentTag = AppLanguage.savedTag(context)
-                    val languageOptions = listOf(
-                        "" to R.string.set_language_system,
-                        "es" to R.string.set_language_name_es,
-                        "fr" to R.string.set_language_name_fr,
-                        "de" to R.string.set_language_name_de,
-                        "pt-BR" to R.string.set_language_name_pt_br,
-                        "hi" to R.string.set_language_name_hi,
-                        "ar" to R.string.set_language_name_ar,
-                        "in" to R.string.set_language_name_in,
-                        "zh-CN" to R.string.set_language_name_zh_cn,
-                        "ja" to R.string.set_language_name_ja,
-                        "ru" to R.string.set_language_name_ru,
-                        "tr" to R.string.set_language_name_tr,
-                        "it" to R.string.set_language_name_it
-                    )
                     languageOptions.forEach { (tag, labelRes) ->
                         ChoiceChip(
                             label = stringResource(labelRes),
-                            selected = currentTag == tag,
+                            selected = currentLanguageTag == tag,
                             onClick = {
                                 AppLanguage.setTag(context, tag)
                                 AppLanguage.applyDefaultLocale(tag)
@@ -434,7 +487,7 @@ fun SettingsScreen(
         }
 
         // ------------------------------------------------------------------ Cycle info
-        if (openGroup == SettingsGroup.LOGGING.name) item {
+        if (openGroup == SettingsGroup.LOGGING.name && !showLogGroups) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_cycle_goal_label), color = WillowColors.Plum)
                 Text(
@@ -465,6 +518,37 @@ fun SettingsScreen(
 
                 SettingDivider()
 
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable {
+                            draftDate = shownLastStart
+                            pickerMonthText = YearMonth.from(shownLastStart).toString()
+                            showDateDialog = true
+                        }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.set_last_period_started),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = DateMath.formatFull(shownLastStart),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = WillowColors.Plum,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.set_cd_change_date), tint = WillowColors.Plum)
+                }
+
+                SettingDivider()
+
                 SettingStepper(
                     title = stringResource(R.string.set_cycle_length_title),
                     subtitle = stringResource(R.string.set_cycle_length_subtitle),
@@ -489,53 +573,49 @@ fun SettingsScreen(
 
                 SettingDivider()
 
-                SwitchRow(
-                    title = stringResource(R.string.set_learn_history_title),
-                    subtitle = stringResource(R.string.set_learn_history_subtitle),
-                    checked = profile.learnFromHistory,
-                    onCheckedChange = { viewModel.setLearnFromHistory(it) }
-                )
-
-                SettingDivider()
-
-                SettingStepper(
-                    title = stringResource(R.string.set_luteal_title),
-                    subtitle = stringResource(R.string.set_luteal_subtitle),
-                    value = pluralStringResource(R.plurals.set_days, profile.lutealPhase, profile.lutealPhase),
-                    onDecrease = { viewModel.setLutealPhase(profile.lutealPhase - 1) },
-                    onIncrease = { viewModel.setLutealPhase(profile.lutealPhase + 1) },
-                    canDecrease = profile.lutealPhase > CyclePredictor.MIN_LUTEAL_PHASE,
-                    canIncrease = profile.lutealPhase < CyclePredictor.MAX_LUTEAL_PHASE
-                )
-
-                SettingDivider()
-
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 56.dp)
                         .clip(MaterialTheme.shapes.small)
-                        .clickable {
-                            draftDate = shownLastStart
-                            pickerMonthText = YearMonth.from(shownLastStart).toString()
-                            showDateDialog = true
-                        }
-                        .padding(vertical = 4.dp),
+                        .clickable { showPrediction = !showPrediction }
+                        .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.set_last_period_started),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = WillowColors.Ink
-                        )
-                        Text(
-                            text = DateMath.formatFull(shownLastStart),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = WillowColors.Plum,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                    Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.set_cd_change_date), tint = WillowColors.Plum)
+                    Text(
+                        text = stringResource(R.string.set_prediction_advanced),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = if (showPrediction) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = null,
+                        tint = WillowColors.Plum
+                    )
+                }
+
+                if (showPrediction) {
+                    SettingDivider()
+
+                    SwitchRow(
+                        title = stringResource(R.string.set_learn_history_title),
+                        subtitle = stringResource(R.string.set_learn_history_subtitle),
+                        checked = profile.learnFromHistory,
+                        onCheckedChange = { viewModel.setLearnFromHistory(it) }
+                    )
+
+                    SettingDivider()
+
+                    SettingStepper(
+                        title = stringResource(R.string.set_luteal_title),
+                        subtitle = stringResource(R.string.set_luteal_subtitle),
+                        value = pluralStringResource(R.plurals.set_days, profile.lutealPhase, profile.lutealPhase),
+                        onDecrease = { viewModel.setLutealPhase(profile.lutealPhase - 1) },
+                        onIncrease = { viewModel.setLutealPhase(profile.lutealPhase + 1) },
+                        canDecrease = profile.lutealPhase > CyclePredictor.MIN_LUTEAL_PHASE,
+                        canIncrease = profile.lutealPhase < CyclePredictor.MAX_LUTEAL_PHASE
+                    )
                 }
 
                 if (profile.goal == Goal.PREGNANCY) {
@@ -544,12 +624,13 @@ fun SettingsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(MaterialTheme.shapes.small)
+                            .heightIn(min = 56.dp)
                             .clickable {
                                 dueDraft = shownDueDate
                                 dueMonthText = YearMonth.from(shownDueDate).toString()
                                 showDueDialog = true
                             }
-                            .padding(vertical = 4.dp),
+                            .padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -611,7 +692,6 @@ fun SettingsScreen(
             onShowTimeDialog = { showTimeDialog = true },
             onShowHealthRationale = { showHealthRationale = true },
             onShowHealthDialog = { showHealthDialog = true },
-            onShowResetDialog = { showResetDialog = true },
             onShowBackupDialog = { showBackupDialog = true },
             onShowInstallPermission = { showInstallPermissionDialog = true },
             onEnableLock = {
@@ -636,17 +716,20 @@ fun SettingsScreen(
                 backupInterval = state.privacy.autoBackupIntervalDays
                 backupError = null
                 showBackupDialog = true
-            }
+            },
+            showLogGroups = showLogGroups,
+            onOpenLogGroups = { showLogGroups = true }
         )
 
-        settingsBatch3Items(
-            section = openGroup,
-            state = state,
-            viewModel = viewModel,
-            onOpenHelp = onOpenHelp,
-            onOpenDiagnostics = onOpenDiagnostics,
-            onOpenClinician = onOpenClinician
-        )
+        if (!showLogGroups) {
+            settingsBatch3Items(
+                section = openGroup,
+                state = state,
+                viewModel = viewModel,
+                onOpenHelp = onOpenHelp,
+                onOpenDiagnostics = onOpenDiagnostics
+            )
+        }
 
         item {
             Spacer(modifier = Modifier.height(4.dp).navigationBarsPadding())
@@ -761,25 +844,6 @@ fun SettingsScreen(
                 }
             }
         }
-    }
-
-    if (showResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            title = { Text(stringResource(R.string.set_erase_all_title)) },
-            text = { Text(stringResource(R.string.set_erase_all_text)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showResetDialog = false
-                    viewModel.resetAllData()
-                }) {
-                    Text(stringResource(R.string.start_fresh_confirm), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) { Text(stringResource(R.string.action_cancel)) }
-            }
-        )
     }
 
     if (showHealthRationale) {

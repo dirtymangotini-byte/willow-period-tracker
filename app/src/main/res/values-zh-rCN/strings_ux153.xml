@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">有可用更新 · %1$s（构建 %2$d）</string>
+    <string name="reminders_status_none">未开启提醒</string>
+    <string name="reminders_status_on">已开启 %1$d 个提醒</string>
+    <string name="charts_patterns_link">模式 — 趋势与洞察</string>
+    <string name="cycles_using_history_link">使用您的记录（%1$d 个周期）· 在设置中更改</string>
+    <string name="cycles_using_settings_link">使用您的设置 · 在设置中更改</string>
+    <string name="log_flow_one_tap_short">点按即保存。点滴出血不算经期日。</string>
+    <string name="log_add_details_short">症状、心情、备注和可选分组</string>
+    <string name="action_done">完成</string>
+    <string name="log_group_none">无</string>
+    <string name="log_group_added">已添加 %1$d 项</string>
+    <string name="settings_summary_reminders_none">未开启提醒</string>
+    <string name="settings_summary_reminders_on">已开启 %1$d 个提醒</string>
+    <string name="settings_summary_lock_off">应用锁已关闭</string>
+    <string name="settings_summary_lock_on">应用锁已开启</string>
+    <string name="settings_summary_hc_off">Health Connect 已关闭</string>
+    <string name="settings_summary_hc_on">Health Connect 已开启</string>
+    <string name="settings_summary_backup_off">自动备份已关闭</string>
+    <string name="settings_summary_backup_on">自动备份已开启</string>
+    <string name="set_prediction_advanced">预测设置</string>
+    <string name="set_log_groups_row">记录分组</string>
+    <string name="set_log_groups_count">已开启 %1$d/%2$d</string>
+    <string name="settail_backup_short">纯 JSON 文件。恢复将替换此手机上的全部数据。</string>
+    <string name="settail_share_short">创建文件并通过手机的分享菜单发送。</string>
+    <string name="patterns_vitals">生命体征</string>
+</resources>

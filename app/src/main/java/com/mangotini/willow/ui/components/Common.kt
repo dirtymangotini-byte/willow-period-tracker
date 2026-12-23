@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -107,7 +108,7 @@ fun ChoiceChip(
     Surface(
         selected = selected,
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.heightIn(min = 48.dp),
         shape = CircleShape,
         color = if (selected) WillowColors.Plum else Color.White,
         contentColor = if (selected) Color.White else WillowColors.Ink,
@@ -191,6 +192,53 @@ fun LogoMark(modifier: Modifier = Modifier) {
         contentDescription = stringResource(R.string.app_name),
         modifier = modifier
     )
+}
+
+/**
+ * Full-width tappable list row with a title, optional subtitle and a trailing chevron. Minimum
+ * height is 56dp so the whole row is an easy thumb target.
+ */
+@Composable
+fun WillowRow(
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    titleColor: Color = WillowColors.Ink,
+    showChevron: Boolean = true,
+    leading: (@Composable () -> Unit)? = null
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(MaterialTheme.shapes.small)
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (leading != null) {
+            leading()
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = titleColor)
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
+            }
+        }
+        if (showChevron) {
+            Icon(
+                Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = WillowColors.Muted
+            )
+        }
+    }
 }
 
 /** Minus / value / plus control used for cycle lengths and reminder days. */

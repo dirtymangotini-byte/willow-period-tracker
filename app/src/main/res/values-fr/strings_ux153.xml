@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Mise à jour prête · %1$s (build %2$d)</string>
+    <string name="reminders_status_none">Aucun rappel activé</string>
+    <string name="reminders_status_on">%1$d rappels activés</string>
+    <string name="charts_patterns_link">Tendances — suivi et analyses</string>
+    <string name="cycles_using_history_link">D’après votre historique (%1$d cycles) · Modifier dans Réglages</string>
+    <string name="cycles_using_settings_link">D’après vos réglages · Modifier dans Réglages</string>
+    <string name="log_flow_one_tap_short">Touchez pour enregistrer. Les traces ne comptent pas comme jour de règles.</string>
+    <string name="log_add_details_short">Symptômes, humeur, note et groupes facultatifs</string>
+    <string name="action_done">Terminé</string>
+    <string name="log_group_none">Aucun</string>
+    <string name="log_group_added">%1$d ajoutés</string>
+    <string name="settings_summary_reminders_none">Aucun rappel activé</string>
+    <string name="settings_summary_reminders_on">%1$d rappels activés</string>
+    <string name="settings_summary_lock_off">Verrouillage de l’app désactivé</string>
+    <string name="settings_summary_lock_on">Verrouillage de l’app activé</string>
+    <string name="settings_summary_hc_off">Health Connect désactivé</string>
+    <string name="settings_summary_hc_on">Health Connect activé</string>
+    <string name="settings_summary_backup_off">Sauvegarde auto désactivée</string>
+    <string name="settings_summary_backup_on">Sauvegarde auto activée</string>
+    <string name="set_prediction_advanced">Réglages des prédictions</string>
+    <string name="set_log_groups_row">Groupes de suivi</string>
+    <string name="set_log_groups_count">%1$d sur %2$d activés</string>
+    <string name="settail_backup_short">Fichier JSON simple. Restaurer remplace tout sur ce téléphone.</string>
+    <string name="settail_share_short">Créez un fichier et envoyez-le avec le partage du téléphone.</string>
+    <string name="patterns_vitals">Constantes</string>
+</resources>

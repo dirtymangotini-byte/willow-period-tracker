@@ -1,6 +1,7 @@
 package com.mangotini.willow.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -22,9 +24,13 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -42,12 +48,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
@@ -128,6 +139,9 @@ fun LogScreen(
     var tempEveningText by remember(date) { mutableStateOf(existing?.temperatureEveningC?.let { formatNumber(it) } ?: "") }
     var menopauseSigns by remember(date) { mutableStateOf(existing?.menopauseSigns ?: emptySet()) }
     var appointment by remember(date) { mutableStateOf(existing?.appointment ?: "") }
+    // Non-favourite optional groups start collapsed in the detailed view.
+    var expandedGroups by rememberSaveable(date) { mutableStateOf(arrayListOf<String>()) }
+    var showMenu by remember(date) { mutableStateOf(false) }
 
     var showRemoveStartDialog by remember(date) { mutableStateOf(false) }
     var showDeletePeriodDialog by remember(date) { mutableStateOf(false) }
@@ -143,9 +157,13 @@ fun LogScreen(
     val periodRun = remember(periodDays, date) { CyclePredictor.periodRunContaining(periodDays, date) }
 
     val subtitle = buildString {
-        status.cycleDay?.let { append(stringResource(R.string.log_subtitle_cycle_day, it)) }
+        append(DateMath.formatFull(date))
+        status.cycleDay?.let {
+            append(stringResource(R.string.log_subtitle_separator))
+            append(stringResource(R.string.log_subtitle_cycle_day, it))
+        }
         status.phase?.let {
-            if (isNotEmpty()) append(stringResource(R.string.log_subtitle_separator))
+            append(stringResource(R.string.log_subtitle_separator))
             append(stringResource(R.string.log_subtitle_phase, it.label))
         }
         if (existing?.isPeriodDay == true) {
@@ -222,6 +240,16 @@ fun LogScreen(
         showPregnantDialog = true
     }
 
+    /** Number of values set in the log for an optional group, shown in its collapsed row. */
+    fun groupCount(group: LogGroup): Int = when (group) {
+        LogGroup.SLEEP -> (if (sleepText.isNotBlank()) 1 else 0) + (if (exerciseMinutes != null) 1 else 0)
+        LogGroup.FOOD -> (if (cravings != null) 1 else 0) + (if (appetite != null) 1 else 0)
+        LogGroup.PAIN -> listOf(headache, backPain, breastTenderness).count { it != null }
+        LogGroup.BODY -> listOf(skin, digestion, libido).count { it != null }
+        LogGroup.MEDICATION -> (if (medication.isNotBlank()) 1 else 0) + (if (tempEveningText.isNotBlank()) 1 else 0)
+        LogGroup.PERIMENOPAUSE -> menopauseSigns.size
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = WillowColors.Cream,
@@ -252,22 +280,81 @@ fun LogScreen(
                         )
                     }
                 },
+                actions = {
+                    Box {
+                        IconButton(
+                            onClick = { showMenu = true },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                Icons.Rounded.MoreVert,
+                                contentDescription = stringResource(R.string.more_title),
+                                tint = WillowColors.Ink
+                            )
+                        }
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        if (pregnantRangeHere != null) {
+                                            stringResource(R.string.pregnant_edit)
+                                        } else {
+                                            stringResource(R.string.pregnant_button)
+                                        }
+                                    )
+                                },
+                                onClick = {
+                                    showMenu = false
+                                    openPregnantDialog()
+                                }
+                            )
+                            if (periodRun.isNotEmpty()) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            stringResource(R.string.log_delete_period_button),
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    },
+                                    onClick = {
+                                        showMenu = false
+                                        showDeletePeriodDialog = true
+                                    }
+                                )
+                            }
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = WillowColors.Cream)
             )
         },
         bottomBar = {
             Surface(color = WillowColors.Cream) {
-                Button(
-                    onClick = { save() },
-                    enabled = !isFuture,
-                    shape = CircleShape,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = 20.dp, vertical = 12.dp)
-                        .height(54.dp)
-                ) {
-                    Text(if (existing?.hasAnything == true) stringResource(R.string.log_save_changes) else stringResource(R.string.log_save_log))
+                if (detailed) {
+                    Button(
+                        onClick = { save() },
+                        enabled = !isFuture,
+                        shape = CircleShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                            .height(54.dp)
+                    ) {
+                        Text(if (existing?.hasAnything == true) stringResource(R.string.log_save_changes) else stringResource(R.string.log_save_log))
+                    }
+                } else {
+                    FilledTonalButton(
+                        onClick = onBack,
+                        shape = CircleShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                            .height(54.dp)
+                    ) {
+                        Text(stringResource(R.string.action_done))
+                    }
                 }
             }
         }
@@ -303,26 +390,21 @@ fun LogScreen(
 
             if (!detailed) {
                 item {
-                    WillowCard {
-                        SectionLabel(text = stringResource(R.string.log_quick_title), color = WillowColors.Rose)
-                        Text(
-                            text = DateMath.formatFull(date),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = WillowColors.Ink,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.log_quick_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = WillowColors.Muted,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
-                    }
+                    PeriodFlowCard(
+                        flow = flow,
+                        onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level },
+                        quick = true,
+                        onQuickTap = { level -> quickFlowTap(level) }
+                    )
                 }
+                // Saved/Undo row sits below the flow chips so the chips never move on a tap.
                 item {
                     val saved = lastSavedFlow
                     if (undoBefore != null && saved != null) {
-                        WillowCard(containerColor = WillowColors.SageSoft) {
+                        WillowCard(
+                            containerColor = WillowColors.SageSoft,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                        ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
@@ -341,21 +423,9 @@ fun LogScreen(
                     }
                 }
                 item {
-                    PeriodFlowCard(
-                        flow = flow,
-                        onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level },
-                        quick = true,
-                        onQuickTap = { level -> quickFlowTap(level) }
-                    )
-                }
-                item {
                     WillowCard {
                         Text(
-                            text = if (goal.showsFertilityLog) {
-                                stringResource(R.string.log_quick_detail_note_fertility)
-                            } else {
-                                stringResource(R.string.log_quick_detail_note)
-                            },
+                            text = stringResource(R.string.log_add_details_short),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
@@ -388,28 +458,6 @@ fun LogScreen(
                     }
                 }
                 item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
-                item {
-                    WillowCard(containerColor = if (pregnantRangeHere != null) WillowColors.PregnancySoft else MaterialTheme.colorScheme.surface) {
-                        Text(
-                            text = if (pregnantRangeHere != null) {
-                                stringResource(R.string.calendar_day_status_pregnant)
-                            } else {
-                                stringResource(R.string.pregnant_button)
-                            },
-                            style = MaterialTheme.typography.titleSmall,
-                            color = WillowColors.Ink
-                        )
-                        TextButton(
-                            onClick = { openPregnantDialog() },
-                            modifier = Modifier.align(Alignment.Start).padding(top = 2.dp)
-                        ) {
-                            Text(
-                                text = if (pregnantRangeHere != null) stringResource(R.string.pregnant_edit) else stringResource(R.string.pregnant_button),
-                                color = WillowColors.Pregnancy
-                            )
-                        }
-                    }
-                }
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_symptoms))
@@ -550,7 +598,7 @@ fun LogScreen(
                                 IconButton(
                                     onClick = { waterMl = (waterMl - LogOptions.WATER_STEP_ML).coerceAtLeast(0) },
                                     enabled = waterMl > 0,
-                                    modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
+                                    modifier = Modifier.size(48.dp).clip(CircleShape).background(WillowColors.Sand)
                                 ) {
                                     Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.log_cd_remove_glass), tint = WillowColors.Plum)
                                 }
@@ -558,7 +606,7 @@ fun LogScreen(
                                 IconButton(
                                     onClick = { waterMl = (waterMl + LogOptions.WATER_STEP_ML).coerceAtMost(LogOptions.WATER_MAX_ML) },
                                     enabled = waterMl < LogOptions.WATER_MAX_ML,
-                                    modifier = Modifier.size(40.dp).clip(CircleShape).background(WillowColors.Sand)
+                                    modifier = Modifier.size(48.dp).clip(CircleShape).background(WillowColors.Sand)
                                 ) {
                                     Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.log_cd_add_glass), tint = WillowColors.Plum)
                                 }
@@ -569,9 +617,9 @@ fun LogScreen(
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_body))
-                        Row(
+                        Column(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             OutlinedTextField(
                                 value = tempText,
@@ -580,7 +628,7 @@ fun LogScreen(
                                 suffix = { Text(stringResource(R.string.log_unit_celsius)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.fillMaxWidth()
                             )
                             OutlinedTextField(
                                 value = weightText,
@@ -589,52 +637,110 @@ fun LogScreen(
                                 suffix = { Text(stringResource(R.string.log_unit_kg)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }
                 }
                 shownGroups.forEach { group ->
+                    val isFavourite = group in favouriteGroups
+                    val expanded = isFavourite || group.name in expandedGroups
                     item(key = "group-${group.name}") {
-                        when (group) {
-                            LogGroup.SLEEP -> SleepMovementCard(
+                        val count = groupCount(group)
+                        val summary = if (count > 0) {
+                            stringResource(R.string.log_group_added, count)
+                        } else {
+                            stringResource(R.string.log_group_none)
+                        }
+                        if (expanded) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (!isFavourite) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .clip(MaterialTheme.shapes.small)
+                                        .clickable { expandedGroups = ArrayList(expandedGroups).apply { remove(group.name) } },
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = group.label,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = WillowColors.Ink,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        text = summary,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = WillowColors.Muted,
+                                        modifier = Modifier.padding(end = 6.dp)
+                                    )
+                                    Icon(
+                                        Icons.Rounded.ChevronRight,
+                                        contentDescription = null,
+                                        tint = WillowColors.Muted,
+                                        modifier = Modifier.rotate(90f)
+                                    )
+                                }
+                            }
+                            LogGroupBody(
+                                group = group,
                                 sleepText = sleepText,
                                 onSleepChange = { input -> if (isDecimalInput(input)) sleepText = input.replace(',', '.') },
                                 exerciseMinutes = exerciseMinutes,
-                                onExercise = { exerciseMinutes = it }
-                            )
-                            LogGroup.FOOD -> FoodCard(
+                                onExercise = { exerciseMinutes = it },
                                 cravings = cravings,
                                 onCravings = { cravings = if (cravings == it) null else it },
                                 appetite = appetite,
-                                onAppetite = { appetite = if (appetite == it) null else it }
-                            )
-                            LogGroup.PAIN -> PainCard(
+                                onAppetite = { appetite = if (appetite == it) null else it },
                                 headache = headache,
                                 onHeadache = { headache = it },
                                 backPain = backPain,
                                 onBackPain = { backPain = it },
                                 breastTenderness = breastTenderness,
-                                onBreastTenderness = { breastTenderness = it }
-                            )
-                            LogGroup.BODY -> BodyDetailsCard(
+                                onBreastTenderness = { breastTenderness = it },
                                 skin = skin,
                                 onSkin = { skin = if (skin == it) null else it },
                                 digestion = digestion,
                                 onDigestion = { digestion = if (digestion == it) null else it },
                                 libido = libido,
-                                onLibido = { libido = if (libido == it) null else it }
-                            )
-                            LogGroup.MEDICATION -> MedicationCard(
+                                onLibido = { libido = if (libido == it) null else it },
                                 medication = medication,
                                 onMedicationChange = { if (it.length <= 200) medication = it },
                                 tempEveningText = tempEveningText,
-                                onTempEveningChange = { input -> if (isDecimalInput(input)) tempEveningText = input.replace(',', '.') }
+                                onTempEveningChange = { input -> if (isDecimalInput(input)) tempEveningText = input.replace(',', '.') },
+                                menopauseSigns = menopauseSigns,
+                                onToggleSign = { sign -> menopauseSigns = toggle(menopauseSigns, sign) }
                             )
-                            LogGroup.PERIMENOPAUSE -> MenopauseSignsCard(
-                                signs = menopauseSigns,
-                                onToggle = { sign -> menopauseSigns = toggle(menopauseSigns, sign) }
-                            )
+                            }
+                        } else {
+                            WillowCard(
+                                modifier = Modifier.clickable { expandedGroups = ArrayList(expandedGroups).apply { add(group.name) } },
+                                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = group.label,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = WillowColors.Ink,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        text = summary,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = WillowColors.Muted,
+                                        modifier = Modifier.padding(end = 6.dp)
+                                    )
+                                    Icon(
+                                        Icons.Rounded.ChevronRight,
+                                        contentDescription = null,
+                                        tint = WillowColors.Muted
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -671,46 +777,13 @@ fun LogScreen(
                     }
                 }
                 item {
-                    TextButton(
-                        onClick = { detailed = false },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.log_back_to_quick), color = WillowColors.Plum)
-                    }
-                }
-            }
-
-            // Pregnant date range action: always reachable from the log day sheet.
-            item {
-                TextButton(
-                    onClick = { openPregnantDialog() },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = if (pregnantRangeHere != null) stringResource(R.string.pregnant_edit) else stringResource(R.string.pregnant_button),
-                        color = WillowColors.Pregnancy
+                    Box(
+                        modifier = Modifier
+                            .size(16.dp)
+                            .clip(CircleShape)
+                            .background(WillowColors.Cream)
                     )
                 }
-            }
-
-            if (periodRun.isNotEmpty()) {
-                item {
-                    TextButton(
-                        onClick = { showDeletePeriodDialog = true },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.log_delete_period_button), color = MaterialTheme.colorScheme.error)
-                    }
-                }
-            }
-
-            item {
-                Box(
-                    modifier = Modifier
-                        .size(16.dp)
-                        .clip(CircleShape)
-                        .background(WillowColors.Cream)
-                )
             }
         }
     }
@@ -880,10 +953,83 @@ private fun PeriodFlowCard(
             }
         }
         Text(
-            text = if (quick) stringResource(R.string.log_flow_one_tap_hint) else stringResource(R.string.log_flow_note),
+            text = if (quick) stringResource(R.string.log_flow_one_tap_short) else stringResource(R.string.log_flow_note),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
+        )
+    }
+}
+
+/** Renders the card for one optional rich-log group. Used expanded (favourites and open rows). */
+@Composable
+private fun LogGroupBody(
+    group: LogGroup,
+    sleepText: String,
+    onSleepChange: (String) -> Unit,
+    exerciseMinutes: Int?,
+    onExercise: (Int?) -> Unit,
+    cravings: String?,
+    onCravings: (String) -> Unit,
+    appetite: String?,
+    onAppetite: (String) -> Unit,
+    headache: Int?,
+    onHeadache: (Int?) -> Unit,
+    backPain: Int?,
+    onBackPain: (Int?) -> Unit,
+    breastTenderness: Int?,
+    onBreastTenderness: (Int?) -> Unit,
+    skin: String?,
+    onSkin: (String) -> Unit,
+    digestion: String?,
+    onDigestion: (String) -> Unit,
+    libido: String?,
+    onLibido: (String) -> Unit,
+    medication: String,
+    onMedicationChange: (String) -> Unit,
+    tempEveningText: String,
+    onTempEveningChange: (String) -> Unit,
+    menopauseSigns: Set<String>,
+    onToggleSign: (String) -> Unit
+) {
+    when (group) {
+        LogGroup.SLEEP -> SleepMovementCard(
+            sleepText = sleepText,
+            onSleepChange = onSleepChange,
+            exerciseMinutes = exerciseMinutes,
+            onExercise = onExercise
+        )
+        LogGroup.FOOD -> FoodCard(
+            cravings = cravings,
+            onCravings = onCravings,
+            appetite = appetite,
+            onAppetite = onAppetite
+        )
+        LogGroup.PAIN -> PainCard(
+            headache = headache,
+            onHeadache = onHeadache,
+            backPain = backPain,
+            onBackPain = onBackPain,
+            breastTenderness = breastTenderness,
+            onBreastTenderness = onBreastTenderness
+        )
+        LogGroup.BODY -> BodyDetailsCard(
+            skin = skin,
+            onSkin = onSkin,
+            digestion = digestion,
+            onDigestion = onDigestion,
+            libido = libido,
+            onLibido = onLibido
+        )
+        LogGroup.MEDICATION -> MedicationCard(
+            medication = medication,
+            onMedicationChange = onMedicationChange,
+            tempEveningText = tempEveningText,
+            onTempEveningChange = onTempEveningChange
+        )
+        LogGroup.PERIMENOPAUSE -> MenopauseSignsCard(
+            signs = menopauseSigns,
+            onToggle = onToggleSign
         )
     }
 }

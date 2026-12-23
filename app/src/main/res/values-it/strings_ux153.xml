@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Aggiornamento pronto · %1$s (build %2$d)</string>
+    <string name="reminders_status_none">Nessun promemoria attivo</string>
+    <string name="reminders_status_on">%1$d promemoria attivi</string>
+    <string name="charts_patterns_link">Schemi — tendenze e approfondimenti</string>
+    <string name="cycles_using_history_link">In base alla tua cronologia (%1$d cicli) · Modifica nelle Impostazioni</string>
+    <string name="cycles_using_settings_link">In base alle tue impostazioni · Modifica nelle Impostazioni</string>
+    <string name="log_flow_one_tap_short">Tocca per salvare. Lo spotting non conta come giorno di ciclo.</string>
+    <string name="log_add_details_short">Sintomi, umore, nota e gruppi facoltativi</string>
+    <string name="action_done">Fatto</string>
+    <string name="log_group_none">Nessuno</string>
+    <string name="log_group_added">%1$d aggiunti</string>
+    <string name="settings_summary_reminders_none">Nessun promemoria attivo</string>
+    <string name="settings_summary_reminders_on">%1$d promemoria attivi</string>
+    <string name="settings_summary_lock_off">Blocco app disattivato</string>
+    <string name="settings_summary_lock_on">Blocco app attivato</string>
+    <string name="settings_summary_hc_off">Health Connect disattivato</string>
+    <string name="settings_summary_hc_on">Health Connect attivato</string>
+    <string name="settings_summary_backup_off">Backup automatico disattivato</string>
+    <string name="settings_summary_backup_on">Backup automatico attivato</string>
+    <string name="set_prediction_advanced">Impostazioni previsione</string>
+    <string name="set_log_groups_row">Gruppi di registrazione</string>
+    <string name="set_log_groups_count">%1$d di %2$d attivi</string>
+    <string name="settail_backup_short">File JSON semplice. Il ripristino sostituisce tutto su questo telefono.</string>
+    <string name="settail_share_short">Crea un file e invialo con il menu di condivisione del telefono.</string>
+    <string name="patterns_vitals">Parametri vitali</string>
+</resources>

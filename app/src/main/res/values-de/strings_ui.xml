@@ -3,7 +3,7 @@
     <!-- Shell / navigation / diagnostics / Health Connect rationale / clinician screen -->
     <string name="root_tab_today">Heute</string>
     <string name="root_tab_calendar">Kalender</string>
-    <string name="root_tab_cycles">Zyklen</string>
+    <string name="root_tab_cycles">Diagramme</string>
     <string name="root_tab_settings">Einstellungen</string>
     <string name="diagui_subject">Willow-Diagnose</string>
     <string name="healthrat_title">Warum Willow Health Connect nutzt</string>

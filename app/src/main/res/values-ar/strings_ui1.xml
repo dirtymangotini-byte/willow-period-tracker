@@ -173,7 +173,7 @@
     <!-- Bottom navigation tabs -->
     <string name="root_tab_today">اليوم</string>
     <string name="root_tab_calendar">التقويم</string>
-    <string name="root_tab_cycles">الدورات</string>
+    <string name="root_tab_cycles">الرسوم</string>
     <string name="root_tab_settings">الإعدادات</string>
     <!-- Diagnostics screen -->
     <string name="diagui_subject">تشخيص Willow</string>

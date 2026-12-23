@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -40,16 +38,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.BuildConfig
 import com.mangotini.willow.R
@@ -67,6 +64,7 @@ import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.health.HealthConnectAvailability
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
@@ -76,9 +74,8 @@ import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 
 /**
- * Second half of the Settings list: reminders, Health Connect, data tools, app lock, encrypted
- * backup, detailed log groups, Learn, privacy, updates and about. Kept in its own file so the
- * settings screen stays easy to read.
+ * Second half of the Settings list: Privacy and lock, data and backup, detailed log groups,
+ * Learn, updates and about. Kept in its own file so the settings screen stays easy to read.
  */
 @OptIn(ExperimentalLayoutApi::class)
 internal fun LazyListScope.settingsTailItems(
@@ -104,85 +101,74 @@ internal fun LazyListScope.settingsTailItems(
     onShowTimeDialog: () -> Unit,
     onShowHealthRationale: () -> Unit,
     onShowHealthDialog: () -> Unit,
-    onShowResetDialog: () -> Unit,
     onShowBackupDialog: () -> Unit,
     onShowInstallPermission: () -> Unit,
     onEnableLock: () -> Unit,
     onChangePin: () -> Unit,
-    onEnableBackup: () -> Unit
+    onEnableBackup: () -> Unit,
+    showLogGroups: Boolean = false,
+    onOpenLogGroups: () -> Unit = {}
 ) {
-        // ------------------------------------------------------------------ Reminders
-        if (section == "REMINDERS") item {
+        // ------------------------------------------------------------------ App lock
+        if (section == "PRIVACY_LOCK") item {
             WillowCard {
-                SectionLabel(text = stringResource(R.string.settings_reminders_label), color = WillowColors.Plum)
-
+                SectionLabel(text = stringResource(R.string.settail_app_lock_label), color = WillowColors.Plum)
                 SwitchRow(
-                    title = stringResource(R.string.settail_daily_log_title),
-                    subtitle = stringResource(R.string.settail_daily_log_sub),
-                    checked = reminders.dailyLogEnabled,
+                    title = stringResource(R.string.settail_lock_title),
+                    subtitle = stringResource(R.string.settail_lock_sub),
+                    checked = state.privacy.lockEnabled,
                     onCheckedChange = { enabled ->
-                        viewModel.setDailyLogEnabled(enabled)
-                        if (enabled) doAskNotificationPermission()
+                        if (enabled) onEnableLock() else viewModel.disableAppLock()
                     }
                 )
-                if (reminders.dailyLogEnabled) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp)
-                            .clip(MaterialTheme.shapes.small)
-                            .background(WillowColors.Sand)
-                            .clickable { onShowTimeDialog() }
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.settail_remind_me_at),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = WillowColors.Muted
-                            )
-                            Text(
-                                text = DateMath.formatTime(reminders.dailyLogMinutes),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = WillowColors.Ink
-                            )
-                        }
-                        Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.settail_cd_change_time), tint = WillowColors.Plum)
-                    }
-                }
-
-                SettingDivider()
-
-                SwitchRow(
-                    title = stringResource(R.string.settail_period_soon_title),
-                    subtitle = stringResource(R.string.settail_period_soon_sub),
-                    checked = reminders.periodEnabled,
-                    onCheckedChange = { enabled ->
-                        viewModel.setPeriodReminderEnabled(enabled)
-                        if (enabled) doAskNotificationPermission()
-                    }
-                )
-                if (reminders.periodEnabled) {
-                    SettingStepper(
-                        title = stringResource(R.string.settail_days_before),
-                        subtitle = stringResource(R.string.settail_days_before_sub),
-                        value = pluralStringResource(R.plurals.settail_days_count, reminders.periodDaysBefore, reminders.periodDaysBefore),
-                        onDecrease = { viewModel.setPeriodReminderDays(reminders.periodDaysBefore - 1) },
-                        onIncrease = { viewModel.setPeriodReminderDays(reminders.periodDaysBefore + 1) },
-                        canDecrease = reminders.periodDaysBefore > 1,
-                        canIncrease = reminders.periodDaysBefore < 7,
+                if (state.privacy.lockEnabled) {
+                    Text(
+                        text = if (state.privacy.biometricEnabled) {
+                            stringResource(R.string.settail_locks_after_biometric, DateMath.formatDays(state.privacy.lockAfterMinutes))
+                        } else {
+                            stringResource(R.string.settail_locks_after, DateMath.formatDays(state.privacy.lockAfterMinutes))
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 8.dp)
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = { viewModel.lockNow() },
+                            shape = CircleShape,
+                            modifier = Modifier.weight(1f).height(44.dp)
+                        ) {
+                            Text(stringResource(R.string.settail_lock_now))
+                        }
+                        FilledTonalButton(
+                            onClick = onChangePin,
+                            shape = CircleShape,
+                            modifier = Modifier.weight(1f).height(44.dp)
+                        ) {
+                            Text(stringResource(R.string.settail_change_pin))
+                        }
+                    }
                 }
+                Text(
+                    text = stringResource(R.string.settail_pin_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
 
-                SettingDivider()
-
+        // ------------------------------------------------------------------ Lock screen notifications
+        if (section == "PRIVACY_LOCK") item(key = "settings_notification_detail") {
+            WillowCard {
                 Text(
                     text = stringResource(R.string.settail_notification_detail),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 4.dp)
+                    modifier = Modifier.semantics { heading() }
                 )
                 Text(
                     text = stringResource(R.string.settail_notification_detail_sub),
@@ -208,7 +194,6 @@ internal fun LazyListScope.settingsTailItems(
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
                 )
-
                 Text(
                     text = stringResource(R.string.settail_reminders_local_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -328,171 +313,58 @@ internal fun LazyListScope.settingsTailItems(
             }
         }
 
-        // ------------------------------------------------------------------ Data
-        if (section == "DATA_BACKUP") item {
+        // ------------------------------------------------------------------ Privacy
+        if (section == "PRIVACY_LOCK") item {
             WillowCard {
-                SectionLabel(text = stringResource(R.string.settail_your_data_label), color = WillowColors.Plum)
+                SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
                 Text(
-                    text = stringResource(R.string.settail_your_data_text),
+                    text = stringResource(R.string.settail_privacy_text),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Muted,
+                    color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 6.dp)
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                Button(
+                    onClick = onOpenPrivacy,
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
                 ) {
-                    Button(
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.settail_summary_subject))
-                                putExtra(Intent.EXTRA_TEXT, viewModel.summaryText())
-                            }
-                            runCatching {
-                                context.startActivity(Intent.createChooser(intent, context.getString(R.string.settail_share_summary)))
-                            }
-                        },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.settail_share_summary), maxLines = 1)
-                    }
-                    FilledTonalButton(
-                        onClick = { exportLauncher.launch(BackupCodec.backupFileName(today)) },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.settail_save_backup), maxLines = 1)
-                    }
+                    Text(stringResource(R.string.settail_open_privacy))
                 }
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+            }
+        }
+
+        // ------------------------------------------------------------------ Backup
+        if (section == "DATA_BACKUP") item(key = "settings_backup_card") {
+            val privacy = state.privacy
+            WillowCard {
+                SectionLabel(text = stringResource(R.string.settail_your_data_label), color = WillowColors.Plum)
+                Button(
+                    onClick = { exportLauncher.launch(BackupCodec.backupFileName(today)) },
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
                 ) {
-                    FilledTonalButton(
-                        onClick = { doShareCsv(CsvExport.logsFileName(today), CsvExport.logsCsv(state.logs.values)) },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.settail_logs_csv), maxLines = 1)
-                    }
-                    FilledTonalButton(
-                        onClick = { doShareCsv(CsvExport.cyclesFileName(today), CsvExport.cyclesCsv(prediction?.cycles ?: emptyList())) },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.settail_cycles_csv), maxLines = 1)
-                    }
+                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.settail_save_backup))
                 }
                 OutlinedButton(
                     onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) },
                     shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(46.dp)
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
                 ) {
                     Icon(Icons.Rounded.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.settail_restore_backup))
                 }
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onOpenImport,
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Text(stringResource(R.string.settail_import), maxLines = 1)
-                    }
-                    OutlinedButton(
-                        onClick = { doShareClinicPdf() },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(46.dp)
-                    ) {
-                        Text(stringResource(R.string.settail_clinic_pdf), maxLines = 1)
-                    }
-                }
                 Text(
-                    text = stringResource(R.string.settail_data_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 10.dp)
-                )
-                TextButton(
-                    onClick = { onShowResetDialog() },
-                    modifier = Modifier.padding(top = 4.dp)
-                ) {
-                    Text(stringResource(R.string.settail_erase_all), color = MaterialTheme.colorScheme.error)
-                }
-            }
-        }
-
-        // ------------------------------------------------------------------ App lock
-        if (section == "PRIVACY_LOCK") item {
-            WillowCard {
-                SectionLabel(text = stringResource(R.string.settail_app_lock_label), color = WillowColors.Plum)
-                SwitchRow(
-                    title = stringResource(R.string.settail_lock_title),
-                    subtitle = stringResource(R.string.settail_lock_sub),
-                    checked = state.privacy.lockEnabled,
-                    onCheckedChange = { enabled ->
-                        if (enabled) onEnableLock() else viewModel.disableAppLock()
-                    }
-                )
-                if (state.privacy.lockEnabled) {
-                    Text(
-                        text = if (state.privacy.biometricEnabled) {
-                            stringResource(R.string.settail_locks_after_biometric, DateMath.formatDays(state.privacy.lockAfterMinutes))
-                        } else {
-                            stringResource(R.string.settail_locks_after, DateMath.formatDays(state.privacy.lockAfterMinutes))
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Button(
-                            onClick = { viewModel.lockNow() },
-                            shape = CircleShape,
-                            modifier = Modifier.weight(1f).height(44.dp)
-                        ) {
-                            Text(stringResource(R.string.settail_lock_now))
-                        }
-                        FilledTonalButton(
-                            onClick = onChangePin,
-                            shape = CircleShape,
-                            modifier = Modifier.weight(1f).height(44.dp)
-                        ) {
-                            Text(stringResource(R.string.settail_change_pin))
-                        }
-                    }
-                }
-                Text(
-                    text = stringResource(R.string.settail_pin_note),
+                    text = stringResource(R.string.settail_backup_short),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
                 )
-            }
-        }
 
-        // ------------------------------------------------------------------ Encrypted backup
-        if (section == "DATA_BACKUP") item {
-            val privacy = state.privacy
-            WillowCard {
-                SectionLabel(text = stringResource(R.string.settail_encrypted_backup_label), color = WillowColors.Plum)
+                SettingDivider()
+
                 SwitchRow(
                     title = stringResource(R.string.settail_auto_backup_title),
                     subtitle = stringResource(R.string.settail_auto_backup_sub),
@@ -538,6 +410,12 @@ internal fun LazyListScope.settingsTailItems(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.settail_share_latest_backup))
                     }
+                    Text(
+                        text = stringResource(R.string.settail_backup_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
                 }
                 state.backupError?.let { message ->
                     Text(
@@ -547,17 +425,86 @@ internal fun LazyListScope.settingsTailItems(
                         modifier = Modifier.padding(top = 8.dp)
                     )
                 }
+            }
+        }
+
+        // ------------------------------------------------------------------ Share and export
+        if (section == "DATA_BACKUP") item(key = "settings_share_export_card") {
+            WillowCard {
                 Text(
-                    text = stringResource(R.string.settail_backup_note),
+                    text = stringResource(R.string.settail_share_short),
                     style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted,
-                    modifier = Modifier.padding(top = 8.dp)
+                    color = WillowColors.Muted
+                )
+                WillowRow(
+                    title = stringResource(R.string.settail_share_summary),
+                    leading = {
+                        Icon(Icons.Rounded.Share, contentDescription = null, tint = WillowColors.Plum, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.settail_summary_subject))
+                            putExtra(Intent.EXTRA_TEXT, viewModel.summaryText())
+                        }
+                        runCatching {
+                            context.startActivity(Intent.createChooser(intent, context.getString(R.string.settail_share_summary)))
+                        }
+                    },
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+                WillowRow(
+                    title = stringResource(R.string.settail_logs_csv),
+                    leading = {
+                        Icon(Icons.Rounded.Share, contentDescription = null, tint = WillowColors.Plum, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
+                    onClick = { doShareCsv(CsvExport.logsFileName(today), CsvExport.logsCsv(state.logs.values)) }
+                )
+                WillowRow(
+                    title = stringResource(R.string.settail_cycles_csv),
+                    leading = {
+                        Icon(Icons.Rounded.Share, contentDescription = null, tint = WillowColors.Plum, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
+                    onClick = { doShareCsv(CsvExport.cyclesFileName(today), CsvExport.cyclesCsv(prediction?.cycles ?: emptyList())) }
+                )
+                WillowRow(
+                    title = stringResource(R.string.settail_clinic_pdf),
+                    leading = {
+                        Icon(Icons.Rounded.Share, contentDescription = null, tint = WillowColors.Plum, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
+                    onClick = { doShareClinicPdf() }
+                )
+                WillowRow(
+                    title = stringResource(R.string.settail_import),
+                    leading = {
+                        Icon(Icons.Rounded.Upload, contentDescription = null, tint = WillowColors.Plum, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
+                    onClick = onOpenImport
                 )
             }
         }
 
         // ------------------------------------------------------------------ Log groups
-        if (section == "LOGGING") item {
+        if (section == "LOGGING" && !showLogGroups) item(key = "settings_log_groups_row") {
+            val privacy = state.privacy
+            WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)) {
+                WillowRow(
+                    title = stringResource(R.string.set_log_groups_row),
+                    subtitle = stringResource(
+                        R.string.set_log_groups_count,
+                        LogGroup.entries.count { it in privacy.logGroups },
+                        LogGroup.entries.size
+                    ),
+                    onClick = onOpenLogGroups
+                )
+            }
+        }
+        if (section == "LOGGING" && showLogGroups) item(key = "settings_log_groups_page") {
             val privacy = state.privacy
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_log_groups_label), color = WillowColors.Plum)
@@ -635,26 +582,6 @@ internal fun LazyListScope.settingsTailItems(
                     ) {
                         Text(stringResource(R.string.settail_patterns))
                     }
-                }
-            }
-        }
-
-        // ------------------------------------------------------------------ Privacy
-        if (section == "PRIVACY_LOCK") item {
-            WillowCard {
-                SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
-                Text(
-                    text = stringResource(R.string.settail_privacy_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
-                Button(
-                    onClick = onOpenPrivacy,
-                    shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
-                ) {
-                    Text(stringResource(R.string.settail_open_privacy))
                 }
             }
         }
@@ -818,5 +745,4 @@ internal fun LazyListScope.settingsTailItems(
                 )
             }
         }
-
 }

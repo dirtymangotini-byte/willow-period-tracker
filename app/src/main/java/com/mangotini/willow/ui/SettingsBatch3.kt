@@ -47,6 +47,7 @@ import com.mangotini.willow.domain.HelpContent
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackingFor
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
@@ -65,8 +66,7 @@ fun LazyListScope.settingsBatch3Items(
     state: WillowUiState,
     viewModel: MainViewModel,
     onOpenHelp: () -> Unit,
-    onOpenDiagnostics: () -> Unit,
-    onOpenClinician: () -> Unit
+    onOpenDiagnostics: () -> Unit
 ) {
     // ------------------------------------------------------------------ Flexible reminders
     if (section == "REMINDERS") item(key = "batch3_reminders") {
@@ -227,11 +227,6 @@ fun LazyListScope.settingsBatch3Items(
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
             ) { Text(stringResource(R.string.action_open_help)) }
-            FilledTonalButton(
-                onClick = onOpenClinician,
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
-            ) { Text(stringResource(R.string.patterns_clinician_button)) }
             OutlinedButton(
                 onClick = onOpenDiagnostics,
                 shape = CircleShape,
@@ -260,16 +255,16 @@ private fun StartFreshCard(viewModel: MainViewModel) {
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 6.dp)
         )
-        OutlinedButton(
+        WillowRow(
+            title = stringResource(R.string.settail_erase_all),
+            titleColor = MaterialTheme.colorScheme.error,
+            showChevron = false,
             onClick = {
                 typed = ""
                 showDialog = true
             },
-            shape = CircleShape,
-            modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
-        ) {
-            Text(stringResource(R.string.start_fresh_button), color = MaterialTheme.colorScheme.error)
-        }
+            modifier = Modifier.padding(top = 6.dp)
+        )
     }
     if (showDialog) {
         AlertDialog(
@@ -314,37 +309,30 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
     val settings = state.reminders
     // Which time is being edited: "period", "daily", "pill", "appointment", "backup", "quietStart", "quietEnd".
     var timeTarget by remember { mutableStateOf<String?>(null) }
-    val now = remember(settings) { java.time.LocalDateTime.now() }
-    val lines = remember(settings) { ReminderPlan.describe(settings, now) }
     val anyOn = settings.periodEnabled || settings.dailyLogEnabled || settings.pillEnabled ||
         settings.appointmentEnabled || settings.backupEnabled
+    val enabledCount = listOf(
+        settings.periodEnabled,
+        settings.dailyLogEnabled,
+        settings.pillEnabled,
+        settings.appointmentEnabled,
+        settings.backupEnabled
+    ).count { it }
 
     WillowCard {
         SectionLabel(text = stringResource(R.string.settings_reminders_label), color = WillowColors.Plum)
         Text(
-            text = stringResource(R.string.settings_reminders_title),
+            text = if (enabledCount > 0) {
+                stringResource(R.string.reminders_status_on, enabledCount)
+            } else {
+                stringResource(R.string.reminders_status_none)
+            },
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 8.dp).semantics { heading() }
         )
-        Text(
-            text = stringResource(R.string.reminders_explainer),
-            style = MaterialTheme.typography.bodySmall,
-            color = WillowColors.Muted,
-            modifier = Modifier.padding(top = 2.dp)
-        )
 
-        // ------------------------------------------------ What is set, and one-tap silence
-        Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
-            lines.forEach { line ->
-                Text(
-                    text = "• $line",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 3.dp)
-                )
-            }
-        }
+        // ------------------------------------------------ One-tap silence
         if (settings.silencedAll) {
             Button(
                 onClick = { viewModel.setSilencedAll(false) },
@@ -372,18 +360,17 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             days = settings.periodDays,
             onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(periodDays = days) } }
         )
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            listOf(1, 2, 3).forEach { daysBefore ->
-                ChoiceChip(
-                    label = pluralStringResource(R.plurals.reminder_days_before, daysBefore, daysBefore),
-                    selected = settings.periodDaysBefore == daysBefore,
-                    onClick = { viewModel.setPeriodReminderDays(daysBefore) }
-                )
-            }
+        if (settings.periodEnabled) {
+            SettingStepper(
+                title = stringResource(R.string.settail_days_before),
+                subtitle = stringResource(R.string.settail_days_before_sub),
+                value = pluralStringResource(R.plurals.settail_days_count, settings.periodDaysBefore, settings.periodDaysBefore),
+                onDecrease = { viewModel.setPeriodReminderDays(settings.periodDaysBefore - 1) },
+                onIncrease = { viewModel.setPeriodReminderDays(settings.periodDaysBefore + 1) },
+                canDecrease = settings.periodDaysBefore > 1,
+                canIncrease = settings.periodDaysBefore < 7,
+                modifier = Modifier.padding(top = 8.dp)
+            )
         }
 
         SettingDivider()
@@ -399,23 +386,25 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             days = settings.dailyLogDays,
             onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(dailyLogDays = days) } }
         )
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.reminder_skip_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
-                Text(
-                    text = stringResource(R.string.reminder_skip_sub),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WillowColors.Muted
+        if (settings.dailyLogEnabled) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.reminder_skip_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                    Text(
+                        text = stringResource(R.string.reminder_skip_sub),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                WillowSwitch(
+                    checked = settings.skipDailyWhenLogged,
+                    onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(skipDailyWhenLogged = it) } }
                 )
             }
-            Spacer(modifier = Modifier.width(10.dp))
-            WillowSwitch(
-                checked = settings.skipDailyWhenLogged,
-                onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(skipDailyWhenLogged = it) } }
-            )
         }
 
         SettingDivider()

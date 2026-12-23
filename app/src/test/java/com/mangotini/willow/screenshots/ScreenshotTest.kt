@@ -127,7 +127,15 @@ class ScreenshotTest {
         val state = sampleState()
         compose.setContent {
             WillowTheme {
-                TodayScreen(state = state, onOpenLog = {}, onOpenCalendar = {}, onOpenCycles = {})
+                TodayScreen(
+                    state = state,
+                    onOpenLog = {},
+                    onOpenCycles = {},
+                    onOpenSettingsLogging = {},
+                    onOpenSettingsUpdates = {},
+                    onDismissUpdate = {},
+                    onOpenPatterns = {}
+                )
             }
         }
         capture("01-today")

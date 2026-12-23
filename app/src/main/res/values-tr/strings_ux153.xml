@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Güncelleme hazır · %1$s (derleme %2$d)</string>
+    <string name="reminders_status_none">Açık hatırlatıcı yok</string>
+    <string name="reminders_status_on">%1$d hatırlatıcı açık</string>
+    <string name="charts_patterns_link">Örüntüler — eğilimler ve içgörüler</string>
+    <string name="cycles_using_history_link">Geçmişiniz kullanılıyor (%1$d döngü) · Ayarlar’dan değiştirin</string>
+    <string name="cycles_using_settings_link">Ayarlarınız kullanılıyor · Ayarlar’dan değiştirin</string>
+    <string name="log_flow_one_tap_short">Kaydetmek için dokunun. Lekelenme adet günü sayılmaz.</string>
+    <string name="log_add_details_short">Belirtiler, ruh hali, not ve isteğe bağlı gruplar</string>
+    <string name="action_done">Bitti</string>
+    <string name="log_group_none">Yok</string>
+    <string name="log_group_added">%1$d eklendi</string>
+    <string name="settings_summary_reminders_none">Açık hatırlatıcı yok</string>
+    <string name="settings_summary_reminders_on">%1$d hatırlatıcı açık</string>
+    <string name="settings_summary_lock_off">Uygulama kilidi kapalı</string>
+    <string name="settings_summary_lock_on">Uygulama kilidi açık</string>
+    <string name="settings_summary_hc_off">Health Connect kapalı</string>
+    <string name="settings_summary_hc_on">Health Connect açık</string>
+    <string name="settings_summary_backup_off">Otomatik yedek kapalı</string>
+    <string name="settings_summary_backup_on">Otomatik yedek açık</string>
+    <string name="set_prediction_advanced">Tahmin ayarları</string>
+    <string name="set_log_groups_row">Kayıt grupları</string>
+    <string name="set_log_groups_count">%2$d gruptan %1$d açık</string>
+    <string name="settail_backup_short">Düz JSON dosyası. Geri yükleme bu telefondaki her şeyi değiştirir.</string>
+    <string name="settail_share_short">Bir dosya oluşturun ve telefonun paylaşım menüsüyle gönderin.</string>
+    <string name="patterns_vitals">Yaşamsal değerler</string>
+</resources>

@@ -2,6 +2,7 @@ package com.mangotini.willow.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -22,10 +24,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +46,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -57,16 +60,17 @@ import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.Locale
-import kotlin.math.roundToInt
 
 /**
- * The Charts tab. The main view is a stack of charts built from the logged days. The cycle
- * list, averages and cycle insights sit in the Cycles sub-page behind the "Cycles" button.
- * All charts use Compose rows, so they mirror cleanly in right-to-left languages.
+ * The Charts tab. The main view holds only the cycle charts built from logged days (empty
+ * charts are hidden). The cycle list, averages and cycle insights sit in the "Your cycles"
+ * sub-page behind the text button in the header. All charts use Compose rows, so they mirror
+ * cleanly in right-to-left languages.
  */
 @Composable
 fun CyclesScreen(
@@ -75,14 +79,22 @@ fun CyclesScreen(
     onLogPastPeriod: (LocalDate) -> Unit = {},
     onDeleteCycle: (LocalDate) -> Unit = {},
     onOpenLog: (LocalDate) -> Unit = {},
-    onSetLearnFromHistory: (Boolean) -> Unit = {},
+    onOpenSettingsLogging: () -> Unit = {},
     onOpenPatterns: () -> Unit = {}
 ) {
     val today = prediction.today
     var showCycles by rememberSaveable { mutableStateOf(false) }
     var showPastDialog by remember { mutableStateOf(false) }
+    var showBasis by rememberSaveable { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<CycleRecord?>(null) }
     BackHandler(enabled = showCycles) { showCycles = false }
+
+    val cycles = prediction.cycles
+    val hasCycleLength = cycles.any { it.cycleLengthDays != null }
+    val hasPeriodLength = cycles.isNotEmpty()
+    val hasFlow = logs.values.any { it.flow != null }
+    val hasSymptoms = logs.values.any { it.symptoms.isNotEmpty() || it.moods.isNotEmpty() }
+    val hasAnyChart = hasCycleLength || hasPeriodLength || hasFlow || hasSymptoms
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -91,49 +103,68 @@ fun CyclesScreen(
     ) {
         if (!showCycles) {
             item {
-                Column(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp)) {
-                    Text(
-                        text = stringResource(R.string.charts_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = WillowColors.Ink,
-                        modifier = Modifier.semantics { heading() }
-                    )
-                    Text(
-                        text = stringResource(R.string.charts_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted
-                    )
+                Row(
+                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.charts_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                        Text(
+                            text = stringResource(R.string.charts_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
+                    TextButton(
+                        onClick = { showCycles = true },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.cycles_title))
+                    }
+                }
+            }
+            if (hasCycleLength) {
+                item { CycleLengthChart(cycles = cycles) }
+            }
+            if (hasPeriodLength) {
+                item { PeriodLengthChart(cycles = cycles) }
+            }
+            if (hasFlow) {
+                item { FlowMixChart(logs = logs.values) }
+            }
+            if (hasSymptoms) {
+                item { SymptomByCycleDayChart(logs = logs.values, prediction = prediction) }
+            }
+            if (!hasAnyChart) {
+                item {
+                    WillowCard {
+                        Text(
+                            text = stringResource(R.string.charts_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = WillowColors.Muted
+                        )
+                        TextButton(
+                            onClick = { showPastDialog = true },
+                            modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp)
+                        ) {
+                            Text(stringResource(R.string.cycles_log_past_period))
+                        }
+                    }
                 }
             }
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        onClick = { showCycles = true },
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("charts_cycles_button")
-                    ) {
-                        Text(stringResource(R.string.charts_cycles_button))
-                    }
-                    FilledTonalButton(
-                        onClick = onOpenPatterns,
-                        shape = CircleShape,
-                        modifier = Modifier.weight(1f).height(48.dp)
-                    ) {
-                        Text(stringResource(R.string.cycles_patterns))
-                    }
+                WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp)) {
+                    WillowRow(
+                        title = stringResource(R.string.charts_patterns_link),
+                        onClick = onOpenPatterns
+                    )
                 }
             }
-            item { CycleLengthChart(cycles = prediction.cycles) }
-            item { PeriodLengthChart(cycles = prediction.cycles) }
-            item { FlowMixChart(logs = logs.values) }
-            item { SymptomByCycleDayChart(logs = logs.values, prediction = prediction) }
-            item { SleepChart(logs = logs.values) }
-            item { TemperatureChart(logs = logs.values) }
-            item { WeightChart(logs = logs.values) }
-            item { PainChart(logs = logs.values) }
             item {
                 Text(
                     text = stringResource(R.string.cycles_footer),
@@ -151,12 +182,12 @@ fun CyclesScreen(
                     IconButton(onClick = { showCycles = false }, modifier = Modifier.size(48.dp)) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.charts_back_to_charts),
+                            contentDescription = stringResource(R.string.action_back),
                             tint = WillowColors.Ink
                         )
                     }
                     Spacer(modifier = Modifier.width(4.dp))
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.cycles_title),
                             style = MaterialTheme.typography.headlineMedium,
@@ -169,26 +200,56 @@ fun CyclesScreen(
                             color = WillowColors.Muted
                         )
                     }
+                    TextButton(
+                        onClick = { showPastDialog = true },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.cycles_log_past_period))
+                    }
                 }
             }
             item {
-                Button(
-                    onClick = { showPastDialog = true },
-                    shape = CircleShape,
-                    modifier = Modifier.fillMaxWidth().height(48.dp)
-                ) {
-                    Text(stringResource(R.string.cycles_log_past_period))
-                }
-            }
-            item {
-                CycleLengthSourceCard(
+                YourCyclesSummaryCard(
                     prediction = prediction,
-                    onSetLearnFromHistory = onSetLearnFromHistory
+                    onOpenSettingsLogging = onOpenSettingsLogging
                 )
             }
-            item { PredictionBasisCard(prediction) }
-            item { CycleSummaryCard(prediction) }
-            item { RegularityCard(prediction) }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    WillowCard(
+                        modifier = Modifier
+                            .heightIn(min = 56.dp)
+                            .clickable { showBasis = !showBasis },
+                        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.prediction_basis_label),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = WillowColors.Ink,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = prediction.certainty.label,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WillowColors.Muted
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                if (showBasis) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                                contentDescription = null,
+                                tint = WillowColors.Muted
+                            )
+                        }
+                    }
+                    if (showBasis) {
+                        PredictionBasisCard(prediction)
+                    }
+                }
+            }
             item { CycleHistoryCard(prediction, onOpenLog = onOpenLog, onDelete = { pendingDelete = it }) }
             item {
                 Text(
@@ -236,8 +297,15 @@ fun CyclesScreen(
 
 // ====================================================================== Cycles sub-page cards
 
+/**
+ * One summary card for "Your cycles": the three averages, the regularity status line and a
+ * quiet line that says where the numbers come from and links to Settings > Logging.
+ */
 @Composable
-private fun CycleSummaryCard(prediction: CyclePrediction) {
+private fun YourCyclesSummaryCard(
+    prediction: CyclePrediction,
+    onOpenSettingsLogging: () -> Unit
+) {
     val insights = prediction.insights
     WillowCard(contentPadding = PaddingValues(16.dp)) {
         Row(
@@ -268,70 +336,60 @@ private fun CycleSummaryCard(prediction: CyclePrediction) {
                 caption = if (insights.variationDays != null) stringResource(R.string.cycles_caption_longest_shortest) else stringResource(R.string.cycles_caption_needs_two)
             )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                Icons.Rounded.Info,
-                contentDescription = null,
-                tint = WillowColors.Muted,
-                modifier = Modifier.size(16.dp)
+        val (title, body, tint) = when (insights.isRegular) {
+            true -> Triple(
+                stringResource(R.string.cycles_regular_title),
+                pluralStringResource(R.plurals.cycles_regular_body, insights.variationDays ?: 0, insights.variationDays ?: 0),
+                WillowColors.Sage
             )
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = stringResource(R.string.cycles_typical_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = WillowColors.Muted
+            false -> Triple(
+                stringResource(R.string.cycles_vary_title),
+                stringResource(R.string.cycles_vary_body, insights.variationDays ?: 0),
+                WillowColors.Amber
+            )
+            null -> Triple(
+                stringResource(R.string.cycles_keep_logging_title),
+                stringResource(R.string.cycles_keep_logging_body),
+                WillowColors.Plum
             )
         }
-    }
-}
-
-private data class Quad(val title: String, val body: String, val tint: Color, val background: Color)
-
-@Composable
-private fun RegularityCard(prediction: CyclePrediction) {
-    val insights = prediction.insights
-    val (title, body, tint, background) = when (insights.isRegular) {
-        true -> Quad(
-            stringResource(R.string.cycles_regular_title),
-            pluralStringResource(R.plurals.cycles_regular_body, insights.variationDays ?: 0, insights.variationDays ?: 0),
-            WillowColors.Sage,
-            WillowColors.SageSoft
-        )
-        false -> Quad(
-            stringResource(R.string.cycles_vary_title),
-            stringResource(R.string.cycles_vary_body, insights.variationDays ?: 0),
-            WillowColors.Amber,
-            WillowColors.AmberSoft
-        )
-        null -> Quad(
-            stringResource(R.string.cycles_keep_logging_title),
-            stringResource(R.string.cycles_keep_logging_body),
-            WillowColors.Plum,
-            WillowColors.PlumSoft
-        )
-    }
-    Surface(color = background, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+            verticalAlignment = Alignment.Top
+        ) {
             Icon(
                 Icons.Rounded.CheckCircle,
                 contentDescription = null,
                 tint = tint,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(20.dp)
             )
-            Spacer(modifier = Modifier.width(10.dp))
-            Column {
-                Text(text = title, style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+            Spacer(modifier = Modifier.width(8.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
                 Text(
                     text = body,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Ink,
-                    modifier = Modifier.padding(top = 3.dp)
+                    modifier = Modifier.padding(top = 2.dp)
                 )
             }
         }
+        Text(
+            text = if (prediction.usingHistory) {
+                stringResource(R.string.cycles_using_history_link, insights.cycleCount)
+            } else {
+                stringResource(R.string.cycles_using_settings_link)
+            },
+            style = MaterialTheme.typography.labelLarge,
+            color = WillowColors.Plum,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp)
+                .heightIn(min = 48.dp)
+                .clip(MaterialTheme.shapes.small)
+                .clickable(onClick = onOpenSettingsLogging)
+                .padding(vertical = 12.dp)
+        )
     }
 }
 
@@ -398,33 +456,39 @@ private fun CycleHistoryRow(
     onOpenLog: () -> Unit,
     onDelete: () -> Unit
 ) {
+    var menuOpen by remember { mutableStateOf(false) }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(top = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .width(5.dp)
-                .height(38.dp)
-                .clip(CircleShape)
-                .background(if (isCurrent) WillowColors.Plum else WillowColors.Rose)
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.cycles_started, DateMath.formatFull(cycle.start)),
-                style = MaterialTheme.typography.titleSmall,
-                color = WillowColors.Ink
+        Row(
+            modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.small).clickable(onClick = onOpenLog),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(5.dp)
+                    .height(38.dp)
+                    .clip(CircleShape)
+                    .background(if (isCurrent) WillowColors.Plum else WillowColors.Rose)
             )
-            Text(
-                text = if (cycle.cycleLengthDays != null) {
-                    stringResource(R.string.cycles_length_summary, cycle.cycleLengthDays, cycle.periodLengthDays)
-                } else {
-                    pluralStringResource(R.plurals.cycles_current_summary, cycle.periodLengthDays, cycle.periodLengthDays)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = WillowColors.Muted
-            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.cycles_started, DateMath.formatFull(cycle.start)),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = WillowColors.Ink
+                )
+                Text(
+                    text = if (cycle.cycleLengthDays != null) {
+                        stringResource(R.string.cycles_length_summary, cycle.cycleLengthDays, cycle.periodLengthDays)
+                    } else {
+                        pluralStringResource(R.plurals.cycles_current_summary, cycle.periodLengthDays, cycle.periodLengthDays)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+            }
         }
         if (isCurrent) {
             Surface(color = WillowColors.PlumSoft, shape = CircleShape) {
@@ -435,10 +499,33 @@ private fun CycleHistoryRow(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 )
             }
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(2.dp))
         }
-        TextButton(onClick = onDelete) {
-            Text(stringResource(R.string.cycles_delete), color = MaterialTheme.colorScheme.error)
+        Box {
+            IconButton(
+                onClick = { menuOpen = true },
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    Icons.Rounded.MoreVert,
+                    contentDescription = stringResource(R.string.cycles_delete),
+                    tint = WillowColors.Muted
+                )
+            }
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = stringResource(R.string.cycles_delete),
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    },
+                    onClick = {
+                        menuOpen = false
+                        onDelete()
+                    }
+                )
+            }
         }
     }
 }
@@ -646,112 +733,6 @@ private fun SymptomByCycleDayChart(logs: Collection<DayLog>, prediction: CyclePr
     BarChartCard(
         title = stringResource(R.string.charts_symptom_title),
         bars = bars,
-        stats = stats
-    )
-}
-
-@Composable
-private fun SleepChart(logs: Collection<DayLog>) {
-    val points = logs.filter { it.sleepHours != null && it.sleepHours in 0.0..24.0 }
-        .sortedBy { it.date }.takeLast(14)
-    val bars = points.mapIndexed { index, log ->
-        val value = log.sleepHours?.toFloat() ?: 0f
-        ChartBar(
-            label = DateMath.formatDayMonth(log.date),
-            valueText = fmt(value, 1),
-            fraction = value / 12f,
-            color = if (index == points.lastIndex) WillowColors.Plum else WillowColors.Sage
-        )
-    }
-    val values = points.mapNotNull { it.sleepHours?.toFloat() }
-    val stats = if (values.isEmpty()) emptyList() else listOf(
-        stringResource(R.string.charts_stat_average, fmt(values.average().toFloat(), 1)),
-        stringResource(R.string.charts_stat_latest, fmt(values.last(), 1)),
-        stringResource(R.string.charts_stat_count, values.size)
-    )
-    BarChartCard(
-        title = stringResource(R.string.charts_sleep_title),
-        bars = bars,
-        stats = stats
-    )
-}
-
-@Composable
-private fun TemperatureChart(logs: Collection<DayLog>) {
-    data class Reading(val date: LocalDate, val value: Double)
-    val readings = logs.mapNotNull { log ->
-        val value = log.temperatureC ?: log.temperatureEveningC
-        if (value != null && value > 0) Reading(log.date, value) else null
-    }.sortedBy { it.date }.takeLast(14)
-    val bars = readings.mapIndexed { index, reading ->
-        ChartBar(
-            label = DateMath.formatDayMonth(reading.date),
-            valueText = fmt(reading.value.toFloat(), 1),
-            fraction = ((reading.value - 35.0).toFloat() / 5f).coerceIn(0.06f, 1f),
-            color = if (index == readings.lastIndex) WillowColors.Plum else WillowColors.Rose
-        )
-    }
-    val values = readings.map { it.value.toFloat() }
-    val stats = if (values.isEmpty()) emptyList() else listOf(
-        stringResource(R.string.charts_stat_average, fmt(values.average().toFloat(), 1)),
-        stringResource(R.string.charts_stat_latest, fmt(values.last(), 1)),
-        stringResource(R.string.charts_stat_count, values.size)
-    )
-    BarChartCard(
-        title = stringResource(R.string.charts_temperature_title),
-        bars = bars,
-        stats = stats
-    )
-}
-
-@Composable
-private fun WeightChart(logs: Collection<DayLog>) {
-    val points = logs.filter { it.weightKg != null && it.weightKg > 0.0 }
-        .sortedBy { it.date }.takeLast(14)
-    val values = points.mapNotNull { it.weightKg?.toFloat() }
-    val low = values.minOrNull() ?: 0f
-    val high = values.maxOrNull() ?: 1f
-    val span = (high - low).takeIf { it > 0.1f } ?: 1f
-    val bars = points.mapIndexed { index, log ->
-        val value = log.weightKg?.toFloat() ?: 0f
-        ChartBar(
-            label = DateMath.formatDayMonth(log.date),
-            valueText = fmt(value, 1),
-            fraction = 0.25f + 0.7f * ((value - low) / span),
-            color = if (index == points.lastIndex) WillowColors.Plum else WillowColors.Amber
-        )
-    }
-    val stats = if (values.isEmpty()) emptyList() else listOf(
-        stringResource(R.string.charts_stat_latest, fmt(values.last(), 1)),
-        stringResource(R.string.charts_stat_average, fmt(values.average().toFloat(), 1)),
-        stringResource(R.string.charts_stat_count, values.size)
-    )
-    BarChartCard(
-        title = stringResource(R.string.charts_weight_title),
-        bars = bars,
-        stats = stats
-    )
-}
-
-@Composable
-private fun PainChart(logs: Collection<DayLog>) {
-    val headache = logs.count { it.headache != null }
-    val back = logs.count { it.backPain != null }
-    val breast = logs.count { it.breastTenderness != null }
-    val total = logs.count { it.headache != null || it.backPain != null || it.breastTenderness != null }
-    val max = maxOf(headache, back, breast, 1)
-    val bars = listOf(
-        ChartBar(stringResource(R.string.log_headache), fmt(headache.toFloat()), headache.toFloat() / max, WillowColors.Plum),
-        ChartBar(stringResource(R.string.log_back_pain), fmt(back.toFloat()), back.toFloat() / max, WillowColors.Rose),
-        ChartBar(stringResource(R.string.log_breast_tenderness), fmt(breast.toFloat()), breast.toFloat() / max, WillowColors.Amber)
-    )
-    val stats = if (total == 0) emptyList() else listOf(
-        stringResource(R.string.charts_stat_days, total),
-        stringResource(R.string.charts_stat_count, headache + back + breast)
-    )
-    BarChartCard(
-        title = stringResource(R.string.charts_pain_title),
-        bars = if (total == 0) emptyList() else bars,
         stats = stats
     )
 }

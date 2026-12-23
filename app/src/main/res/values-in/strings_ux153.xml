@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Pembaruan siap · %1$s (build %2$d)</string>
+    <string name="reminders_status_none">Tidak ada pengingat aktif</string>
+    <string name="reminders_status_on">%1$d pengingat aktif</string>
+    <string name="charts_patterns_link">Pola — tren dan wawasan</string>
+    <string name="cycles_using_history_link">Memakai riwayat Anda (%1$d siklus) · Ubah di Pengaturan</string>
+    <string name="cycles_using_settings_link">Memakai pengaturan Anda · Ubah di Pengaturan</string>
+    <string name="log_flow_one_tap_short">Ketuk untuk menyimpan. Bercak tidak dihitung sebagai hari haid.</string>
+    <string name="log_add_details_short">Gejala, suasana hati, catatan dan grup opsional</string>
+    <string name="action_done">Selesai</string>
+    <string name="log_group_none">Tidak ada</string>
+    <string name="log_group_added">%1$d ditambahkan</string>
+    <string name="settings_summary_reminders_none">Tidak ada pengingat aktif</string>
+    <string name="settings_summary_reminders_on">%1$d pengingat aktif</string>
+    <string name="settings_summary_lock_off">Kunci aplikasi mati</string>
+    <string name="settings_summary_lock_on">Kunci aplikasi aktif</string>
+    <string name="settings_summary_hc_off">Health Connect mati</string>
+    <string name="settings_summary_hc_on">Health Connect aktif</string>
+    <string name="settings_summary_backup_off">Cadangan otomatis mati</string>
+    <string name="settings_summary_backup_on">Cadangan otomatis aktif</string>
+    <string name="set_prediction_advanced">Pengaturan prediksi</string>
+    <string name="set_log_groups_row">Grup catatan</string>
+    <string name="set_log_groups_count">%1$d dari %2$d aktif</string>
+    <string name="settail_backup_short">Berkas JSON biasa. Pemulihan mengganti semua data di ponsel ini.</string>
+    <string name="settail_share_short">Buat berkas dan kirim lewat menu berbagi ponsel.</string>
+    <string name="patterns_vitals">Vital</string>
+</resources>

@@ -3,7 +3,7 @@
     <!-- Bottom navigation tabs -->
     <string name="root_tab_today">Сегодня</string>
     <string name="root_tab_calendar">Календарь</string>
-    <string name="root_tab_cycles">Циклы</string>
+    <string name="root_tab_cycles">Графики</string>
     <string name="root_tab_settings">Настройки</string>
     <!-- Diagnostics screen -->
     <string name="diagui_subject">Диагностика Willow</string>

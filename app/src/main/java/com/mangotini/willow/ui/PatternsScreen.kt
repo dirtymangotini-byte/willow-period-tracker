@@ -1,6 +1,7 @@
 package com.mangotini.willow.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,13 +21,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,7 +54,9 @@ import com.mangotini.willow.domain.Trends
 import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.WillowRow
 import com.mangotini.willow.ui.theme.WillowColors
+import java.time.LocalDate
 import java.util.Locale
 
 /**
@@ -62,6 +71,9 @@ fun PatternsScreen(
     onOpenClinicianSummary: () -> Unit = {}
 ) {
     val insightCards = remember(logs, prediction) { CycleInsightEngine.build(prediction, logs) }
+    val hasTemperature = logs.any { (it.temperatureC ?: it.temperatureEveningC)?.let { v -> v > 0 } == true }
+    val hasWeight = logs.any { it.weightKg != null && it.weightKg > 0.0 }
+    var showVitals by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -115,15 +127,6 @@ fun PatternsScreen(
         }
 
         // ------------------------------------------------------------------ Cycle insight cards
-        item {
-            OutlinedButton(
-                onClick = onOpenClinicianSummary,
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().height(48.dp)
-            ) {
-                Text(stringResource(R.string.patterns_clinician_button))
-            }
-        }
         item {
             Text(
                 text = stringResource(R.string.patterns_insights_title),
@@ -299,6 +302,48 @@ fun PatternsScreen(
             }
         }
 
+        // ------------------------------------------------------------------ Vitals (moved from Charts)
+        if (hasTemperature || hasWeight) {
+            item {
+                WillowCard(
+                    modifier = Modifier.heightIn(min = 56.dp).clickable { showVitals = !showVitals },
+                    contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
+                ) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = stringResource(R.string.patterns_vitals),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            if (showVitals) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = WillowColors.Muted
+                        )
+                    }
+                }
+            }
+            if (showVitals) {
+                if (hasTemperature) {
+                    item { TemperatureChart(logs = logs) }
+                }
+                if (hasWeight) {
+                    item { WeightChart(logs = logs) }
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ Clinician summary link
+        item {
+            WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp)) {
+                WillowRow(
+                    title = stringResource(R.string.patterns_clinician_button),
+                    onClick = onOpenClinicianSummary
+                )
+            }
+        }
+
         item {
             Text(
                 text = stringResource(R.string.patterns_footer),
@@ -469,4 +514,117 @@ private fun CountRow(label: String, count: Int, maxCount: Int, color: Color) {
             modifier = Modifier.padding(start = 8.dp).width(24.dp)
         )
     }
+}
+
+// ====================================================================== Vitals charts (moved from Charts)
+
+private data class VitalsBar(val label: String, val valueText: String, val fraction: Float, val color: Color)
+
+private fun vitalsFmt(value: Float): String = String.format(Locale.getDefault(), "%.1f", value)
+
+@Composable
+private fun VitalsBarCard(title: String, bars: List<VitalsBar>, stats: List<String>) {
+    WillowCard {
+        SectionLabel(text = title)
+        Row(
+            modifier = Modifier.fillMaxWidth().height(150.dp).padding(top = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.Bottom
+        ) {
+            bars.forEach { bar ->
+                Column(
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Bottom
+                ) {
+                    Text(
+                        text = bar.valueText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = WillowColors.Ink,
+                        maxLines = 1
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.68f)
+                            .fillMaxHeight(bar.fraction.coerceIn(0.06f, 1f) * 0.78f)
+                            .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                            .background(bar.color)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = bar.label,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        maxLines = 2
+                    )
+                }
+            }
+        }
+        if (stats.isNotEmpty()) {
+            Text(
+                text = stats.joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(top = 10.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun TemperatureChart(logs: List<DayLog>) {
+    data class Reading(val date: LocalDate, val value: Double)
+    val readings = logs.mapNotNull { log ->
+        val value = log.temperatureC ?: log.temperatureEveningC
+        if (value != null && value > 0) Reading(log.date, value) else null
+    }.sortedBy { it.date }.takeLast(14)
+    val bars = readings.mapIndexed { index, reading ->
+        VitalsBar(
+            label = DateMath.formatDayMonth(reading.date),
+            valueText = vitalsFmt(reading.value.toFloat()),
+            fraction = ((reading.value - 35.0).toFloat() / 5f).coerceIn(0.06f, 1f),
+            color = if (index == readings.lastIndex) WillowColors.Plum else WillowColors.Rose
+        )
+    }
+    val values = readings.map { it.value.toFloat() }
+    val stats = if (values.isEmpty()) emptyList() else listOf(
+        stringResource(R.string.charts_stat_average, vitalsFmt(values.average().toFloat())),
+        stringResource(R.string.charts_stat_latest, vitalsFmt(values.last())),
+        stringResource(R.string.charts_stat_count, values.size)
+    )
+    VitalsBarCard(
+        title = stringResource(R.string.charts_temperature_title),
+        bars = bars,
+        stats = stats
+    )
+}
+
+@Composable
+private fun WeightChart(logs: List<DayLog>) {
+    val points = logs.filter { it.weightKg != null && it.weightKg > 0.0 }
+        .sortedBy { it.date }.takeLast(14)
+    val values = points.mapNotNull { it.weightKg?.toFloat() }
+    val low = values.minOrNull() ?: 0f
+    val high = values.maxOrNull() ?: 1f
+    val span = (high - low).takeIf { it > 0.1f } ?: 1f
+    val bars = points.mapIndexed { index, log ->
+        val value = log.weightKg?.toFloat() ?: 0f
+        VitalsBar(
+            label = DateMath.formatDayMonth(log.date),
+            valueText = vitalsFmt(value),
+            fraction = 0.25f + 0.7f * ((value - low) / span),
+            color = if (index == points.lastIndex) WillowColors.Plum else WillowColors.Amber
+        )
+    }
+    val stats = if (values.isEmpty()) emptyList() else listOf(
+        stringResource(R.string.charts_stat_latest, vitalsFmt(values.last())),
+        stringResource(R.string.charts_stat_average, vitalsFmt(values.average().toFloat())),
+        stringResource(R.string.charts_stat_count, values.size)
+    )
+    VitalsBarCard(
+        title = stringResource(R.string.charts_weight_title),
+        bars = bars,
+        stats = stats
+    )
 }

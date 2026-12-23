@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Update bereit · %1$s (Build %2$d)</string>
+    <string name="reminders_status_none">Keine Erinnerungen aktiv</string>
+    <string name="reminders_status_on">%1$d Erinnerungen aktiv</string>
+    <string name="charts_patterns_link">Muster — Trends und Erkenntnisse</string>
+    <string name="cycles_using_history_link">Aus deinem Verlauf (%1$d Zyklen) · In Einstellungen ändern</string>
+    <string name="cycles_using_settings_link">Aus deinen Einstellungen · In Einstellungen ändern</string>
+    <string name="log_flow_one_tap_short">Tippen zum Speichern. Schmierblutung zählt nicht als Periodentag.</string>
+    <string name="log_add_details_short">Symptome, Stimmung, Notiz und optionale Gruppen</string>
+    <string name="action_done">Fertig</string>
+    <string name="log_group_none">Keine</string>
+    <string name="log_group_added">%1$d hinzugefügt</string>
+    <string name="settings_summary_reminders_none">Keine Erinnerungen aktiv</string>
+    <string name="settings_summary_reminders_on">%1$d Erinnerungen aktiv</string>
+    <string name="settings_summary_lock_off">App-Sperre aus</string>
+    <string name="settings_summary_lock_on">App-Sperre an</string>
+    <string name="settings_summary_hc_off">Health Connect aus</string>
+    <string name="settings_summary_hc_on">Health Connect an</string>
+    <string name="settings_summary_backup_off">Automatische Sicherung aus</string>
+    <string name="settings_summary_backup_on">Automatische Sicherung an</string>
+    <string name="set_prediction_advanced">Vorhersage-Einstellungen</string>
+    <string name="set_log_groups_row">Protokollgruppen</string>
+    <string name="set_log_groups_count">%1$d von %2$d an</string>
+    <string name="settail_backup_short">Einfache JSON-Datei. Wiederherstellen ersetzt alles auf diesem Telefon.</string>
+    <string name="settail_share_short">Datei erstellen und über das Teilen-Menü des Telefons senden.</string>
+    <string name="patterns_vitals">Vitalwerte</string>
+</resources>

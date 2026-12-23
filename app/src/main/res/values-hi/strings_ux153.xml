@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">अपडेट तैयार · %1$s (बिल्ड %2$d)</string>
+    <string name="reminders_status_none">कोई रिमाइंडर चालू नहीं</string>
+    <string name="reminders_status_on">%1$d रिमाइंडर चालू</string>
+    <string name="charts_patterns_link">पैटर्न — रुझान और जानकारी</string>
+    <string name="cycles_using_history_link">आपके रिकॉर्ड से (%1$d साइकिल) · सेटिंग्स में बदलें</string>
+    <string name="cycles_using_settings_link">आपकी सेटिंग्स से · सेटिंग्स में बदलें</string>
+    <string name="log_flow_one_tap_short">सेव करने के लिए टैप करें। स्पॉटिंग को पीरियड दिन नहीं गिना जाता।</string>
+    <string name="log_add_details_short">लक्षण, मूड, नोट और वैकल्पिक समूह</string>
+    <string name="action_done">हो गया</string>
+    <string name="log_group_none">कोई नहीं</string>
+    <string name="log_group_added">%1$d जोड़े गए</string>
+    <string name="settings_summary_reminders_none">कोई रिमाइंडर चालू नहीं</string>
+    <string name="settings_summary_reminders_on">%1$d रिमाइंडर चालू</string>
+    <string name="settings_summary_lock_off">ऐप लॉक बंद</string>
+    <string name="settings_summary_lock_on">ऐप लॉक चालू</string>
+    <string name="settings_summary_hc_off">Health Connect बंद</string>
+    <string name="settings_summary_hc_on">Health Connect चालू</string>
+    <string name="settings_summary_backup_off">ऑटो बैकअप बंद</string>
+    <string name="settings_summary_backup_on">ऑटो बैकअप चालू</string>
+    <string name="set_prediction_advanced">भविष्यवाणी सेटिंग्स</string>
+    <string name="set_log_groups_row">लॉग समूह</string>
+    <string name="set_log_groups_count">%2$d में से %1$d चालू</string>
+    <string name="settail_backup_short">सादा JSON फ़ाइल। रिस्टोर करने पर इस फ़ोन का सारा डेटा बदल जाता है।</string>
+    <string name="settail_share_short">फ़ाइल बनाएं और फ़ोन के शेयर मेन्यू से भेजें।</string>
+    <string name="patterns_vitals">महत्वपूर्ण संकेत</string>
+</resources>

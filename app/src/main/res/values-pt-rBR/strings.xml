@@ -288,7 +288,7 @@
     <!-- strings_ui_shell.xml -->
     <string name="root_tab_today">Hoje</string>
     <string name="root_tab_calendar">Calendário</string>
-    <string name="root_tab_cycles">Ciclos</string>
+    <string name="root_tab_cycles">Gráficos</string>
     <string name="root_tab_settings">Configurações</string>
     <string name="diagui_subject">Diagnóstico do Willow</string>
     <string name="healthrat_title">Por que o Willow usa o Health Connect</string>

@@ -95,9 +95,11 @@ fun WillowRoot(viewModel: MainViewModel) {
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
+    // Settings can be opened with a group argument, e.g. "settings?group=LOGGING".
+    val baseRoute = route?.substringBefore("?")
     val simpleMode = state.privacy.simpleMode
     val tabs = if (simpleMode) simpleTabs else allTabs
-    val showBar = tabs.any { it.route == route }
+    val showBar = tabs.any { it.route == baseRoute }
 
     fun navigateTab(target: String) {
         navController.navigate(target) {
@@ -118,8 +120,8 @@ fun WillowRoot(viewModel: MainViewModel) {
                         tabs.forEach { tab ->
                             val label = stringResource(tab.labelRes)
                             NavigationBarItem(
-                                selected = route == tab.route,
-                                onClick = { if (route != tab.route) navigateTab(tab.route) },
+                                selected = baseRoute == tab.route,
+                                onClick = { if (baseRoute != tab.route) navigateTab(tab.route) },
                                 icon = { Icon(tab.icon, contentDescription = label) },
                                 label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                                 colors = NavigationBarItemDefaults.colors(
@@ -154,12 +156,10 @@ fun WillowRoot(viewModel: MainViewModel) {
                     TodayScreen(
                         state = state,
                         onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                        onOpenCalendar = { navigateTab("calendar") },
                         onOpenCycles = { navigateTab("cycles") },
-                        onOpenSettings = { navigateTab("settings") },
-                        onLogPastPeriod = { date -> viewModel.logPeriod(date) },
+                        onOpenSettingsLogging = { navController.navigate("settings?group=LOGGING") },
+                        onOpenSettingsUpdates = { navController.navigate("settings?group=ABOUT_DIAG") },
                         onDismissUpdate = { viewModel.dismissUpdate() },
-                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
                         onOpenPatterns = { navController.navigate("patterns") },
                         simpleMode = simpleMode,
                         onOpenMore = { navController.navigate("more") }
@@ -200,7 +200,7 @@ fun WillowRoot(viewModel: MainViewModel) {
                             onLogPastPeriod = { date -> viewModel.logPeriod(date) },
                             onDeleteCycle = { date -> viewModel.deletePeriod(date) },
                             onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                            onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
+                            onOpenSettingsLogging = { navController.navigate("settings?group=LOGGING") },
                             onOpenPatterns = { navController.navigate("patterns") }
                         )
                     }
@@ -224,7 +224,7 @@ fun WillowRoot(viewModel: MainViewModel) {
                     )
                 }
                 composable("learn") {
-                    LearnScreen(onBack = { navController.popBackStack() })
+                    LearnScreen(onBack = { navController.popBackStack() }, phase = state.prediction?.phase)
                 }
                 composable("help") {
                     HelpScreen(onBack = { navController.popBackStack() })
@@ -233,13 +233,23 @@ fun WillowRoot(viewModel: MainViewModel) {
                     DiagnosticsScreen(
                         state = state,
                         viewModel = viewModel,
-                        onBack = { navController.popBackStack() }
+                        onBack = { navController.popBackStack() },
+                        onOpenPrivacy = { navController.navigate("privacy") }
                     )
                 }
-                composable("settings") {
+                composable(
+                    route = "settings?group={group}",
+                    arguments = listOf(navArgument("group") {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    })
+                ) { entry ->
+                    val group = entry.arguments?.getString("group")
                     SettingsScreen(
                         state = state,
                         viewModel = viewModel,
+                        initialGroup = group,
                         onOpenPrivacy = { navController.navigate("privacy") },
                         onOpenImport = { navController.navigate("import") },
                         onOpenLearn = { navController.navigate("learn") },
@@ -252,7 +262,7 @@ fun WillowRoot(viewModel: MainViewModel) {
                 composable("privacy") {
                     PrivacyScreen(
                         onBack = { navController.popBackStack() },
-                        onOpenUpdates = { navController.popBackStack() }
+                        onOpenUpdates = { navController.navigate("settings?group=ABOUT_DIAG") }
                     )
                 }
                 composable("import") {

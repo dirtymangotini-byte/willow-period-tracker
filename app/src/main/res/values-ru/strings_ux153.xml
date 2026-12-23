@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Обновление готово · %1$s (сборка %2$d)</string>
+    <string name="reminders_status_none">Напоминания выключены</string>
+    <string name="reminders_status_on">Включено напоминаний: %1$d</string>
+    <string name="charts_patterns_link">Закономерности — тренды и выводы</string>
+    <string name="cycles_using_history_link">По вашей истории (%1$d циклов) · Изменить в Настройках</string>
+    <string name="cycles_using_settings_link">По вашим настройкам · Изменить в Настройках</string>
+    <string name="log_flow_one_tap_short">Нажмите, чтобы сохранить. Мажущие выделения не считаются днём менструации.</string>
+    <string name="log_add_details_short">Симптомы, настроение, заметка и доп. группы</string>
+    <string name="action_done">Готово</string>
+    <string name="log_group_none">Нет</string>
+    <string name="log_group_added">Добавлено: %1$d</string>
+    <string name="settings_summary_reminders_none">Напоминания выключены</string>
+    <string name="settings_summary_reminders_on">Включено напоминаний: %1$d</string>
+    <string name="settings_summary_lock_off">Блокировка приложения выкл.</string>
+    <string name="settings_summary_lock_on">Блокировка приложения вкл.</string>
+    <string name="settings_summary_hc_off">Health Connect выкл.</string>
+    <string name="settings_summary_hc_on">Health Connect вкл.</string>
+    <string name="settings_summary_backup_off">Автоматическая копия выкл.</string>
+    <string name="settings_summary_backup_on">Автоматическая копия вкл.</string>
+    <string name="set_prediction_advanced">Настройки прогноза</string>
+    <string name="set_log_groups_row">Группы записей</string>
+    <string name="set_log_groups_count">Включено %1$d из %2$d</string>
+    <string name="settail_backup_short">Обычный файл JSON. Восстановление заменит все данные на этом телефоне.</string>
+    <string name="settail_share_short">Создайте файл и отправьте его через меню «Поделиться».</string>
+    <string name="patterns_vitals">Показатели</string>
+</resources>

@@ -159,6 +159,9 @@ class AppFlowTest {
         rule.waitForIdle()
     }
 
+    private fun countText(text: String): Int =
+        rule.onAllNodesWithText(text, ignoreCase = true).fetchSemanticsNodes().size
+
     @Test
     fun fullJourney() {
         // ------------------------------------------------------------ Onboarding
@@ -175,9 +178,25 @@ class AppFlowTest {
         shot("04-onboarding-summary")
         tapText("Start using Willow")
 
-        // ------------------------------------------------------------ Today and one-tap quick log
+        // ------------------------------------------------------------ Today: one job, one primary action
+        waitForText("How this is predicted")
+        shot("05-today")
+        assertTextAbsent("Log period")
+        assertTextAbsent("Log a past period")
+        assertTextAbsent("View cycle history")
+        tapText("How this is predicted")
+        waitForText("Next period estimate", substring = true)
+        shot("05b-today-prediction")
+        tapText("How this is predicted")
+        rule.waitUntil(10_000) {
+            rule.onAllNodesWithText("Next period estimate", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty()
+        }
+
+        // ------------------------------------------------------------ Quick log: one-tap flow, Undo below, Done, overflow menu
         tapText("Log today")
-        waitForText("Quick log")
+        waitForText("Add more details")
+        waitForText("Done")
+        assertTextAbsent("Save log")
         shot("06-quick-log")
         tapText("Medium")
         waitForText("Undo")
@@ -191,21 +210,29 @@ class AppFlowTest {
         tapText("Light")
         waitForText("Undo")
         shot("09-quick-log-light-saved")
-        rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
+        // The overflow menu holds Mark pregnant dates and Delete this period.
+        rule.onAllNodesWithContentDescription("More").onFirst().performClick()
         rule.waitForIdle()
+        waitForText("Mark pregnant dates")
+        shot("09b-quick-log-menu")
+        tapText("Mark pregnant dates")
+        waitForText("Pregnant dates")
+        tapText("Cancel")
+        waitForText("Done")
+        tapText("Done")
+        waitForText("How this is predicted")
 
-        // ------------------------------------------------------------ Charts tab
-        tapTab("Cycles")
-        waitForText("Charts")
-        waitForText("Cycle length over time")
-        shot("13-charts-top")
-        scrollToText("Weight")
-        waitForText("Weight")
-        shot("14-charts-lower")
-        scrollToText("Charts")
-        rule.onNodeWithTag("charts_cycles_button").performClick()
-        rule.waitForIdle()
+        // ------------------------------------------------------------ Charts tab with Your cycles inside
+        tapTab("Charts")
         waitForText("Your cycles")
+        waitForText("Charts from your logged days.")
+        shot("13-charts-top")
+        scrollToText("Patterns — trends and insights")
+        waitForText("Patterns — trends and insights")
+        shot("14-charts-lower")
+        tapText("Your cycles")
+        waitForText("How this is predicted")
+        waitForText("Statistics and history from the period days you log.")
         shot("15-cycles-list")
 
         // ------------------------------------------------------------ Past period and earlier calendar month
@@ -256,9 +283,9 @@ class AppFlowTest {
 
         // ------------------------------------------------------------ Settings groups
         tapTab("Settings")
-        waitForText("Choose a group to open its settings.")
+        waitForText("Private by design.", substring = true)
 
-        // The top level shows only the 6 groups, with no other buttons, cards or version footer.
+        // The top level shows only the 6 groups, with a one-line summary each.
         val groupTitles = listOf(
             "Logging",
             "Reminders",
@@ -268,36 +295,71 @@ class AppFlowTest {
             "About and diagnostics"
         )
         for (title in groupTitles) waitForText(title)
+        waitForText(" · 28 days", substring = true)
+        waitForText("App lock off · Health Connect off")
+        waitForText("Automatic backup off")
+        waitForText("Willow version 1.5.3 (build ", substring = true)
+        assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
         assertTextAbsent("Update")
         assertTextAbsent("Open Learn")
         assertTextAbsent("Patterns")
         assertTextAbsent("Willow Period Tracker")
-        assertTextAbsent("Willow version", substring = true)
         assertTextAbsent("App updates")
         shot("16-settings-groups")
 
         val groups = listOf(
             "Logging" to "Your goal",
-            "Reminders" to "Notification detail",
+            "Reminders" to "No reminders on",
             "Privacy and lock" to "Open privacy screen",
+            "Data and backup" to "Your data",
             "Language and identity" to "App language",
-            "About and diagnostics" to "Check for updates",
-            "Data and backup" to "Your data"
+            "About and diagnostics" to "Check for updates"
         )
         for ((group, expected) in groups) {
             tapText(group)
             waitForText(expected)
             shot("17-settings-" + group.lowercase().replace(' ', '-'))
-            // The back arrow is the first list item and can scroll off screen, so use the Back key.
+            if (group == "Reminders") {
+                assertTextAbsent("Notification detail")
+                shot("17b-settings-reminders-card")
+            }
+            if (group == "Privacy and lock") {
+                waitForText("Notification detail")
+            }
+            if (group == "Logging") {
+                // Everyday numbers first; prediction controls and log groups stay folded.
+                assertTextAbsent("Luteal phase")
+                tapText("Prediction settings")
+                waitForText("Luteal phase")
+                waitForText("Learn from my history")
+                shot("17c-settings-logging-prediction")
+                tapText("Prediction settings")
+                tapText("Log groups")
+                waitForText("Log groups")
+                waitForText("Sleep", substring = true)
+                shot("17d-settings-log-groups")
+                pressBack()
+                waitForText("Your goal")
+            }
             pressBack()
-            waitForText("Choose a group to open its settings.")
+            waitForText("Private by design.", substring = true)
         }
 
-        // ------------------------------------------------------------ Encrypted backup with passphrase
+        // ------------------------------------------------------------ Data and backup: one erase entry
         tapText("Data and backup")
         waitForText("Your data")
+        waitForText("Save backup")
+        waitForText("Clinic PDF")
+        scrollToText("Erase all data and start over")
+        waitForText("Erase all data and start over")
+        if (countText("Erase all data and start over") != 1) {
+            throw AssertionError("Expected exactly one erase entry on Data and backup")
+        }
+        shot("17e-settings-data-erase")
+
+        // ------------------------------------------------------------ Encrypted backup with passphrase
         scrollToText("Automatic encrypted backup")
         rule.onAllNodes(isToggleable()).onFirst().performClick()
         rule.waitForIdle()
@@ -309,9 +371,9 @@ class AppFlowTest {
         waitForText("Last automatic backup", substring = true, timeout = 30_000)
         shot("19-backup-enabled")
         pressBack()
-        waitForText("Choose a group to open its settings.")
+        waitForText("Private by design.", substring = true)
 
-        // ------------------------------------------------------------ Diagnostics
+        // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
         tapText("Open diagnostics")
@@ -319,6 +381,7 @@ class AppFlowTest {
         waitForText("Recent errors", substring = true)
         shot("20-diagnostics")
         waitForText("Clear error log")
+        assertTextAbsent("Erase all data and start over")
         shot("21-diagnostics-errors")
     }
 }

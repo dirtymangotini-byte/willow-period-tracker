@@ -49,6 +49,9 @@ import com.mangotini.willow.domain.GuideFlows
 import com.mangotini.willow.domain.HealthArticle
 import com.mangotini.willow.domain.HealthLibrary
 import com.mangotini.willow.domain.HealthSource
+import com.mangotini.willow.domain.Phase
+import com.mangotini.willow.domain.Tips
+import java.time.LocalDate
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
@@ -59,7 +62,7 @@ import com.mangotini.willow.ui.theme.WillowColors
  * this screen uses the network. Source links open in the phone's browser only when tapped.
  */
 @Composable
-fun LearnScreen(onBack: () -> Unit) {
+fun LearnScreen(onBack: () -> Unit, phase: Phase? = null) {
     var articleId by remember { mutableStateOf<String?>(null) }
     var flowId by remember { mutableStateOf<String?>(null) }
 
@@ -71,6 +74,7 @@ fun LearnScreen(onBack: () -> Unit) {
         flow != null -> GuideFlowView(flow = flow, onBack = { flowId = null })
         else -> LearnHome(
             onBack = onBack,
+            phase = phase,
             onOpenArticle = { articleId = it.id },
             onOpenFlow = { flowId = it.id }
         )
@@ -80,6 +84,7 @@ fun LearnScreen(onBack: () -> Unit) {
 @Composable
 private fun LearnHome(
     onBack: () -> Unit,
+    phase: Phase?,
     onOpenArticle: (HealthArticle) -> Unit,
     onOpenFlow: (GuideFlow) -> Unit
 ) {
@@ -104,6 +109,17 @@ private fun LearnHome(
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
+                }
+            }
+        }
+
+        if (phase != null) {
+            val tip = Tips.forPhase(phase, LocalDate.now())
+            item {
+                WillowCard {
+                    SectionLabel(text = stringResource(R.string.today_daily_tip, phase.label), color = WillowColors.Plum)
+                    Text(text = tip.title, style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink, modifier = Modifier.padding(top = 4.dp))
+                    Text(text = tip.body, style = MaterialTheme.typography.bodyMedium, color = WillowColors.Muted, modifier = Modifier.padding(top = 6.dp))
                 }
             }
         }

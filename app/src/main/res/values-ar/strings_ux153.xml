@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">التحديث جاهز · %1$s (إصدار %2$d)</string>
+    <string name="reminders_status_none">لا توجد تذكيرات مفعّلة</string>
+    <string name="reminders_status_on">%1$d تذكيرات مفعّلة</string>
+    <string name="charts_patterns_link">الأنماط — الاتجاهات والرؤى</string>
+    <string name="cycles_using_history_link">باستخدام سجلك (%1$d دورات) · التغيير في الإعدادات</string>
+    <string name="cycles_using_settings_link">باستخدام إعداداتك · التغيير في الإعدادات</string>
+    <string name="log_flow_one_tap_short">اضغط للحفظ. التبقيع لا يُحسب يوم دورة.</string>
+    <string name="log_add_details_short">الأعراض والمزاج والملاحظة والمجموعات الاختيارية</string>
+    <string name="action_done">تم</string>
+    <string name="log_group_none">لا شيء</string>
+    <string name="log_group_added">تمت إضافة %1$d</string>
+    <string name="settings_summary_reminders_none">لا توجد تذكيرات مفعّلة</string>
+    <string name="settings_summary_reminders_on">%1$d تذكيرات مفعّلة</string>
+    <string name="settings_summary_lock_off">قفل التطبيق متوقف</string>
+    <string name="settings_summary_lock_on">قفل التطبيق مفعّل</string>
+    <string name="settings_summary_hc_off">Health Connect متوقف</string>
+    <string name="settings_summary_hc_on">Health Connect مفعّل</string>
+    <string name="settings_summary_backup_off">النسخ الاحتياطي التلقائي متوقف</string>
+    <string name="settings_summary_backup_on">النسخ الاحتياطي التلقائي مفعّل</string>
+    <string name="set_prediction_advanced">إعدادات التوقع</string>
+    <string name="set_log_groups_row">مجموعات السجل</string>
+    <string name="set_log_groups_count">%1$d من %2$d مفعّلة</string>
+    <string name="settail_backup_short">ملف JSON بسيط. الاستعادة تستبدل كل شيء على هذا الهاتف.</string>
+    <string name="settail_share_short">أنشئ ملفًا وأرسله عبر قائمة المشاركة في الهاتف.</string>
+    <string name="patterns_vitals">المؤشرات الحيوية</string>
+</resources>

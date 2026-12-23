@@ -3,7 +3,7 @@
     <!-- Schede di navigazione in basso -->
     <string name="root_tab_today">Oggi</string>
     <string name="root_tab_calendar">Calendario</string>
-    <string name="root_tab_cycles">Cicli</string>
+    <string name="root_tab_cycles">Grafici</string>
     <string name="root_tab_settings">Impostazioni</string>
     <!-- Schermata Diagnostica -->
     <string name="diagui_subject">Diagnostica di Willow</string>

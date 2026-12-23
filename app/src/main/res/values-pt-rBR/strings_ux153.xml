@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Willow 1.5.3 UX calm-up strings -->
+    <string name="today_header_line">%1$s · %2$s</string>
+    <string name="today_update_bar">Atualização pronta · %1$s (build %2$d)</string>
+    <string name="reminders_status_none">Nenhum lembrete ativado</string>
+    <string name="reminders_status_on">%1$d lembretes ativados</string>
+    <string name="charts_patterns_link">Padrões — tendências e análises</string>
+    <string name="cycles_using_history_link">Usando seu histórico (%1$d ciclos) · Alterar em Configurações</string>
+    <string name="cycles_using_settings_link">Usando suas configurações · Alterar em Configurações</string>
+    <string name="log_flow_one_tap_short">Toque para salvar. Escape não conta como dia de menstruação.</string>
+    <string name="log_add_details_short">Sintomas, humor, nota e grupos opcionais</string>
+    <string name="action_done">Concluído</string>
+    <string name="log_group_none">Nenhum</string>
+    <string name="log_group_added">%1$d adicionados</string>
+    <string name="settings_summary_reminders_none">Nenhum lembrete ativado</string>
+    <string name="settings_summary_reminders_on">%1$d lembretes ativados</string>
+    <string name="settings_summary_lock_off">Bloqueio do app desativado</string>
+    <string name="settings_summary_lock_on">Bloqueio do app ativado</string>
+    <string name="settings_summary_hc_off">Health Connect desativado</string>
+    <string name="settings_summary_hc_on">Health Connect ativado</string>
+    <string name="settings_summary_backup_off">Backup automático desativado</string>
+    <string name="settings_summary_backup_on">Backup automático ativado</string>
+    <string name="set_prediction_advanced">Configurações de previsão</string>
+    <string name="set_log_groups_row">Grupos de registro</string>
+    <string name="set_log_groups_count">%1$d de %2$d ativados</string>
+    <string name="settail_backup_short">Arquivo JSON simples. Restaurar substitui tudo neste telefone.</string>
+    <string name="settail_share_short">Crie um arquivo e envie pelo compartilhamento do telefone.</string>
+    <string name="patterns_vitals">Sinais vitais</string>
+</resources>
