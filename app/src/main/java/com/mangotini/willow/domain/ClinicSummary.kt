@@ -95,6 +95,29 @@ object ClinicSummary {
             }
             val positiveTests = sortedLogs.count { it.ovulationTest == "Positive" }
             if (positiveTests > 0) add("Positive ovulation tests: $positiveTests days")
+            val sleep = sortedLogs.mapNotNull { it.sleepHours }
+            if (sleep.isNotEmpty()) add("Sleep logged on ${sleep.size} days (average ${((sleep.sum() / sleep.size) * 10).toInt() / 10.0} hours)")
+            val exercise = sortedLogs.mapNotNull { it.exerciseMinutes }.filter { it > 0 }
+            if (exercise.isNotEmpty()) add("Exercise logged on ${exercise.size} days (average ${exercise.sum() / exercise.size} minutes)")
+            val headacheDays = sortedLogs.count { it.headache in 1..3 }
+            if (headacheDays > 0) add("Headache logged on $headacheDays days")
+            val backPainDays = sortedLogs.count { it.backPain in 1..3 }
+            if (backPainDays > 0) add("Back pain logged on $backPainDays days")
+            val tendernessDays = sortedLogs.count { it.breastTenderness in 1..3 }
+            if (tendernessDays > 0) add("Breast tenderness logged on $tendernessDays days")
+            val cravings = sortedLogs.mapNotNull { it.cravings }.groupingBy { it }.eachCount()
+            if (cravings.isNotEmpty()) add("Cravings: " + cravings.entries.joinToString(", ") { "${it.key} ${it.value}" })
+            val signs = sortedLogs.flatMap { it.menopauseSigns }.groupingBy { it }.eachCount()
+            if (signs.isNotEmpty()) add("Perimenopause signs (days logged): " + signs.entries.joinToString(", ") { "${it.key} ${it.value}" })
+            val medications = sortedLogs.mapNotNull { it.medication?.takeIf { m -> m.isNotBlank() } }
+            if (medications.isNotEmpty()) {
+                val days = medications.size
+                add("Medication logged on $days ${if (days == 1) "day" else "days"}: " + medications.distinct().take(5).joinToString(", ").take(160))
+            }
+            if (prediction.today.let { today -> sortedLogs.any { !it.date.isBefore(today) && it.appointment?.isNotBlank() == true } }) {
+                val next = sortedLogs.filter { !it.date.isBefore(prediction.today) && it.appointment?.isNotBlank() == true }.minByOrNull { it.date }
+                if (next != null) add("Next appointment: ${DateMath.formatFull(next.date)} · ${next.appointment}")
+            }
         }
 
         val noteLines = sortedLogs.filter { it.note.isNotBlank() }

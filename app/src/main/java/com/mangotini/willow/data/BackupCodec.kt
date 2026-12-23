@@ -54,6 +54,7 @@ object BackupCodec {
                 put("periodLength", profile.periodLength)
                 put("lutealPhase", profile.lutealPhase)
                 put("learnFromHistory", profile.learnFromHistory)
+                put("pregnancyDueDate", profile.pregnancyDueDate?.toString() ?: JSONObject.NULL)
             }
         )
 
@@ -81,6 +82,20 @@ object BackupCodec {
                     put("waterMl", log.waterMl ?: JSONObject.NULL)
                     put("temperatureC", log.temperatureC?.takeIf { it.isFinite() } ?: JSONObject.NULL)
                     put("weightKg", log.weightKg?.takeIf { it.isFinite() } ?: JSONObject.NULL)
+                    put("sleepHours", log.sleepHours?.takeIf { it.isFinite() } ?: JSONObject.NULL)
+                    put("exerciseMinutes", log.exerciseMinutes ?: JSONObject.NULL)
+                    put("cravings", log.cravings ?: JSONObject.NULL)
+                    put("appetite", log.appetite ?: JSONObject.NULL)
+                    put("headache", log.headache ?: JSONObject.NULL)
+                    put("backPain", log.backPain ?: JSONObject.NULL)
+                    put("breastTenderness", log.breastTenderness ?: JSONObject.NULL)
+                    put("skin", log.skin ?: JSONObject.NULL)
+                    put("digestion", log.digestion ?: JSONObject.NULL)
+                    put("libido", log.libido ?: JSONObject.NULL)
+                    put("medication", log.medication ?: JSONObject.NULL)
+                    put("temperatureEveningC", log.temperatureEveningC?.takeIf { it.isFinite() } ?: JSONObject.NULL)
+                    put("menopauseSigns", JSONArray(log.menopauseSigns.sorted().toList()))
+                    put("appointment", log.appointment ?: JSONObject.NULL)
                     put("note", log.note)
                 }
             )
@@ -133,7 +148,9 @@ object BackupCodec {
                 .coerceIn(CyclePredictor.MIN_PERIOD_LENGTH, CyclePredictor.MAX_PERIOD_LENGTH),
             lutealPhase = (profileObj?.intOrNull("lutealPhase") ?: DEFAULT_LUTEAL_PHASE)
                 .coerceIn(CyclePredictor.MIN_LUTEAL_PHASE, CyclePredictor.MAX_LUTEAL_PHASE),
-            learnFromHistory = profileObj?.optBoolean("learnFromHistory", true) ?: true
+            learnFromHistory = profileObj?.optBoolean("learnFromHistory", true) ?: true,
+            pregnancyDueDate = profileObj?.stringOrNull("pregnancyDueDate")
+                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
         )
 
         val remindersObj = root.optJSONObject("reminders")
@@ -165,6 +182,20 @@ object BackupCodec {
                     waterMl = obj.intOrNull("waterMl")?.coerceIn(0, LogOptions.WATER_MAX_ML),
                     temperatureC = obj.doubleOrNull("temperatureC")?.takeIf { it.isFinite() && it > 0 },
                     weightKg = obj.doubleOrNull("weightKg")?.takeIf { it.isFinite() && it > 0 },
+                    sleepHours = obj.doubleOrNull("sleepHours")?.takeIf { it.isFinite() && it in 0.0..24.0 },
+                    exerciseMinutes = obj.intOrNull("exerciseMinutes")?.coerceIn(0, LogOptions.EXERCISE_MAX_MINUTES),
+                    cravings = obj.stringOrNull("cravings")?.take(40),
+                    appetite = obj.stringOrNull("appetite")?.take(40),
+                    headache = obj.intOrNull("headache")?.takeIf { it in 1..3 },
+                    backPain = obj.intOrNull("backPain")?.takeIf { it in 1..3 },
+                    breastTenderness = obj.intOrNull("breastTenderness")?.takeIf { it in 1..3 },
+                    skin = obj.stringOrNull("skin")?.take(40),
+                    digestion = obj.stringOrNull("digestion")?.take(40),
+                    libido = obj.stringOrNull("libido")?.take(40),
+                    medication = obj.stringOrNull("medication")?.take(200),
+                    temperatureEveningC = obj.doubleOrNull("temperatureEveningC")?.takeIf { it.isFinite() && it > 0 },
+                    menopauseSigns = obj.stringSet("menopauseSigns"),
+                    appointment = obj.stringOrNull("appointment")?.take(200),
                     note = (obj.stringOrNull("note") ?: "").take(MAX_NOTE_LENGTH)
                 )
                 if (log.hasAnything) byDate[date] = log

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -29,7 +30,9 @@ data class UserProfile(
     val averageCycleLength: Int = 28,
     val periodLength: Int = 5,
     val lutealPhase: Int = 14,
-    val learnFromHistory: Boolean = true
+    val learnFromHistory: Boolean = true,
+    /** Due date for pregnancy mode. Null until the user sets one (or it is made from the last period). */
+    val pregnancyDueDate: LocalDate? = null
 ) {
     fun toCycleProfile(): CycleProfile =
         CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase, learnFromHistory)
@@ -62,7 +65,11 @@ data class PrivacySettings(
     val notificationStyle: NotificationStyle = NotificationStyle.HIDDEN,
     val autoBackupEnabled: Boolean = false,
     val autoBackupIntervalDays: Int = AutoBackup.DEFAULT_INTERVAL_DAYS,
-    val autoBackupLastDay: Long? = null
+    val autoBackupLastDay: Long? = null,
+    /** Which optional log groups show in the detailed log. Empty means none were chosen. */
+    val logGroups: Set<LogGroup> = LogGroup.entries.toSet(),
+    /** Log groups the user marked as favourites. These show first. */
+    val favouriteLogGroups: Set<LogGroup> = emptySet()
 )
 
 /** Stores profile settings and reminder settings in DataStore. No account, no ads. */
@@ -82,7 +89,8 @@ class ProfileRepository(context: Context) {
             averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
             periodLength = prefs[PERIOD_LENGTH] ?: 5,
             lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
-            learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true
+            learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
+            pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
         )
     }
 
@@ -105,7 +113,9 @@ class ProfileRepository(context: Context) {
             notificationStyle = NotificationStyle.fromName(prefs[NOTIFICATION_STYLE]),
             autoBackupEnabled = prefs[AUTO_BACKUP_ENABLED] ?: false,
             autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
-            autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY]
+            autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY],
+            logGroups = prefs[LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: LogGroup.entries.toSet(),
+            favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet()
         )
     }
 
@@ -120,7 +130,9 @@ class ProfileRepository(context: Context) {
                 notificationStyle = NotificationStyle.fromName(prefs[NOTIFICATION_STYLE]),
                 autoBackupEnabled = prefs[AUTO_BACKUP_ENABLED] ?: false,
                 autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
-                autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY]
+                autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY],
+                logGroups = prefs[LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: LogGroup.entries.toSet(),
+                favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet()
             )
             val next = transform(current)
             prefs[LOCK_ENABLED] = next.lockEnabled
@@ -132,6 +144,8 @@ class ProfileRepository(context: Context) {
             prefs[AUTO_BACKUP_ENABLED] = next.autoBackupEnabled
             prefs[AUTO_BACKUP_INTERVAL_DAYS] = next.autoBackupIntervalDays
             if (next.autoBackupLastDay == null) prefs.remove(AUTO_BACKUP_LAST_DAY) else prefs[AUTO_BACKUP_LAST_DAY] = next.autoBackupLastDay
+            prefs[LOG_GROUPS] = next.logGroups.joinToString(",") { it.name }
+            prefs[FAVOURITE_LOG_GROUPS] = next.favouriteLogGroups.joinToString(",") { it.name }
         }
     }
 
@@ -159,7 +173,8 @@ class ProfileRepository(context: Context) {
                 averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
                 periodLength = prefs[PERIOD_LENGTH] ?: 5,
                 lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
-                learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true
+                learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
+                pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
             )
             val next = transform(current)
             prefs[ONBOARDED] = next.onboarded
@@ -169,6 +184,7 @@ class ProfileRepository(context: Context) {
             prefs[PERIOD_LENGTH] = next.periodLength
             prefs[LUTEAL_PHASE] = next.lutealPhase
             prefs[LEARN_FROM_HISTORY] = next.learnFromHistory
+            if (next.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = next.pregnancyDueDate.toEpochDay()
         }
     }
 
@@ -207,6 +223,7 @@ class ProfileRepository(context: Context) {
             prefs[PERIOD_LENGTH] = profile.periodLength
             prefs[LUTEAL_PHASE] = profile.lutealPhase
             prefs[LEARN_FROM_HISTORY] = profile.learnFromHistory
+            if (profile.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = profile.pregnancyDueDate.toEpochDay()
             prefs[DAILY_ENABLED] = reminders.dailyLogEnabled
             prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
             prefs[PERIOD_ENABLED] = reminders.periodEnabled
@@ -263,5 +280,8 @@ class ProfileRepository(context: Context) {
         val AUTO_BACKUP_ENABLED = booleanPreferencesKey("auto_backup_enabled")
         val AUTO_BACKUP_INTERVAL_DAYS = intPreferencesKey("auto_backup_interval_days")
         val AUTO_BACKUP_LAST_DAY = longPreferencesKey("auto_backup_last_day")
+        val LOG_GROUPS = stringPreferencesKey("log_groups")
+        val FAVOURITE_LOG_GROUPS = stringPreferencesKey("favourite_log_groups")
+        val PREGNANCY_DUE_DATE = longPreferencesKey("pregnancy_due_date")
     }
 }

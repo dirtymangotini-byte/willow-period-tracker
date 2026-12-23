@@ -55,6 +55,20 @@ object DataSummary {
                 log.waterMl?.takeIf { it > 0 }?.let { parts += "water: ${LogOptions.waterLitres(it)}" }
                 log.temperatureC?.let { parts += "temperature: $it °C" }
                 log.weightKg?.let { parts += "weight: $it kg" }
+                log.sleepHours?.let { parts += "sleep: $it h" }
+                log.exerciseMinutes?.let { parts += "exercise: ${LogOptions.exerciseLabel(it)}" }
+                log.cravings?.let { parts += "cravings: $it" }
+                log.appetite?.let { parts += "appetite: $it" }
+                log.headache?.let { parts += "headache: ${LogOptions.severityLabel(it)}" }
+                log.backPain?.let { parts += "back pain: ${LogOptions.severityLabel(it)}" }
+                log.breastTenderness?.let { parts += "breast tenderness: ${LogOptions.severityLabel(it)}" }
+                log.skin?.let { parts += "skin: $it" }
+                log.digestion?.let { parts += "digestion: $it" }
+                log.libido?.let { parts += "libido: $it" }
+                log.medication?.let { parts += "medication: $it" }
+                log.temperatureEveningC?.let { parts += "evening temperature: $it °C" }
+                if (log.menopauseSigns.isNotEmpty()) parts += "perimenopause signs: ${log.menopauseSigns.joinToString(", ")}"
+                log.appointment?.let { parts += "appointment: $it" }
                 if (log.note.isNotBlank()) parts += "note: ${log.note.trim()}"
                 appendLine("- ${DateMath.formatFull(log.date)}: ${parts.joinToString(" · ")}")
             }

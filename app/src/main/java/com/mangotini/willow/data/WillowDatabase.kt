@@ -32,7 +32,7 @@ interface DayLogDao {
     suspend fun clear()
 }
 
-@Database(entities = [DayLogEntity::class], version = 2, exportSchema = false)
+@Database(entities = [DayLogEntity::class], version = 3, exportSchema = false)
 abstract class WillowDatabase : RoomDatabase() {
     abstract fun logDao(): DayLogDao
 
@@ -44,9 +44,29 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
+        /** Version 3 adds the optional rich log fields. Existing logs stay in place. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN sleepHours REAL")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN exerciseMinutes INTEGER")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN cravings TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN appetite TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN headache INTEGER")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN backPain INTEGER")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN breastTenderness INTEGER")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN skin TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN digestion TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN libido TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN medication TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN temperatureEveningC REAL")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN menopauseSigns TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN appointment TEXT")
+            }
+        }
+
         fun build(context: Context): WillowDatabase =
             Room.databaseBuilder(context.applicationContext, WillowDatabase::class.java, "willow.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .fallbackToDestructiveMigration()
                 .build()
     }

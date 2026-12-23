@@ -15,7 +15,10 @@ object CsvExport {
         append(
             row(
                 "date", "flow", "is_period_day", "symptoms", "moods", "discharge", "sex",
-                "ovulation_test", "water_ml", "temperature_c", "weight_kg", "note"
+                "ovulation_test", "water_ml", "temperature_c", "weight_kg", "sleep_hours",
+                "exercise_minutes", "cravings", "appetite", "headache", "back_pain",
+                "breast_tenderness", "skin", "digestion", "libido", "medication",
+                "temperature_evening_c", "menopause_signs", "appointment", "note"
             )
         )
         for (log in logs.sortedBy { it.date }) {
@@ -32,6 +35,20 @@ object CsvExport {
                     log.waterMl?.toString() ?: "",
                     log.temperatureC?.toString() ?: "",
                     log.weightKg?.toString() ?: "",
+                    log.sleepHours?.toString() ?: "",
+                    log.exerciseMinutes?.toString() ?: "",
+                    log.cravings ?: "",
+                    log.appetite ?: "",
+                    log.headache?.let { LogOptions.severityLabel(it) } ?: "",
+                    log.backPain?.let { LogOptions.severityLabel(it) } ?: "",
+                    log.breastTenderness?.let { LogOptions.severityLabel(it) } ?: "",
+                    log.skin ?: "",
+                    log.digestion ?: "",
+                    log.libido ?: "",
+                    log.medication ?: "",
+                    log.temperatureEveningC?.toString() ?: "",
+                    log.menopauseSigns.sorted().joinToString("; "),
+                    log.appointment ?: "",
                     log.note
                 )
             )
