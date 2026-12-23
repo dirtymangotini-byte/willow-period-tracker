@@ -1,0 +1,283 @@
+package com.mangotini.willow.domain
+
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/** Which tracker an imported CSV probably came from. Only a guess to pick default columns. */
+enum class ImportSource(val label: String) {
+    FLO("Flo"),
+    CLUE("Clue"),
+    APPLE_HEALTH("Apple Health"),
+    GOOGLE_HEALTH("Google Health History"),
+    GENERIC("Other CSV")
+}
+
+/** A pasted CSV split into a header row and data rows, all kept as text. */
+data class ImportTable(
+    val headers: List<String>,
+    val rows: List<List<String>>,
+    val delimiter: Char
+)
+
+/** Result of mapping columns: the days Willow would import. */
+data class ImportPreview(
+    val logs: List<DayLog>,
+    val totalRows: Int,
+    val skipped: Int
+)
+
+/**
+ * Reads a CSV export from another period tracker (Flo, Clue, Apple Health, Google Health
+ * History, or any CSV with a date and a flow column). No network, no file upload: the text
+ * stays on the phone and is parsed here.
+ *
+ * The user picks the columns in a plain screen. These helpers guess the columns so the screen
+ * can start with a sensible choice, and turn the rows into [DayLog]s.
+ */
+object TrackerImport {
+
+    private val dayFirstFormats = listOf(
+        DateTimeFormatter.ofPattern("d/M/yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("d-M-yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("d.M.yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("d MMM yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK)
+    )
+
+    private val monthFirstFormats = listOf(
+        DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("MMM d yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("MMMM d yyyy", Locale.UK),
+        DateTimeFormatter.ofPattern("MM/dd/yyyy", Locale.UK)
+    )
+
+    /**
+     * Splits CSV text into headers and rows. Accepts comma, semicolon or tab separators and
+     * quoted fields. Returns null when there is nothing usable.
+     */
+    fun parse(text: String): ImportTable? {
+        val trimmed = text.trim().removePrefix("\uFEFF")
+        if (trimmed.isEmpty()) return null
+        val delimiter = detectDelimiter(trimmed)
+        val records = splitRecords(trimmed, delimiter).filter { row -> row.any { it.isNotBlank() } }
+        if (records.isEmpty()) return null
+        val first = records.first()
+        val firstCellDate = first.firstOrNull()?.let { parseDate(it) }
+        return if (firstCellDate != null) {
+            // No header row: make one up so every column can still be picked.
+            val width = records.maxOf { it.size }
+            val headers = (1..width).map { "Column $it" }
+            ImportTable(headers, records, delimiter)
+        } else {
+            val headers = first.mapIndexed { index, name -> name.trim().ifBlank { "Column ${index + 1}" } }
+            ImportTable(headers, records.drop(1), delimiter)
+        }
+    }
+
+    /** Guesses which tracker the CSV came from, using the header words. */
+    fun detectSource(table: ImportTable): ImportSource {
+        val header = table.headers.joinToString(" ").lowercase(Locale.UK)
+        return when {
+            "clue" in header -> ImportSource.CLUE
+            Regex("\\bflo\\b").containsMatchIn(header) -> ImportSource.FLO
+            "google" in header || "fitbit" in header || "health connect" in header -> ImportSource.GOOGLE_HEALTH
+            "apple" in header || "healthkit" in header || "health app" in header -> ImportSource.APPLE_HEALTH
+            "startdate" in header || "start date" in header || "hkquantity" in header -> ImportSource.APPLE_HEALTH
+            "menstruation" in header || "menstrual" in header || "period flow" in header || "cycle start" in header ->
+                ImportSource.GOOGLE_HEALTH
+            else -> ImportSource.GENERIC
+        }
+    }
+
+    /** Best guess for the date column, or null when none looks like dates. */
+    fun guessDateColumn(table: ImportTable): Int? {
+        val byName = table.headers.indexOfFirst { header ->
+            val h = header.lowercase(Locale.UK)
+            "date" in h || "day" in h || "start" in h
+        }
+        if (byName >= 0) return byName
+        return table.headers.indices.firstOrNull { column ->
+            val values = table.rows.mapNotNull { it.getOrNull(column)?.takeIf { cell -> cell.isNotBlank() } }
+            values.isNotEmpty() && values.count { parseDate(it) != null } * 2 > values.size
+        }
+    }
+
+    /** Best guess for the flow column, or null when none looks like flow. */
+    fun guessFlowColumn(table: ImportTable): Int? {
+        val byName = table.headers.indexOfFirst { header ->
+            val h = header.lowercase(Locale.UK)
+            "flow" in h || "bleeding" in h || "menstruation" in h || "menstrual" in h || "period" in h
+        }
+        if (byName >= 0) return byName
+        return table.headers.indices.firstOrNull { column ->
+            val values = table.rows.mapNotNull { it.getOrNull(column)?.takeIf { cell -> cell.isNotBlank() } }
+            values.isNotEmpty() && values.count { parseFlow(it) != null } * 2 > values.size
+        }
+    }
+
+    /** Best guess for a note column, or null when there is none. */
+    fun guessNoteColumn(table: ImportTable): Int? =
+        table.headers.indexOfFirst { header ->
+            val h = header.lowercase(Locale.UK)
+            "note" in h || "comment" in h || "memo" in h
+        }.takeIf { it >= 0 }
+
+    /** Reads the common export date shapes: ISO, day-first, month-name and US numeric dates. */
+    fun parseDate(text: String): LocalDate? {
+        val raw = text.trim().trim('"')
+        if (raw.isEmpty()) return null
+        // Apple Health and Google exports often add a time and zone: "2026-12-01 00:00:00 +0000".
+        val datePart = raw.substringBefore('T').substringBefore(' ').trim()
+        val iso = datePart.replace('/', '-')
+        runCatching { return LocalDate.parse(iso) }
+        val withTimeRemoved = raw.substringBefore('T').trim()
+        for (format in dayFirstFormats + monthFirstFormats) {
+            runCatching { return LocalDate.parse(withTimeRemoved, format) }
+            runCatching { return LocalDate.parse(datePart, format) }
+        }
+        return null
+    }
+
+    /** Reads a flow word from another app. Unknown or empty values give null. */
+    fun parseFlow(text: String): FlowLevel? {
+        val value = text.trim().lowercase(Locale.UK)
+        if (value.isEmpty()) return null
+        if (value in setOf("none", "no", "n/a", "na", "-", "–", "0", "false", "no flow", "dry")) return null
+        return when {
+            "spot" in value -> FlowLevel.SPOTTING
+            "heavy" in value || "very heavy" in value -> FlowLevel.HEAVY
+            "medium" in value || "moderate" in value || "normal" in value -> FlowLevel.MEDIUM
+            "light" in value || "very light" in value -> FlowLevel.LIGHT
+            else -> null
+        }
+    }
+
+    /**
+     * Turns the mapped rows into days to import. Rows with no readable date, rows dated after
+     * [today], and rows with neither a flow nor a note are skipped. When a date appears twice,
+     * the later flow wins and notes are joined.
+     */
+    fun buildLogs(
+        table: ImportTable,
+        dateColumn: Int,
+        flowColumn: Int?,
+        noteColumn: Int?,
+        today: LocalDate
+    ): ImportPreview {
+        val byDate = LinkedHashMap<LocalDate, DayLog>()
+        var skipped = 0
+        for (row in table.rows) {
+            val date = row.getOrNull(dateColumn)?.let { parseDate(it) }
+            if (date == null || date.isAfter(today)) {
+                skipped++
+                continue
+            }
+            val flow = flowColumn?.let { column -> row.getOrNull(column)?.let { parseFlow(it) } }
+            val note = noteColumn?.let { column -> row.getOrNull(column)?.trim().orEmpty() }.orEmpty().take(1000)
+            if (flow == null && note.isBlank()) {
+                skipped++
+                continue
+            }
+            val previous = byDate[date]
+            byDate[date] = if (previous == null) {
+                DayLog(date = date, flow = flow, note = note)
+            } else {
+                previous.copy(
+                    flow = flow ?: previous.flow,
+                    note = listOf(previous.note, note).filter { it.isNotBlank() }.distinct().joinToString(" ")
+                )
+            }
+        }
+        return ImportPreview(
+            logs = byDate.values.sortedBy { it.date },
+            totalRows = table.rows.size,
+            skipped = skipped
+        )
+    }
+
+    /**
+     * Merges imported days into the days already on the phone. Existing details (symptoms,
+     * moods, note and so on) are kept. An imported flow fills a day that has no flow yet.
+     * Returns only the days that change or are new, oldest first.
+     */
+    fun merge(existing: Map<LocalDate, DayLog>, imported: List<DayLog>): List<DayLog> {
+        val out = mutableListOf<DayLog>()
+        val merged = LinkedHashMap<LocalDate, DayLog>()
+        for (log in imported) {
+            val current = merged[log.date] ?: existing[log.date]
+            val next = when {
+                current == null -> log
+                else -> current.copy(
+                    flow = current.flow ?: log.flow,
+                    note = current.note.ifBlank { log.note }
+                )
+            }
+            if (current == null || next != current) {
+                merged[log.date] = next
+                out += next
+            }
+        }
+        return out.distinctBy { it.date }.sortedBy { it.date }
+    }
+
+    private fun detectDelimiter(text: String): Char {
+        val firstLine = text.lineSequence().firstOrNull { it.isNotBlank() } ?: text
+        val candidates = listOf(',', ';', '\t')
+        var best = ','
+        var bestCount = -1
+        for (candidate in candidates) {
+            var count = 0
+            var inQuotes = false
+            for (ch in firstLine) {
+                if (ch == '"') inQuotes = !inQuotes
+                if (!inQuotes && ch == candidate) count++
+            }
+            if (count > bestCount) {
+                bestCount = count
+                best = candidate
+            }
+        }
+        return best
+    }
+
+    private fun splitRecords(text: String, delimiter: Char): List<List<String>> {
+        val records = mutableListOf<List<String>>()
+        var row = mutableListOf<String>()
+        val cell = StringBuilder()
+        var inQuotes = false
+        var index = 0
+        while (index < text.length) {
+            val ch = text[index]
+            when {
+                inQuotes && ch == '"' && index + 1 < text.length && text[index + 1] == '"' -> {
+                    cell.append('"')
+                    index++
+                }
+                ch == '"' -> inQuotes = !inQuotes
+                !inQuotes && ch == delimiter -> {
+                    row.add(cell.toString())
+                    cell.clear()
+                }
+                !inQuotes && (ch == '\n' || ch == '\r') -> {
+                    if (ch == '\r' && index + 1 < text.length && text[index + 1] == '\n') index++
+                    row.add(cell.toString())
+                    cell.clear()
+                    records.add(row)
+                    row = mutableListOf()
+                }
+                else -> cell.append(ch)
+            }
+            index++
+        }
+        if (cell.isNotEmpty() || row.isNotEmpty()) {
+            row.add(cell.toString())
+            records.add(row)
+        }
+        return records
+    }
+}

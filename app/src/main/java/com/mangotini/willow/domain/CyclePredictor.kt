@@ -18,6 +18,9 @@ import kotlin.math.roundToInt
  *   Without enough history, or when the user turns learning off, the settings are used.
  * - Ovulation is predicted [lutealPhase] days before the next period. The fertile window is the
  *   five days before ovulation plus ovulation day.
+ * - Every prediction is an estimate with a range. When the logged cycles vary, the range is the
+ *   shortest to the longest recent cycle length. Without enough history the range is the
+ *   effective cycle length plus or minus [DEFAULT_RANGE_DAYS].
  * - If today is past the predicted next period start and no new period is logged, the prediction
  *   is marked late. Dates stay anchored to the last period start.
  */
@@ -36,6 +39,11 @@ object CyclePredictor {
     const val FERTILE_DAYS_BEFORE_OVULATION = 5
     const val REGULAR_VARIATION_MAX = 7
     const val FORECAST_CYCLES = 18
+    /** Days added on each side of the settings value when there is no history to learn from. */
+    const val DEFAULT_RANGE_DAYS = 2
+    /** Typical cycle range used in notes. */
+    const val TYPICAL_MIN = 21
+    const val TYPICAL_MAX = 35
 
     /** Smallest gap between ovulation and the next period, so ovulation stays inside the cycle. */
     private const val MIN_FOLLICULAR_PHASE = 7
@@ -82,7 +90,9 @@ object CyclePredictor {
             profile.lastPeriodStart
         }
 
-        val recentLengths = completeCycleLengths(cycles)
+        val rawLengths = completeCycleLengths(cycles)
+        val keptLengths = keptCycleLengths(cycles)
+        val droppedGap = rawLengths.size > keptLengths.size
         val learnedCycle = learnedCycleLength(cycles)
         val learnedPeriod = learnedPeriodLength(cycles)
         val usingHistory = profile.learnFromHistory && learnedCycle != null && learnedPeriod != null
@@ -105,6 +115,35 @@ object CyclePredictor {
         val fertileStart = ovulation.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())
         val nextPeriodStart = cycleStart.plusDays(cycleLength.toLong())
         val nextPeriodEnd = nextPeriodStart.plusDays(periodLength - 1L)
+
+        // Estimate range: shortest to longest recent cycle when there is history, otherwise a
+        // small window around the setting. The range is never a single day.
+        val variationForKept = if (keptLengths.size >= MIN_COMPLETE_CYCLES) {
+            keptLengths.max() - keptLengths.min()
+        } else {
+            null
+        }
+        val earliestCycle: Int
+        val latestCycle: Int
+        if (keptLengths.size >= MIN_COMPLETE_CYCLES) {
+            var lo = keptLengths.min()
+            var hi = keptLengths.max()
+            if (hi - lo < 2) {
+                lo -= 1
+                hi += 1
+            }
+            earliestCycle = lo.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+            latestCycle = hi.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        } else {
+            earliestCycle = (cycleLength - DEFAULT_RANGE_DAYS).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+            latestCycle = (cycleLength + DEFAULT_RANGE_DAYS).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        }
+        val nextPeriodEarliest = cycleStart.plusDays(earliestCycle.toLong())
+        val nextPeriodLatest = cycleStart.plusDays(latestCycle.toLong()).plusDays(periodLength - 1L)
+        val ovulationEarliest = cycleStart.plusDays((earliestCycle - luteal).toLong().coerceAtLeast(MIN_FOLLICULAR_PHASE.toLong()))
+        val ovulationLatest = cycleStart.plusDays((latestCycle - luteal).toLong().coerceAtLeast(MIN_FOLLICULAR_PHASE.toLong()))
+        val fertileEarliest = ovulationEarliest.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())
+        val fertileLatest = ovulationLatest
 
         val rawCycleDay = ChronoUnit.DAYS.between(cycleStart, today).toInt() + 1
         val cycleDay = rawCycleDay.coerceAtLeast(1)
@@ -129,7 +168,36 @@ object CyclePredictor {
             else -> PregnancyChance.LOW
         }
 
-        val variation = if (recentLengths.size >= 2) recentLengths.max() - recentLengths.min() else null
+        val variation = if (rawLengths.size >= 2) rawLengths.max() - rawLengths.min() else null
+
+        // Honest labels: say when cycles are too irregular or long/short for a firm estimate.
+        val hasUnusualLength = keptLengths.any { it < TYPICAL_MIN || it > TYPICAL_MAX }
+        val irregular = keptLengths.size >= MIN_COMPLETE_CYCLES &&
+            ((variationForKept != null && variationForKept > REGULAR_VARIATION_MAX) || hasUnusualLength)
+        val irregularNote = when {
+            keptLengths.size < MIN_COMPLETE_CYCLES -> null
+            variationForKept != null && variationForKept > REGULAR_VARIATION_MAX ->
+                "Your cycles varied by $variationForKept days recently, so this range is wide. " +
+                    "Treat it as a rough guide, and log every period start to help."
+            hasUnusualLength ->
+                "Your recent cycles were outside the typical $TYPICAL_MIN–$TYPICAL_MAX day range, " +
+                    "so treat these dates as a rough guide. Talk to a doctor if this continues."
+            droppedGap ->
+                "Some gaps looked like missed logs and were left out of the average."
+            else -> null
+        }
+        val certainty = when {
+            keptLengths.size < MIN_COMPLETE_CYCLES -> PredictionCertainty.SETTINGS
+            irregular -> PredictionCertainty.IRREGULAR
+            (variationForKept ?: 0) >= 3 -> PredictionCertainty.VARIABLE
+            else -> PredictionCertainty.STEADY
+        }
+        val explanation = when {
+            usingHistory -> "Based on your last ${keptLengths.size} cycles, averaging $cycleLength days."
+            completeCycles(cycles).size >= 1 ->
+                "Based on your settings: $cycleLength day cycle. Log 2 complete cycles and Willow will learn your average."
+            else -> "Based on your settings: $cycleLength day cycle, $periodLength day period. Log your periods to improve this."
+        }
 
         val insights = CycleInsights(
             averageCycleLength = learnedCycle,
@@ -159,7 +227,19 @@ object CyclePredictor {
             chance = chance,
             usingHistory = usingHistory,
             insights = insights,
-            cycles = cycles.reversed()
+            cycles = cycles.reversed(),
+            cycleLengthEarliest = earliestCycle,
+            cycleLengthLatest = latestCycle,
+            nextPeriodEarliest = nextPeriodEarliest,
+            nextPeriodLatest = nextPeriodLatest,
+            ovulationEarliest = ovulationEarliest,
+            ovulationLatest = ovulationLatest,
+            fertileEarliest = fertileEarliest,
+            fertileLatest = fertileLatest,
+            certainty = certainty,
+            explanation = explanation,
+            irregularNote = irregularNote,
+            cyclesUsed = if (keptLengths.size >= MIN_COMPLETE_CYCLES) keptLengths.size else 0
         )
     }
 
@@ -178,16 +258,26 @@ object CyclePredictor {
             .takeLast(HISTORY_WINDOW)
 
     /**
+     * The plausible recent cycle lengths that are actually used for the average: lengths far
+     * longer than the median (a likely missed log) are dropped. Empty when there are fewer than
+     * [MIN_COMPLETE_CYCLES] complete cycles.
+     */
+    fun keptCycleLengths(cycles: List<CycleRecord>): List<Int> {
+        if (completeCycles(cycles).size < MIN_COMPLETE_CYCLES) return emptyList()
+        val raw = completeCycleLengths(cycles)
+        if (raw.size < MIN_COMPLETE_CYCLES) return emptyList()
+        val median = raw.sorted()[raw.size / 2]
+        val kept = raw.filter { it <= median * MISSED_LOG_FACTOR }
+        return if (kept.size < MIN_COMPLETE_CYCLES) emptyList() else kept
+    }
+
+    /**
      * Average length of the last [HISTORY_WINDOW] complete cycles, or null when fewer than
      * [MIN_COMPLETE_CYCLES] complete cycles are logged. Lengths outside the plausible range are
      * dropped, and so are gaps much longer than the median gap (a likely missed log).
      */
     fun learnedCycleLength(cycles: List<CycleRecord>): Int? {
-        if (completeCycles(cycles).size < MIN_COMPLETE_CYCLES) return null
-        val raw = completeCycleLengths(cycles)
-        if (raw.size < MIN_COMPLETE_CYCLES) return null
-        val median = raw.sorted()[raw.size / 2]
-        val kept = raw.filter { it <= median * MISSED_LOG_FACTOR }
+        val kept = keptCycleLengths(cycles)
         if (kept.size < MIN_COMPLETE_CYCLES) return null
         return average(kept).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
     }
@@ -252,18 +342,51 @@ object CyclePredictor {
                     !date.isAfter(ovulation) -> Phase.OVULATION
                     else -> Phase.LUTEAL
                 }
-                return DayStatus(
+                val core = DayStatus(
                     isPredictedPeriod = inPeriod,
                     isFertile = isFertile,
                     isPredictedOvulation = date == ovulation,
                     cycleDay = cycleDay,
                     phase = phase
                 )
+                if (!isFuture) return core
+                val (periodRange, fertileRange) = rangeFlags(prediction, date)
+                return core.copy(
+                    isPeriodRange = periodRange || inPeriod,
+                    isFertileRange = fertileRange || isFertile
+                )
             }
             k++
             start = start.plusDays(cycleLengthLong)
         }
         return DayStatus()
+    }
+
+    /**
+     * True when [date] falls inside the wider estimate range of a predicted period or fertile
+     * window (future days only). Used by the calendar to draw the range around the main estimate.
+     */
+    fun rangeFlags(prediction: CyclePrediction, date: LocalDate): Pair<Boolean, Boolean> {
+        val cycleStart = prediction.cycleStart
+        val cycleLength = prediction.effectiveCycleLength.toLong()
+        val luteal = prediction.lutealPhase().toLong()
+        val periodLength = prediction.effectivePeriodLength.toLong()
+        val earliest = prediction.cycleLengthEarliest.toLong()
+        val latest = prediction.cycleLengthLatest.toLong()
+        var base = cycleStart
+        for (k in 0 until FORECAST_CYCLES) {
+            if (base.isAfter(date)) break
+            val periodEarliest = base.plusDays(earliest)
+            val periodLatest = base.plusDays(latest).plusDays(periodLength - 1)
+            val periodRange = !date.isBefore(periodEarliest) && !date.isAfter(periodLatest)
+            val ovEarliest = base.plusDays(earliest - luteal)
+            val ovLatest = base.plusDays(latest - luteal)
+            val fertileRange = !date.isBefore(ovEarliest.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())) &&
+                !date.isAfter(ovLatest)
+            if (periodRange || fertileRange) return periodRange to fertileRange
+            base = base.plusDays(cycleLength)
+        }
+        return false to false
     }
 
     private fun CyclePrediction.lutealPhase(): Int =
