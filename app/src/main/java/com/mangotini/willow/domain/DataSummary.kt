@@ -51,6 +51,7 @@ object DataSummary {
                 if (log.moods.isNotEmpty()) parts += "mood: ${log.moods.joinToString(", ")}"
                 log.discharge?.let { parts += "discharge: $it" }
                 log.sex?.let { parts += "sex: $it" }
+                log.ovulationTest?.let { parts += "ovulation test: $it" }
                 log.waterMl?.takeIf { it > 0 }?.let { parts += "water: ${LogOptions.waterLitres(it)}" }
                 log.temperatureC?.let { parts += "temperature: $it °C" }
                 log.weightKg?.let { parts += "weight: $it kg" }

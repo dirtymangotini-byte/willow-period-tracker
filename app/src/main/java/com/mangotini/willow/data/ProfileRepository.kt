@@ -119,6 +119,31 @@ class ProfileRepository(context: Context) {
         }
     }
 
+    /** True when the user turned Health Connect sync on. It is off by default. */
+    val healthConnectEnabledFlow: Flow<Boolean> = safeData.map { prefs ->
+        prefs[HEALTH_CONNECT_ENABLED] ?: false
+    }
+
+    suspend fun setHealthConnectEnabled(enabled: Boolean) {
+        dataStore.edit { prefs -> prefs[HEALTH_CONNECT_ENABLED] = enabled }
+    }
+
+    /** Replaces the profile and reminder settings with the contents of a backup file. */
+    suspend fun restore(profile: UserProfile, reminders: ReminderSettings) {
+        dataStore.edit { prefs ->
+            prefs[ONBOARDED] = true
+            prefs[GOAL] = profile.goal.name
+            prefs[LAST_PERIOD_START] = profile.lastPeriodStart.toEpochDay()
+            prefs[CYCLE_LENGTH] = profile.averageCycleLength
+            prefs[PERIOD_LENGTH] = profile.periodLength
+            prefs[LUTEAL_PHASE] = profile.lutealPhase
+            prefs[DAILY_ENABLED] = reminders.dailyLogEnabled
+            prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
+            prefs[PERIOD_ENABLED] = reminders.periodEnabled
+            prefs[PERIOD_DAYS_BEFORE] = reminders.periodDaysBefore
+        }
+    }
+
     suspend fun reset() {
         dataStore.edit { it.clear() }
     }
@@ -134,5 +159,6 @@ class ProfileRepository(context: Context) {
         val DAILY_MINUTES = intPreferencesKey("daily_log_minutes")
         val PERIOD_ENABLED = booleanPreferencesKey("period_reminder_enabled")
         val PERIOD_DAYS_BEFORE = intPreferencesKey("period_days_before")
+        val HEALTH_CONNECT_ENABLED = booleanPreferencesKey("health_connect_enabled")
     }
 }
