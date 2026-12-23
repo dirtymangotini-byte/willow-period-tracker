@@ -76,6 +76,7 @@ fun LogScreen(
     var moods by remember(date) { mutableStateOf(existing?.moods ?: emptySet()) }
     var discharge by remember(date) { mutableStateOf(existing?.discharge) }
     var sex by remember(date) { mutableStateOf(existing?.sex) }
+    var ovulationTest by remember(date) { mutableStateOf(existing?.ovulationTest) }
     var waterMl by remember(date) { mutableStateOf(existing?.waterMl ?: 0) }
     var tempText by remember(date) { mutableStateOf(existing?.temperatureC?.let { formatNumber(it) } ?: "") }
     var weightText by remember(date) { mutableStateOf(existing?.weightKg?.let { formatNumber(it) } ?: "") }
@@ -135,6 +136,7 @@ fun LogScreen(
                                 moods = moods,
                                 discharge = discharge,
                                 sex = sex,
+                                ovulationTest = ovulationTest,
                                 waterMl = waterMl.takeIf { it > 0 },
                                 temperatureC = tempText.toDoubleOrNull(),
                                 weightKg = weightText.toDoubleOrNull(),
@@ -283,6 +285,31 @@ fun LogScreen(
                     }
                     Text(
                         text = "Clear, slippery discharge like raw egg white often appears near ovulation.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 10.dp)
+                    )
+                }
+            }
+
+            item {
+                WillowCard {
+                    SectionLabel(text = "Ovulation test")
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        LogOptions.ovulationTest.forEach { option ->
+                            ChoiceChip(
+                                label = option,
+                                selected = ovulationTest == option,
+                                onClick = { ovulationTest = if (ovulationTest == option) null else option }
+                            )
+                        }
+                    }
+                    Text(
+                        text = "An LH test turns positive about 1 to 2 days before ovulation.",
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 10.dp)
