@@ -21,7 +21,11 @@ if [ "$rc" -ne 0 ]; then
 fi
 # The screenshots live in the app's private files folder, so read them with run-as (debug build).
 mkdir -p emulator-screenshots
-adb exec-out run-as com.mangotini.willow tar -cf - -C files/screenshots . 2>/dev/null | tar -xf - -C emulator-screenshots 2>/dev/null || true
+adb shell run-as com.mangotini.willow ls -l files/screenshots > /tmp/shots.ls 2>&1
+cat /tmp/shots.ls | head -8
+adb exec-out run-as com.mangotini.willow sh -c 'cd files/screenshots && tar -cf - .' > /tmp/shots.tar 2>/tmp/shots.err
+echo "tar bytes: $(wc -c < /tmp/shots.tar)"; head -3 /tmp/shots.err
+tar -xf /tmp/shots.tar -C emulator-screenshots 2>/dev/null || true
 echo "screenshots:"
 ls -l emulator-screenshots | head -30
 exit "$rc"

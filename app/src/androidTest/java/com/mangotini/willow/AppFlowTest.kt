@@ -1,6 +1,7 @@
 package com.mangotini.willow
 
 import android.graphics.Bitmap
+import android.view.KeyEvent
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -81,6 +82,12 @@ class AppFlowTest {
     private fun tapText(text: String, substring: Boolean = false) {
         scrollToText(text, substring)
         rule.onAllNodesWithText(text, substring = substring, ignoreCase = true).onFirst().performClick()
+        rule.waitForIdle()
+    }
+
+    /** Sends the system Back key, which also triggers Compose BackHandler in sub-pages. */
+    private fun pressBack() {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         rule.waitForIdle()
     }
 
@@ -171,8 +178,8 @@ class AppFlowTest {
             tapText(group)
             waitForText(expected)
             shot("17-settings-" + group.lowercase().replace(' ', '-'))
-            rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
-            rule.waitForIdle()
+            // The back arrow is the first list item and can scroll off screen, so use the Back key.
+            pressBack()
             waitForText("Choose a group to open its settings.")
         }
 
@@ -189,8 +196,7 @@ class AppFlowTest {
         tapText("Turn on backup")
         waitForText("Last automatic backup", substring = true, timeout = 30_000)
         shot("19-backup-enabled")
-        rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
-        rule.waitForIdle()
+        pressBack()
         waitForText("Choose a group to open its settings.")
 
         // ------------------------------------------------------------ Diagnostics
