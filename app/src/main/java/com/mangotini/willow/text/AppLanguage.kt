@@ -18,12 +18,14 @@ object AppLanguage {
         "", "es", "fr", "de", "pt-BR", "hi", "ar", "in", "zh-CN", "ja", "ru", "tr", "it"
     )
 
-    fun savedTag(context: Context): String =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "") ?: ""
+    // During Application.attachBaseContext the application context is not always set yet.
+    private fun prefs(context: Context) =
+        (context.applicationContext ?: context).getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    fun savedTag(context: Context): String = prefs(context).getString(KEY, "") ?: ""
 
     fun setTag(context: Context, tag: String) {
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit().putString(KEY, if (tag in tags) tag else "").apply()
+        prefs(context).edit().putString(KEY, if (tag in tags) tag else "").apply()
     }
 
     fun localeFor(tag: String): Locale? =
