@@ -52,7 +52,8 @@ fun CyclesScreen(
     onLogPastPeriod: (LocalDate) -> Unit = {},
     onDeleteCycle: (LocalDate) -> Unit = {},
     onOpenLog: (LocalDate) -> Unit = {},
-    onSetLearnFromHistory: (Boolean) -> Unit = {}
+    onSetLearnFromHistory: (Boolean) -> Unit = {},
+    onOpenPatterns: () -> Unit = {}
 ) {
     val insights = prediction.insights
     val today = prediction.today
@@ -79,12 +80,24 @@ fun CyclesScreen(
         }
 
         item {
-            Button(
-                onClick = { showPastDialog = true },
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().height(48.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("Log past period")
+                Button(
+                    onClick = { showPastDialog = true },
+                    shape = CircleShape,
+                    modifier = Modifier.weight(1f).height(48.dp)
+                ) {
+                    Text("Log past period")
+                }
+                androidx.compose.material3.FilledTonalButton(
+                    onClick = onOpenPatterns,
+                    shape = CircleShape,
+                    modifier = Modifier.weight(1f).height(48.dp)
+                ) {
+                    Text("Patterns")
+                }
             }
         }
 

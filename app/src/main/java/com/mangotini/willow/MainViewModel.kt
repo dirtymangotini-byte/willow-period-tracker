@@ -26,6 +26,7 @@ import com.mangotini.willow.domain.DataSummary
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.domain.TrackerImport
 import com.mangotini.willow.health.HealthConnectAvailability
@@ -281,7 +282,54 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Switches the life-stage or goal mode. All modes read and write the same logs, so no data
+     * is lost or hidden when the mode changes.
+     */
     fun setGoal(goal: Goal) = updateProfile { it.copy(goal = goal) }
+
+    /** Sets or clears the due date used by pregnancy mode. */
+    fun setPregnancyDueDate(date: LocalDate?) = updateProfile { it.copy(pregnancyDueDate = date) }
+
+    // ---------------------------------------------------------------- Log groups (rich log)
+
+    /** Shows or hides one optional group in the detailed log. Hiding keeps logged values. */
+    fun setLogGroupVisible(group: LogGroup, visible: Boolean) {
+        privacyFlow.update { current ->
+            val nextGroups = if (visible) current.logGroups + group else current.logGroups - group
+            val nextFavourites = if (visible) current.favouriteLogGroups else current.favouriteLogGroups - group
+            current.copy(logGroups = nextGroups, favouriteLogGroups = nextFavourites)
+        }
+        viewModelScope.launch {
+            repo.updatePrivacy { current ->
+                val nextGroups = if (visible) current.logGroups + group else current.logGroups - group
+                val nextFavourites = if (visible) current.favouriteLogGroups else current.favouriteLogGroups - group
+                current.copy(logGroups = nextGroups, favouriteLogGroups = nextFavourites)
+            }
+        }
+    }
+
+    /** Marks a log group as a favourite (shown first) or removes the mark. */
+    fun toggleFavouriteLogGroup(group: LogGroup) {
+        privacyFlow.update { current ->
+            val nextFavourites = if (group in current.favouriteLogGroups) {
+                current.favouriteLogGroups - group
+            } else {
+                current.favouriteLogGroups + group
+            }
+            current.copy(favouriteLogGroups = nextFavourites, logGroups = current.logGroups + group)
+        }
+        viewModelScope.launch {
+            repo.updatePrivacy { current ->
+                val nextFavourites = if (group in current.favouriteLogGroups) {
+                    current.favouriteLogGroups - group
+                } else {
+                    current.favouriteLogGroups + group
+                }
+                current.copy(favouriteLogGroups = nextFavourites, logGroups = current.logGroups + group)
+            }
+        }
+    }
 
     fun setCycleLength(days: Int) = updateProfile {
         it.copy(averageCycleLength = days.coerceIn(CyclePredictor.MIN_CYCLE_LENGTH, CyclePredictor.MAX_CYCLE_LENGTH))
