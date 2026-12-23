@@ -240,11 +240,9 @@ class AppFlowTest {
         waitForText("What needs more data")
         waitForText("Cycle length trend needs", substring = true)
         shot("22-patterns-top")
-        scrollToText("More trends")
-        waitForText("More trends")
-        shot("23-patterns-lower")
         scrollToText("Clinician summary")
         waitForText("Clinician summary")
+        shot("23-patterns-lower")
         pressBack()
         waitForText("Charts from your logged days.")
 
