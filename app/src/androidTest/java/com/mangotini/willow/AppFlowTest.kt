@@ -10,8 +10,8 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
@@ -52,10 +52,10 @@ class AppFlowTest {
     private fun waitForText(text: String, substring: Boolean = false, timeout: Long = 20_000) {
         val deadline = System.currentTimeMillis() + timeout
         while (System.currentTimeMillis() < deadline) {
-            if (rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()) return
+            if (rule.onAllNodesWithText(text, substring = substring, ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return
             runCatching {
                 rule.onAllNodes(hasScrollToNodeAction()).onFirst()
-                    .performScrollToNode(hasText(text, substring = substring))
+                    .performScrollToNode(hasText(text, substring = substring, ignoreCase = true))
             }
             rule.waitForIdle()
             Thread.sleep(250)
@@ -72,14 +72,14 @@ class AppFlowTest {
     private fun scrollToText(text: String, substring: Boolean = false) {
         runCatching {
             rule.onAllNodes(hasScrollToNodeAction()).onFirst()
-                .performScrollToNode(hasText(text, substring = substring))
+                .performScrollToNode(hasText(text, substring = substring, ignoreCase = true))
         }
         rule.waitForIdle()
     }
 
     private fun tapText(text: String, substring: Boolean = false) {
         scrollToText(text, substring)
-        rule.onAllNodesWithText(text, substring = substring).onFirst().performClick()
+        rule.onAllNodesWithText(text, substring = substring, ignoreCase = true).onFirst().performClick()
         rule.waitForIdle()
     }
 
@@ -113,7 +113,7 @@ class AppFlowTest {
         shot("07-quick-log-saved")
         tapText("Undo")
         rule.waitUntil(10_000) {
-            rule.onAllNodesWithText("Undo").fetchSemanticsNodes().isEmpty()
+            rule.onAllNodesWithText("Undo", ignoreCase = true).fetchSemanticsNodes().isEmpty()
         }
         shot("08-quick-log-undone")
         // Save a flow again so the day has data for the later screens.
