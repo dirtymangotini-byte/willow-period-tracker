@@ -224,7 +224,7 @@ class AppFlowTest {
         rule.waitForIdle()
 
         tapTab("Calendar")
-        val monthsBack = ChronoUnit.MONTHS.between(YearMonth.from(today), YearMonth.from(pastStart)).toInt()
+        val monthsBack = ChronoUnit.MONTHS.between(YearMonth.from(pastStart), YearMonth.from(today)).toInt()
         repeat(monthsBack) {
             rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
             rule.waitForIdle()
