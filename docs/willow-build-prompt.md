@@ -307,6 +307,7 @@ Replace `TrackerImport.merge` with a field-level fill. Existing data always wins
   - `sex = existing.sex ?: imported.sex`
   - `ovulationTest = existing.ovulationTest ?: imported.ovulationTest`
   - `temperatureC = existing.temperatureC ?: imported.temperatureC`
+
   - `weightKg = existing.weightKg ?: imported.weightKg`
   - `sleepHours = existing.sleepHours ?: imported.sleepHours`
   - `libido = existing.libido ?: imported.libido`

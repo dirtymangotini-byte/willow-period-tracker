@@ -125,6 +125,7 @@ I checked recent App Store and Google Play review excerpts, Reddit threads and o
 ### 5.2 Quotes from 2025–2026
 
 **Paywall and price**
+
 > "I had to close 4 individual popups where they insisted I buy premium. Literally just trying to put the data in and I open the app: 'HEY! DO U WANNA GIVE US MONEYYYY…?'"
 > — Clue user, [r/TwoXChromosomes, 17 Sep 2025](https://www.reddit.com/r/TwoXChromosomes/comments/1njfk58/deleting_clue_because_they_sold_their_soul_to/)
 
