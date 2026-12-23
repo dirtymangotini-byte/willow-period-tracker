@@ -13,17 +13,15 @@ jobs:
         run: |
           curl -fsSL --retry 5 --retry-delay 3 --max-time 120 "https://gbhgk-51-81-166-84.run.pinggy-free.link/willow-v15.tar.xz" -o /tmp/tree.tar.xz
           echo "91c9d5497c87740d02f4a8624ad8bee944017790840eaba9a6e609ec73df7028  /tmp/tree.tar.xz" | sha256sum -c -
-          tar -xJf /tmp/tree.tar.xz -C .
+          tar -xJf /tmp/tree.tar.xz -C . --exclude='.github/*'
       - name: Commit the v1.5.0 tree
         run: |
           set -x
           git config user.name "Willow release bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -q .github/workflows/import-v15.yml || true
           git add -A
           git status --short | head -60
           git commit -m "Willow 1.5.0: backup crash fix, crash log, update fixes, versioned APK, clearer states, one-tap flow, settings groups, charts, pregnant dates, emulator tests" || true
-          git log -1 --oneline
           git fetch origin main
           git rebase origin/main || (git status; git rebase --abort; exit 1)
           git push origin HEAD:main || (git status; exit 1)
