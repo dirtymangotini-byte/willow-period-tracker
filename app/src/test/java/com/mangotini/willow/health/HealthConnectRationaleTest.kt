@@ -31,7 +31,8 @@ class HealthConnectRationaleTest {
 
     @Test
     fun everyItemHasATitleAndAPurpose() {
-        assertEquals(8, HealthConnectRationale.items.size)
+        // 8 original data types plus sleep and exercise.
+        assertEquals(10, HealthConnectRationale.items.size)
         assertTrue(HealthConnectRationale.items.all { it.title.isNotBlank() && it.purpose.isNotBlank() })
         assertTrue(HealthConnectRationale.NOT_SHARED.isNotBlank())
         assertTrue(HealthConnectRationale.STAYS_ON_PHONE.isNotBlank())
