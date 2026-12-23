@@ -47,6 +47,7 @@ data class DayLog(
     val moods: Set<String> = emptySet(),
     val discharge: String? = null,
     val sex: String? = null,
+    val ovulationTest: String? = null,
     val waterMl: Int? = null,
     val temperatureC: Double? = null,
     val weightKg: Double? = null,
@@ -56,7 +57,8 @@ data class DayLog(
 
     val hasAnything: Boolean
         get() = flow != null || symptoms.isNotEmpty() || moods.isNotEmpty() || discharge != null ||
-            sex != null || (waterMl ?: 0) > 0 || temperatureC != null || weightKg != null || note.isNotBlank()
+            sex != null || ovulationTest != null || (waterMl ?: 0) > 0 || temperatureC != null ||
+            weightKg != null || note.isNotBlank()
 }
 
 /** User-entered cycle settings. */
