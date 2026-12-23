@@ -21,11 +21,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,13 +41,23 @@ import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.CycleRecord
 import com.mangotini.willow.domain.DateMath
+import java.time.LocalDate
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
 
 @Composable
-fun CyclesScreen(prediction: CyclePrediction) {
+fun CyclesScreen(
+    prediction: CyclePrediction,
+    onLogPastPeriod: (LocalDate) -> Unit = {},
+    onDeleteCycle: (LocalDate) -> Unit = {},
+    onOpenLog: (LocalDate) -> Unit = {},
+    onSetLearnFromHistory: (Boolean) -> Unit = {}
+) {
     val insights = prediction.insights
+    val today = prediction.today
+    var showPastDialog by remember { mutableStateOf(false) }
+    var pendingDelete by remember { mutableStateOf<CycleRecord?>(null) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -62,20 +79,37 @@ fun CyclesScreen(prediction: CyclePrediction) {
         }
 
         item {
+            Button(
+                onClick = { showPastDialog = true },
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth().height(48.dp)
+            ) {
+                Text("Log past period")
+            }
+        }
+
+        item {
+            CycleLengthSourceCard(
+                prediction = prediction,
+                onSetLearnFromHistory = onSetLearnFromHistory
+            )
+        }
+
+        item {
             WillowCard(contentPadding = PaddingValues(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     InsightStat(
-                        value = insights.averageCycleLength?.let { "$it d" } ?: "${prediction.effectiveCycleLength} d",
+                        value = "${prediction.effectiveCycleLength} d",
                         label = "Average cycle",
-                        caption = if (insights.averageCycleLength != null) "last ${minOf(insights.cycleCount - 1, CyclePredictor.HISTORY_WINDOW).coerceAtLeast(1)} cycles" else "your setting"
+                        caption = if (prediction.usingHistory) "last ${minOf(insights.cycleCount - 1, CyclePredictor.HISTORY_WINDOW).coerceAtLeast(1)} cycles" else "your setting"
                     )
                     InsightStat(
-                        value = insights.averagePeriodLength?.let { "$it d" } ?: "${prediction.effectivePeriodLength} d",
+                        value = "${prediction.effectivePeriodLength} d",
                         label = "Average period",
-                        caption = if (insights.averagePeriodLength != null) "from logs" else "your setting"
+                        caption = if (prediction.usingHistory) "from logs" else "your setting"
                     )
                     InsightStat(
                         value = insights.variationDays?.let { "±$it d" } ?: "–",
@@ -175,7 +209,12 @@ fun CyclesScreen(prediction: CyclePrediction) {
                                     .background(WillowColors.Line)
                             )
                         }
-                        CycleHistoryRow(cycle = cycle, isCurrent = index == 0)
+                        CycleHistoryRow(
+                            cycle = cycle,
+                            isCurrent = index == 0,
+                            onOpenLog = { onOpenLog(cycle.start) },
+                            onDelete = { pendingDelete = cycle }
+                        )
                     }
                 }
             }
@@ -189,6 +228,41 @@ fun CyclesScreen(prediction: CyclePrediction) {
                 modifier = Modifier.padding(horizontal = 6.dp)
             )
         }
+    }
+
+    if (showPastDialog) {
+        LogPastPeriodDialog(
+            today = today,
+            onDismiss = { showPastDialog = false },
+            onConfirm = { date ->
+                showPastDialog = false
+                onLogPastPeriod(date)
+            }
+        )
+    }
+
+    pendingDelete?.let { cycle ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Delete this period?") },
+            text = {
+                Text(
+                    "This removes the period that started on ${DateMath.formatFull(cycle.start)} from your logs. " +
+                        "Predictions update straight away. This cannot be undone."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingDelete = null
+                    onDeleteCycle(cycle.start)
+                }) {
+                    Text("Delete period", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
+            }
+        )
     }
 }
 
@@ -274,7 +348,12 @@ private fun CycleLengthChart(cycles: List<CycleRecord>) {
 }
 
 @Composable
-private fun CycleHistoryRow(cycle: CycleRecord, isCurrent: Boolean) {
+private fun CycleHistoryRow(
+    cycle: CycleRecord,
+    isCurrent: Boolean,
+    onOpenLog: () -> Unit,
+    onDelete: () -> Unit
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -312,6 +391,10 @@ private fun CycleHistoryRow(cycle: CycleRecord, isCurrent: Boolean) {
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 )
             }
+            Spacer(modifier = Modifier.width(4.dp))
+        }
+        TextButton(onClick = onDelete) {
+            Text("Delete", color = MaterialTheme.colorScheme.error)
         }
     }
 }

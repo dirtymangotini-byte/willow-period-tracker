@@ -31,6 +31,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,11 +66,16 @@ fun TodayScreen(
     state: WillowUiState,
     onOpenLog: (LocalDate) -> Unit,
     onOpenCalendar: () -> Unit,
-    onOpenCycles: () -> Unit
+    onOpenCycles: () -> Unit,
+    onOpenSettings: () -> Unit = {},
+    onLogPastPeriod: (LocalDate) -> Unit = {},
+    onDismissUpdate: () -> Unit = {},
+    onSetLearnFromHistory: (Boolean) -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
     val todayLog = state.logs[today]
+    var showPastDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -74,6 +83,15 @@ fun TodayScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item { TodayHeader(today) }
+        state.update.info?.let { info ->
+            item {
+                UpdateBanner(
+                    versionName = info.versionName,
+                    onUpdate = onOpenSettings,
+                    onDismiss = onDismissUpdate
+                )
+            }
+        }
         item {
             HeroCard(
                 prediction = prediction,
@@ -108,10 +126,17 @@ fun TodayScreen(
         item {
             DailyLogPromptCard(
                 todayLog = todayLog,
-                onOpenLog = { onOpenLog(today) }
+                onOpenLog = { onOpenLog(today) },
+                onLogPastPeriod = { showPastDialog = true }
             )
         }
         item { TipCard(prediction) }
+        item {
+            CycleLengthSourceCard(
+                prediction = prediction,
+                onSetLearnFromHistory = onSetLearnFromHistory
+            )
+        }
         item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
         item {
             Text(
@@ -121,6 +146,49 @@ fun TodayScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
             )
+        }
+    }
+
+    if (showPastDialog) {
+        LogPastPeriodDialog(
+            today = today,
+            onDismiss = { showPastDialog = false },
+            onConfirm = { date ->
+                showPastDialog = false
+                onLogPastPeriod(date)
+            }
+        )
+    }
+}
+
+@Composable
+private fun UpdateBanner(
+    versionName: String,
+    onUpdate: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
+        SectionLabel(text = "Update available", color = WillowColors.Plum)
+        Text(
+            text = "Willow $versionName is ready.",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+        Text(
+            text = "Open Settings and tap Check for updates to download and install it.",
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onDismiss) { Text("Not now") }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(onClick = onUpdate, shape = CircleShape) { Text("Update") }
         }
     }
 }
@@ -314,7 +382,7 @@ private fun FertileWindowCard(prediction: CyclePrediction, goal: Goal) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit) {
+private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit, onLogPastPeriod: () -> Unit) {
     val logged = todayLog?.hasAnything == true
     WillowCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -396,6 +464,12 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit) {
             ) {
                 Text("Log period")
             }
+        }
+        TextButton(
+            onClick = onLogPastPeriod,
+            modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
+        ) {
+            Text("Log past period")
         }
     }
 }
@@ -480,14 +554,14 @@ private fun MyCyclesCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             CycleStat(
-                value = "${insights.averageCycleLength ?: prediction.effectiveCycleLength} d",
+                value = "${prediction.effectiveCycleLength} d",
                 label = "Avg cycle",
-                caption = if (insights.averageCycleLength != null) "from logs" else "your setting"
+                caption = if (prediction.usingHistory) "from logs" else "your setting"
             )
             CycleStat(
-                value = "${insights.averagePeriodLength ?: prediction.effectivePeriodLength} d",
+                value = "${prediction.effectivePeriodLength} d",
                 label = "Avg period",
-                caption = if (insights.averagePeriodLength != null) "from logs" else "your setting"
+                caption = if (prediction.usingHistory) "from logs" else "your setting"
             )
             CycleStat(
                 value = insights.variationDays?.let { "±$it d" } ?: "–",
