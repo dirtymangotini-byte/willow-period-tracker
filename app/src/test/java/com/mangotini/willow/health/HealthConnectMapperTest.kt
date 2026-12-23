@@ -263,7 +263,7 @@ class HealthConnectMapperTest {
 
         val days = HealthConnectMapper.toDayLogs(bundle, utc)
 
-        // Period record 1–3 Dec fills three days as Medium.
+        // Period record 1-3 Dec fills three days as Medium.
         assertEquals(FlowLevel.MEDIUM, days[date("2026-12-01")]?.flow)
         assertEquals(FlowLevel.MEDIUM, days[date("2026-12-02")]?.flow)
         assertEquals(FlowLevel.MEDIUM, days[date("2026-12-03")]?.flow)
@@ -486,7 +486,11 @@ class HealthConnectMapperTest {
         assertEquals("willow-period-2026-12-23", HealthConnectMapper.periodClientId(day))
         val ids = HealthConnectMapper.singleDayKinds().map { HealthConnectMapper.dayClientId(it.first, day) }
         assertEquals(ids.size, ids.toSet().size)
-        assertEquals(8, ids.size)
+        // 8 original kinds plus sleep, exercise and the second temperature reading.
+        assertEquals(11, ids.size)
+        assertTrue(ids.contains("willow-sleep-2026-12-23"))
+        assertTrue(ids.contains("willow-exercise-2026-12-23"))
+        assertTrue(ids.contains("willow-temperature_evening-2026-12-23"))
         // Every single-day kind has a matching client record id prefix used above.
         assertTrue(ids.contains("willow-flow-2026-12-23"))
         assertTrue(ids.contains("willow-spotting-2026-12-23"))
