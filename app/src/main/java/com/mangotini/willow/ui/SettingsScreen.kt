@@ -382,7 +382,7 @@ fun SettingsScreen(
         }
 
         // ------------------------------------------------------------------ Language
-        if (openGroup == null || openGroup == SettingsGroup.LANGUAGE_IDENTITY.name) item {
+        if (openGroup == SettingsGroup.LANGUAGE_IDENTITY.name) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_language_label), color = WillowColors.Plum)
                 Text(
@@ -434,7 +434,7 @@ fun SettingsScreen(
         }
 
         // ------------------------------------------------------------------ Cycle info
-        if (openGroup == null || openGroup == SettingsGroup.LOGGING.name) item {
+        if (openGroup == SettingsGroup.LOGGING.name) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.set_cycle_goal_label), color = WillowColors.Plum)
                 Text(

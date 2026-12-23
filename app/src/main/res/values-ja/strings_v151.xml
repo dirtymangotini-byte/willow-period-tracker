@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">バージョン %1$s（ビルド %2$d）があります</string>
+    <string name="settail_version_installed">インストール済み：バージョン %1$s（ビルド %2$d）</string>
+    <string name="vm_update_ready_build">バージョン %1$s（ビルド %2$d）をダウンロードできます。</string>
+    <string name="today_update_ready_build">Willow %1$s（ビルド %2$d）の準備ができました。</string>
+</resources>

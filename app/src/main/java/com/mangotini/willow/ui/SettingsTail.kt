@@ -112,7 +112,7 @@ internal fun LazyListScope.settingsTailItems(
     onEnableBackup: () -> Unit
 ) {
         // ------------------------------------------------------------------ Reminders
-        if (section == null || section == "REMINDERS") item {
+        if (section == "REMINDERS") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settings_reminders_label), color = WillowColors.Plum)
 
@@ -219,7 +219,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Health Connect
-        if (section == null || section == "PRIVACY_LOCK") item {
+        if (section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_hc_label), color = WillowColors.Plum)
                 SwitchRow(
@@ -329,7 +329,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Data
-        if (section == null || section == "DATA_BACKUP") item {
+        if (section == "DATA_BACKUP") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_your_data_label), color = WillowColors.Plum)
                 Text(
@@ -437,7 +437,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ App lock
-        if (section == null || section == "PRIVACY_LOCK") item {
+        if (section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_app_lock_label), color = WillowColors.Plum)
                 SwitchRow(
@@ -489,7 +489,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Encrypted backup
-        if (section == null || section == "DATA_BACKUP") item {
+        if (section == "DATA_BACKUP") item {
             val privacy = state.privacy
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_encrypted_backup_label), color = WillowColors.Plum)
@@ -557,7 +557,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Log groups
-        if (section == null || section == "LOGGING") item {
+        if (section == "LOGGING") item {
             val privacy = state.privacy
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_log_groups_label), color = WillowColors.Plum)
@@ -608,7 +608,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Learn
-        if (section == null || section == "ABOUT_DIAG") item {
+        if (section == "ABOUT_DIAG") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_learn_label), color = WillowColors.Plum)
                 Text(
@@ -640,7 +640,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Privacy
-        if (section == null || section == "PRIVACY_LOCK") item {
+        if (section == "PRIVACY_LOCK") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_privacy_label), color = WillowColors.Plum)
                 Text(
@@ -660,7 +660,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ Updates
-        if (section == null || section == "ABOUT_DIAG") item {
+        if (section == "ABOUT_DIAG") item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.settail_updates_label), color = WillowColors.Plum)
                 Text(
@@ -701,10 +701,20 @@ internal fun LazyListScope.settingsTailItems(
                 }
                 update.info?.let { info ->
                     Text(
-                        text = stringResource(R.string.settail_version_available, info.versionName),
+                        text = stringResource(R.string.settail_version_available_build, info.versionName, info.buildNumber),
                         style = MaterialTheme.typography.titleMedium,
                         color = WillowColors.Ink,
                         modifier = Modifier.padding(top = 12.dp)
+                    )
+                    Text(
+                        text = if (BuildConfig.BUILD_NUMBER > 0) {
+                            stringResource(R.string.settail_version_installed, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+                        } else {
+                            stringResource(R.string.settail_version_plain, BuildConfig.VERSION_NAME)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 2.dp)
                     )
                     Text(
                         text = info.notes,
@@ -757,7 +767,7 @@ internal fun LazyListScope.settingsTailItems(
         }
 
         // ------------------------------------------------------------------ About
-        if (section == null || section == "ABOUT_DIAG") item {
+        if (section == "ABOUT_DIAG") item {
             WillowCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LogoMark(modifier = Modifier.size(44.dp))

@@ -40,7 +40,7 @@ class UpdateCheckTest {
         assertEquals("https://example.com/willow-1.2.0-debug.apk", parsed.apkUrl)
         assertEquals("Debug build of Willow for Android.\n\nInstall from the APK.", parsed.notes)
         assertTrue(parsed.releaseUrl.contains("android-latest"))
-        assertEquals("1.2.0", parsed.key)
+        assertEquals("1.2.0-77", parsed.key)
     }
 
     @Test
@@ -99,6 +99,78 @@ class UpdateCheckTest {
         assertFalse(UpdateCheck.isNewer(info("1.1.0", 42), localVersion = "1.1.0", localBuild = 42))
         assertFalse(UpdateCheck.isNewer(info("1.0.0", 99), localVersion = "1.1.0", localBuild = 0))
         assertTrue(UpdateCheck.isNewer(info("2.0.0", 0), localVersion = "1.9.9", localBuild = 999))
+    }
+
+    @Test
+    fun sameVersionOlderBuild_offersUpdate() {
+        // Installed build 108, release build 114 of the same version: this is an update.
+        assertTrue(UpdateCheck.isNewer(info("1.5.0", 114), localVersion = "1.5.0", localBuild = 108))
+    }
+
+    @Test
+    fun sameVersionSameBuild_saysUpToDate() {
+        assertFalse(UpdateCheck.isNewer(info("1.5.0", 108), localVersion = "1.5.0", localBuild = 108))
+    }
+
+    @Test
+    fun sameVersionNewerLocalBuild_saysUpToDate() {
+        assertFalse(UpdateCheck.isNewer(info("1.5.0", 108), localVersion = "1.5.0", localBuild = 113))
+    }
+
+    @Test
+    fun newerVersion_offersUpdate() {
+        assertTrue(UpdateCheck.isNewer(info("1.5.1", 1), localVersion = "1.5.0", localBuild = 108))
+    }
+
+    @Test
+    fun updateKey_changesWithTheBuildNumber() {
+        assertTrue(info("1.5.0", 108).key != info("1.5.0", 114).key)
+    }
+
+    private fun release(tag: String, version: String, build: Int, asset: String) = """
+        {
+          "tag_name": "$tag",
+          "html_url": "https://github.com/dirtymangotini-byte/willow-period-tracker/releases/tag/$tag",
+          "body": "Version $version · build $build\n\nNotes for $version.",
+          "assets": [
+            {"name": "$asset", "browser_download_url": "https://example.com/$asset"}
+          ]
+        }
+    """.trimIndent()
+
+    @Test
+    fun parseReleasesJson_picksTheNewestVersionedRelease() {
+        val list = "[" + listOf(
+            release("android-latest", "1.5.1", 114, "willow-1.5.1-debug.apk"),
+            release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
+            release("v1.5.1", "1.5.1", 114, "willow-1.5.1-debug.apk")
+        ).joinToString(",") + "]"
+        val parsed = UpdateCheck.parseReleasesJson(list)
+        assertNotNull(parsed)
+        assertEquals("1.5.1", parsed!!.versionName)
+        assertEquals(114, parsed.buildNumber)
+        assertEquals("https://example.com/willow-1.5.1-debug.apk", parsed.apkUrl)
+        assertEquals("https://github.com/dirtymangotini-byte/willow-period-tracker/releases/tag/v1.5.1", parsed.releaseUrl)
+    }
+
+    @Test
+    fun parseReleasesJson_sameVersionKeepsTheHigherBuild() {
+        val list = "[" + listOf(
+            release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
+            release("v1.5.0", "1.5.0", 111, "willow-1.5.0-debug.apk"),
+            release("android-latest", "1.5.0", 113, "willow-1.5.0-debug.apk")
+        ).joinToString(",") + "]"
+        val parsed = UpdateCheck.parseReleasesJson(list)
+        assertEquals(111, parsed?.buildNumber)
+        assertEquals("https://github.com/dirtymangotini-byte/willow-period-tracker/releases/tag/v1.5.0", parsed?.releaseUrl)
+    }
+
+    @Test
+    fun parseReleasesJson_fallsBackToAndroidLatestOnlyWhenNoVersionedReleaseExists() {
+        val list = "[" + release("android-latest", "1.5.0", 113, "willow-1.5.0-debug.apk") + "]"
+        assertEquals(113, UpdateCheck.parseReleasesJson(list)?.buildNumber)
+        assertNull(UpdateCheck.parseReleasesJson("[]"))
+        assertNull(UpdateCheck.parseReleasesJson("not json"))
     }
 
     @Test

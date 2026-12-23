@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">A versão %1$s (build %2$d) está disponível</string>
+    <string name="settail_version_installed">Instalada: versão %1$s (build %2$d)</string>
+    <string name="vm_update_ready_build">A versão %1$s (build %2$d) está pronta para baixar.</string>
+    <string name="today_update_ready_build">O Willow %1$s (build %2$d) está pronto.</string>
+</resources>
