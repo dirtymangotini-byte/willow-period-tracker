@@ -6,7 +6,7 @@ Willow has no account, no ads and no tracking. Your logs stay on your phone in a
 
 ## Features
 
-- **Today** – cycle-phase hero ring, next-period countdown, fertile window, daily log prompt, daily tip, cycle summary, and a log-rod map of your cycle.
+- **Today** – cycle-phase hero ring, next-period countdown, fertile window, daily log prompt, daily tip, cycle summary, and a legend of your cycle.
 - **Calendar** – a full month view with period, fertile-window, ovulation and predicted-period markers. Tap any day, including past days, to log or change it.
 - **Quick log** – when you open a day, the log opens as a quick view: the date, a "period day" switch with flow choices, and Save. Tap **Add more details** to open the detailed view. Whatever you picked in the quick view is kept when you switch.
 - **Detailed log** – symptoms, moods, discharge, sex, water, temperature, weight, ovulation test and a note.
