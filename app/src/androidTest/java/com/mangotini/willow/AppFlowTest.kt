@@ -135,9 +135,18 @@ class AppFlowTest {
         rule.waitForIdle()
     }
 
-    /** Sends the system Back key, which also triggers Compose BackHandler in sub-pages. */
+    /**
+     * Taps the in-app Back arrow. This is more reliable than the system Back key, which can
+     * go to an emulator system dialog (for example "Pixel Launcher isn't responding") when one
+     * is on screen. The arrow can scroll off the top, so scroll the list back to it first.
+     */
     private fun pressBack() {
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        runCatching {
+            rule.onAllNodes(hasScrollToNodeAction()).onFirst()
+                .performScrollToNode(androidx.compose.ui.test.hasContentDescription("Back"))
+        }
+        rule.waitForIdle()
+        rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
         rule.waitForIdle()
     }
 
