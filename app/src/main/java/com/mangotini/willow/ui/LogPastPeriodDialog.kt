@@ -23,8 +23,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.ui.components.PickerCalendar
 import com.mangotini.willow.ui.theme.WillowColors
@@ -58,12 +62,13 @@ fun LogPastPeriodDialog(
                     .padding(20.dp)
             ) {
                 Text(
-                    text = "Log a past period",
+                    text = stringResource(R.string.log_past_title),
                     style = MaterialTheme.typography.titleLarge,
-                    color = WillowColors.Ink
+                    color = WillowColors.Ink,
+                    modifier = Modifier.semantics { heading() }
                 )
                 Text(
-                    text = "Pick the first day of the period. Willow marks that day and the next days up to your period length as period days. You can change or delete them later.",
+                    text = stringResource(R.string.log_past_explainer),
                     style = MaterialTheme.typography.bodyMedium,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
@@ -75,11 +80,11 @@ fun LogPastPeriodDialog(
                     TextButton(onClick = {
                         draftDate = today.minusMonths(1)
                         monthText = YearMonth.from(draftDate).toString()
-                    }) { Text("1 month ago") }
+                    }) { Text(stringResource(R.string.log_past_one_month)) }
                     TextButton(onClick = {
                         draftDate = today.minusYears(1)
                         monthText = YearMonth.from(draftDate).toString()
-                    }) { Text("1 year ago") }
+                    }) { Text(stringResource(R.string.log_past_one_month)) }
                 }
                 PickerCalendar(
                     month = YearMonth.parse(monthText),
@@ -89,7 +94,7 @@ fun LogPastPeriodDialog(
                     maxDate = today
                 )
                 Text(
-                    text = "Start date: ${DateMath.formatFull(draftDate)}",
+                    text = stringResource(R.string.log_past_start_date, DateMath.formatFull(draftDate)),
                     style = MaterialTheme.typography.titleSmall,
                     color = WillowColors.Plum,
                     modifier = Modifier.padding(top = 6.dp)
@@ -100,13 +105,14 @@ fun LogPastPeriodDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = { onConfirm(draftDate) },
-                        shape = CircleShape
+                        shape = CircleShape,
+                        modifier = Modifier.height(48.dp)
                     ) {
-                        Text("Log period")
+                        Text(stringResource(R.string.action_log_period))
                     }
                 }
             }

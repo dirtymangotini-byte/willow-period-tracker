@@ -29,6 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -36,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.mangotini.willow.LockUiState
+import com.mangotini.willow.R
 import com.mangotini.willow.security.PinLock
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.theme.WillowColors
@@ -68,11 +72,16 @@ fun AppLockScreen(
         }
     }
 
+    val bioTitle = stringResource(R.string.lock_biometric_title)
+    val bioSubtitle = stringResource(R.string.lock_biometric_subtitle)
+    val bioNegative = stringResource(R.string.lock_biometric_negative)
+    val wrongPin = stringResource(R.string.lock_wrong_pin)
+
     fun showBiometric() {
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Willow")
-            .setSubtitle("Use your fingerprint or face")
-            .setNegativeButtonText("Use PIN")
+            .setTitle(bioTitle)
+            .setSubtitle(bioSubtitle)
+            .setNegativeButtonText(bioNegative)
             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
             .build()
         runCatching { prompt?.authenticate(info) }
@@ -96,13 +105,14 @@ fun AppLockScreen(
         LogoMark(modifier = Modifier.size(64.dp))
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "Willow is locked",
+            text = stringResource(R.string.lock_title),
             style = MaterialTheme.typography.headlineMedium,
             color = WillowColors.Ink,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() }
         )
         Text(
-            text = "Enter your PIN to see your logs. Nothing is shown until you unlock.",
+            text = stringResource(R.string.lock_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Muted,
             textAlign = TextAlign.Center,
@@ -115,7 +125,7 @@ fun AppLockScreen(
                 pin = input.filter { it.isDigit() }.take(PinLock.MAX_PIN_LENGTH)
                 error = null
             },
-            label = { Text("PIN") },
+            label = { Text(stringResource(R.string.lock_pin_label)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
@@ -138,25 +148,25 @@ fun AppLockScreen(
                     error = null
                 } else {
                     pin = ""
-                    error = "That PIN is not right. Try again."
+                    error = wrongPin
                 }
             },
             enabled = pin.length >= PinLock.MIN_PIN_LENGTH,
             shape = CircleShape,
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
-            Text("Unlock")
+            Text(stringResource(R.string.lock_unlock))
         }
         if (lock.biometricAvailable) {
             TextButton(
                 onClick = { showBiometric() },
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier.padding(top = 8.dp).height(48.dp)
             ) {
-                Text("Unlock with fingerprint or face", color = WillowColors.Plum)
+                Text(stringResource(R.string.lock_unlock_biometric), color = WillowColors.Plum)
             }
         }
         Text(
-            text = "Forgot your PIN? Willow cannot recover it. Erase the app data in Android settings to start over.",
+            text = stringResource(R.string.lock_forgot),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             textAlign = TextAlign.Center,

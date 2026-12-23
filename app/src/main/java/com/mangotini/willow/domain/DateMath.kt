@@ -15,21 +15,24 @@ object DateMath {
 
     const val GRID_CELLS = 42
 
-    private val shortDate = DateTimeFormatter.ofPattern("EEE d MMM", Locale.UK)
-    private val longDate = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.UK)
-    private val fullDate = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK)
-    private val shortDateWithYear = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.UK)
-    private val monthYear = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.UK)
-    private val monthShort = DateTimeFormatter.ofPattern("MMM", Locale.UK)
-    private val dayMonth = DateTimeFormatter.ofPattern("d MMM", Locale.UK)
+    /**
+     * The locale for date and number text. The default locale is used so dates follow the
+     * phone's language. The root or an empty locale falls back to UK English.
+     */
+    fun activeLocale(locale: Locale = Locale.getDefault()): Locale =
+        if (locale.language.isNullOrEmpty()) Locale.UK else locale
+
+    private fun formatter(pattern: String, locale: Locale): DateTimeFormatter =
+        DateTimeFormatter.ofPattern(pattern, activeLocale(locale))
 
     val weekdays: List<String> = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
-    /** Monday-first weekday initials for column headers. */
-    val weekdayInitials: List<String> = listOf(
-        DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY,
-        DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY
-    ).map { it.getDisplayName(java.time.format.TextStyle.NARROW, Locale.UK) }
+    /** Monday-first weekday initials for column headers, in the current locale. */
+    val weekdayInitials: List<String>
+        get() = listOf(
+            DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY,
+            DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY
+        ).map { it.getDisplayName(java.time.format.TextStyle.NARROW, activeLocale()) }
 
     /**
      * A month laid out in [GRID_CELLS] cells (6 rows of 7, Monday first). Cells outside the
@@ -50,22 +53,34 @@ object DateMath {
 
     fun plusDays(date: LocalDate, days: Long): LocalDate = date.plusDays(days)
 
-    fun formatShort(date: LocalDate): String = date.format(shortDate)
+    fun formatShort(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("EEE d MMM", locale))
 
-    fun formatLong(date: LocalDate): String = date.format(longDate)
+    fun formatLong(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("EEEE d MMMM", locale))
 
-    fun formatFull(date: LocalDate): String = date.format(fullDate)
+    fun formatFull(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("d MMMM yyyy", locale))
 
-    fun formatShortWithYear(date: LocalDate): String = date.format(shortDateWithYear)
+    fun formatShortWithYear(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("EEE d MMM yyyy", locale))
 
-    fun formatMonthYear(month: YearMonth): String = month.format(monthYear)
+    fun formatMonthYear(month: YearMonth, locale: Locale = Locale.getDefault()): String =
+        month.format(formatter("MMMM yyyy", locale))
 
-    fun formatMonthShort(month: YearMonth): String = month.format(monthShort)
+    fun formatMonthShort(month: YearMonth, locale: Locale = Locale.getDefault()): String =
+        month.format(formatter("MMM", locale))
 
     /** "3 Oct" – a compact day and month label. */
-    fun formatDayMonth(date: LocalDate): String = date.format(dayMonth)
+    fun formatDayMonth(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("d MMM", locale))
 
-    fun formatWeekdayNarrow(day: DayOfWeek): String = day.getDisplayName(java.time.format.TextStyle.NARROW, Locale.UK)
+    fun formatWeekdayNarrow(day: DayOfWeek, locale: Locale = Locale.getDefault()): String =
+        day.getDisplayName(java.time.format.TextStyle.NARROW, activeLocale(locale))
+
+    /** Full weekday name in the current locale, used for screen-reader labels. */
+    fun formatWeekdayFull(day: DayOfWeek, locale: Locale = Locale.getDefault()): String =
+        day.getDisplayName(java.time.format.TextStyle.FULL, activeLocale(locale))
 
     /** "Today", "Yesterday", "Tomorrow", "Wed 6 Jan" or "Wed 6 Jan 2025" for another year. */
     fun formatRelative(date: LocalDate, today: LocalDate): String = when (date) {
@@ -90,10 +105,14 @@ object DateMath {
     fun formatRange(start: LocalDate, endInclusive: LocalDate): String =
         if (start == endInclusive) formatShort(start) else "${formatShort(start)} – ${formatShort(endInclusive)}"
 
-    fun formatTime(minutesOfDay: Int): String {
+    fun formatTime(minutesOfDay: Int, locale: Locale = Locale.getDefault()): String {
         val time = LocalTime.of((minutesOfDay / 60).coerceIn(0, 23), (minutesOfDay % 60).coerceIn(0, 59))
-        return String.format(Locale.UK, "%02d:%02d", time.hour, time.minute)
+        return String.format(activeLocale(locale), "%02d:%02d", time.hour, time.minute)
     }
+
+    /** One decimal place in the current locale (for example "7.5" or "7,5"). */
+    fun formatOneDecimal(value: Double, locale: Locale = Locale.getDefault()): String =
+        String.format(activeLocale(locale), "%.1f", value)
 
     /** Converts epoch-day millis at UTC midnight (as used by date pickers) to [LocalDate]. */
     fun fromUtcMillis(millis: Long): LocalDate =

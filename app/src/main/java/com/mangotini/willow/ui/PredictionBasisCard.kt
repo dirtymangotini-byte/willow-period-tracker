@@ -8,7 +8,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.PredictionCertainty
@@ -24,7 +28,11 @@ import com.mangotini.willow.ui.theme.WillowColors
 @Composable
 fun PredictionBasisCard(prediction: CyclePrediction, modifier: Modifier = Modifier) {
     WillowCard(modifier = modifier) {
-        SectionLabel(text = "How this is predicted", color = WillowColors.Plum)
+        SectionLabel(
+            text = stringResource(R.string.prediction_basis_label),
+            color = WillowColors.Plum,
+            modifier = Modifier.semantics { heading() }
+        )
         Text(
             text = prediction.explanation,
             style = MaterialTheme.typography.titleMedium,
@@ -50,15 +58,18 @@ fun PredictionBasisCard(prediction: CyclePrediction, modifier: Modifier = Modifi
             )
         }
         Text(
-            text = "Next period estimate: ${DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest)}. " +
-                "Fertile window estimate: ${DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)}.",
+            text = stringResource(
+                R.string.prediction_basis_ranges,
+                DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest),
+                DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 8.dp)
         )
         if (prediction.isLate) {
             Text(
-                text = "Today is past the middle estimate. That is common when cycles vary. A new period starts when you log it.",
+                text = stringResource(R.string.prediction_basis_late),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 4.dp)
@@ -79,7 +90,7 @@ fun PredictionBasisCard(prediction: CyclePrediction, modifier: Modifier = Modifi
             }
         }
         Text(
-            text = "These dates are estimates, not facts. Willow is not contraception.",
+            text = stringResource(R.string.prediction_basis_footer),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 8.dp)
