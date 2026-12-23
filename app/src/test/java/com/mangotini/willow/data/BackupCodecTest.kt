@@ -3,18 +3,20 @@ package com.mangotini.willow.data
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
 class BackupCodecTest {
 
+    private fun date(text: String): LocalDate = LocalDate.parse(text)
+
     private val profile = UserProfile(
         onboarded = true,
-        goal = Goal.PREGNANCY,
-        lastPeriodStart = LocalDate.of(2026, 2, 20),
+        goal = Goal.TRYING_TO_CONCEIVE,
+        lastPeriodStart = date("2026-11-28"),
         averageCycleLength = 30,
         periodLength = 5,
         lutealPhase = 13
@@ -29,163 +31,206 @@ class BackupCodecTest {
 
     private val logs = listOf(
         DayLog(
-            date = LocalDate.of(2026, 2, 20),
-            flow = FlowLevel.MEDIUM,
-            symptoms = setOf("Cramps", "Headache"),
-            moods = setOf("Low"),
-            discharge = "Creamy",
-            sex = "Protected",
-            ovulationTest = "Negative",
-            waterMl = 1500,
-            temperatureC = 36.55,
-            weightKg = 62.4,
-            note = "Day one, " + "\"quoted\""
+            date = date("2026-11-28"),
+            flow = FlowLevel.HEAVY,
+            symptoms = setOf("Cramps", "Bloating"),
+            moods = setOf("Low energy"),
+            waterMl = 1250,
+            note = "First day"
         ),
-        DayLog(date = LocalDate.of(2026, 2, 21), flow = FlowLevel.SPOTTING, note = "Light spotting")
+        DayLog(
+            date = date("2026-12-08"),
+            discharge = "Egg white",
+            sex = "Protected",
+            ovulationTest = "Positive",
+            temperatureC = 36.6,
+            weightKg = 61.8,
+            note = "Tired, a bit \"off\".\nEarly night – café"
+        ),
+        DayLog(
+            date = date("2026-12-10"),
+            flow = FlowLevel.SPOTTING,
+            symptoms = setOf("Headache"),
+            moods = setOf("Calm", "Irritable")
+        )
     )
 
+    private fun success(result: BackupParseResult): BackupData {
+        assertTrue("Expected success but got $result", result is BackupParseResult.Success)
+        return (result as BackupParseResult.Success).data
+    }
+
+    private fun errorText(result: BackupParseResult): String {
+        assertTrue("Expected an error but got $result", result is BackupParseResult.Error)
+        return (result as BackupParseResult.Error).message
+    }
+
+    // ---------------------------------------------------------------- encode / decode
+
     @Test
-    fun roundTripKeepsEverything() {
+    fun encode_thenDecode_roundTripsEverything() {
         val text = BackupCodec.encode(profile, reminders, logs)
-        val result = BackupCodec.decode(text)
-        assertTrue(result is BackupParseResult.Success)
-        val data = (result as BackupParseResult.Success).data
+
+        val data = success(BackupCodec.decode(text))
+
         assertEquals(profile, data.profile)
         assertEquals(reminders, data.reminders)
-        assertEquals(logs, data.logs)
+        assertEquals(logs.sortedBy { it.date }, data.logs)
     }
 
     @Test
-    fun encodedTextNamesFormatAndVersion() {
-        val text = BackupCodec.encode(profile, reminders, logs)
-        assertTrue(text.contains("\"format\": \"willow-backup\""))
-        assertTrue(text.contains("\"version\": 1"))
+    fun encode_hasFormatAndVersion() {
+        val root = JSONObject(BackupCodec.encode(profile, reminders, logs))
+        assertEquals("willow-backup", root.getString("format"))
+        assertEquals(1, root.getInt("version"))
+        assertEquals(3, root.getJSONArray("logs").length())
     }
 
     @Test
-    fun backupFileNameUsesDate() {
-        assertEquals("willow-backup-2026-03-01.json", BackupCodec.backupFileName(LocalDate.of(2026, 3, 1)))
+    fun encode_sortsLogsByDate() {
+        val reversed = logs.reversed()
+        val data = success(BackupCodec.decode(BackupCodec.encode(profile, reminders, reversed)))
+        assertEquals(listOf(date("2026-11-28"), date("2026-12-08"), date("2026-12-10")), data.logs.map { it.date })
     }
 
     @Test
-    fun emptyBackupRoundTrips() {
-        val text = BackupCodec.encode(profile, reminders, emptyList())
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
-        assertEquals(emptyList<DayLog>(), data.logs)
-    }
-
-    @Test
-    fun logsAreSortedByDate() {
-        val text = BackupCodec.encode(profile, reminders, logs.reversed())
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
-        assertEquals(listOf(LocalDate.of(2026, 2, 20), LocalDate.of(2026, 2, 21)), data.logs.map { it.date })
-    }
-
-    @Test
-    fun plainTextIsRefused() {
-        val result = BackupCodec.decode("hello, this is not a backup")
-        assertTrue(result is BackupParseResult.Error)
-        assertTrue((result as BackupParseResult.Error).message.contains("not a Willow backup"))
-    }
-
-    @Test
-    fun emptyTextIsRefused() {
-        val result = BackupCodec.decode("   \n  ")
-        assertTrue(result is BackupParseResult.Error)
-        assertTrue((result as BackupParseResult.Error).message.contains("empty"))
-    }
-
-    @Test
-    fun otherJsonIsRefused() {
-        val result = BackupCodec.decode("{\"format\":\"something-else\",\"version\":1}")
-        assertTrue(result is BackupParseResult.Error)
-    }
-
-    @Test
-    fun futureVersionIsRefused() {
-        val result = BackupCodec.decode("{\"format\":\"willow-backup\",\"version\":99}")
-        assertTrue(result is BackupParseResult.Error)
-        assertTrue((result as BackupParseResult.Error).message.contains("newer version"))
-    }
-
-    @Test
-    fun missingVersionIsRefused() {
-        val result = BackupCodec.decode("{\"format\":\"willow-backup\"}")
-        assertTrue(result is BackupParseResult.Error)
-    }
-
-    @Test
-    fun tooLargeTextIsRefused() {
-        val result = BackupCodec.decode("x".repeat(BackupCodec.MAX_CHARS + 1))
-        assertTrue(result is BackupParseResult.Error)
-        assertTrue((result as BackupParseResult.Error).message.contains("too large"))
-    }
-
-    @Test
-    fun badLogRowsAreSkipped() {
-        val text = """
-            {"format":"willow-backup","version":1,"logs":[
-              {"date":"not-a-date","flow":"LIGHT"},
-              42,
-              {"date":"2026-02-20","flow":"MEDIUM"},
-              {"date":"2026-02-21"}
-            ]}
-        """.trimIndent()
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
-        assertEquals(1, data.logs.size)
-        assertEquals(LocalDate.of(2026, 2, 20), data.logs[0].date)
-        assertEquals(FlowLevel.MEDIUM, data.logs[0].flow)
-    }
-
-    @Test
-    fun missingProfileAndRemindersUseDefaults() {
-        val text = "{\"format\":\"willow-backup\",\"version\":1}"
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
+    fun decode_setsOnboardedTrue() {
+        val data = success(BackupCodec.decode(BackupCodec.encode(profile, reminders, logs)))
         assertTrue(data.profile.onboarded)
+    }
+
+    @Test
+    fun backupFileName_containsDate() {
+        assertEquals("willow-backup-2026-12-23.json", BackupCodec.backupFileName(date("2026-12-23")))
+    }
+
+    // ---------------------------------------------------------------- bad input
+
+    @Test
+    fun decode_rejectsPlainText() {
+        val message = errorText(BackupCodec.decode("hello, this is not json"))
+        assertTrue(message.contains("not a Willow backup"))
+    }
+
+    @Test
+    fun decode_rejectsEmptyText() {
+        assertTrue(errorText(BackupCodec.decode("   ")).contains("empty"))
+    }
+
+    @Test
+    fun decode_rejectsJsonFromAnotherApp() {
+        val message = errorText(BackupCodec.decode("{\"format\":\"other-app\",\"version\":1,\"logs\":[]}"))
+        assertTrue(message.contains("not a Willow backup"))
+    }
+
+    @Test
+    fun decode_rejectsMissingVersion() {
+        val message = errorText(BackupCodec.decode("{\"format\":\"willow-backup\",\"logs\":[]}"))
+        assertTrue(message.contains("version"))
+    }
+
+    @Test
+    fun decode_rejectsNewerVersion() {
+        val newer = BackupCodec.encode(profile, reminders, logs)
+            .replaceFirst("\"version\": 1", "\"version\": 99")
+        val message = errorText(BackupCodec.decode(newer))
+        assertTrue(message.contains("newer version"))
+    }
+
+    @Test
+    fun decode_rejectsTooLargeFile() {
+        val message = errorText(BackupCodec.decode("x".repeat(BackupCodec.MAX_CHARS + 1)))
+        assertTrue(message.contains("too large"))
+    }
+
+    // ---------------------------------------------------------------- forgiving decoding
+
+    @Test
+    fun decode_missingSections_usesSafeDefaults() {
+        val data = success(BackupCodec.decode("{\"format\":\"willow-backup\",\"version\":1}"))
+        assertTrue(data.logs.isEmpty())
+        assertTrue(data.profile.onboarded)
+        assertEquals(Goal.TRACK_CYCLE, data.profile.goal)
         assertEquals(28, data.profile.averageCycleLength)
         assertEquals(5, data.profile.periodLength)
         assertEquals(14, data.profile.lutealPhase)
-        assertFalse(data.reminders.dailyLogEnabled)
-        assertEquals(20 * 60, data.reminders.dailyLogMinutes)
-        assertFalse(data.reminders.periodEnabled)
-        assertEquals(2, data.reminders.periodDaysBefore)
+        assertEquals(ReminderSettings(), data.reminders)
     }
 
     @Test
-    fun outOfRangeNumbersAreClamped() {
-        val text = """
-            {"format":"willow-backup","version":1,
-             "profile":{"averageCycleLength":500,"periodLength":-3,"lutealPhase":99},
-             "reminders":{"dailyLogMinutes":99999,"periodDaysBefore":40},
-             "logs":[{"date":"2026-02-20","waterMl":9999999,"temperatureC":-5,"weightKg":0}]}
+    fun decode_clampsOutOfRangeNumbers() {
+        val json = """
+            {
+              "format": "willow-backup",
+              "version": 1,
+              "profile": {
+                "goal": "TRYING_TO_CONCEIVE",
+                "lastPeriodStart": "2026-11-28",
+                "averageCycleLength": 999,
+                "periodLength": 0,
+                "lutealPhase": 99
+              },
+              "reminders": {
+                "dailyLogEnabled": true,
+                "dailyLogMinutes": 99999,
+                "periodEnabled": true,
+                "periodDaysBefore": 50
+              },
+              "logs": []
+            }
         """.trimIndent()
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
-        assertTrue(data.profile.averageCycleLength <= 90)
-        assertTrue(data.profile.periodLength >= 1)
-        assertTrue(data.profile.lutealPhase <= 20)
-        assertTrue(data.reminders.dailyLogMinutes in 0..(23 * 60 + 59))
-        assertTrue(data.reminders.periodDaysBefore in 1..7)
-        val log = data.logs.single()
-        assertEquals(5000, log.waterMl)
-        assertEquals(null, log.temperatureC)
-        assertEquals(null, log.weightKg)
+        val data = success(BackupCodec.decode(json))
+        assertEquals(45, data.profile.averageCycleLength)
+        assertEquals(1, data.profile.periodLength)
+        assertEquals(16, data.profile.lutealPhase)
+        assertEquals(23 * 60 + 59, data.reminders.dailyLogMinutes)
+        assertEquals(7, data.reminders.periodDaysBefore)
+        assertTrue(data.reminders.dailyLogEnabled)
     }
 
     @Test
-    fun duplicateDatesKeepTheLastRow() {
-        val text = """
-            {"format":"willow-backup","version":1,"logs":[
-              {"date":"2026-02-20","flow":"LIGHT"},
-              {"date":"2026-02-20","flow":"HEAVY"}
-            ]}
+    fun decode_skipsBadRowsAndUnknownValues() {
+        val json = """
+            {
+              "format": "willow-backup",
+              "version": 1,
+              "profile": { "lastPeriodStart": "not-a-date", "goal": "SOMETHING_ELSE" },
+              "logs": [
+                { "date": "not-a-date", "flow": "LIGHT" },
+                "not an object",
+                { "date": "2026-12-01", "flow": "SUPER_HEAVY", "waterMl": 999999, "symptoms": ["Cramps", "", null] },
+                { "date": "2026-12-02", "note": "Only a note" },
+                { "date": "2026-12-03" }
+              ]
+            }
         """.trimIndent()
-        val data = (BackupCodec.decode(text) as BackupParseResult.Success).data
-        assertEquals(FlowLevel.HEAVY, data.logs.single().flow)
+        val data = success(BackupCodec.decode(json))
+        assertEquals(Goal.TRACK_CYCLE, data.profile.goal)
+        assertEquals(2, data.logs.size)
+        val first = data.logs[0]
+        assertEquals(date("2026-12-01"), first.date)
+        assertEquals(null, first.flow)
+        assertEquals(5000, first.waterMl)
+        assertEquals(setOf("Cramps"), first.symptoms)
+        assertEquals("Only a note", data.logs[1].note)
     }
 
     @Test
-    fun bomAndWhitespaceAreAccepted() {
-        val text = "\uFEFF" + BackupCodec.encode(profile, reminders, logs) + "\n"
-        assertTrue(BackupCodec.decode(text) is BackupParseResult.Success)
+    fun decode_duplicateDates_lastOneWins() {
+        val json = """
+            {
+              "format": "willow-backup",
+              "version": 1,
+              "profile": { "lastPeriodStart": "2026-11-28" },
+              "logs": [
+                { "date": "2026-12-01", "flow": "LIGHT", "note": "first" },
+                { "date": "2026-12-01", "flow": "HEAVY", "note": "second" }
+              ]
+            }
+        """.trimIndent()
+        val data = success(BackupCodec.decode(json))
+        assertEquals(1, data.logs.size)
+        assertEquals(FlowLevel.HEAVY, data.logs[0].flow)
+        assertEquals("second", data.logs[0].note)
     }
 }

@@ -9,29 +9,31 @@ import java.time.LocalDate
 class DayLogEntityTest {
 
     @Test
-    fun toEntityKeepsEveryField() {
+    fun toEntity_thenToDomain_keepsEveryField() {
         val log = DayLog(
-            date = LocalDate.of(2026, 3, 1),
-            flow = FlowLevel.SPOTTING,
-            symptoms = setOf("Cramps"),
-            moods = setOf("Calm"),
-            discharge = "Creamy",
-            sex = "Solo",
+            date = LocalDate.parse("2026-12-23"),
+            flow = FlowLevel.MEDIUM,
+            symptoms = setOf("Cramps", "Bloating"),
+            moods = setOf("Calm", "Low energy"),
+            discharge = "Egg white",
+            sex = "Protected",
             ovulationTest = "Positive",
-            waterMl = 1200,
-            temperatureC = 36.5,
-            weightKg = 62.0,
-            note = "A note"
+            waterMl = 1500,
+            temperatureC = 36.6,
+            weightKg = 61.8,
+            note = "Felt tired after lunch."
         )
-        assertEquals(log, log.toEntity().toDomain())
+
+        val back = log.toEntity().toDomain()
+
+        assertEquals(log, back)
     }
 
     @Test
-    fun toDomainKeepsOvulationTest() {
-        val entity = DayLogEntity(
-            date = LocalDate.of(2026, 3, 1),
-            ovulationTest = "Negative"
-        )
-        assertEquals("Negative", entity.toDomain().ovulationTest)
+    fun toEntity_thenToDomain_keepsAnEmptyLog() {
+        val log = DayLog(date = LocalDate.parse("2026-12-01"))
+        val back = log.toEntity().toDomain()
+        assertEquals(log, back)
+        assertEquals(null, back.ovulationTest)
     }
 }
