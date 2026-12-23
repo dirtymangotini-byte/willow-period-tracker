@@ -2,28 +2,38 @@ package com.mangotini.willow
 
 import android.app.Application
 import android.content.Intent
+import androidx.biometric.BiometricManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
 import com.mangotini.willow.data.DayLogEntity
+import com.mangotini.willow.data.EncryptedBackup
+import com.mangotini.willow.data.PrivacySettings
 import com.mangotini.willow.data.ReminderSettings
 import com.mangotini.willow.data.UserProfile
 import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.data.toEntity
+import com.mangotini.willow.domain.ClinicReport
+import com.mangotini.willow.domain.ClinicSummary
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DataSummary
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.NotificationStyle
+import com.mangotini.willow.domain.TrackerImport
 import com.mangotini.willow.health.HealthConnectAvailability
 import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.health.HealthConnectMapper
 import com.mangotini.willow.notifications.Reminders
+import com.mangotini.willow.security.PassphraseVault
+import com.mangotini.willow.security.PinLock
 import com.mangotini.willow.updates.UpdateCheck
 import com.mangotini.willow.updates.UpdateInfo
 import com.mangotini.willow.updates.UpdateManager
@@ -56,6 +66,12 @@ data class UpdateUiState(
     val message: String? = null
 )
 
+/** State of the optional app lock. [locked] hides every screen behind the PIN or biometric prompt. */
+data class LockUiState(
+    val locked: Boolean = false,
+    val biometricAvailable: Boolean = false
+)
+
 data class WillowUiState(
     val loaded: Boolean = false,
     val profile: UserProfile = UserProfile(),
@@ -63,7 +79,9 @@ data class WillowUiState(
     val logs: Map<LocalDate, DayLog> = emptyMap(),
     val prediction: CyclePrediction? = null,
     val healthConnect: HealthConnectState = HealthConnectState(),
-    val update: UpdateUiState = UpdateUiState()
+    val update: UpdateUiState = UpdateUiState(),
+    val privacy: PrivacySettings = PrivacySettings(),
+    val lock: LockUiState = LockUiState()
 )
 
 /** One view model for the whole app. The data set is small, so screens share one state. */
@@ -77,6 +95,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val todayFlow = MutableStateFlow(LocalDate.now())
     private val healthFlow = MutableStateFlow(HealthConnectState())
     private val updateFlow = MutableStateFlow(UpdateUiState())
+    private val privacyFlow = MutableStateFlow(PrivacySettings())
+    private val lockFlow = MutableStateFlow(LockUiState())
+    private var backgroundAt: Long? = null
 
     private val baseState =
         combine(
@@ -92,11 +113,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     prediction = prediction
                 )
             },
-            healthFlow
-        ) { ui, hc -> ui.copy(healthConnect = hc) }
+            combine(healthFlow, privacyFlow) { hc, privacy -> hc to privacy }
+        ) { ui, (hc, privacy) -> ui.copy(healthConnect = hc, privacy = privacy) }
 
     val state: StateFlow<WillowUiState> =
-        combine(baseState, updateFlow) { ui, update -> ui.copy(update = update) }
+        combine(
+            combine(baseState, updateFlow) { ui, update -> ui.copy(update = update) },
+            lockFlow
+        ) { ui, lock -> ui.copy(lock = lock) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, WillowUiState())
 
     init {
@@ -105,6 +129,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repo.healthConnectEnabledFlow.collect { enabled -> refreshHealthConnect(enabled) }
         }
+        // Privacy settings: the lock starts closed on a cold start when it is turned on.
+        viewModelScope.launch {
+            var first = true
+            repo.privacyFlow.collect { privacy ->
+                privacyFlow.value = privacy
+                val biometric = privacy.biometricEnabled && biometricHardwareAvailable()
+                lockFlow.update { current ->
+                    val locked = when {
+                        !privacy.lockEnabled -> false
+                        first -> true
+                        else -> current.locked
+                    }
+                    current.copy(locked = locked, biometricAvailable = biometric)
+                }
+                first = false
+            }
+        }
         // One quiet update check at app start, at most once a day, never blocking the UI.
         viewModelScope.launch { autoCheckForUpdate() }
     }
@@ -112,7 +153,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Call when the app comes back to the foreground, so "today" never goes stale. */
     fun refreshToday() {
         todayFlow.value = LocalDate.now()
-        viewModelScope.launch { refreshHealthConnect(state.value.healthConnect.enabled) }
+        viewModelScope.launch {
+            refreshHealthConnect(state.value.healthConnect.enabled)
+            runAutoBackupIfDue()
+        }
     }
 
     fun completeOnboarding(goal: Goal, lastPeriodStart: LocalDate, cycleLength: Int, periodLength: Int) {
@@ -158,6 +202,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             if (healthFlow.value.connected) {
                 health.pushAll(allLogs.values)
             }
+            runAutoBackupIfDue()
         }
     }
 
@@ -185,6 +230,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val allLogs = current.logs + updated.associateBy { it.date }
             syncLastPeriodStart(current.profile, allLogs)
             if (healthFlow.value.connected) health.pushAll(allLogs.values)
+            runAutoBackupIfDue()
         }
     }
 
@@ -212,6 +258,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val allLogs = current.logs - runSet + cleared.associateBy { it.date }
             syncLastPeriodStart(current.profile, allLogs)
             if (healthFlow.value.connected) health.pushAll(allLogs.values)
+            runAutoBackupIfDue()
         }
     }
 
@@ -279,6 +326,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             dao.clear()
             repo.reset()
+            PassphraseVault.clear(app)
             Reminders.cancelAll(app)
         }
     }
@@ -302,6 +350,190 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repo.restore(data.profile, data.reminders)
             Reminders.schedule(app, data.reminders)
         }
+    }
+
+    // ---------------------------------------------------------------- Privacy: app lock
+
+    /** Remembers when the app went to the background so the idle lock can be checked. */
+    fun onAppBackground() {
+        backgroundAt = System.currentTimeMillis()
+    }
+
+    /** Locks again when the app was in the background for at least the chosen idle time. */
+    fun onAppForeground() {
+        val privacy = privacyFlow.value
+        val stoppedAt = backgroundAt
+        backgroundAt = null
+        if (privacy.lockEnabled && stoppedAt != null &&
+            System.currentTimeMillis() - stoppedAt >= privacy.lockAfterMinutes * 60_000L
+        ) {
+            lockFlow.update { it.copy(locked = true) }
+        }
+        refreshToday()
+    }
+
+    /** Turns the app lock on and saves a new salted PIN hash. False when the PIN is not allowed. */
+    fun setAppLock(pin: String, biometric: Boolean, idleMinutes: Int): Boolean {
+        if (!PinLock.isValidPinFormat(pin)) return false
+        val salt = PinLock.newSalt()
+        val hash = PinLock.hash(pin, salt)
+        val idle = idleMinutes.coerceIn(1, 15)
+        val biometricOn = biometric && biometricHardwareAvailable()
+        privacyFlow.update {
+            it.copy(
+                lockEnabled = true,
+                pinSalt = salt,
+                pinHash = hash,
+                biometricEnabled = biometricOn,
+                lockAfterMinutes = idle
+            )
+        }
+        viewModelScope.launch {
+            repo.updatePrivacy {
+                it.copy(
+                    lockEnabled = true,
+                    pinSalt = salt,
+                    pinHash = hash,
+                    biometricEnabled = biometricOn,
+                    lockAfterMinutes = idle
+                )
+            }
+        }
+        return true
+    }
+
+    /** True when the PIN matches. Unlocks the app on success. */
+    fun verifyPin(pin: String): Boolean {
+        val privacy = privacyFlow.value
+        val ok = PinLock.verify(pin, privacy.pinSalt, privacy.pinHash)
+        if (ok) lockFlow.update { it.copy(locked = false) }
+        return ok
+    }
+
+    /** Called only after Android's own fingerprint or face prompt has succeeded. */
+    fun unlockWithBiometric() {
+        if (privacyFlow.value.biometricEnabled) lockFlow.update { it.copy(locked = false) }
+    }
+
+    fun lockNow() {
+        if (privacyFlow.value.lockEnabled) lockFlow.update { it.copy(locked = true) }
+    }
+
+    fun disableAppLock() {
+        privacyFlow.update { it.copy(lockEnabled = false, pinSalt = null, pinHash = null, biometricEnabled = false) }
+        lockFlow.update { it.copy(locked = false) }
+        viewModelScope.launch {
+            repo.updatePrivacy { it.copy(lockEnabled = false, pinSalt = null, pinHash = null, biometricEnabled = false) }
+        }
+    }
+
+    /** True when this phone has a fingerprint or face sensor Willow can use. */
+    fun biometricHardwareAvailable(): Boolean = runCatching {
+        BiometricManager.from(app).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) ==
+            BiometricManager.BIOMETRIC_SUCCESS
+    }.getOrDefault(false)
+
+    /** Chooses what reminders show in the notification shade and on the lock screen. */
+    fun setNotificationStyle(style: NotificationStyle) {
+        privacyFlow.update { it.copy(notificationStyle = style) }
+        viewModelScope.launch { repo.updatePrivacy { it.copy(notificationStyle = style) } }
+    }
+
+    // ---------------------------------------------------------------- Privacy: encrypted local backup
+
+    private fun autoBackupDir(): File = File(app.filesDir, AutoBackup.DIR)
+
+    /** The newest encrypted automatic backup on this phone, or null when none exists yet. */
+    fun latestAutoBackupFile(): File? =
+        autoBackupDir().listFiles()
+            ?.filter { it.isFile && it.name.startsWith("willow-auto-") && it.name.endsWith(".willowbackup") }
+            ?.maxByOrNull { it.name }
+
+    /**
+     * Turns on the scheduled encrypted backup. The passphrase is sealed in the Android keystore
+     * on this phone so the schedule can run without asking again. The backup files need the
+     * passphrase to open anywhere else. False when the passphrase is too short or cannot be sealed.
+     */
+    fun enableAutoBackup(passphrase: String, intervalDays: Int): Boolean {
+        if (passphrase.length < EncryptedBackup.MIN_PASSPHRASE_LENGTH) return false
+        if (!PassphraseVault.wrap(app, passphrase)) return false
+        val interval = intervalDays.coerceAtLeast(1)
+        privacyFlow.update { it.copy(autoBackupEnabled = true, autoBackupIntervalDays = interval) }
+        viewModelScope.launch {
+            repo.updatePrivacy { it.copy(autoBackupEnabled = true, autoBackupIntervalDays = interval) }
+            if (writeAutoBackup(passphrase)) {
+                val day = LocalDate.now().toEpochDay()
+                privacyFlow.update { it.copy(autoBackupLastDay = day) }
+                repo.updatePrivacy { it.copy(autoBackupLastDay = day) }
+            }
+        }
+        return true
+    }
+
+    fun disableAutoBackup() {
+        PassphraseVault.clear(app)
+        privacyFlow.update { it.copy(autoBackupEnabled = false, autoBackupLastDay = null) }
+        viewModelScope.launch {
+            repo.updatePrivacy { it.copy(autoBackupEnabled = false, autoBackupLastDay = null) }
+        }
+    }
+
+    fun setAutoBackupInterval(days: Int) {
+        val interval = days.coerceAtLeast(1)
+        privacyFlow.update { it.copy(autoBackupIntervalDays = interval) }
+        viewModelScope.launch { repo.updatePrivacy { it.copy(autoBackupIntervalDays = interval) } }
+    }
+
+    private fun writeAutoBackup(passphrase: String): Boolean = runCatching {
+        val current = state.value
+        val json = BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList())
+        val encrypted = EncryptedBackup.encrypt(json, passphrase)
+        val dir = autoBackupDir().apply { mkdirs() }
+        val today = LocalDate.now()
+        File(dir, AutoBackup.fileName(today)).writeText(encrypted, Charsets.UTF_8)
+        val names = dir.list()?.toList().orEmpty()
+        for (old in AutoBackup.filesToDelete(names)) File(dir, old).delete()
+        true
+    }.getOrDefault(false)
+
+    /** Runs the scheduled encrypted backup when it is due. Silent: a failed backup never crashes. */
+    private suspend fun runAutoBackupIfDue() {
+        val privacy = privacyFlow.value
+        if (!privacy.autoBackupEnabled) return
+        if (!state.value.loaded) return
+        val today = LocalDate.now()
+        if (!AutoBackup.isDue(privacy.autoBackupLastDay, today.toEpochDay(), privacy.autoBackupIntervalDays)) return
+        val passphrase = PassphraseVault.unwrap(app) ?: return
+        if (writeAutoBackup(passphrase)) {
+            privacyFlow.update { it.copy(autoBackupLastDay = today.toEpochDay()) }
+            repo.updatePrivacy { it.copy(autoBackupLastDay = today.toEpochDay()) }
+        }
+    }
+
+    // ---------------------------------------------------------------- Import and clinic summary
+
+    /** Merges days imported from another tracker into the existing logs. Existing details win. */
+    fun importLogs(imported: List<DayLog>) {
+        viewModelScope.launch {
+            val current = state.value
+            val today = LocalDate.now()
+            val clean = imported.filter { !it.date.isAfter(today) && it.hasAnything }
+            if (clean.isEmpty()) return@launch
+            val merged = TrackerImport.merge(current.logs, clean)
+            if (merged.isEmpty()) return@launch
+            dao.upsertAll(merged.map { it.toEntity() })
+            val allLogs = current.logs + merged.associateBy { it.date }
+            syncLastPeriodStart(current.profile, allLogs)
+            if (healthFlow.value.connected) health.pushAll(allLogs.values)
+            runAutoBackupIfDue()
+        }
+    }
+
+    /** Builds the one-page clinic summary from the current data. */
+    fun clinicReport(): ClinicReport? {
+        val current = state.value
+        val prediction = current.prediction ?: return null
+        return ClinicSummary.build(current.profile.goal, prediction, current.logs.values.toList(), LocalDate.now())
     }
 
     // ---------------------------------------------------------------- In-app update
