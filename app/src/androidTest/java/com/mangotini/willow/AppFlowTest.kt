@@ -389,7 +389,10 @@ class AppFlowTest {
                 waitForText("Add a symptom")
                 shot("17c0-custom-symptoms-empty")
                 tapText("Add a symptom")
-                waitForText("Type a name")
+                rule.waitUntil(10_000) {
+                    rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()
+                }
+                waitForText("Save")
                 rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Pelvic ache")
                 shot("17c0b-custom-symptom-form")
                 tapText("Save")
