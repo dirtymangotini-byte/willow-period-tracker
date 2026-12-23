@@ -1,5 +1,8 @@
 name: Android APK
 
+# Each green push to main publishes a release tagged v<version> for that version,
+# plus updates the android-latest release for older installed builds.
+
 on:
   push:
     branches: [main]
