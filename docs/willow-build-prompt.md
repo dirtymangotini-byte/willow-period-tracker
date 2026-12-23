@@ -307,7 +307,6 @@ Replace `TrackerImport.merge` with a field-level fill. Existing data always wins
   - `sex = existing.sex ?: imported.sex`
   - `ovulationTest = existing.ovulationTest ?: imported.ovulationTest`
   - `temperatureC = existing.temperatureC ?: imported.temperatureC`
-
   - `weightKg = existing.weightKg ?: imported.weightKg`
   - `sleepHours = existing.sleepHours ?: imported.sleepHours`
   - `libido = existing.libido ?: imported.libido`
@@ -611,6 +610,7 @@ Load each key with `context.getString(...)` and assert the exact text from B2. I
 Also assert that none of these user-facing strings contain `"late"`, `"Chance of pregnancy"`, `"chance (est.)"`, `"Most likely"`, `"past predicted"`, or `"predicted period"` (case-insensitive): all keys listed in the B2 change table plus all new keys. Keep the TTC sentence with "raise the chance of pregnancy": that is a health statement, not a personal score.
 
 **New `PredictionSummaryTest.kt`**
+
 1. `clinicSummary_regular_usesRanges` — build a clinic report with steady cycles. Assert it contains `Next period estimate: `, `Fertile window estimate: ` and `Ovulation estimate: `, and does not contain `Estimated fertile window:` or `estimated ovulation `. Assert it contains the fertile range and the ovulation range.
 2. `clinicSummary_irregular_omitsFertileAndOvulation` — with an irregular prediction, assert it contains `Fertile window: not estimated (cycles vary too much)`, does not contain `Fertile window estimate:`, `Ovulation estimate:` or `Estimated fertile window:`.
 3. `dataSummary_irregularAndGoals` — goal TRACK_CYCLE + irregular: contains `Next period estimate: ` and `Fertile window: not estimated (cycles vary too much)`, and no `Ovulation estimate:` line. Goal CONTRACEPTION_ONLY + steady: no fertile or ovulation lines. Goal TRACK_CYCLE + steady: contains both range lines.
