@@ -2,6 +2,7 @@ package com.mangotini.willow
 
 import android.app.Application
 import android.content.Intent
+import android.os.Build
 import androidx.biometric.BiometricManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -13,6 +14,7 @@ import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
 import com.mangotini.willow.data.DayLogEntity
 import com.mangotini.willow.data.EncryptedBackup
+import com.mangotini.willow.data.ErrorLog
 import com.mangotini.willow.data.PrivacySettings
 import com.mangotini.willow.data.ReminderSettings
 import com.mangotini.willow.data.UserProfile
@@ -20,15 +22,22 @@ import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.data.toEntity
 import com.mangotini.willow.domain.ClinicReport
 import com.mangotini.willow.domain.ClinicSummary
+import com.mangotini.willow.domain.ClinicianSummary
+import com.mangotini.willow.domain.ClinicianSummaryData
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DataSummary
 import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.DiagnosticsInput
+import com.mangotini.willow.domain.DiagnosticsReport
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
+import com.mangotini.willow.domain.Pronouns
+import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackerImport
+import com.mangotini.willow.domain.TrackingFor
 import com.mangotini.willow.health.HealthConnectAvailability
 import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.health.HealthConnectMapper
@@ -361,14 +370,36 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setPeriodReminderEnabled(enabled: Boolean) = updateReminders { it.copy(periodEnabled = enabled) }
 
-    fun setPeriodReminderDays(days: Int) = updateReminders { it.copy(periodDaysBefore = days.coerceIn(1, 7)) }
+    fun setPeriodReminderDays(days: Int) = updateReminders { it.copy(periodDaysBefore = days.coerceIn(1, 3)) }
+
+    /** Applies any change to the flexible reminder settings and re-schedules every alarm. */
+    fun updateReminderSettings(transform: (ReminderSettings) -> ReminderSettings) = updateReminders(transform)
+
+    /** One-tap silence: stops every reminder until turned back on. */
+    fun setSilencedAll(silenced: Boolean) = updateReminders { it.copy(silencedAll = silenced) }
 
     private fun updateReminders(transform: (ReminderSettings) -> ReminderSettings) {
+        val next = transform(state.value.reminders)
         viewModelScope.launch {
             repo.updateReminders(transform)
-            Reminders.schedule(app, state.value.reminders)
+            Reminders.schedule(app, next)
         }
     }
+
+    // ---------------------------------------------------------------- Identity and simple mode
+
+    private fun updatePrivacySettings(transform: (PrivacySettings) -> PrivacySettings) {
+        privacyFlow.update(transform)
+        viewModelScope.launch { repo.updatePrivacy(transform) }
+    }
+
+    fun setPronouns(pronouns: Pronouns) = updatePrivacySettings { it.copy(pronouns = pronouns) }
+
+    fun setHideGenderedWords(hide: Boolean) = updatePrivacySettings { it.copy(hideGenderedWords = hide) }
+
+    fun setTrackingFor(trackingFor: TrackingFor) = updatePrivacySettings { it.copy(trackingFor = trackingFor) }
+
+    fun setSimpleMode(enabled: Boolean) = updatePrivacySettings { it.copy(simpleMode = enabled) }
 
     fun resetAllData() {
         viewModelScope.launch {
@@ -378,6 +409,62 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Reminders.cancelAll(app)
         }
     }
+
+    /** "Start fresh": wipes every local log, setting, reminder and the short error log. */
+    fun startFresh() {
+        viewModelScope.launch {
+            ErrorLog.clear(app)
+            dao.clear()
+            repo.reset()
+            PassphraseVault.clear(app)
+            Reminders.cancelAll(app)
+        }
+    }
+
+    // ---------------------------------------------------------------- Clinician summary and diagnostics
+
+    fun clinicianSummary(from: LocalDate, to: LocalDate, includeNotes: Boolean): ClinicianSummaryData? {
+        val current = state.value
+        val prediction = current.prediction ?: return null
+        return ClinicianSummary.build(
+            goal = current.profile.goal,
+            prediction = prediction,
+            logs = current.logs.values.toList(),
+            from = from,
+            to = to,
+            includeNotes = includeNotes,
+            hideGendered = current.privacy.hideGenderedWords
+        )
+    }
+
+    /** Plain diagnostics text for the Diagnostics screen. It contains no cycle details. */
+    fun diagnosticsText(): String {
+        val current = state.value
+        val periodDays = current.logs.values.count { it.isPeriodDay }
+        return DiagnosticsReport.build(
+            DiagnosticsInput(
+                appVersion = BuildConfig.VERSION_NAME,
+                buildNumber = BuildConfig.BUILD_NUMBER,
+                androidVersion = Build.VERSION.RELEASE ?: "unknown",
+                sdkInt = Build.VERSION.SDK_INT,
+                device = "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
+                databaseVersion = 3,
+                totalRows = current.logs.size,
+                periodDays = periodDays,
+                healthConnectEnabled = current.healthConnect.enabled,
+                healthConnectGranted = current.healthConnect.connected,
+                healthConnectAvailability = runCatching { health.availability().name }.getOrDefault("UNKNOWN"),
+                reminderLines = ReminderPlan.describe(current.reminders),
+                simpleMode = current.privacy.simpleMode,
+                lockEnabled = current.privacy.lockEnabled,
+                autoBackupEnabled = current.privacy.autoBackupEnabled,
+                errorLines = ErrorLog.recent(app)
+            )
+        )
+    }
+
+    /** Clears the short recent error log kept on the phone. */
+    fun clearErrorLog() = ErrorLog.clear(app)
 
     fun summaryText(): String {
         val current = state.value
