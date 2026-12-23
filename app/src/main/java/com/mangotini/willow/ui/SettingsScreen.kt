@@ -108,8 +108,10 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
     var showResetDialog by remember { mutableStateOf(false) }
     var showHealthDialog by remember { mutableStateOf(false) }
     var showHealthRationale by remember { mutableStateOf(false) }
+    var showInstallPermissionDialog by remember { mutableStateOf(false) }
     var pendingBackup by remember { mutableStateOf<BackupData?>(null) }
     val hc = state.healthConnect
+    val update = state.update
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -135,6 +137,11 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
     val healthPermissionLauncher = rememberLauncherForActivityResult(
         PermissionController.createRequestPermissionResultContract()
     ) { granted -> viewModel.onHealthConnectPermissionsResult(granted) }
+
+    // Returns from Android's "allow installs from this app" settings page.
+    val installPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { _ -> viewModel.onInstallPermissionResult(viewModel.canInstallUpdates()) }
 
     // Reads a backup file chosen by the user. Nothing is replaced until the user confirms.
     val restoreLauncher = rememberLauncherForActivityResult(
@@ -257,6 +264,15 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     onIncrease = { viewModel.setPeriodLength(profile.periodLength + 1) },
                     canDecrease = profile.periodLength > CyclePredictor.MIN_PERIOD_LENGTH,
                     canIncrease = profile.periodLength < CyclePredictor.MAX_PERIOD_LENGTH
+                )
+
+                SettingDivider()
+
+                SwitchRow(
+                    title = "Learn from my history",
+                    subtitle = "Once you have 2 complete logged cycles, use your own average cycle and period length for predictions.",
+                    checked = profile.learnFromHistory,
+                    onCheckedChange = { viewModel.setLearnFromHistory(it) }
                 )
 
                 SettingDivider()
@@ -585,6 +601,100 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
             }
         }
 
+        // ------------------------------------------------------------------ Updates
+        item {
+            WillowCard {
+                SectionLabel(text = "App updates", color = WillowColors.Plum)
+                Text(
+                    text = "Willow version ${BuildConfig.VERSION_NAME}" +
+                        if (BuildConfig.BUILD_NUMBER > 0) " (build ${BuildConfig.BUILD_NUMBER})" else "",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Text(
+                    text = "Updates come from GitHub Releases. Willow uses the internet only to check GitHub and download an update. Every other feature works offline.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                OutlinedButton(
+                    onClick = { viewModel.checkForUpdates() },
+                    enabled = !update.checking && !update.downloading,
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                ) {
+                    if (update.checking) {
+                        CircularProgressIndicator(
+                            color = WillowColors.Plum,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Checking GitHub…")
+                    } else {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Check for updates")
+                    }
+                }
+                update.info?.let { info ->
+                    Text(
+                        text = "Version ${info.versionName} is available",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                    Text(
+                        text = info.notes,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    Button(
+                        onClick = {
+                            val downloaded = update.downloadedPath != null
+                            when {
+                                update.downloading -> Unit
+                                !downloaded -> viewModel.downloadUpdate()
+                                viewModel.canInstallUpdates() -> viewModel.installDownloadedUpdate()
+                                else -> showInstallPermissionDialog = true
+                            }
+                        },
+                        enabled = !update.downloading,
+                        shape = CircleShape,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                    ) {
+                        if (update.downloading) {
+                            CircularProgressIndicator(
+                                color = androidx.compose.ui.graphics.Color.White,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Downloading…")
+                        } else {
+                            Text(if (update.downloadedPath == null) "Update" else "Install update")
+                        }
+                    }
+                    Text(
+                        text = "Android will open the installer. Willow never installs anything unless you tap the button. Android may ask you to allow installs from Willow.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+                update.message?.let { message ->
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
+        }
+
         // ------------------------------------------------------------------ About
         item {
             WillowCard {
@@ -785,6 +895,29 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                 }
             }
         }
+    }
+
+    if (showInstallPermissionDialog) {
+        AlertDialog(
+            onDismissRequest = { showInstallPermissionDialog = false },
+            title = { Text("Allow Willow to install updates") },
+            text = {
+                Text(
+                    "Android needs your permission before Willow can open the update installer. " +
+                        "This lets Willow install its own updates only. Willow never installs anything unless you tap Install update. " +
+                        "You can turn this off again later in Android settings."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showInstallPermissionDialog = false
+                    runCatching { installPermissionLauncher.launch(viewModel.installPermissionSettingsIntent()) }
+                }) { Text("Open settings") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showInstallPermissionDialog = false }) { Text("Not now") }
+            }
+        )
     }
 
     if (showHealthDialog) {
