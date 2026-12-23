@@ -71,7 +71,9 @@ fun TodayScreen(
     onLogPastPeriod: (LocalDate) -> Unit = {},
     onDismissUpdate: () -> Unit = {},
     onSetLearnFromHistory: (Boolean) -> Unit = {},
-    onOpenPatterns: () -> Unit = {}
+    onOpenPatterns: () -> Unit = {},
+    simpleMode: Boolean = false,
+    onOpenMore: () -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -86,6 +88,13 @@ fun TodayScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item { TodayHeader(today) }
+        if (simpleMode) {
+            item { SimpleMoreCard(onOpenMore) }
+        }
+        val trackingNote = state.privacy.trackingFor.todayNote
+        if (trackingNote.isNotBlank()) {
+            item { TrackingNoteCard(trackingNote) }
+        }
         state.update.info?.let { info ->
             item {
                 UpdateBanner(
@@ -111,7 +120,9 @@ fun TodayScreen(
                     onLogPastPeriod = { showPastDialog = true }
                 )
             }
-            item { PredictionBasisCard(prediction) }
+            if (!simpleMode) {
+                item { PredictionBasisCard(prediction) }
+            }
         } else {
             item {
                 HeroCard(
@@ -119,39 +130,41 @@ fun TodayScreen(
                     goal = goal
                 )
             }
-            item {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CountdownCard(
-                        label = "Next period",
-                        headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
-                        dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
-                            DateMath.formatDayMonth(prediction.nextPeriodLatest),
-                        accent = WillowColors.Rose,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (goal.showsFertility) {
-                        val ovulationHeadline = when {
-                            prediction.daysUntilOvulation > 1L -> "in ${prediction.daysUntilOvulation} days"
-                            prediction.daysUntilOvulation == 1L -> "tomorrow"
-                            prediction.daysUntilOvulation == 0L -> "today"
-                            else -> "${-prediction.daysUntilOvulation} days ago"
-                        }
+            if (!simpleMode) {
+                item {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CountdownCard(
-                            label = "Ovulation",
-                            headline = ovulationHeadline,
-                            dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
-                                DateMath.formatDayMonth(prediction.ovulationLatest),
-                            accent = WillowColors.Sage,
+                            label = "Next period",
+                            headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
+                            dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
+                                DateMath.formatDayMonth(prediction.nextPeriodLatest),
+                            accent = WillowColors.Rose,
                             modifier = Modifier.weight(1f)
                         )
+                        if (goal.showsFertility) {
+                            val ovulationHeadline = when {
+                                prediction.daysUntilOvulation > 1L -> "in ${prediction.daysUntilOvulation} days"
+                                prediction.daysUntilOvulation == 1L -> "tomorrow"
+                                prediction.daysUntilOvulation == 0L -> "today"
+                                else -> "${-prediction.daysUntilOvulation} days ago"
+                            }
+                            CountdownCard(
+                                label = "Ovulation",
+                                headline = ovulationHeadline,
+                                dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
+                                    DateMath.formatDayMonth(prediction.ovulationLatest),
+                                accent = WillowColors.Sage,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
-            }
-            if (goal.showsFertility) {
-                item { FertileWindowCard(prediction, goal) }
-            }
-            if (goal == Goal.CONTRACEPTION_ONLY) {
-                item { ContraceptionNoteCard() }
+                if (goal.showsFertility) {
+                    item { FertileWindowCard(prediction, goal) }
+                }
+                if (goal == Goal.CONTRACEPTION_ONLY) {
+                    item { ContraceptionNoteCard() }
+                }
             }
             item {
                 DailyLogPromptCard(
@@ -160,19 +173,21 @@ fun TodayScreen(
                     onLogPastPeriod = { showPastDialog = true }
                 )
             }
-            if (goal == Goal.PERIMENOPAUSE) {
-                item { PerimenopauseCard(prediction, allLogs, onOpenPatterns = onOpenPatterns) }
-            } else {
-                item { TipCard(prediction) }
+            if (!simpleMode) {
+                if (goal == Goal.PERIMENOPAUSE) {
+                    item { PerimenopauseCard(prediction, allLogs, onOpenPatterns = onOpenPatterns) }
+                } else {
+                    item { TipCard(prediction) }
+                }
+                item { PredictionBasisCard(prediction) }
+                item {
+                    CycleLengthSourceCard(
+                        prediction = prediction,
+                        onSetLearnFromHistory = onSetLearnFromHistory
+                    )
+                }
+                item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
             }
-            item { PredictionBasisCard(prediction) }
-            item {
-                CycleLengthSourceCard(
-                    prediction = prediction,
-                    onSetLearnFromHistory = onSetLearnFromHistory
-                )
-            }
-            item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
         }
         item {
             Text(
@@ -638,5 +653,39 @@ private fun CycleStat(value: String, label: String, caption: String) {
         )
         Text(text = label, style = MaterialTheme.typography.labelLarge, color = WillowColors.Ink, fontWeight = FontWeight.SemiBold)
         Text(text = caption, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+    }
+}
+
+/** Simple mode: every extra screen sits behind this one button. */
+@Composable
+private fun SimpleMoreCard(onOpenMore: () -> Unit) {
+    WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
+        Text("More screens", style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+        Text(
+            text = "Calendar, Cycles, Patterns, Learn, Help and Diagnostics are here.",
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        Button(
+            onClick = onOpenMore,
+            shape = CircleShape,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
+        ) {
+            Text("Open More")
+        }
+    }
+}
+
+/** Sober note about who is tracking or what changed (hormones, surgery, menopause). */
+@Composable
+private fun TrackingNoteCard(note: String) {
+    Surface(color = WillowColors.Sand, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = note,
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+        )
     }
 }
