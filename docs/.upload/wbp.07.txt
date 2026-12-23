@@ -1,0 +1,56 @@
+3. Tap `Back up now` again on a different date (or change the device date in a test build). Confirm at most 3 matching files stay in the folder and unrelated files are untouched.
+4. Turn on airplane mode and use a local folder. Tap `Back up now`. It must succeed. A cloud folder may need its provider's connection; Willow itself makes no network call.
+5. Revoke or remove the chosen folder, then tap `Back up now`. Confirm the on-phone copy succeeds, the folder warning shows, and the folder day does not advance. Choose an available folder again and confirm the warning clears after the next success.
+6. Clear Willow's app data or use a second emulator. Pick `Restore from backup`, browse to the folder file, and enter a wrong passphrase: it must show the existing error and replace nothing. Enter the right passphrase, confirm, and check logs, goal, cycle settings and reminders. On the same install, check the folder choice, passphrase and automatic backup switch are still set after restore.
+7. Tap `Remove folder`, confirm, and check that files stay in the folder, the folder status changes to "No folder chosen", and no new folder copies are written.
+8. Check that the backup card still works in Simple mode and with large font. No button overlaps and every warning is readable.
+
+---
+
+## 6. Checks and completion
+
+Run these from the Willow repo root. The repo has no Gradle wrapper, so use `gradle`. If a wrapper is added later, use `./gradlew` instead.
+
+```bash
+gradle testDebugUnitTest
+gradle assembleDebug
+```
+
+Run the focused tests while you work. Run the full unit suite once at the end. Then run these searches from the repo root:
+
+```bash
+# Must print no matches in app/src/main.
+grep -rn 'PregnancyChance\|prediction\.chance\|Chance of pregnancy\|chance (est\.)\|Most likely\|past predicted\|Period is late\|predicted period days' app/src/main
+
+# Must print no matches in app/src/main (old import and backup copy).
+grep -rn 'Pasted on this phone\|Step 1 · Paste the CSV\|copy all of it\|paste a CSV from Flo\|Encrypted local backup\|Copy or share it to another place yourself\|share the latest encrypted backup' app/src/main
+
+# Must print the expected keys and constants in data and MainViewModel only.
+grep -rn 'offPhoneBackupFolderUri\|offPhoneBackupLastDay\|willow-offphone-backup\|willow-backup-' app/src/main/java/com/mangotini/willow/data app/src/main/java/com/mangotini/willow/MainViewModel.kt
+```
+
+Do not pipe the test command through `head` or `tail`. Keep its exit status.
+
+### Completion checklist
+
+- [ ] Import: file picker, format detection, Flo parser, Clue ZIP/JSON parser with password, Apple streaming parser, CSV path kept, field-level merge, preview counts, all A7 copy applied.
+- [ ] Prediction: `PregnancyChance` and `chance` removed, late count hidden, irregular fertility suppressed in logic, Today, ring, Calendar, summaries and tips, all B2 copy applied, ranges used everywhere.
+- [ ] Backup: folder picker with persisted permission, safe encrypted folder write with newest-3 prune, shared `BackupRunner`, WorkManager schedule and cancel, manual Back up now, separate last-day and failure state, folder warning, restore hint, all C5 copy applied.
+- [ ] Tests: all new and updated tests from A8, B3 and C6 pass. `gradle testDebugUnitTest` and `gradle assembleDebug` pass.
+- [ ] Device checks: run the manual lists for all three workstreams on a device or emulator. If no device is available, say which checks you could not run.
+- [ ] Out-of-scope: no other Edition 2 priority is started.
+
+### Known limits to state in the report
+
+- Flo TXT and Apple Cycle History PDF are not parsed. The UI and Help tell the user what to choose instead.
+- This prompt adds no Google Health or Fitbit parser. The old CSV paste path still works for CSV files from any app.
+- Clue custom tags are saved as note text because Willow has no custom tag field yet.
+- A folder on the same phone does not protect against phone loss. The UI says so. Cloud and memory-card folders use the phone's system file provider; Willow itself makes no network call.
+- WorkManager timing follows Android's scheduler. The on-open and after-log check is the catch-up. A 1-day interval is a request, not an exact alarm.
+- A real Clue export may use new option names after the date of this prompt. Unknown options must show in the preview count and never be guessed.
+
+### Out of scope
+
+Do not work on these in this task: logging gaps and custom fields, new modes, content or clinical review, BBT charts, accessibility or localisation beyond the copy listed here, updater hardening, cloud sync or accounts, encrypted export format changes, Health Connect changes, or a new design system. If you find a blocking bug in one of those areas, report it and work around it without changing scope.
+
+When you finish, report: files changed, commands run and their results, tests added and which passed, device checks done and which were not possible, and any parser case you could not verify against a real export. Do not commit real user export data.
