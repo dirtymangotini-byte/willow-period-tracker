@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
@@ -47,6 +48,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -63,6 +65,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
@@ -71,15 +75,19 @@ import androidx.health.connect.client.PermissionController
 import com.mangotini.willow.BuildConfig
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.WillowUiState
+import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
 import com.mangotini.willow.data.BackupParseResult
+import com.mangotini.willow.data.EncryptedBackup
 import com.mangotini.willow.domain.CsvExport
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.health.HealthConnectAvailability
 import com.mangotini.willow.health.HealthConnectManager
+import com.mangotini.willow.security.PinLock
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.PickerCalendar
@@ -93,7 +101,12 @@ import java.time.YearMonth
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
+fun SettingsScreen(
+    state: WillowUiState,
+    viewModel: MainViewModel,
+    onOpenPrivacy: () -> Unit = {},
+    onOpenImport: () -> Unit = {}
+) {
     val context = LocalContext.current
     val profile = state.profile
     val reminders = state.reminders
@@ -110,6 +123,20 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
     var showHealthRationale by remember { mutableStateOf(false) }
     var showInstallPermissionDialog by remember { mutableStateOf(false) }
     var pendingBackup by remember { mutableStateOf<BackupData?>(null) }
+    var pendingEncryptedText by remember { mutableStateOf<String?>(null) }
+    var passphraseInput by remember { mutableStateOf("") }
+    var passphraseError by remember { mutableStateOf<String?>(null) }
+    var showLockDialog by remember { mutableStateOf(false) }
+    var lockPin1 by remember { mutableStateOf("") }
+    var lockPin2 by remember { mutableStateOf("") }
+    var lockIdle by remember { mutableStateOf(1) }
+    var lockBiometric by remember { mutableStateOf(false) }
+    var lockError by remember { mutableStateOf<String?>(null) }
+    var showBackupDialog by remember { mutableStateOf(false) }
+    var backupPass1 by remember { mutableStateOf("") }
+    var backupPass2 by remember { mutableStateOf("") }
+    var backupInterval by remember { mutableStateOf(AutoBackup.DEFAULT_INTERVAL_DAYS) }
+    var backupError by remember { mutableStateOf<String?>(null) }
     val hc = state.healthConnect
     val update = state.update
 
@@ -160,10 +187,51 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     builder.toString()
                 } ?: ""
             }.getOrDefault("")
-            when (val result = BackupCodec.decode(text)) {
+            if (EncryptedBackup.isEncrypted(text)) {
+                // Encrypted backup: ask for the passphrase first, then decode the opened JSON.
+                pendingEncryptedText = text
+                passphraseInput = ""
+                passphraseError = null
+            } else when (val result = BackupCodec.decode(text)) {
                 is BackupParseResult.Success -> pendingBackup = result.data
                 is BackupParseResult.Error -> Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
             }
+        }
+    }
+
+    fun shareFile(file: File, mime: String, title: String) {
+        val ok = runCatching {
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = mime
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(intent, title))
+        }.isSuccess
+        if (!ok) Toast.makeText(context, "Could not share the file", Toast.LENGTH_SHORT).show()
+    }
+
+    fun shareLatestAutoBackup() {
+        val file = viewModel.latestAutoBackupFile()
+        if (file == null) {
+            Toast.makeText(
+                context,
+                "No automatic backup exists yet. Turn the backup on, or wait for the next scheduled one.",
+                Toast.LENGTH_LONG
+            ).show()
+        } else {
+            shareFile(file, "application/octet-stream", "Save encrypted backup")
+        }
+    }
+
+    fun shareClinicPdf() {
+        val report = viewModel.clinicReport()
+        val file = report?.let { ClinicPdf.write(context, it, today) }
+        if (file == null) {
+            Toast.makeText(context, "Could not make the clinic summary", Toast.LENGTH_SHORT).show()
+        } else {
+            shareFile(file, "application/pdf", "Share clinic summary")
         }
     }
 
@@ -391,6 +459,39 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     )
                 }
 
+                SettingDivider()
+
+                Text(
+                    text = "Notification detail",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Text(
+                    text = "What reminders show on the lock screen. \"No details\" is the default.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    NotificationStyle.entries.forEach { style ->
+                        ChoiceChip(
+                            label = style.label,
+                            selected = state.privacy.notificationStyle == style,
+                            onClick = { viewModel.setNotificationStyle(style) }
+                        )
+                    }
+                }
+                Text(
+                    text = state.privacy.notificationStyle.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+
                 Text(
                     text = "Reminders are local notifications on this phone. If nothing appears, allow notifications for Willow in your phone settings.",
                     style = MaterialTheme.typography.bodySmall,
@@ -498,7 +599,7 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                 Text(
                     text = "What is shared: period flow and period days, spotting, discharge, ovulation tests, sex, temperature, weight and water. " +
                         "Health Connect has no symptom type that fits Willow, so symptoms, moods and notes stay in Willow only. " +
-                        "Health Connect is a health store on this phone. Nothing is sent to a server, and Willow has no internet permission.",
+                        "Health Connect is a health store on this phone. Health Connect sends nothing to a server. Willow's only internet use is the update check (Settings → App updates).",
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -586,8 +687,27 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Restore from backup")
                 }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onOpenImport,
+                        shape = CircleShape,
+                        modifier = Modifier.weight(1f).height(46.dp)
+                    ) {
+                        Text("Import", maxLines = 1)
+                    }
+                    OutlinedButton(
+                        onClick = { shareClinicPdf() },
+                        shape = CircleShape,
+                        modifier = Modifier.weight(1f).height(46.dp)
+                    ) {
+                        Text("Clinic PDF", maxLines = 1)
+                    }
+                }
                 Text(
-                    text = "CSV files open in any spreadsheet app. A JSON backup holds every log, your cycle settings and reminder settings. Restoring a backup replaces everything on this phone.",
+                    text = "Import: paste a CSV from Flo, Clue, Apple Health or Google Health History and map the columns on this phone. Clinic PDF: a one-page summary of your cycles, averages, symptoms and notes to share with a GP or gynaecologist. CSV files open in any spreadsheet app. A JSON backup holds every log, your cycle settings and reminder settings. Restoring a backup replaces everything on this phone.",
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 10.dp)
@@ -597,6 +717,159 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     modifier = Modifier.padding(top = 4.dp)
                 ) {
                     Text("Erase all data and start over", color = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ App lock
+        item {
+            WillowCard {
+                SectionLabel(text = "App lock", color = WillowColors.Plum)
+                SwitchRow(
+                    title = "Lock Willow with a PIN",
+                    subtitle = "Ask for a PIN when Willow opens and after it has been in the background.",
+                    checked = state.privacy.lockEnabled,
+                    onCheckedChange = { enabled ->
+                        if (enabled) {
+                            lockPin1 = ""
+                            lockPin2 = ""
+                            lockIdle = state.privacy.lockAfterMinutes
+                            lockBiometric = false
+                            lockError = null
+                            showLockDialog = true
+                        } else {
+                            viewModel.disableAppLock()
+                        }
+                    }
+                )
+                if (state.privacy.lockEnabled) {
+                    Text(
+                        text = "Locks after ${DateMath.formatDays(state.privacy.lockAfterMinutes)} away" +
+                            if (state.privacy.biometricEnabled) " · fingerprint or face on" else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = { viewModel.lockNow() },
+                            shape = CircleShape,
+                            modifier = Modifier.weight(1f).height(44.dp)
+                        ) {
+                            Text("Lock now")
+                        }
+                        FilledTonalButton(
+                            onClick = {
+                                lockPin1 = ""
+                                lockPin2 = ""
+                                lockIdle = state.privacy.lockAfterMinutes
+                                lockBiometric = state.privacy.biometricEnabled
+                                lockError = null
+                                showLockDialog = true
+                            },
+                            shape = CircleShape,
+                            modifier = Modifier.weight(1f).height(44.dp)
+                        ) {
+                            Text("Change PIN")
+                        }
+                    }
+                }
+                Text(
+                    text = "Willow saves only a salted hash of the PIN. If you forget it, Willow cannot recover it. Erase the app data in Android settings to start over.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+
+        // ------------------------------------------------------------------ Encrypted backup
+        item {
+            val privacy = state.privacy
+            WillowCard {
+                SectionLabel(text = "Encrypted local backup", color = WillowColors.Plum)
+                SwitchRow(
+                    title = "Automatic encrypted backup",
+                    subtitle = "Saves an encrypted backup in Willow's private storage on this phone on a schedule. Copy or share it to another place yourself.",
+                    checked = privacy.autoBackupEnabled,
+                    onCheckedChange = { enabled ->
+                        if (enabled) {
+                            backupPass1 = ""
+                            backupPass2 = ""
+                            backupInterval = privacy.autoBackupIntervalDays
+                            backupError = null
+                            showBackupDialog = true
+                        } else {
+                            viewModel.disableAutoBackup()
+                        }
+                    }
+                )
+                if (privacy.autoBackupEnabled) {
+                    Text(
+                        text = "How often",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        AutoBackup.INTERVAL_CHOICES.forEach { days ->
+                            ChoiceChip(
+                                label = if (days == 1) "Every day" else "Every $days days",
+                                selected = privacy.autoBackupIntervalDays == days,
+                                onClick = { viewModel.setAutoBackupInterval(days) }
+                            )
+                        }
+                    }
+                    Text(
+                        text = privacy.autoBackupLastDay?.let {
+                            "Last automatic backup: ${DateMath.formatFull(LocalDate.ofEpochDay(it))}"
+                        } ?: "No automatic backup has run yet.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    FilledTonalButton(
+                        onClick = { shareLatestAutoBackup() },
+                        shape = CircleShape,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                    ) {
+                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Share latest encrypted backup")
+                    }
+                }
+                Text(
+                    text = "The backup is locked with your passphrase (PBKDF2 and AES-256-GCM). Willow keeps the passphrase sealed on this phone so the schedule can run. If you lose the passphrase, the backup cannot be opened. Restore from backup above asks for the passphrase.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+
+        // ------------------------------------------------------------------ Privacy
+        item {
+            WillowCard {
+                SectionLabel(text = "Privacy", color = WillowColors.Plum)
+                Text(
+                    text = "See exactly what stays on this phone, the only thing that uses the internet (the update check), and what Health Connect shares when it is on.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+                Button(
+                    onClick = onOpenPrivacy,
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(44.dp)
+                ) {
+                    Text("Open privacy screen")
                 }
             }
         }
@@ -942,6 +1215,251 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
             },
             dismissButton = {
                 TextButton(onClick = { showHealthDialog = false }) { Text("Close") }
+            }
+        )
+    }
+
+    if (pendingEncryptedText != null) {
+        AlertDialog(
+            onDismissRequest = { pendingEncryptedText = null },
+            title = { Text("Enter the backup passphrase") },
+            text = {
+                Column {
+                    Text("This is an encrypted Willow backup. Enter the passphrase you set when you turned on the encrypted backup.")
+                    OutlinedTextField(
+                        value = passphraseInput,
+                        onValueChange = {
+                            passphraseInput = it
+                            passphraseError = null
+                        },
+                        label = { Text("Passphrase") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = passphraseError != null,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    )
+                    passphraseError?.let { message ->
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val text = pendingEncryptedText
+                    if (text != null) {
+                        when (val opened = EncryptedBackup.decrypt(text, passphraseInput)) {
+                            is EncryptedBackup.OpenResult.Success -> {
+                                when (val result = BackupCodec.decode(opened.plainJson)) {
+                                    is BackupParseResult.Success -> {
+                                        pendingEncryptedText = null
+                                        passphraseInput = ""
+                                        pendingBackup = result.data
+                                    }
+                                    is BackupParseResult.Error -> passphraseError = result.message
+                                }
+                            }
+                            is EncryptedBackup.OpenResult.Error -> passphraseError = opened.message
+                        }
+                    }
+                }) { Text("Open backup") }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingEncryptedText = null }) { Text("Cancel") }
+            }
+        )
+    }
+
+    if (showLockDialog) {
+        AlertDialog(
+            onDismissRequest = { showLockDialog = false },
+            title = { Text(if (state.privacy.lockEnabled) "Change app-lock PIN" else "Set app-lock PIN") },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text("Use 4 to 8 digits. You will type it when Willow opens.")
+                    OutlinedTextField(
+                        value = lockPin1,
+                        onValueChange = {
+                            lockPin1 = it.filter { ch -> ch.isDigit() }.take(PinLock.MAX_PIN_LENGTH)
+                            lockError = null
+                        },
+                        label = { Text("New PIN") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    )
+                    OutlinedTextField(
+                        value = lockPin2,
+                        onValueChange = {
+                            lockPin2 = it.filter { ch -> ch.isDigit() }.take(PinLock.MAX_PIN_LENGTH)
+                            lockError = null
+                        },
+                        label = { Text("Repeat PIN") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                    )
+                    Text(
+                        text = "Lock again after",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        PinLock.IDLE_CHOICES.forEach { minutes ->
+                            ChoiceChip(
+                                label = if (minutes == 1) "1 min away" else "$minutes min away",
+                                selected = lockIdle == minutes,
+                                onClick = { lockIdle = minutes }
+                            )
+                        }
+                    }
+                    if (viewModel.biometricHardwareAvailable()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Fingerprint or face", style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                                Text("Use the phone's own biometric prompt to unlock.", style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+                            }
+                            Switch(checked = lockBiometric, onCheckedChange = { lockBiometric = it })
+                        }
+                    }
+                    lockError?.let { message ->
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+                    Text(
+                        text = "If you forget the PIN, Willow cannot recover it.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    when {
+                        !PinLock.isValidPinFormat(lockPin1) -> lockError = "Use 4 to 8 digits."
+                        lockPin1 != lockPin2 -> lockError = "The two PINs do not match."
+                        else -> {
+                            if (viewModel.setAppLock(lockPin1, lockBiometric, lockIdle)) {
+                                lockPin1 = ""
+                                lockPin2 = ""
+                                lockError = null
+                                showLockDialog = false
+                            } else {
+                                lockError = "Could not save the PIN. Try again."
+                            }
+                        }
+                    }
+                }) { Text("Save PIN") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLockDialog = false }) { Text("Cancel") }
+            }
+        )
+    }
+
+    if (showBackupDialog) {
+        AlertDialog(
+            onDismissRequest = { showBackupDialog = false },
+            title = { Text("Set a backup passphrase") },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text("The backup file is locked with this passphrase. If you lose the passphrase, the backup cannot be opened. Willow cannot recover it.")
+                    OutlinedTextField(
+                        value = backupPass1,
+                        onValueChange = {
+                            backupPass1 = it
+                            backupError = null
+                        },
+                        label = { Text("Passphrase (at least ${EncryptedBackup.MIN_PASSPHRASE_LENGTH} characters)") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = backupError != null,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    )
+                    OutlinedTextField(
+                        value = backupPass2,
+                        onValueChange = {
+                            backupPass2 = it
+                            backupError = null
+                        },
+                        label = { Text("Repeat passphrase") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                    )
+                    Text(
+                        text = "How often",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        AutoBackup.INTERVAL_CHOICES.forEach { days ->
+                            ChoiceChip(
+                                label = if (days == 1) "Every day" else "Every $days days",
+                                selected = backupInterval == days,
+                                onClick = { backupInterval = days }
+                            )
+                        }
+                    }
+                    backupError?.let { message ->
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+                    Text(
+                        text = "Willow keeps the passphrase sealed on this phone so the automatic backup can run. On another phone you must type it to restore. Write it down somewhere safe.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    when {
+                        backupPass1.length < EncryptedBackup.MIN_PASSPHRASE_LENGTH ->
+                            backupError = "Use at least ${EncryptedBackup.MIN_PASSPHRASE_LENGTH} characters."
+                        backupPass1 != backupPass2 -> backupError = "The two passphrases do not match."
+                        !viewModel.enableAutoBackup(backupPass1, backupInterval) ->
+                            backupError = "Could not secure the passphrase on this phone."
+                        else -> {
+                            backupPass1 = ""
+                            backupPass2 = ""
+                            backupError = null
+                            showBackupDialog = false
+                        }
+                    }
+                }) { Text("Turn on backup") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showBackupDialog = false }) { Text("Cancel") }
             }
         )
     }
