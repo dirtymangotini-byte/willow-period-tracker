@@ -1,0 +1,85 @@
+- **Offline fit.** Complete. Uses the system file picker and local encryption. No cloud SDK. If the user chooses a folder that a cloud app syncs, that is their choice; Willow should not assume it.
+- **Done when.** A backup written to a chosen folder restores on a second phone from the file picker. A wrong passphrase leaves current data untouched. The UI says where the copy is stored. If the chosen folder becomes unavailable, the app shows a warning and keeps the last good local copy.
+
+### 4. Harden the updater and make the privacy boundary true (P0, Small to Medium)
+
+- **What.**
+  - Stop shipping a debug-signed APK with a public debug keystore. Use a **private release signing key**, store it outside the repo, and publish APKs signed with it. Keep the debug key only for local debug builds.
+  - Verify the downloaded APK before handing it to Android: publish a SHA-256 digest in the release notes and check it, and/or compare the APK signing certificate with the pinned Willow release certificate. The package-name check alone only proves the file is some Willow build.
+  - Add an **automatic update check** switch in Settings. The user should be able to choose "check daily" or "manual only". If auto-check stays on by default, say so at first run. Do not send identifiers; use a fixed User-Agent with no device details.
+  - Consider `FLAG_SECURE` as an option to block screenshots and recent-apps previews of health screens, or at least hide the app preview when app lock is on.
+  - Keep the privacy screen honest: "No health data leaves the phone. Willow contacts GitHub Releases for updates."
+- **Why.** Willow asks users to trust it with intimate health data. The current updater path has three weak points: the signing key is public, the download is checked only by package name, and the daily network call cannot be turned off in Settings. This is not an attack in progress; it is a trust gap that is easy to fix before the user base grows. The health-data comparison is otherwise strong against Flo, Stardust, Maya and the ad-supported calendars.
+- **Offline fit.** The app stays offline except for this one endpoint. A manual-only setting lets a user make it fully offline after install.
+- **Done when.** A release APK is signed with a private key, an update signed with the old debug key is rejected, a modified APK fails the hash check, auto-check can be turned off, and a packet capture during normal logging and browsing shows no requests beyond the update check.
+
+### 5. Close the logging and mode-gating gaps that switchers will notice (P1, Medium)
+
+- **What.**
+  - Make **sex, discharge and ovulation test logs available in Track my cycle** as optional fields, not only in Trying to conceive. Keep them behind the detailed view so simple users are not overwhelmed. A user tracking their cycle can still want these data.
+  - Add a **contraception method** field with start/stop dates (including "none" and "prefer not to say"). Do not give advice or doses. Add **cramps and pelvic pain severity** (mild/moderate/severe) and a "pain stops daily activity" flag. Add **LH faint/positive/negative**, not only negative/positive.
+  - Add **custom tags** with a type (yes/no, severity, value) and archive support. Add structured medication (name, optional dose, start/stop) instead of one free-text line.
+  - Add a local **"Ask my data"** query menu later if useful: for example, "Which symptoms most often appear in the three days before my period?" This is a fixed query over local data, not an LLM.
+- **Why.** Flo advertises 80+ symptoms, Clue has 12 categories, and Fertility Friend has custom fields. The existing detailed log is already good; these gaps are why a power user from those apps still finds Willow thin. Hiding sex/discharge/OPK outside TTC is inconsistent with showing a fertile window in Track my cycle. A contraception field also makes the "Contraception reminder only" mode more coherent. Pain severity matters for endometriosis and clinic conversations; Fertility Friend's custom fields are a proven need.
+- **Offline fit.** Complete.
+- **Done when.** A user in Track my cycle can log discharge, sex or an LH test without switching mode. A user can add a custom tag, mark cramps as severe, add a contraception method and stop it on a date. Old logs still open; exports include the new fields; no field affects predictions unless explicitly stated.
+
+### 6. Add irregular/PCOS, no-period and postpartum/loss modes (P1, Large)
+
+- **What.**
+  - **Irregular cycles / PCOS:** show median and spread, not a single average; hide or clearly withhold fertile-window and ovulation estimates when variation is high; let users log PCOS-related signs (acne, extra hair growth, weight change, fatigue) and see them in Patterns; include PCOS-specific content and GP questions.
+  - **No period / symptom journal:** for people on hormonal contraception, after surgery or in menopause. Hide period predictions and fertile windows; keep logging for flow, symptoms, mood, medication, temperature, sleep and notes. Change Today to a journal home.
+  - **Pregnancy ended / postpartum:** add a simple event for "pregnancy ended" (miscarriage, termination, birth) that closes the pregnancy and avoids impossible late counts. A full postpartum mode can come later, but the data model must not trap users in "440 days late".
+  - **Perimenopause depth:** already has signs, but add bleeding-pattern tracking (flooding, clots, spotting between periods), HRT or hormonal medication, and clinician-visit prompts. Avoid fertility nudges unless the user chooses them.
+  - **Teen / first periods:** a simple mode exists; add first-period content and lighter wording. Do not build parental surveillance.
+- **Why.** Section 5 shows the exact failures: a Clue user told her period was 440 days late after birth; Fitbit rejecting a second log in perimenopause; Oura ignoring a logged cycle; Flo still sending late alerts to a pill user. Garmin's cycle types and Clue/Apple's life-stage modes show the market direction. Willow has five modes now, but the exclusion of irregular, no-period and postpartum users is still a hole for a health app that wants to be inclusive. The research on app design for "typical" users and the 2025 audit finding no built-in perimenopause support in 50 free apps remain relevant.
+- **Offline fit.** Complete.
+- **Done when.** An irregular user is never shown a confident ovulation date; a pill user can use a no-period journal and sees no countdown; ending a pregnancy stops pregnancy/late prompts; perimenopause users can log bleeding patterns and medication; every mode uses the same logs and switching loses nothing.
+
+### 7. Put safety guardrails and clinical review into Learn and the guide (P1, Medium plus content)
+
+- **What.**
+  - Add a named clinical reviewer, review date and version to every article. State whether the article was reviewed by a clinician or only checked against public sources; today it is the latter. Do not call it "clinician-reviewed" until it is true.
+  - Add a red-flag interrupt before or inside each flow: for example, soaking a pad or tampon every 1–2 hours with dizziness or fainting; severe sudden one-sided pelvic pain with a missed period (possible ectopic pregnancy); fever with pelvic pain; heavy bleeding after menopause; positive pregnancy test with severe pain or heavy bleeding. Say "seek urgent care" and offer no home treatment plan.
+  - Change the positive-pregnancy-test outcome from the red "urgent" style to a calm "book antenatal care" card, unless red-flag symptoms are also present. Only red flags should look like emergencies.
+  - Add articles/flows for emergency contraception, ectopic pregnancy, miscarriage and pregnancy loss, first periods/teens, mental health with cycles, and postpartum warning signs. Add "what to tell your GP" checklists that link to the user's own clinician summary.
+  - Include crisis or safeguarding signposts where the content mentions self-harm or abuse. Keep every claim tied to a public health source.
+- **Why.** The current library has good sources (NHS, WHO, ACOG, NICE) and avoids AI. That is a strong foundation. But health content without a reviewer/date and without consistent urgent-care routing is risky when it looks like personalised guidance. The 2026 JMIR review of commercial symptom checkers found variable quality and weak safety; Clue and Google now route high-risk questions away from generic answers. Willow's fixed flows are safer than an LLM if the red flags are complete. Today only one outcome sets `urgent`, which is not enough.
+- **Offline fit.** Complete. Content is bundled; red-flag rules are local. Use a clinical reviewer under a clear contract; no server.
+- **Done when.** Every article shows reviewer and date. A test suite covers red-flag answers for each flow. A positive pregnancy test without warning signs is not shown as an emergency. All urgent paths tell the user to seek urgent care. At least the listed gaps (emergency contraception, ectopic, loss, teen, mental health) have a page or flow.
+
+### 8. Chart temperature and weight, and use them carefully (P2, Medium)
+
+- **What.**
+  - Add a **BBT chart** in Patterns for manually logged and Health Connect temperatures. Show gaps; do not connect missing days. Add a coverline or phase hint only when there are enough readings; label it retrospective and "not a contraceptive".
+  - Add a **weight chart** and include BBT/weight charts and a medication/contraception list in the clinician PDF. Keep the one-page option and add a two-to-three-page option with charts.
+  - If temperature is used in insight text, say "your temperature was higher after the estimated ovulation" rather than claiming it confirms ovulation. Never use temperature to label a day safe.
+- **Why.** Temperature is the main accuracy edge that Natural Cycles, Oura, Apple, Samsung and Garmin sell. Garmin users specifically complain that temperature is not charted usefully. Fertility Friend wins TTC users with BBT charts. Willow already reads and writes BBT through Health Connect, but the data is nearly invisible, which wastes that integration. A clear chart is a realistic offline win without a sensor or a regulated claim.
+- **Offline fit.** Complete. Uses manual entries and Health Connect only.
+- **Done when.** A BBT chart shows real dates and gaps, and a weight chart shows logged weights. A cycle with too few temperatures shows no ovulation hint. Every temperature insight says "not a contraceptive". The clinic PDF can include both charts.
+
+### 9. Finish accessibility and localisation (P2, Medium to Large)
+
+- **What.**
+  - Move all user-facing strings to resources, including the roughly 110 hard-coded `Text("…")` calls in UI files. Make date, number and unit formats locale-aware.
+  - Audit every screen for 200% font scaling, screen-reader labels for charts and the cycle ring, colour-blind-safe charts, reduced motion and 48dp targets. README admits older screens are not audited.
+  - Ship one additional language after user research, with human translation of health articles, not machine translation. Test RTL layout if adding a right-to-left language.
+- **Why.** Accessibility is a basic quality bar and matters more for older and perimenopause users. Flo and Clue localise widely; Willow does not. Inclusive wording is already a differentiator, but if the UI is English-only and clips at large font sizes, the inclusion promise is partial. This is also a prerequisite for growth beyond the current small user base.
+- **Offline fit.** Complete.
+- **Done when.** Every user-visible string is in resources; all screens pass a 200% font check; charts have text alternatives; one new language ships with reviewed health content; TalkBack can complete log, prediction and restore flows.
+
+### What not to build
+
+| Tempting feature | Why not now |
+|---|---|
+| Cloud account and sync | Breaks the core promise, adds breach and migration risk. Use user-chosen encrypted backup instead. |
+| Ads, sponsorships or affiliate offers | Directly conflicts with the trust position and the privacy evidence. |
+| Real AI chat or LLM symptom checker | Needs a server or large model, adds safety risk and cost, and invites the same complaints Flo's assistant gets. Keep fixed, cited guidance. |
+| Live community or partner sync | Needs accounts, moderation and identity. Offer an export or a read-only partner summary instead. |
+| Hormone strip scanning or paid tests | Hardware/validation business, not an offline app feature. |
+| Telehealth or clinician messaging | Identity, licensing and server work. A clinic PDF is enough for now. |
+| Chasing Period Calendar or Maya on ads and free volume | Their scale comes from ad-funded simplicity. Willow should not trade privacy for installs. |
+
+---
+
+## 8. Bottom line
