@@ -1,0 +1,107 @@
+> "I had to close 4 individual popups where they insisted I buy premium. Literally just trying to put the data in and I open the app: 'HEY! DO U WANNA GIVE US MONEYYYY…?'"
+> — Clue user, [r/TwoXChromosomes, 17 Sep 2025](https://www.reddit.com/r/TwoXChromosomes/comments/1njfk58/deleting_clue_because_they_sold_their_soul_to/)
+
+> "I've been a Natural Cycles subscriber for 10 years, but this year will be cancelling. It's going up from £39.99 to £89.99 per year. A £50 increase is unjustifiable."
+> — Natural Cycles user, [r/NaturalCyclesBC, 17 May 2025](https://www.reddit.com/r/NaturalCyclesBC/comments/1kotcsi/price_increase)
+
+> "I have enjoyed using this app for 10yrs and I bought the subscription plan at $4.99/yr. Now they want to up the charge to $24.99/yr?!!!!?!!!"
+> — Maya user, [Google Play, 23 Oct 2026](https://play.google.com/store/apps/details?id=in.plackal.lovecyclesfree)
+
+> "I received a notification that as a reward for over 10 years of use, I had access to an exclusive offer of $2.99/month subscription to premium… To my surprise, I was charged ~$35 + a processing fee."
+> — Eve user, [App Store review, 22 Oct 2025](https://apps.apple.com/us/app/glow-eve-period-tracker/id1002275138?see-all=reviews)
+
+> "First, the relentless premium membership advertising is exhausting. Every time I open the app, there's another 'limited-time only' offer for 85% off. You can decline it a hundred times, and somehow it's still there the next time you open the app."
+> — Flo user, [r/Periods, recent thread](https://www.reddit.com/r/Periods/comments/1xr1rru/flo_app_alternatives/)
+
+**Prediction, "late" and life stage**
+
+> "I recently got on the pill and even though I changed my Flo settings to indicate that I'm using the pill, it doesn't update any of the calculations for my cycle. It keeps pinging me saying my period is late etc."
+> — Flo user, [r/birthcontrol, 3 Jan 2025](https://www.reddit.com/r/birthcontrol/comments/1hsxqku/flo_app_not_accounting_for_the_fact_that_im_on)
+
+> "every single month flo tells me that I'm 90 days late on my period, And that I have no periods logged. but when I look at the calendar, they're logged accurately."
+> — Flo user, [r/TwoXChromosomes, 5 Feb 2026](https://www.reddit.com/r/TwoXChromosomes/comments/1qw6yuj/flo_app_keeps_telling_me_im_90_days_late)
+
+> "'Your period is 440 days late…' … And the worst part of this app: there's no function for recording the end of a pregnancy! No miscarriage, but also, NO BIRTH!"
+> — Clue user, [r/beyondthebump, 19 Feb 2025](https://www.reddit.com/r/beyondthebump/comments/1isze0p/your_period_is_440_days_late_learn_about_late/)
+
+> "'You logged a period too close to this period date. Update or delete you previous log to add another.' WTF FitBit?"
+> — Fitbit user in perimenopause, [r/Perimenopause, 12 May 2025](https://www.reddit.com/r/Perimenopause/comments/1kl0eyq/fitbit_doesnt_understand_peri)
+
+> "I logged each day of her stay in the app and the app just…ignored the inputs… the app is like 'hey, did you start bleeding yet?!' Yes, on day 14 gotdamn it."
+> — Oura user, [r/ouraring, 20 May 2025](https://www.reddit.com/r/ouraring/comments/1kr84hw/oura_wont_recognize_irregular_menstrual_cycle)
+
+> "The app appears to be unable to correctly calculate a simple 28-day cycle. This honestly makes me question the reliability of Garmin's health features as a whole."
+> — Garmin user, [Garmin Forums](https://forums.garmin.com/apps-software/mobile-apps-web/f/garmin-connect-mobile-ios/438920/incorrect-menstrual-cycle-callendar)
+
+> "It feels certain enough that my period should start on a certain day to bombard me with 'could you pregnant???' messages just a day later."
+> — User with PCOS, [r/PCOS, 18 Mar 2025](https://www.reddit.com/r/PCOS/comments/1jei2v3/are_there_any_period_trackers_that_can/)
+
+> "My current app keeps cheerfully telling me my period is '3 months late!' (No kidding, Sherlock) or asking me if I want to track my fertility (hahahahaha… after 3 kids absolutely not!)."
+> — Menopausal user, [r/Menopause, 23 Mar 2025](https://www.reddit.com/r/Menopause/comments/1ji1o0d/looking_for_a_perimenopause_tracking_app_that)
+
+**Privacy, data loss and migration**
+
+> "I used to use Ovia but then was made aware ovia tracks and shares user data. I switched to stardust because of this."
+> — User, [Peanut forum, 10 Jun 2025](https://www.peanut-app.io/posts/4ho3v-45a/can-anyone-recommend-a-good-period-tracker). This shows how users reason about privacy; Mozilla's 2026 test later scored Stardust 2/10 and Ovia was not among the six tested.
+
+> "It has deleted it all saying I have never had a period any help is welcomed"; follow-up: "I got a new phone around a month ago but the data has always been there."
+> — Samsung Health user, [Samsung EU Community, 17 Apr 2025](https://eu.community.samsung.com/t5/other-smartphones/period-tracking-gone/td-p/12151594)
+
+> "All of my cycle information since 2018 is deleted with this 'upgrade'… It was a calendar for when I had my miscarriage, a visible view of my pregnancy and post partem journey. It's all gone."
+> — Eve user, [Google Play review, Dec 2024](https://play.google.com/store/apps/details?id=com.glow.android.eve)
+
+> "I've been using Flo for years and i wish their was a way to sync the data to a new app but I haven't found one yet."
+> — Flo user, [r/Periods, 21 Sep 2026](https://www.reddit.com/r/Periods/comments/1wksniq/flo_sucks)
+
+> "Heads up Fitbit users who migrated data to google in order to 'preserve' it -- The data they give you back when you download it in order to look at your history is garbage data."
+> — Fitbit user, [r/fitbit, 4 Aug 2025](https://www.reddit.com/r/fitbit/comments/1mhns8v/google_download_of_fitbit_data_give_absolute)
+
+**Logging, AI and support**
+
+> "Why are we suddenly copying Duolingo? Daily check-ins, streak maps and notifications counting down the hours until your streak expires? Seriously?"
+> — Flo user, [r/Periods](https://www.reddit.com/r/Periods/comments/1xr1rru/flo_app_alternatives/)
+
+> "For some bizarre reason (am I being dumb?) I can only log the start date - Oura has me down as having only a one day period." Oura support reply: "Currently, in the Oura app, you can only log period days individually."
+> — [r/ouraring, 24 Jun 2025](https://www.reddit.com/r/ouraring/comments/1lj6p0s/logging_full_period_on_oura/)
+
+> "I tried reaching Oura support, but that was a fool's errand - no phone numbers, only an AI chat bot."
+> — Oura user, [r/ouraring, 23 Oct 2025](https://www.reddit.com/r/ouraring/comments/1oe932z/beware_of_the_oura_health_panel_fiasco)
+
+> "When I contacted customer support, they told me the algorithm needs multiple full cycles to 'work properly.' But their return window closes in 14 days so you can't even finish one full cycle."
+> — Natural Cycles user, [r/NaturalCyclesBC, 18 Dec 2025](https://www.reddit.com/r/NaturalCyclesBC/comments/1pq3dg5/review_of_the_natural_cycles_band_their_customer)
+
+### 5.3 What users recommend instead
+
+- **Fertility Friend** for BBT charting, TTC and irregular cycles. It is the most common "serious tracker" recommendation. Users accept its dated interface for the chart depth.
+- **Premom** for LH strip tracking and TTC. It also faces privacy and paywall criticism.
+- **Stardust** for tone, design and younger users. This is a privacy risk: Mozilla scored it 2/10. Users often choose it on vibes, not evidence.
+- **Clue** for perimenopause and science content, usually with a complaint about pop-ups.
+- **Apple Health** for a free, private iPhone default, even with prediction bugs.
+- **Drip and Euki** for privacy-first and inclusive tracking. Both are closer to Willow's model than Flo is.
+- **Period Calendar / My Calendar** for a free, simple, no-login calendar. Users tolerate ads; privacy researchers do not.
+
+### 5.4 Limits of this scan
+
+- Reddit has no denominator. A broken migration or a billing dispute is visible because the person posted; it does not show the share of users affected.
+- Billing claims and "data selling" claims are user assertions. Mozilla's 2026 test did not find Flo sharing logged health data with ad partners; it did find AppsFlyer contacted at launch even when tracking was denied. The $56M settlement covers earlier conduct (2016–2019).
+- I found little 2025–2026 Reddit volume on Ovia and almost none on Period Calendar or My Calendar; most of their complaint evidence comes from store reviews, app-review analyses and privacy research.
+- I found no direct trans or non-binary user thread. The inclusion evidence is mostly research and product-policy evidence.
+- Several store-review quotes cannot be tied to an individual star value. Dates on Reddit are as shown by the search index; a few are relative ("7d ago") rather than absolute.
+
+---
+
+## 6. Willow compared with the market
+
+### 6.1 Against the ten most popular standalone apps
+
+| App | What it does better than Willow | What Willow does better | Verdict for a switcher |
+|---|---|---|---|
+| **Flo** | Scale and polish. 80+ symptoms, 100+ experts' content, AI assistant, perimenopause suite, TTC and pregnancy content, partner mode, Secret Chats, wearable and Google Health integration. | No ads, no subscription, no account, no cloud. Local encrypted backup, app lock, discreet notifications, offline library, free clinic PDF, no upsell or streak pressure. | Flo wins on breadth and convenience. Willow wins on cost, privacy and calm. Willow needs real Flo JSON import to make switching realistic. |
+| **Clue** | Strong science library, Chat With Your Data, perimenopause/pregnancy/TTC modes, wearable integrations, granular consent and good inclusive language. | Free, no pop-ups, no account, offline, local backup, app lock and privacy screen. Willow's library is smaller but bundled; Clue's import is also impossible. | Closest values competitor. A Clue user who leaves over pop-ups or data processing is Willow's best prospect; import and content depth are the gaps. |
+| **Period Calendar** | Huge simple free calendar, local core, no account needed, themes, long history of use. | No ads or ad SDKs, explainable ranges, health library and guide, life-stage modes, clinic PDF, encrypted backup, app lock, richer logging. | Period Calendar wins on simplicity and habit. Willow wins on privacy, safety wording and depth. This is the app Willow must beat for "free and simple". |
+| **My Calendar** | Very large user base, optional cloud backup, simple calendar, themes, cross-device recovery when backup is on. | No ads, no account, local encryption, no ad ID sharing, clinic PDF, evidence-cited library, more detailed modes and explanations. | Willow wins on privacy and features. My Calendar wins on effortless cloud backup and mainstream polish. |
+| **Maya** | Multi-device cloud backup, partner sync, biometric lock, pregnancy mode, large regional user base. | No account, no ads, no server, no price hikes, local backup, no ad SDKs, more transparent privacy and no fertility upselling. | Maya wins if a user wants free cloud sync across phones. Willow wins on trust and no-cost ownership. |
+| **Eve by Glow** | Community, sexual-wellness content, GlowGPT, larger content set and partner features. | No ads, no account, no AI upsell, local data, offline library, app lock, encrypted backup, no forced redesign or merger risk. | Eve wins on community and extras. Willow wins on privacy and stability. |
+| **Stardust** | Playful brand, astrology and moon features, friend and partner sharing, large social appeal with younger users. | Real privacy (no network for health data), evidence-cited content, honest ranges and safety copy, no ad/analytics SDKs, no subscription. | Stardust wins on personality. Willow wins on substance. Mozilla's 2/10 score gives Willow a clear contrast to explain. |
+| **Natural Cycles** | The only FDA-cleared contraceptive here; temperature-based algorithm, wearable, all life-stage modes, regulated claims and clinical reporting. | Free, no hardware, no subscription, local-only, deeper symptom/mood logging, offline library and guide. | Natural Cycles wins on temperature-based birth control. Willow should never compete on that claim. It can compete for users who want awareness without a subscription or wearable. |
+| **Ovia** | Free breadth across cycle, TTC, pregnancy, postpartum and menopause content; employer and health-plan coaching; no consumer paywall. | Local-only, no account, no employer/health-plan data link, no de-identified data sharing, no seven-year retention policy, no AI/LLM data use, stronger data controls. | Ovia wins on free breadth. Willow wins clearly on privacy and data ownership. |
