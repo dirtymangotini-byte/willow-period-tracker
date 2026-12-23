@@ -70,11 +70,14 @@ fun TodayScreen(
     onOpenSettings: () -> Unit = {},
     onLogPastPeriod: (LocalDate) -> Unit = {},
     onDismissUpdate: () -> Unit = {},
-    onSetLearnFromHistory: (Boolean) -> Unit = {}
+    onSetLearnFromHistory: (Boolean) -> Unit = {},
+    onOpenPatterns: () -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
     val todayLog = state.logs[today]
+    val goal = state.profile.goal
+    val allLogs = state.logs.values.toList()
     var showPastDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
@@ -92,55 +95,85 @@ fun TodayScreen(
                 )
             }
         }
-        item {
-            HeroCard(
-                prediction = prediction,
-                goal = state.profile.goal
-            )
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                CountdownCard(
-                    label = "Next period",
-                    headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
-                    dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
-                        DateMath.formatDayMonth(prediction.nextPeriodLatest),
-                    accent = WillowColors.Rose,
-                    modifier = Modifier.weight(1f)
-                )
-                val ovulationHeadline = when {
-                    prediction.daysUntilOvulation > 1L -> "in ${prediction.daysUntilOvulation} days"
-                    prediction.daysUntilOvulation == 1L -> "tomorrow"
-                    prediction.daysUntilOvulation == 0L -> "today"
-                    else -> "${-prediction.daysUntilOvulation} days ago"
-                }
-                CountdownCard(
-                    label = "Ovulation",
-                    headline = ovulationHeadline,
-                    dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
-                        DateMath.formatDayMonth(prediction.ovulationLatest),
-                    accent = WillowColors.Sage,
-                    modifier = Modifier.weight(1f)
+        if (goal == Goal.PREGNANCY) {
+            item {
+                PregnancyCard(
+                    profile = state.profile,
+                    prediction = prediction,
+                    logs = allLogs,
+                    onOpenSettings = onOpenSettings
                 )
             }
+            item {
+                DailyLogPromptCard(
+                    todayLog = todayLog,
+                    onOpenLog = { onOpenLog(today) },
+                    onLogPastPeriod = { showPastDialog = true }
+                )
+            }
+            item { PredictionBasisCard(prediction) }
+        } else {
+            item {
+                HeroCard(
+                    prediction = prediction,
+                    goal = goal
+                )
+            }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CountdownCard(
+                        label = "Next period",
+                        headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
+                        dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
+                            DateMath.formatDayMonth(prediction.nextPeriodLatest),
+                        accent = WillowColors.Rose,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (goal.showsFertility) {
+                        val ovulationHeadline = when {
+                            prediction.daysUntilOvulation > 1L -> "in ${prediction.daysUntilOvulation} days"
+                            prediction.daysUntilOvulation == 1L -> "tomorrow"
+                            prediction.daysUntilOvulation == 0L -> "today"
+                            else -> "${-prediction.daysUntilOvulation} days ago"
+                        }
+                        CountdownCard(
+                            label = "Ovulation",
+                            headline = ovulationHeadline,
+                            dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
+                                DateMath.formatDayMonth(prediction.ovulationLatest),
+                            accent = WillowColors.Sage,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+            if (goal.showsFertility) {
+                item { FertileWindowCard(prediction, goal) }
+            }
+            if (goal == Goal.CONTRACEPTION_ONLY) {
+                item { ContraceptionNoteCard() }
+            }
+            item {
+                DailyLogPromptCard(
+                    todayLog = todayLog,
+                    onOpenLog = { onOpenLog(today) },
+                    onLogPastPeriod = { showPastDialog = true }
+                )
+            }
+            if (goal == Goal.PERIMENOPAUSE) {
+                item { PerimenopauseCard(prediction, allLogs, onOpenPatterns = onOpenPatterns) }
+            } else {
+                item { TipCard(prediction) }
+            }
+            item { PredictionBasisCard(prediction) }
+            item {
+                CycleLengthSourceCard(
+                    prediction = prediction,
+                    onSetLearnFromHistory = onSetLearnFromHistory
+                )
+            }
+            item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
         }
-        item { FertileWindowCard(prediction, state.profile.goal) }
-        item {
-            DailyLogPromptCard(
-                todayLog = todayLog,
-                onOpenLog = { onOpenLog(today) },
-                onLogPastPeriod = { showPastDialog = true }
-            )
-        }
-        item { TipCard(prediction) }
-        item { PredictionBasisCard(prediction) }
-        item {
-            CycleLengthSourceCard(
-                prediction = prediction,
-                onSetLearnFromHistory = onSetLearnFromHistory
-            )
-        }
-        item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
         item {
             Text(
                 text = "Willow predictions are estimates based on the dates you log. They are not medical advice, and Willow is not contraception.",
@@ -249,21 +282,29 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
         ) {
             PhasePill(prediction.phase)
             Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "Chance of pregnancy: ${prediction.chance.label}",
-                style = MaterialTheme.typography.labelMedium,
-                color = WillowColors.Muted
-            )
+            if (goal.showsFertility) {
+                Text(
+                    text = "Chance of pregnancy: ${prediction.chance.label}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = WillowColors.Muted
+                )
+            }
         }
-        CycleRing(prediction = prediction, modifier = Modifier.padding(vertical = 6.dp))
+        CycleRing(
+            prediction = prediction,
+            modifier = Modifier.padding(vertical = 6.dp),
+            showFertility = goal.showsFertility
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             RingLegendItem(WillowColors.Rose, filled = true, label = "Period")
-            RingLegendItem(WillowColors.SageSoft, filled = true, label = "Fertile")
-            RingLegendItem(WillowColors.Sage, filled = false, label = "Ovulation")
+            if (goal.showsFertility) {
+                RingLegendItem(WillowColors.SageSoft, filled = true, label = "Fertile")
+                RingLegendItem(WillowColors.Sage, filled = false, label = "Ovulation")
+            }
         }
         if (goal == Goal.TRYING_TO_CONCEIVE) {
             val message = if (prediction.chance == PregnancyChance.HIGH) {

@@ -58,7 +58,8 @@ import java.time.YearMonth
 fun CalendarScreen(
     logs: Map<LocalDate, DayLog>,
     prediction: CyclePrediction,
-    onOpenLog: (LocalDate) -> Unit
+    onOpenLog: (LocalDate) -> Unit,
+    showFertility: Boolean = true
 ) {
     val today = prediction.today
     var monthText by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
@@ -117,7 +118,12 @@ fun CalendarScreen(
                                 Box(modifier = Modifier.weight(1f).aspectRatio(1f))
                             } else {
                                 val log = logs[date]
-                                val status = CyclePredictor.statusFor(prediction, date)
+                                val rawStatus = CyclePredictor.statusFor(prediction, date)
+                                val status = if (showFertility) rawStatus else rawStatus.copy(
+                                    isFertile = false,
+                                    isFertileRange = false,
+                                    isPredictedOvulation = false
+                                )
                                 DayCell(
                                     date = date,
                                     today = today,
@@ -130,11 +136,14 @@ fun CalendarScreen(
                         }
                     }
                 }
-                CalendarLegend(modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp))
+                CalendarLegend(
+                    modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp),
+                    showFertility = showFertility
+                )
             }
         }
-        item { MonthNoteCard(month = month, logs = logs, prediction = prediction) }
-        item { ComingUpCard(prediction) }
+        item { MonthNoteCard(month = month, logs = logs, prediction = prediction, showFertility = showFertility) }
+        item { ComingUpCard(prediction, showFertility = showFertility) }
     }
 }
 
@@ -231,7 +240,7 @@ private fun DayCell(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CalendarLegend(modifier: Modifier = Modifier) {
+private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean = true) {
     FlowRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -239,9 +248,13 @@ private fun CalendarLegend(modifier: Modifier = Modifier) {
     ) {
         LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = "Period")
         LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = "Predicted")
-        LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile (estimate)")
+        if (showFertility) {
+            LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile (estimate)")
+        }
         LegendSwatch(fill = WillowColors.RoseSoft.copy(alpha = 0.45f), ring = WillowColors.RoseSoft, dashed = false, label = "Estimate range")
-        LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = "Ovulation")
+        if (showFertility) {
+            LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = "Ovulation")
+        }
         LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = "Today")
     }
 }
@@ -269,14 +282,14 @@ private fun LegendSwatch(fill: Color, ring: Color, dashed: Boolean, label: Strin
 }
 
 @Composable
-private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, prediction: CyclePrediction) {
+private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, prediction: CyclePrediction, showFertility: Boolean = true) {
     // Small summary of how many days in the visible month are predicted period or fertile days.
     // Days already logged as period days are not counted as predicted.
     val statuses = remember(month, prediction) {
         DateMath.monthGrid(month).filterNotNull().map { it to CyclePredictor.statusFor(prediction, it) }
     }
     val periodDays = statuses.count { (date, status) -> status.isPredictedPeriod && logs[date]?.isPeriodDay != true }
-    val fertileDays = statuses.count { it.second.isFertile }
+    val fertileDays = if (showFertility) statuses.count { it.second.isFertile } else 0
 
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
         SectionLabel(text = "This month", color = WillowColors.Plum)
@@ -295,7 +308,7 @@ private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, predic
 }
 
 @Composable
-private fun ComingUpCard(prediction: CyclePrediction) {
+private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = true) {
     WillowCard {
         SectionLabel(text = "Coming up")
         Text(
@@ -329,7 +342,11 @@ private fun ComingUpCard(prediction: CyclePrediction) {
                         color = WillowColors.Ink
                     )
                     Text(
-                        text = "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)} · ovulation around ${DateMath.formatShort(ovulation)}",
+                        text = if (showFertility) {
+                            "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)} · ovulation around ${DateMath.formatShort(ovulation)}"
+                        } else {
+                            "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)}"
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
