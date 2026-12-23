@@ -148,7 +148,8 @@ fun WillowRoot(viewModel: MainViewModel) {
                     onOpenSettings = { navigateTab("settings") },
                     onLogPastPeriod = { date -> viewModel.logPeriod(date) },
                     onDismissUpdate = { viewModel.dismissUpdate() },
-                    onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) }
+                    onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
+                    onOpenPatterns = { navController.navigate("patterns") }
                 )
             }
             composable("calendar") {
@@ -157,7 +158,8 @@ fun WillowRoot(viewModel: MainViewModel) {
                     CalendarScreen(
                         logs = state.logs,
                         prediction = prediction,
-                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") }
+                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                        showFertility = state.profile.goal.showsFertility
                     )
                 }
             }
@@ -169,16 +171,32 @@ fun WillowRoot(viewModel: MainViewModel) {
                         onLogPastPeriod = { date -> viewModel.logPeriod(date) },
                         onDeleteCycle = { date -> viewModel.deletePeriod(date) },
                         onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) }
+                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
+                        onOpenPatterns = { navController.navigate("patterns") }
                     )
                 }
+            }
+            composable("patterns") {
+                val prediction = state.prediction
+                if (prediction != null) {
+                    PatternsScreen(
+                        logs = state.logs.values.toList(),
+                        prediction = prediction,
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+            }
+            composable("learn") {
+                LearnScreen(onBack = { navController.popBackStack() })
             }
             composable("settings") {
                 SettingsScreen(
                     state = state,
                     viewModel = viewModel,
                     onOpenPrivacy = { navController.navigate("privacy") },
-                    onOpenImport = { navController.navigate("import") }
+                    onOpenImport = { navController.navigate("import") },
+                    onOpenLearn = { navController.navigate("learn") },
+                    onOpenPatterns = { navController.navigate("patterns") }
                 )
             }
             composable("privacy") {
