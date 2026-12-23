@@ -37,16 +37,20 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.ui.theme.WillowColors
+import com.mangotini.willow.ui.theme.WillowTypeScale
 import java.time.LocalDate
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
-private val tabs = listOf(
+private val allTabs = listOf(
     Tab("today", "Today", Icons.Rounded.WbSunny),
     Tab("calendar", "Calendar", Icons.Rounded.CalendarMonth),
     Tab("cycles", "Cycles", Icons.Rounded.BarChart),
     Tab("settings", "Settings", Icons.Rounded.Settings)
 )
+
+/** Simple mode keeps only Today and Settings in the bottom bar. Extra screens sit behind More. */
+private val simpleTabs = allTabs.filter { it.route == "today" || it.route == "settings" }
 
 @Composable
 fun WillowRoot(viewModel: MainViewModel) {
@@ -89,6 +93,8 @@ fun WillowRoot(viewModel: MainViewModel) {
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
+    val simpleMode = state.privacy.simpleMode
+    val tabs = if (simpleMode) simpleTabs else allTabs
     val showBar = tabs.any { it.route == route }
 
     fun navigateTab(target: String) {
@@ -99,134 +105,172 @@ fun WillowRoot(viewModel: MainViewModel) {
         }
     }
 
-    Scaffold(
-        containerColor = WillowColors.Cream,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            if (showBar) {
-                NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
-                    tabs.forEach { tab ->
-                        NavigationBarItem(
-                            selected = route == tab.route,
-                            onClick = { if (route != tab.route) navigateTab(tab.route) },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = WillowColors.Plum,
-                                selectedTextColor = WillowColors.Plum,
-                                indicatorColor = WillowColors.PlumSoft,
-                                unselectedIconColor = WillowColors.Muted,
-                                unselectedTextColor = WillowColors.Muted
+    // Simple mode scales every text style by 1.2 on top of the phone's own font size setting.
+    WillowTypeScale(factor = if (simpleMode) 1.2f else 1f) {
+        Scaffold(
+            containerColor = WillowColors.Cream,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            bottomBar = {
+                if (showBar) {
+                    NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
+                        tabs.forEach { tab ->
+                            NavigationBarItem(
+                                selected = route == tab.route,
+                                onClick = { if (route != tab.route) navigateTab(tab.route) },
+                                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                                label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = WillowColors.Plum,
+                                    selectedTextColor = WillowColors.Plum,
+                                    indicatorColor = WillowColors.PlumSoft,
+                                    unselectedIconColor = WillowColors.Muted,
+                                    unselectedTextColor = WillowColors.Muted
+                                )
                             )
+                        }
+                    }
+                }
+            }
+        ) { innerPadding ->
+            NavHost(
+                navController = navController,
+                startDestination = startDestination,
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            ) {
+                composable("onboarding") {
+                    OnboardingScreen(
+                        onFinish = { goal, start, cycleLength, periodLength ->
+                            viewModel.completeOnboarding(goal, start, cycleLength, periodLength)
+                            navController.navigate("today") {
+                                popUpTo("onboarding") { inclusive = true }
+                            }
+                        }
+                    )
+                }
+                composable("today") {
+                    TodayScreen(
+                        state = state,
+                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                        onOpenCalendar = { navigateTab("calendar") },
+                        onOpenCycles = { navigateTab("cycles") },
+                        onOpenSettings = { navigateTab("settings") },
+                        onLogPastPeriod = { date -> viewModel.logPeriod(date) },
+                        onDismissUpdate = { viewModel.dismissUpdate() },
+                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
+                        onOpenPatterns = { navController.navigate("patterns") },
+                        simpleMode = simpleMode,
+                        onOpenMore = { navController.navigate("more") }
+                    )
+                }
+                composable("more") {
+                    MoreScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenCalendar = { navigateTab("calendar") },
+                        onOpenCycles = { navigateTab("cycles") },
+                        onOpenPatterns = { navController.navigate("patterns") },
+                        onOpenLearn = { navController.navigate("learn") },
+                        onOpenClinician = { navController.navigate("clinician") },
+                        onOpenHelp = { navController.navigate("help") },
+                        onOpenDiagnostics = { navController.navigate("diagnostics") }
+                    )
+                }
+                composable("calendar") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        CalendarScreen(
+                            logs = state.logs,
+                            prediction = prediction,
+                            onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                            showFertility = state.profile.goal.showsFertility
                         )
                     }
                 }
-            }
-        }
-    ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = startDestination,
-            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
-        ) {
-            composable("onboarding") {
-                OnboardingScreen(
-                    onFinish = { goal, start, cycleLength, periodLength ->
-                        viewModel.completeOnboarding(goal, start, cycleLength, periodLength)
-                        navController.navigate("today") {
-                            popUpTo("onboarding") { inclusive = true }
-                        }
+                composable("cycles") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        CyclesScreen(
+                            prediction = prediction,
+                            onLogPastPeriod = { date -> viewModel.logPeriod(date) },
+                            onDeleteCycle = { date -> viewModel.deletePeriod(date) },
+                            onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
+                            onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
+                            onOpenPatterns = { navController.navigate("patterns") }
+                        )
                     }
-                )
-            }
-            composable("today") {
-                TodayScreen(
-                    state = state,
-                    onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                    onOpenCalendar = { navigateTab("calendar") },
-                    onOpenCycles = { navigateTab("cycles") },
-                    onOpenSettings = { navigateTab("settings") },
-                    onLogPastPeriod = { date -> viewModel.logPeriod(date) },
-                    onDismissUpdate = { viewModel.dismissUpdate() },
-                    onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
-                    onOpenPatterns = { navController.navigate("patterns") }
-                )
-            }
-            composable("calendar") {
-                val prediction = state.prediction
-                if (prediction != null) {
-                    CalendarScreen(
-                        logs = state.logs,
-                        prediction = prediction,
-                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                        showFertility = state.profile.goal.showsFertility
-                    )
                 }
-            }
-            composable("cycles") {
-                val prediction = state.prediction
-                if (prediction != null) {
-                    CyclesScreen(
-                        prediction = prediction,
-                        onLogPastPeriod = { date -> viewModel.logPeriod(date) },
-                        onDeleteCycle = { date -> viewModel.deletePeriod(date) },
-                        onOpenLog = { date -> navController.navigate("log/${date.toEpochDay()}") },
-                        onSetLearnFromHistory = { viewModel.setLearnFromHistory(it) },
-                        onOpenPatterns = { navController.navigate("patterns") }
-                    )
+                composable("patterns") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        PatternsScreen(
+                            logs = state.logs.values.toList(),
+                            prediction = prediction,
+                            onBack = { navController.popBackStack() },
+                            onOpenClinicianSummary = { navController.navigate("clinician") }
+                        )
+                    }
                 }
-            }
-            composable("patterns") {
-                val prediction = state.prediction
-                if (prediction != null) {
-                    PatternsScreen(
-                        logs = state.logs.values.toList(),
-                        prediction = prediction,
+                composable("clinician") {
+                    ClinicianSummaryScreen(
+                        state = state,
+                        viewModel = viewModel,
                         onBack = { navController.popBackStack() }
                     )
                 }
-            }
-            composable("learn") {
-                LearnScreen(onBack = { navController.popBackStack() })
-            }
-            composable("settings") {
-                SettingsScreen(
-                    state = state,
-                    viewModel = viewModel,
-                    onOpenPrivacy = { navController.navigate("privacy") },
-                    onOpenImport = { navController.navigate("import") },
-                    onOpenLearn = { navController.navigate("learn") },
-                    onOpenPatterns = { navController.navigate("patterns") }
-                )
-            }
-            composable("privacy") {
-                PrivacyScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenUpdates = { navController.popBackStack() }
-                )
-            }
-            composable("import") {
-                ImportScreen(
-                    today = state.prediction?.today ?: LocalDate.now(),
-                    onBack = { navController.popBackStack() },
-                    onImport = { logs -> viewModel.importLogs(logs) }
-                )
-            }
-            composable(
-                route = "log/{day}",
-                arguments = listOf(navArgument("day") { type = NavType.LongType })
-            ) { entry ->
-                val epochDay = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
-                LogScreen(
-                    state = state,
-                    date = LocalDate.ofEpochDay(epochDay),
-                    onBack = { navController.popBackStack() },
-                    onSave = { log ->
-                        viewModel.saveLog(log)
-                        navController.popBackStack()
-                    },
-                    onDeletePeriod = { date -> viewModel.deletePeriod(date) }
-                )
+                composable("learn") {
+                    LearnScreen(onBack = { navController.popBackStack() })
+                }
+                composable("help") {
+                    HelpScreen(onBack = { navController.popBackStack() })
+                }
+                composable("diagnostics") {
+                    DiagnosticsScreen(
+                        state = state,
+                        viewModel = viewModel,
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+                composable("settings") {
+                    SettingsScreen(
+                        state = state,
+                        viewModel = viewModel,
+                        onOpenPrivacy = { navController.navigate("privacy") },
+                        onOpenImport = { navController.navigate("import") },
+                        onOpenLearn = { navController.navigate("learn") },
+                        onOpenPatterns = { navController.navigate("patterns") },
+                        onOpenHelp = { navController.navigate("help") },
+                        onOpenDiagnostics = { navController.navigate("diagnostics") },
+                        onOpenClinician = { navController.navigate("clinician") }
+                    )
+                }
+                composable("privacy") {
+                    PrivacyScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenUpdates = { navController.popBackStack() }
+                    )
+                }
+                composable("import") {
+                    ImportScreen(
+                        today = state.prediction?.today ?: LocalDate.now(),
+                        onBack = { navController.popBackStack() },
+                        onImport = { logs -> viewModel.importLogs(logs) }
+                    )
+                }
+                composable(
+                    route = "log/{day}",
+                    arguments = listOf(navArgument("day") { type = NavType.LongType })
+                ) { entry ->
+                    val epochDay = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
+                    LogScreen(
+                        state = state,
+                        date = LocalDate.ofEpochDay(epochDay),
+                        onBack = { navController.popBackStack() },
+                        onSave = { log ->
+                            viewModel.saveLog(log)
+                            navController.popBackStack()
+                        },
+                        onDeletePeriod = { date -> viewModel.deletePeriod(date) }
+                    )
+                }
             }
         }
     }
