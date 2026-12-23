@@ -63,6 +63,16 @@ fun WillowRoot(viewModel: MainViewModel) {
         return
     }
 
+    // The optional app lock hides every screen until the PIN or biometric check passes.
+    if (state.lock.locked) {
+        AppLockScreen(
+            lock = state.lock,
+            onTryPin = { pin -> viewModel.verifyPin(pin) },
+            onBiometricUnlocked = { viewModel.unlockWithBiometric() }
+        )
+        return
+    }
+
     val startDestination = remember {
         if (state.profile.onboarded) "today" else "onboarding"
     }
@@ -164,7 +174,25 @@ fun WillowRoot(viewModel: MainViewModel) {
                 }
             }
             composable("settings") {
-                SettingsScreen(state = state, viewModel = viewModel)
+                SettingsScreen(
+                    state = state,
+                    viewModel = viewModel,
+                    onOpenPrivacy = { navController.navigate("privacy") },
+                    onOpenImport = { navController.navigate("import") }
+                )
+            }
+            composable("privacy") {
+                PrivacyScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenUpdates = { navController.popBackStack() }
+                )
+            }
+            composable("import") {
+                ImportScreen(
+                    today = state.prediction?.today ?: LocalDate.now(),
+                    onBack = { navController.popBackStack() },
+                    onImport = { logs -> viewModel.importLogs(logs) }
+                )
             }
             composable(
                 route = "log/{day}",
