@@ -99,7 +99,8 @@ jobs:
   emulator:
     name: Emulator UI journey
     needs: build
-    runs-on: ubuntu-latest
+    # The Android emulator action is supported on the 24.04 runner image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -139,10 +140,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
+            set +e
             APK=$(ls apk/willow-*-debug.apk | head -1)
             ls -l "$APK"
             adb install -r "$APK"
-            set +e
+            echo "install rc=$?"
             gradle connectedDebugAndroidTest --no-daemon --console=plain 2>&1 | tee /tmp/ui.log
             rc=${PIPESTATUS[0]}
             if [ "$rc" -ne 0 ]; then
