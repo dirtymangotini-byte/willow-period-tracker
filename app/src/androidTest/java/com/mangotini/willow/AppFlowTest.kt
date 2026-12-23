@@ -84,6 +84,9 @@ class AppFlowTest {
     }
 
     private fun tapTab(label: String) {
+        rule.waitUntil(20_000) {
+            rule.onAllNodesWithContentDescription(label).fetchSemanticsNodes().isNotEmpty()
+        }
         rule.onAllNodesWithContentDescription(label).onFirst().performClick()
         rule.waitForIdle()
     }
