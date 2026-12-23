@@ -1,0 +1,101 @@
+| `strings.xml` `legend_fertile` | `Fertile (estimate)` | `Fertile window (estimate)` |
+| `strings.xml` `legend_ovulation` | `Ovulation` | `Estimated ovulation` |
+| `strings.xml` `calendar_day_status_predicted` | `predicted period` | `estimated period day` |
+| `strings.xml` `calendar_day_status_fertile` | `fertile day, estimate` | `fertile-window day, estimate` |
+| `strings.xml` `calendar_day_status_ovulation` | `estimated ovulation` | `estimated ovulation day` |
+| `strings.xml` `calendar_month_summary` | `%1$d predicted period days and %2$d fertile days in %3$s.` | `%1$d estimated period days and %2$d fertile-window days in %3$s.` |
+| `strings.xml` `calendar_month_empty` | `No predicted period or fertile days in %1$s. Look at a month closer to today.` | `No estimated period or fertile-window days in %1$s. Look at a month closer to today.` |
+| `strings.xml` `calendar_next_periods` | `Next predicted periods` | `Next period estimates` |
+| `strings.xml` `calendar_estimate_fertility` | `Estimate %1$s · ovulation around %2$s` | `Period estimate %1$s · ovulation estimate %2$s` |
+| `strings.xml` `calendar_estimate` | `Estimate %1$s` | `Period estimate %1$s` |
+| `strings.xml` `ring_late` | `Period is late` | `Period not logged yet` |
+| `strings.xml` `ring_late_sub` | `%1$s past predicted` | `Estimate was %1$s` (pass the period range) |
+| `strings.xml` `ring_ovulation_in` | `Ovulation in %1$d days` | `Estimated ovulation in %1$d days` |
+| `strings.xml` `ring_ovulation_tomorrow` | `Ovulation tomorrow` | `Estimated ovulation tomorrow` |
+| `strings.xml` `ring_ovulation_today` | `Ovulation today` | `Estimated ovulation today` |
+| `strings.xml` `ring_ovulation_peak` | `Peak of fertile window` | `Peak of estimated fertile window` |
+| `TodayScreen.kt` hero top label | `Chance of pregnancy: ${prediction.chance.label}` | Delete the text. Leave the row with the phase pill and spacer; do not add a replacement score. |
+| `TodayScreen.kt` hero pill | `${phase.label} phase` | Keep for regular history. When fertility is unavailable, show `Irregular history` in the same pill position. |
+| `TodayScreen.kt` ring legend | `Period`, `Fertile`, `Ovulation` | Keep `Period`; change `Fertile` to `Fertile window` and `Ovulation` to `Estimated ovulation`. Hide both fertility legends when unavailable. |
+| `TodayScreen.kt` TTC in-window message | `Today is inside your estimated fertile window. Trying every 1–2 days gives the best chance.` | `Today is inside your estimated fertile window. Trying every 1–2 days can raise the chance of pregnancy.` |
+| `TodayScreen.kt` TTC outside-window message | `Your fertile window is estimated as ${DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)}.` | `Your fertile window estimate is %1$s.` (same range argument) |
+| `TodayScreen.kt` TTC irregular message | — | `Your cycles vary too much for a fertile-window estimate. Willow cannot say which days are fertile.` |
+| `TodayScreen.kt` countdown card label | `Next period` | `Next period estimate` |
+| `TodayScreen.kt` late headline | `DateMath.formatDays(prediction.lateDays) + " late"` | `Not logged yet` (date line keeps `Estimate [range]`) |
+| `TodayScreen.kt` ovulation countdown label | `Ovulation` | `Ovulation estimate`; hide this card when fertility is unavailable |
+| `TodayScreen.kt` fertile card title | `Fertile window · estimate` | `Fertile window · estimate from your settings` when `certainty == SETTINGS`; otherwise `Fertile window · estimate from your cycles` |
+| `TodayScreen.kt` fertile card subline | `Most likely ${DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)} · ovulation estimated around ${DateMath.formatLong(prediction.ovulation)}.` | `Ovulation estimate: ${DateMath.formatRange(prediction.ovulationEarliest, prediction.ovulationLatest)}.` |
+| `TodayScreen.kt` chance chip | `${prediction.chance.label} chance (est.)` | Delete the chip and its `Surface`. |
+| `TodayScreen.kt` fertile card footer (TTC) | `Most fertile days are the three days before ovulation and ovulation day itself. This is an estimate, not contraception.` | `Most fertile days are the three days before ovulation and ovulation day itself. This is an estimate. Willow is not a contraceptive method.` |
+| `TodayScreen.kt` fertile card footer (other) | `Fertile days are an estimate from your logged dates. They are never certain, and Willow is not contraception.` | `Fertile days are an estimate from your logged dates. They are never certain. Willow is not a contraceptive method.` |
+| `TodayScreen.kt` new irregular card | — | Title `Fertile window · not estimated`; body `Your recent cycles vary too much for a reliable fertile-window estimate. Willow will show one again when your cycles are steadier.`; footer `Willow is not a contraceptive method.` |
+| `TodayScreen.kt` new TTC irregular card | — | Use the TTC irregular message above in the sage banner. |
+| `PredictionBasisCard.kt` range line | Always `R.string.prediction_basis_ranges` | Use `prediction_basis_ranges` when `showFertility` is true. Use new key `prediction_basis_ranges_no_fertility` = `Next period estimate: %1$s. No fertile-window estimate, because your cycles vary too much.` when `showFertility` is false and `certainty == IRREGULAR`. Use new key `prediction_basis_ranges_period_only` = `Next period estimate: %1$s.` for a goal that does not show fertility. |
+| `ui/components/Common.kt` late ring subline | `DateMath.formatDays(prediction.lateDays)` passed to `ring_late_sub` | Pass `DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest)` to `ring_late_sub`. |
+| `TodayScreen.kt` bottom disclaimer | `Willow predictions are estimates based on the dates you log. They are not medical advice, and Willow is not contraception.` | `Willow predictions are estimates based on the dates you log. They are not medical advice. Willow is not a contraceptive method.` |
+| `PredictionBasisCard.kt` late note | `prediction_basis_late` | Keep the key with the new text from the first row. |
+| `ClinicSummary.kt` fertile lines | `Estimated fertile window: ... estimated ovulation <single date>` | `Fertile window estimate: <range>` and `Ovulation estimate: <range>`, or `Fertile window: not estimated (cycles vary too much)` when irregular. |
+| `DataSummary.kt` prediction lines | `Predicted next period: <date>`, `Predicted ovulation: <date>`, `Predicted fertile window: <range>` | Rules in B1 step 13. |
+| `Tips.kt` trying-to-conceive tip | `Regular sex every one to two days across the fertile window gives the best chance.` | `Regular sex every one to two days across the fertile window can raise the chance of pregnancy.` |
+| `HelpContent.kt` predictions answer | Current 4-sentence answer in `HelpContent.kt` | `Willow looks at the first day of each period you log and the time between them. With 2 or more complete cycles it averages your last 6 cycles. Without enough history it uses the cycle length in Settings. Every estimate has a range and a reason. If your logged cycles vary too much, Willow shows the period estimate only and hides the fertile window and ovulation estimate. Predictions are estimates, not medical advice. Willow is not a contraceptive method.` |
+| `HelpContent.kt` predictions keywords | `predict estimate average cycle period late range confidence` | `predict estimate average cycle period range confidence irregular fertile ovulation` |
+
+**New string keys to add** (exact text):
+
+| Key | Text |
+|---|---|
+| `hero_irregular_pill` | `Irregular history` |
+| `today_period_not_logged` | `Not logged yet` |
+| `today_next_period_label` | `Next period estimate` |
+| `today_ovulation_label` | `Ovulation estimate` |
+| `today_fertile_settings_title` | `Fertile window · estimate from your settings` |
+| `today_fertile_history_title` | `Fertile window · estimate from your cycles` |
+| `today_ovulation_estimate` | `Ovulation estimate: %1$s.` |
+| `today_fertile_irregular_title` | `Fertile window · not estimated` |
+| `today_fertile_irregular_body` | `Your recent cycles vary too much for a reliable fertile-window estimate. Willow will show one again when your cycles are steadier.` |
+| `today_fertile_irregular_footer` | `Willow is not a contraceptive method.` |
+| `today_ttc_inside_window` | `Today is inside your estimated fertile window. Trying every 1–2 days can raise the chance of pregnancy.` |
+| `today_ttc_outside_window` | `Your fertile window estimate is %1$s.` |
+| `today_ttc_irregular` | `Your cycles vary too much for a fertile-window estimate. Willow cannot say which days are fertile.` |
+| `today_fertile_footer_ttc` | `Most fertile days are the three days before ovulation and ovulation day itself. This is an estimate. Willow is not a contraceptive method.` |
+| `today_fertile_footer_other` | `Fertile days are an estimate from your logged dates. They are never certain. Willow is not a contraceptive method.` |
+| `prediction_basis_ranges_no_fertility` | `Next period estimate: %1$s. No fertile-window estimate, because your cycles vary too much.` |
+| `prediction_basis_ranges_period_only` | `Next period estimate: %1$s.` |
+| `calendar_month_summary_no_fertility` | `%1$d estimated period days in %2$s. No fertile-window estimate, because your cycles vary too much.` |
+
+Remove any now-unused string such as the old chance label if one exists. Do not leave dead references to `prediction.chance` or `PregnancyChance`.
+
+### B3. Prediction acceptance tests
+
+**Update existing tests**
+
+- `CyclePredictorTest`: remove every `prediction.chance` assertion and the `PregnancyChance` import. The remaining phase and cycle-day tests must still pass.
+- `PredictionRangeTest`: keep the range and certainty tests. Update `calendarStatus_marksTheRangeAroundTheEstimate` to use a steady or non-irregular history. Add the irregular case below.
+- Any test, screenshot helper or preview that references `chance` must compile without it. Do not leave a compatibility field just to keep a test green.
+
+**Add to `CyclePredictorTest.kt` or `PredictionRangeTest.kt`**
+
+1. `irregularHistory_hidesFertilityFlags` — use three logged period starts in the recent past whose gaps vary by more than 7 days (for example, today minus 93, 62 and 20 days). Assert `certainty == PredictionCertainty.IRREGULAR`, `fertilityEstimateAvailable == false`, and for several unlogged dates after today `statusFor(...)` returns `isFertile == false`, `isFertileRange == false` and `isPredictedOvulation == false`. Assert the predicted period flags still mark the next period range. Assert an existing logged day still shows the logged flow.
+2. `steadyHistory_keepsFertilityRange` — use 28-day and 29-day cycles. Assert `fertilityEstimateAvailable == true`, `fertileEarliest == ovulationEarliest.minusDays(5)`, `fertileLatest == ovulationLatest`, and at least one day in the fertile range returns `isFertile == true`.
+3. `settingsOnlyHistory_keepsSettingsRange` — no period logs, goal TRACK_CYCLE. Assert `certainty == PredictionCertainty.SETTINGS`, `fertilityEstimateAvailable == true`, and the period and fertile range fields cover the middle estimate.
+4. `variationWithinSevenDays_doesNotHideFertility` — use two cycles that differ by 5 days. Assert certainty is not IRREGULAR and `fertilityEstimateAvailable == true`. This guards against over-hiding.
+
+**New `PredictionCopyTest.kt` (Robolectric)**
+
+Load each key with `context.getString(...)` and assert the exact text from B2. Include the format strings with sample arguments, for example:
+
+- `ring_late` → `Period not logged yet`.
+- `ring_late_sub` with `"2–6 Jan"` → `Estimate was 2–6 Jan`.
+- `ring_ovulation_in` with `3` → `Estimated ovulation in 3 days`.
+- `legend_predicted` → `Estimate`; `legend_ovulation` → `Estimated ovulation`.
+- `calendar_next_periods` → `Next period estimates`.
+- `prediction_basis_ranges_no_fertility` with `"2–6 Jan"` → `Next period estimate: 2–6 Jan. No fertile-window estimate, because your cycles vary too much.`
+- `prediction_basis_ranges_period_only` with `"2–6 Jan"` → `Next period estimate: 2–6 Jan.`
+- `today_ttc_inside_window` → the new TTC sentence.
+- `prediction_basis_footer` → `These dates are estimates, not facts. Willow is not a contraceptive method.`
+- `PredictionCertainty.IRREGULAR.label` → `Cycles vary too much for a reliable estimate`.
+- `Goal.CONTRACEPTION_ONLY.description` → `Track your periods and get reminders. No fertile window and no ovulation estimate.`
+
+Also assert that none of these user-facing strings contain `"late"`, `"Chance of pregnancy"`, `"chance (est.)"`, `"Most likely"`, `"past predicted"`, or `"predicted period"` (case-insensitive): all keys listed in the B2 change table plus all new keys. Keep the TTC sentence with "raise the chance of pregnancy": that is a health statement, not a personal score.
+
+**New `PredictionSummaryTest.kt`**
