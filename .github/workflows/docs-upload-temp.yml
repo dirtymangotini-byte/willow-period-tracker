@@ -1,0 +1,25 @@
+name: Temp docs upload
+on:
+  push:
+    paths:
+      - 'docs/.upload/READY'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Join chunks into docs
+        run: |
+          cat docs/.upload/wcm.* > docs/willow-current-vs-market.md
+          cat docs/.upload/wbp.* > docs/willow-build-prompt.md
+      - name: Commit docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/willow-current-vs-market.md docs/willow-build-prompt.md
+          git commit -m "docs: add Willow market review and build-ready prompt for priorities 1-3"
+          git push
