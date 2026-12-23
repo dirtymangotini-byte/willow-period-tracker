@@ -28,7 +28,7 @@ Willow is not on the Play Store. New builds are published on GitHub Releases und
 
 **Settings → App updates** shows the version (from the build's `BuildConfig`) and a **Check for updates** button. The check asks the GitHub Releases API for the latest release, compares versions, and shows either "You are up to date" or the version and release notes with an **Update** button. **Update** downloads the APK to the app's cache, checks that the file opens as an APK, and then starts the Android package installer. Android asks you to allow installs from Willow the first time; Willow explains why in plain words before it opens that setting. Willow never installs anything silently and never installs without you tapping the button.
 
-Willow also checks once at app start, at most once a day.The check does not block the app. If a newer version exists, Today shows an update banner. It does not appear again for that version after you tap **Not now**. No network, a GitHub rate limit or a failed download each show a short message and never crash the app.
+Willow also checks once at app start, at most once a day. The check does not block the app. If a newer version exists, Today shows an update banner. It does not appear again for that version after you tap **Not now**. No network, a GitHub rate limit or a failed download each show a short message and never crash the app.
 
 ### Permissions
 
