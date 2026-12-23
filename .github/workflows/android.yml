@@ -56,8 +56,8 @@ jobs:
       - name: Assemble debug APK
         run: gradle assembleDebug --no-daemon --console=plain
 
-      # The in-app updater reads the version marker line below from the release body, and
-      # looks for an asset named willow-<version>-debug.apk.
+      # The in-app updater reads the version marker line below from the newest versioned
+      # release body (tag v<version>) and looks for an asset named willow-<version>-debug.apk.
       - name: Read app version
         id: version
         run: |
@@ -78,10 +78,28 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      # Same idea as the other Android builds: every green main build also lands
-      # on the android-latest release so there is one stable release page. The asset
-      # name carries the version, for example willow-1.5.0-debug.apk.
-      - name: Publish to android-latest release
+      # Every version gets its own release, tagged v<version> (for example v1.5.1).
+      # A new version never changes an older version's release, notes or assets.
+      # The in-app updater reads the newest versioned release and its asset.
+      - name: Publish versioned release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          name: Willow Period Tracker ${{ steps.version.outputs.name }}
+          make_latest: true
+          body: |
+            Version ${{ steps.version.outputs.name }} · build ${{ github.run_number }}
+
+            Release of Willow Period Tracker ${{ steps.version.outputs.name }}, build ${{ github.run_number }}, from commit ${{ github.sha }}.
+
+            The APK file is named `willow-${{ steps.version.outputs.name }}-debug.apk`. Install it with `adb install willow-${{ steps.version.outputs.name }}-debug.apk`, or copy the file to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
+          files: willow-${{ steps.version.outputs.name }}-debug.apk
+          fail_on_unmatched_files: true
+
+      # Older installed apps look at the android-latest release. Keep it pointing at the
+      # newest APK. The in-app updater reads the versioned release above, not this page.
+      - name: Update android-latest release
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
@@ -90,9 +108,9 @@ jobs:
           body: |
             Version ${{ steps.version.outputs.name }} · build ${{ github.run_number }}
 
-            Debug build of Willow for Android, from run ${{ github.run_number }} (commit ${{ github.sha }}).
+            This page points at the newest APK: Willow Period Tracker ${{ steps.version.outputs.name }}, build ${{ github.run_number }} (commit ${{ github.sha }}).
 
-            The APK file is named `willow-${{ steps.version.outputs.name }}-debug.apk`. Install it with `adb install willow-${{ steps.version.outputs.name }}-debug.apk`, or copy the file to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
+            The APK file is named `willow-${{ steps.version.outputs.name }}-debug.apk`. The versioned release for this build is tagged `v${{ steps.version.outputs.name }}`.
           files: willow-${{ steps.version.outputs.name }}-debug.apk
           fail_on_unmatched_files: true
 
