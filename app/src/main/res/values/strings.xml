@@ -1,4 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Willow</string>
+    <!-- Shared actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <!-- Help -->
+    <string name="help_title">Help</string>
+    <string name="help_subtitle">Answers work offline. Nothing is sent anywhere.</string>
+    <string name="help_search_label">Search help</string>
+    <string name="help_count_all">%1$d answers</string>
+    <string name="help_count_results">%1$d matching answers</string>
+    <string name="help_no_results">No answer found</string>
+    <string name="help_no_results_hint">Try a simpler word, for example backup, reminders, import or Health Connect.</string>
+    <string name="help_storage_label">What Willow stores</string>
+    <string name="help_storage_short">Nothing leaves this phone.</string>
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_subtitle">Facts about this install. Kept on this phone only.</string>
+    <string name="diagnostics_report_label">Diagnostics report</string>
+    <string name="diagnostics_share">Share diagnostics</string>
+    <!-- Start fresh -->
+    <string name="start_fresh_label">Start fresh</string>
+    <string name="start_fresh_explainer">Erases every log, cycle record and setting on this phone. You must type a word to confirm.</string>
+    <string name="start_fresh_button">Start fresh…</string>
+    <string name="start_fresh_title">Start fresh?</string>
+    <string name="start_fresh_dialog_text">This deletes every log, cycle record, reminder and setting on this phone. It cannot be undone. Type %1$s to confirm.</string>
+    <string name="start_fresh_confirm">Erase everything</string>
+    <!-- Clinician summary -->
+    <string name="clinician_title">Clinician summary</string>
+    <string name="clinician_subtitle">Pick a date range, then share as text or PDF.</string>
+    <!-- Settings cards (batch 3) -->
+    <string name="settings_reminders_label">Reminders</string>
+    <string name="settings_reminders_title">Quiet, flexible reminders</string>
+    <string name="settings_identity_label">Identity</string>
+    <string name="settings_identity_title">How Willow refers to you</string>
+    <string name="settings_identity_explainer">Pick pronouns or a plain \'you\' style, hide gendered words, and say who is tracking.</string>
+    <string name="settings_simple_label">Accessibility</string>
+    <string name="settings_simple_title">Simple mode</string>
+    <string name="settings_simple_explainer">Bigger text, fewer cards, and the extra screens behind one button.</string>
+    <string name="settings_help_label">Help and diagnostics</string>
+    <string name="settings_help_title">Help and diagnostics</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Clinician summary</string>
 </resources>
