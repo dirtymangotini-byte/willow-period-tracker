@@ -1,0 +1,64 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Unit tests
+        run: gradle testDebugUnitTest --no-daemon --console=plain
+
+      - name: Assemble debug APK
+        run: gradle assembleDebug --no-daemon --console=plain
+
+      - name: Collect APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk willow-period-tracker-debug.apk
+          ls -l willow-period-tracker-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: willow-period-tracker-apk
+          path: willow-period-tracker-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      # Same idea as the other Android builds: every green main build also lands
+      # on the android-latest release so there is one stable download link.
+      - name: Publish to android-latest release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Willow Period Tracker — Android APK
+          body: |
+            Debug build from run ${{ github.run_number }} (commit ${{ github.sha }}).
+
+            Built by GitHub Actions. Install with `adb install willow-period-tracker-debug.apk`, or copy the file to an Android 8.0+ phone and open it.
+          files: willow-period-tracker-debug.apk
+          fail_on_unmatched_files: true
