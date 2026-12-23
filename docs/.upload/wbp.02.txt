@@ -1,0 +1,95 @@
+  - `weightKg = existing.weightKg ?: imported.weightKg`
+  - `sleepHours = existing.sleepHours ?: imported.sleepHours`
+  - `libido = existing.libido ?: imported.libido`
+  - every other nullable field: `existing.field ?: imported.field`
+  - `note = existing.note.ifBlank { imported.note }`
+- Return only days that changed, sorted by date. Importing the same file twice must return an empty list the second time. Keep `MainViewModel.importLogs` behavior: skip future dates, merge, save, update the last period start, push to Health Connect if connected, and run the backup check.
+
+### A7. Import copy changes (exact)
+
+Put the changed copy in `strings.xml` with these keys. Do not keep two versions.
+
+| Where | Old copy | New copy |
+|---|---|---|
+| Import top bar subtitle | `Pasted on this phone. Nothing is uploaded.` | `Read on this phone. Nothing is uploaded.` |
+| Step 1 label | `Step 1 · Paste the CSV` | `Step 1 · Choose a file` |
+| Step 1 paragraph | `Export your history from Flo, Clue, Apple Health or Google Health History, open the file, copy all of it, and paste it here. A file with a date column and a flow column works too.` | `Flo: request your data as JSON, then choose the .json file.\nClue: download your data ZIP, then choose the .zip file. If Clue asks for a password, type the password from Clue's email.\nApple Health: tap Export All Health Data, then choose the export .zip file. Large files can take a few minutes.\nOther apps: choose a CSV file, or paste CSV below.` |
+| New button | — | `Choose file` |
+| New hint under button | — | `Flo JSON · Clue ZIP or JSON · Apple Health ZIP · CSV` |
+| New label above paste box | — | `Or paste a CSV` |
+| Helper text before a table | `Rows you paste stay on this phone. Willow reads them and shows a preview before anything is saved.` | `Files and pasted rows stay on this phone. Willow reads them and shows a preview before anything is saved.` |
+| CSV columns label | `Step 2 · Check the columns` | Keep for CSV only. |
+| Structured preview label | — | `Step 2 · Preview` (use this when the file was parsed directly; keep `Step 3 · Preview` for CSV) |
+| Preview explanation | `Skipped rows have no readable date, are in the future, or have no flow or note. Days you already logged keep their details; an imported flow only fills a day that has no flow yet.` | `Skipped rows have no readable date, are in the future, or have no usable value. Unsupported values are left out. Days you already logged keep their details; imported values fill empty fields only.` |
+| Structured preview summary | — | `%1$s · %2$d days · %3$d period days · %4$s · %5$d kept in notes · %6$d skipped · %7$d not supported` (use existing `DateMath.formatRange` for the date range) |
+| Confirm button | `Import days` / `Import N days` | Keep. |
+| Toast after import | `Imported N days` | Keep. |
+| Flo name in import source label | `Flo` | Keep. Existing `ImportSource.CLUE` label `Clue`, `APPLE_HEALTH` label `Apple Health`. |
+| Clarify old source label | — | Change `GOOGLE_HEALTH` label from `Google Health History` to `Google Health`. This prompt does not add a Google parser. |
+
+**New dialog and error copy:**
+
+| Key | Exact text |
+|---|---|
+| `import_clue_password_title` | `Clue ZIP password` |
+| `import_clue_password_body` | `Enter the password from Clue's email or the Clue app. It stays on this phone.` |
+| `import_clue_password_label` | `Password` |
+| `import_clue_password_open` | `Open ZIP` |
+| `import_clue_password_cancel` | `Cancel` |
+| `import_error_clue_password` | `That password did not open the Clue ZIP. Check the password and try again.` |
+| `import_error_clue_locked` | `This Clue ZIP is locked. Unzip it on a computer, then choose measurements.json.` |
+| `import_error_unsupported` | `Willow could not read this file. Choose a Flo JSON, Clue ZIP or JSON, Apple Health export ZIP, or CSV file.` |
+| `import_error_flo_missing` | `Willow could not find Flo cycles in this JSON. In Flo, request your data as JSON, then choose that file.` |
+| `import_error_flo_txt` | `Flo TXT files are not supported. In Flo, request your data as JSON, then choose the .json file.` |
+| `import_error_clue_missing` | `Willow could not find Clue measurements in this file. Choose the ZIP from Clue's Download my data email, or choose measurements.json.` |
+| `import_error_apple_zip` | `This ZIP does not contain export.xml. Choose the ZIP from Apple Health's Export All Health Data.` |
+| `import_error_apple_pdf` | `Apple Cycle History PDFs cannot be imported. In Apple Health, tap Export All Health Data and choose the .zip file.` |
+| `import_error_apple_missing` | `This Apple Health export has no cycle records Willow can import.` |
+| `import_error_empty` | `No cycle days were found in this file.` |
+| `import_error_too_large` | `This file is too large to import on this phone.` |
+| `import_error_too_many_days` | `This file has more than 15,000 days. Import a smaller date range.` |
+| `import_error_apple_too_large` | `This Apple export is too large to import on this phone.` |
+| `import_progress` | `Reading file on this phone…` |
+
+**Settings, Your data card (`ui/SettingsTail.kt`):**
+
+- Intro paragraph: replace `Share a plain-text summary, export CSV files for spreadsheets, or save a JSON backup file. You can restore a backup on this phone.` with `Share a plain-text summary, export CSV files for spreadsheets, or save a plain JSON file. The JSON file is not encrypted. You can restore a plain or encrypted backup from any file on this phone or in a folder you choose.`
+- Button `Save backup` → `Save plain JSON`.
+- Toast `Backup saved` → `Plain JSON saved`. Error toast `Could not save the backup` → `Could not save the file`.
+- Footer paragraph: replace `Import: paste a CSV from Flo, Clue, Apple Health or Google Health History and map the columns on this phone. Clinic PDF: a one-page summary of your cycles, averages, symptoms and notes to share with a GP or gynaecologist. CSV files open in any spreadsheet app. A JSON backup holds every log, your cycle settings and reminder settings. Restoring a backup replaces everything on this phone.` with `Import: choose a Flo JSON, Clue ZIP or JSON, Apple Health export ZIP, or CSV file. Willow reads it on this phone, shows a preview, then saves only after you confirm. Clinic PDF: a one-page summary of your cycles, averages, symptoms and notes to share with a GP or gynaecologist. CSV files open in any spreadsheet app. An encrypted automatic backup is separate: see Encrypted backup below.`
+- Add below the Restore button: `Restore from backup opens a plain or encrypted file. It asks before it replaces anything.`
+
+**Help (`domain/HelpContent.kt`):**
+
+- Question `How do I import from another tracker?` keeps its wording.
+- New answer: `Go to Settings, Your data, then Import. Tap Choose file and pick your export: Flo JSON, Clue ZIP or JSON, Apple Health export ZIP, or CSV. A Clue ZIP can ask for the password from Clue's email. Willow reads the file on this phone, shows a preview, and waits for you to confirm. Days you already logged keep their details; imported values fill empty fields. Flo TXT files and Apple Cycle History PDFs are not supported.`
+- New keywords: `import csv json zip xml flo clue apple health google history file choose transfer`
+
+### A8. Import acceptance tests
+
+Put pure parser tests under `app/src/test/java/com/mangotini/willow/domain/`. Use inline Kotlin strings or small files in `app/src/test/resources/import/`. Do not add real exports. `org.json` is already a test dependency. For ZIP tests, create encrypted ZIPs in the test with Zip4j. Run Apple XML tests with Robolectric because `XmlPullParser` needs the Android runtime.
+
+**`TrackerFloImportTest.kt`**
+
+1. `nestedLayout_importsCyclesEventsAndNotes`
+   - Fixture: `operationalData.cycles` = 2024-01-03..2024-01-07; 2024-01-31..2024-02-04; open cycle start 2024-02-28; bad start `"garbage"` with end 2024-03-30. `operationalData.point_events_manual_v2` = Period Heavy 2024-01-04; OvulationTest Positive 2024-01-17; Symptom Cramps and TenderBreasts 2024-01-03; Symptom Acne and AbdominalPain 2024-01-04; Symptom EverythingFine 2024-01-10; Mood Happy 2024-01-04; Mood MoodSwings and FeelingGuilty 2024-01-05; PregnancyTest Negative 2024-02-20; Sex Unprotected 2024-01-16; Ovulation OtherMethods 2024-02-14; Symptom Cramps with date `"not-a-date"`. Top-level `predictions.cycles` = 2024-03-27..2024-03-31.
+   - Expect: flow days are exactly Jan 3–7, Jan 31–Feb 4 and Feb 28; Jan 3 is Medium, Jan 4 is Heavy; no day on 2024-03-27; Jan 17 `ovulationTest = "Positive"`; Jan 3 symptoms contain `"Cramps"` and `"Tender breasts"`; Jan 4 symptoms contain `"Acne"` and its note contains `"Flo: Symptom: Abdominal pain"`; Jan 5 moods contain `"Mood swings"` and note contains `"Flo: Mood: Feeling guilty"`; Jan 10 is absent; Jan 16 `sex = "Unprotected"`; Feb 20 has no `ovulationTest` and its note contains `"Flo: Pregnancy test: Negative"`; Feb 14 note contains `"Flo: Ovulation: Other methods"`; `skipped == 2`; `keptInNotes` counts each unmatched event; `periodDayCount == 11`.
+2. `topLevelEventsAndDateTimes`
+   - Fixture: cycles 2026-03-01..2026-03-05, 2026-03-30..2026-04-03, and `"2026-04-27 00:00:00"`..`"2026-05-01 00:00:00"`; top-level events Period Heavy 2026-03-02, Period Light 2026-03-05, Period Medium 2026-05-24, Mood Happy 2026-03-03; `operationalData.predictions.cycles` = 2026-05-25..2026-05-29.
+   - Expect: flows at Mar 2 Heavy, Mar 5 Light, Apr 27 and May 1 Medium, May 24 Medium; no day on May 25; Mar 3 mood `"Happy"`.
+3. `dinksLayout_readsIntensityLocalDateAndNestedEvents`
+   - Fixture: cycle `period_start_date = "2025-03-01 22:00:00.0"`, `period_end_date = "2025-03-04 22:00:00.0"`, `period_intensity = "{\"0\": 3, \"1\": 1, \"2\": 2}"`; `operationalData.notes` = `{text:"Felt awful", date:"2025-03-02 09:00:00.0"}`. Events under `pointEventsManualData.point_events_manual_v2`: Symptom DrawingPain with `local_date = "2025-03-02 00:30:00.0"` and `date = "2025-03-01 23:30:00.0"`; Symptom VaginalItching local 2025-03-03; Mood Panic and Swings local 2025-03-02; Fluid Eggwhite 2025-03-14; Fluid ClumpyWhite 2025-03-15; Sex SexProtected and HighDrive 2025-03-14; Sex SexNone 2025-03-16; Disturber Stress 2025-03-14; Bbt value 36.6 local 2025-03-14.
+   - Expect: Mar 1 Heavy, Mar 2 Light, Mar 3 Medium, Mar 4 Medium; Mar 2 symptoms contain `"Cramps"`, moods contain `"Mood swings"` and `"Anxious"`, note starts with `"Flo note: Felt awful"`; Mar 14 `discharge = "Egg white"`, `temperatureC = 36.6`, `sex = "Protected"`, `libido = "High"`, note contains `"Flo: Disturber: Stress"`; Mar 15 has no discharge, note contains `"Flo: Fluid: Clumpy white"`; Mar 16 is absent; the DrawingPain event lands on Mar 2 from `local_date`, not Mar 1 from `date`.
+4. `periodLongerThan15Days_isCutAt15Days` — cycle 2024-01-01..2024-02-15 → 15 flow days, `skipped == 1`.
+5. `futureDatesAndEmptyInput` — a cycle starting in the future is skipped and counts one row. A cycle that starts before today and ends after today fills only through today and counts one skipped row. A future event is skipped and counts one row. An empty object returns `Failed` with `import_error_flo_missing`.
+6. `notesStopAt1000Characters` — a 2,000-character Flo note yields a 1,000-character note and the import still succeeds.
+
+**`TrackerClueImportTest.kt`**
+
+1. `measurementsList_mapsOptionsAndDeduplicatesTags`
+   - Fixture: `[{date:2026-05-01,type:"period",value:{option:"heavy"}}, {date:2026-05-01,type:"pain",value:[{option:"period_cramps"},{option:"breast_tenderness"}]}, {date:2026-05-01,type:"energy",value:[{option:"tired"}]}, {date:2026-05-02,type:"spotting",value:[{option:"brown"}]}, {date:2026-05-02,type:"sex",value:{option:"unprotected_sex"}}, {date:2026-05-02,type:"tags",value:["Seizure","seizure"]}, {date:2026-05-02,type:"tests",value:{option:"ovulation_positive"}}, {date:2026-05-02,type:"discharge",value:{option:"egg_white"}}, {date:2026-05-02,type:"sleep_duration",value:{minutes:430}}]`.
+   - Expect: May 1 flow Heavy, symptoms `"Cramps"` and `"Tender breasts"`, mood `"Low energy"`; May 2 flow Spotting, sex `"Unprotected"`, `ovulationTest = "Positive"`, discharge `"Egg white"`, `sleepHours == 7.2`, note `"Clue tags: Seizure"` (one copy), `keptInNotes == 1`.
+2. `dailyShapeAndPeriodAliases`
+   - Fixture: `{data:[{day:"2026-08-15T00:00:00Z",period:"heavy",pain:["cramps","headache"],tags:["BACK PAIN"],mind:["brain fog","calm"],notes:"rough day"},{day:"2026-08-16T00:00:00Z",period:"very_heavy"},{day:"2026-08-20T00:00:00Z",spotting:"light"}]}`.
+   - Expect: Aug 15 Heavy, symptoms Cramps and Headache, note contains `"Clue note: rough day"` and `"Clue tags: BACK PAIN"`; Aug 16 Heavy; Aug 20 Spotting; `unsupported >= 2` for `mind`; no day for unknown values.
+3. `encryptedZip_requiresPasswordThenOpens`
