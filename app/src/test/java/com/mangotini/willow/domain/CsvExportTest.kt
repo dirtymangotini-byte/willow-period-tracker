@@ -49,7 +49,9 @@ class CsvExportTest {
     @Test
     fun logsCsv_emptyList_returnsHeaderOnly() {
         assertEquals(
-            "date,flow,is_period_day,symptoms,moods,discharge,sex,ovulation_test,water_ml,temperature_c,weight_kg,note\n",
+            "date,flow,is_period_day,symptoms,moods,discharge,sex,ovulation_test,water_ml,temperature_c,weight_kg," +
+                "sleep_hours,exercise_minutes,cravings,appetite,headache,back_pain,breast_tenderness,skin," +
+                "digestion,libido,medication,temperature_evening_c,menopause_signs,appointment,note\n",
             CsvExport.logsCsv(emptyList())
         )
     }
@@ -76,7 +78,8 @@ class CsvExportTest {
         val lines = csv.trimEnd('\n').split("\n")
         assertEquals(2, lines.size)
         assertEquals(
-            "2026-12-08,Medium,yes,Bloating; Cramps,Calm; Low energy,Egg white,Protected,Positive,1500,36.6,61.8,Felt good",
+            "2026-12-08,Medium,yes,Bloating; Cramps,Calm; Low energy,Egg white,Protected,Positive,1500,36.6,61.8" +
+                ",".repeat(15) + "Felt good",
             lines[1]
         )
     }
@@ -85,14 +88,14 @@ class CsvExportTest {
     fun logsCsv_spottingIsNotAPeriodDay() {
         val csv = CsvExport.logsCsv(listOf(log("2026-12-10", flow = FlowLevel.SPOTTING)))
         val row = csv.trimEnd('\n').split("\n")[1]
-        assertEquals("2026-12-10,Spotting,no,,,,,,,,,", row)
+        assertEquals("2026-12-10,Spotting,no" + ",".repeat(23), row)
     }
 
     @Test
     fun logsCsv_leavesMissingValuesEmpty() {
         val csv = CsvExport.logsCsv(listOf(log("2026-12-11", flow = FlowLevel.LIGHT)))
         val row = csv.trimEnd('\n').split("\n")[1]
-        assertEquals("2026-12-11,Light,yes,,,,,,,,,", row)
+        assertEquals("2026-12-11,Light,yes" + ",".repeat(23), row)
     }
 
     @Test
