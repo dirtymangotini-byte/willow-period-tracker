@@ -1,0 +1,332 @@
+package com.mangotini.willow.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.mangotini.willow.domain.CyclePrediction
+import com.mangotini.willow.domain.CyclePredictor
+import com.mangotini.willow.domain.DateMath
+import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.DayStatus
+import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.ui.components.MonthHeader
+import com.mangotini.willow.ui.components.SectionLabel
+import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.theme.WillowColors
+import java.time.LocalDate
+import java.time.YearMonth
+
+@Composable
+fun CalendarScreen(
+    logs: Map<LocalDate, DayLog>,
+    prediction: CyclePrediction,
+    onOpenLog: (LocalDate) -> Unit
+) {
+    val today = prediction.today
+    var monthText by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
+    val month = remember(monthText) { YearMonth.parse(monthText) }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Calendar",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = "Tap any past or present day to open its log.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+                TextButton(onClick = { monthText = YearMonth.from(today).toString() }) {
+                    Text("Today", color = WillowColors.Plum)
+                }
+            }
+        }
+        item {
+            WillowCard(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
+                MonthHeader(
+                    month = month,
+                    onMonthChange = { monthText = it.toString() },
+                    modifier = Modifier.padding(start = 6.dp)
+                )
+                Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp)) {
+                    DateMath.weekdayInitials.forEach { label ->
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = WillowColors.Muted,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                val cells = DateMath.monthGrid(month)
+                cells.chunked(7).forEach { week ->
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        week.forEach { date ->
+                            if (date == null) {
+                                Box(modifier = Modifier.weight(1f).aspectRatio(1f))
+                            } else {
+                                val log = logs[date]
+                                val status = CyclePredictor.statusFor(prediction, date)
+                                DayCell(
+                                    date = date,
+                                    today = today,
+                                    log = log,
+                                    status = status,
+                                    onClick = { onOpenLog(date) },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+                CalendarLegend(modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp))
+            }
+        }
+        item { MonthNoteCard(month = month, prediction = prediction, today = today) }
+        item { ComingUpCard(prediction) }
+    }
+}
+
+@Composable
+private fun DayCell(
+    date: LocalDate,
+    today: LocalDate,
+    log: DayLog?,
+    status: DayStatus,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val loggedPeriod = log?.isPeriodDay == true
+    val spotting = log?.flow == FlowLevel.SPOTTING
+    val isToday = date == today
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.dp)
+            .clip(CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val radius = (size.minDimension / 2) - 2.dp.toPx()
+            val center = Offset(size.width / 2, size.height / 2)
+
+            when {
+                loggedPeriod -> drawCircle(WillowColors.Rose, radius = radius, center = center)
+                status.isPredictedPeriod -> drawCircle(WillowColors.RoseSoft, radius = radius, center = center)
+                status.isFertile -> drawCircle(WillowColors.SageSoft, radius = radius, center = center)
+                isToday -> drawCircle(WillowColors.PlumSoft, radius = radius, center = center)
+            }
+
+            if (spotting && !loggedPeriod) {
+                drawCircle(
+                    color = WillowColors.Rose,
+                    radius = radius,
+                    center = center,
+                    style = Stroke(
+                        width = 1.5.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
+                    )
+                )
+            }
+
+            if (status.isPredictedPeriod && !loggedPeriod) {
+                drawCircle(
+                    color = WillowColors.Rose,
+                    radius = radius,
+                    center = center,
+                    style = Stroke(
+                        width = 1.6.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()), 0f)
+                    )
+                )
+            }
+
+            if (status.isPredictedOvulation && !loggedPeriod) {
+                drawCircle(
+                    color = WillowColors.Sage,
+                    radius = radius,
+                    center = center,
+                    style = Stroke(width = 2.dp.toPx())
+                )
+            }
+        }
+        Text(
+            text = date.dayOfMonth.toString(),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (isToday || loggedPeriod) FontWeight.Bold else FontWeight.Normal,
+            color = when {
+                loggedPeriod -> Color.White
+                status.isPredictedPeriod -> WillowColors.Rose
+                isToday -> WillowColors.Plum
+                else -> WillowColors.Ink
+            }
+        )
+        if (log?.hasAnything == true && !loggedPeriod) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 6.dp)
+                    .size(4.dp)
+                    .clip(CircleShape)
+                    .background(WillowColors.Plum)
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CalendarLegend(modifier: Modifier = Modifier) {
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = "Period")
+        LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = "Predicted")
+        LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile")
+        LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = "Ovulation")
+        LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = "Today")
+    }
+}
+
+@Composable
+private fun LegendSwatch(fill: Color, ring: Color, dashed: Boolean, label: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Canvas(modifier = Modifier.size(14.dp)) {
+            val radius = size.minDimension / 2 - 1.dp.toPx()
+            val center = Offset(size.width / 2, size.height / 2)
+            drawCircle(color = fill, radius = radius, center = center)
+            drawCircle(
+                color = ring,
+                radius = radius,
+                center = center,
+                style = Stroke(
+                    width = 1.5.dp.toPx(),
+                    pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()), 0f) else null
+                )
+            )
+        }
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(text = label, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+    }
+}
+
+@Composable
+private fun MonthNoteCard(month: YearMonth, prediction: CyclePrediction, today: LocalDate) {
+    // Small summary of how many days in the visible month are predicted period or fertile days.
+    val statuses = remember(month, prediction) {
+        DateMath.monthGrid(month).filterNotNull().map { it to CyclePredictor.statusFor(prediction, it) }
+    }
+    val periodDays = statuses.count { it.second.isPredictedPeriod }
+    val fertileDays = statuses.count { it.second.isFertile }
+
+    WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
+        SectionLabel(text = "This month", color = WillowColors.Plum)
+        Text(
+            text = if (periodDays > 0 || fertileDays > 0) {
+                "$periodDays predicted period days and $fertileDays fertile days in ${DateMath.formatMonthYear(month)}."
+            } else {
+                "No predicted period or fertile days in ${DateMath.formatMonthYear(month)}. " +
+                    "Look at a month closer to today."
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = WillowColors.PlumDark,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+    }
+}
+
+@Composable
+private fun ComingUpCard(prediction: CyclePrediction) {
+    WillowCard {
+        SectionLabel(text = "Coming up")
+        Text(
+            text = "Next predicted periods",
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        val cycleLength = prediction.effectiveCycleLength.toLong()
+        val periodLength = prediction.effectivePeriodLength.toLong()
+        val luteal = java.time.temporal.ChronoUnit.DAYS.between(prediction.ovulation, prediction.nextPeriodStart)
+        val start = prediction.cycleStart
+        for (k in 1..3) {
+            val cycleStart = start.plusDays(cycleLength * k)
+            val cycleEnd = cycleStart.plusDays(periodLength - 1)
+            val ovulation = cycleStart.plusDays(cycleLength - luteal)
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier.size(10.dp).clip(CircleShape).background(WillowColors.Rose)
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = DateMath.formatRange(cycleStart, cycleEnd),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = "Period expected · ovulation around ${DateMath.formatShort(ovulation)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+            }
+        }
+    }
+}
