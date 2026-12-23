@@ -37,7 +37,6 @@ import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
-import java.time.YearMonth
 
 @Composable
 fun CyclesScreen(prediction: CyclePrediction) {
@@ -257,7 +256,7 @@ private fun CycleLengthChart(cycles: List<CycleRecord>) {
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = DateMath.formatMonthShort(YearMonth.from(starts.getOrNull(index)?.start ?: cycles.first().start)),
+                            text = DateMath.formatDayMonth(starts.getOrNull(index)?.start ?: cycles.first().start),
                             style = MaterialTheme.typography.bodySmall,
                             color = WillowColors.Muted
                         )
