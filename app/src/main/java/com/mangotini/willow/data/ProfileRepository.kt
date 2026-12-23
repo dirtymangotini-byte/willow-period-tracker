@@ -1,0 +1,138 @@
+package com.mangotini.willow.data
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.mangotini.willow.domain.CycleProfile
+import com.mangotini.willow.domain.Goal
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+import java.time.LocalDate
+
+private val Context.willowDataStore: DataStore<Preferences> by preferencesDataStore(name = "willow_profile")
+
+data class UserProfile(
+    val onboarded: Boolean = false,
+    val goal: Goal = Goal.TRACK_CYCLE,
+    val lastPeriodStart: LocalDate = LocalDate.now(),
+    val averageCycleLength: Int = 28,
+    val periodLength: Int = 5,
+    val lutealPhase: Int = 14
+) {
+    fun toCycleProfile(): CycleProfile =
+        CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase)
+}
+
+data class ReminderSettings(
+    val dailyLogEnabled: Boolean = false,
+    val dailyLogMinutes: Int = 20 * 60,
+    val periodEnabled: Boolean = false,
+    val periodDaysBefore: Int = 2
+)
+
+/** Stores profile settings and reminder settings in DataStore. No network, no account. */
+class ProfileRepository(context: Context) {
+
+    private val dataStore = context.applicationContext.willowDataStore
+
+    private val safeData: Flow<Preferences> = dataStore.data.catch { error ->
+        if (error is IOException) emit(emptyPreferences()) else throw error
+    }
+
+    val profileFlow: Flow<UserProfile> = safeData.map { prefs ->
+        UserProfile(
+            onboarded = prefs[ONBOARDED] ?: false,
+            goal = Goal.fromName(prefs[GOAL]),
+            lastPeriodStart = prefs[LAST_PERIOD_START]?.let { LocalDate.ofEpochDay(it) } ?: LocalDate.now(),
+            averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
+            periodLength = prefs[PERIOD_LENGTH] ?: 5,
+            lutealPhase = prefs[LUTEAL_PHASE] ?: 14
+        )
+    }
+
+    val remindersFlow: Flow<ReminderSettings> = safeData.map { prefs ->
+        ReminderSettings(
+            dailyLogEnabled = prefs[DAILY_ENABLED] ?: false,
+            dailyLogMinutes = prefs[DAILY_MINUTES] ?: (20 * 60),
+            periodEnabled = prefs[PERIOD_ENABLED] ?: false,
+            periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2
+        )
+    }
+
+    suspend fun completeOnboarding(
+        goal: Goal,
+        lastPeriodStart: LocalDate,
+        cycleLength: Int,
+        periodLength: Int
+    ) {
+        dataStore.edit { prefs ->
+            prefs[ONBOARDED] = true
+            prefs[GOAL] = goal.name
+            prefs[LAST_PERIOD_START] = lastPeriodStart.toEpochDay()
+            prefs[CYCLE_LENGTH] = cycleLength
+            prefs[PERIOD_LENGTH] = periodLength
+        }
+    }
+
+    suspend fun updateProfile(transform: (UserProfile) -> UserProfile) {
+        dataStore.edit { prefs ->
+            val current = UserProfile(
+                onboarded = prefs[ONBOARDED] ?: false,
+                goal = Goal.fromName(prefs[GOAL]),
+                lastPeriodStart = prefs[LAST_PERIOD_START]?.let { LocalDate.ofEpochDay(it) } ?: LocalDate.now(),
+                averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
+                periodLength = prefs[PERIOD_LENGTH] ?: 5,
+                lutealPhase = prefs[LUTEAL_PHASE] ?: 14
+            )
+            val next = transform(current)
+            prefs[ONBOARDED] = next.onboarded
+            prefs[GOAL] = next.goal.name
+            prefs[LAST_PERIOD_START] = next.lastPeriodStart.toEpochDay()
+            prefs[CYCLE_LENGTH] = next.averageCycleLength
+            prefs[PERIOD_LENGTH] = next.periodLength
+            prefs[LUTEAL_PHASE] = next.lutealPhase
+        }
+    }
+
+    suspend fun updateReminders(transform: (ReminderSettings) -> ReminderSettings) {
+        dataStore.edit { prefs ->
+            val current = ReminderSettings(
+                dailyLogEnabled = prefs[DAILY_ENABLED] ?: false,
+                dailyLogMinutes = prefs[DAILY_MINUTES] ?: (20 * 60),
+                periodEnabled = prefs[PERIOD_ENABLED] ?: false,
+                periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2
+            )
+            val next = transform(current)
+            prefs[DAILY_ENABLED] = next.dailyLogEnabled
+            prefs[DAILY_MINUTES] = next.dailyLogMinutes
+            prefs[PERIOD_ENABLED] = next.periodEnabled
+            prefs[PERIOD_DAYS_BEFORE] = next.periodDaysBefore
+        }
+    }
+
+    suspend fun reset() {
+        dataStore.edit { it.clear() }
+    }
+
+    private companion object {
+        val ONBOARDED = booleanPreferencesKey("onboarded")
+        val GOAL = stringPreferencesKey("goal")
+        val LAST_PERIOD_START = longPreferencesKey("last_period_start")
+        val CYCLE_LENGTH = intPreferencesKey("cycle_length")
+        val PERIOD_LENGTH = intPreferencesKey("period_length")
+        val LUTEAL_PHASE = intPreferencesKey("luteal_phase")
+        val DAILY_ENABLED = booleanPreferencesKey("daily_log_enabled")
+        val DAILY_MINUTES = intPreferencesKey("daily_log_minutes")
+        val PERIOD_ENABLED = booleanPreferencesKey("period_reminder_enabled")
+        val PERIOD_DAYS_BEFORE = intPreferencesKey("period_days_before")
+    }
+}
