@@ -12,8 +12,10 @@ import kotlin.math.roundToInt
  * - A period day is any day with flow Light, Medium or Heavy. Spotting is not a period day.
  * - A period run is a block of consecutive period days. The first day of a run starts a cycle.
  * - A cycle length is the number of days from one run start to the next run start.
- * - The average cycle length uses the last [HISTORY_WINDOW] recorded cycles. Without recorded
- *   history, the user's own cycle length setting is used.
+ * - With at least two complete logged cycles (a run with a following run start), the cycle and
+ *   period lengths are learned from the last [HISTORY_WINDOW] complete cycles. Gaps outside the
+ *   plausible range and gaps that look like missed logs (much longer than the median) are ignored.
+ *   Without enough history, or when the user turns learning off, the settings are used.
  * - Ovulation is predicted [lutealPhase] days before the next period. The fertile window is the
  *   five days before ovulation plus ovulation day.
  * - If today is past the predicted next period start and no new period is logged, the prediction
@@ -28,6 +30,9 @@ object CyclePredictor {
     const val MIN_LUTEAL_PHASE = 10
     const val MAX_LUTEAL_PHASE = 16
     const val HISTORY_WINDOW = 6
+    const val MIN_COMPLETE_CYCLES = 2
+    /** A gap longer than this times the median gap looks like a missed log. */
+    const val MISSED_LOG_FACTOR = 1.75
     const val FERTILE_DAYS_BEFORE_OVULATION = 5
     const val REGULAR_VARIATION_MAX = 7
     const val FORECAST_CYCLES = 18
@@ -77,20 +82,18 @@ object CyclePredictor {
             profile.lastPeriodStart
         }
 
-        val recentLengths = cycles.mapNotNull { it.cycleLengthDays }
-            .filter { it in 15..90 }
-            .takeLast(HISTORY_WINDOW)
-        val recentPeriods = cycles.map { it.periodLengthDays }
-            .filter { it in 1..15 }
-            .takeLast(HISTORY_WINDOW)
+        val recentLengths = completeCycleLengths(cycles)
+        val learnedCycle = learnedCycleLength(cycles)
+        val learnedPeriod = learnedPeriodLength(cycles)
+        val usingHistory = profile.learnFromHistory && learnedCycle != null && learnedPeriod != null
 
-        val cycleLength = if (recentLengths.isNotEmpty()) {
-            average(recentLengths).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        val cycleLength = if (usingHistory) {
+            learnedCycle!!.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
         } else {
             profile.averageCycleLength.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
         }
-        val periodLength = if (recentPeriods.isNotEmpty()) {
-            average(recentPeriods).coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
+        val periodLength = if (usingHistory) {
+            learnedPeriod!!.coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
         } else {
             profile.periodLength.coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
         }
@@ -126,13 +129,11 @@ object CyclePredictor {
             else -> PregnancyChance.LOW
         }
 
-        val averageCycle = recentLengths.takeIf { it.isNotEmpty() }?.let { average(it) }
-        val averagePeriod = recentPeriods.takeIf { it.isNotEmpty() }?.let { average(it) }
         val variation = if (recentLengths.size >= 2) recentLengths.max() - recentLengths.min() else null
 
         val insights = CycleInsights(
-            averageCycleLength = averageCycle,
-            averagePeriodLength = averagePeriod,
+            averageCycleLength = learnedCycle,
+            averagePeriodLength = learnedPeriod,
             variationDays = variation,
             isRegular = variation?.let { it <= REGULAR_VARIATION_MAX },
             cycleCount = cycles.size
@@ -156,10 +157,69 @@ object CyclePredictor {
             isLate = isLate,
             lateDays = lateDays,
             chance = chance,
+            usingHistory = usingHistory,
             insights = insights,
             cycles = cycles.reversed()
         )
     }
+
+    /**
+     * Complete cycles are runs that have a next run start, so their real length is known.
+     * Oldest first.
+     */
+    fun completeCycles(cycles: List<CycleRecord>): List<CycleRecord> =
+        cycles.filter { it.cycleLengthDays != null }
+
+    /** Plausible cycle lengths from complete cycles, last [HISTORY_WINDOW] first. */
+    fun completeCycleLengths(cycles: List<CycleRecord>): List<Int> =
+        completeCycles(cycles)
+            .mapNotNull { it.cycleLengthDays }
+            .filter { it in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH }
+            .takeLast(HISTORY_WINDOW)
+
+    /**
+     * Average length of the last [HISTORY_WINDOW] complete cycles, or null when fewer than
+     * [MIN_COMPLETE_CYCLES] complete cycles are logged. Lengths outside the plausible range are
+     * dropped, and so are gaps much longer than the median gap (a likely missed log).
+     */
+    fun learnedCycleLength(cycles: List<CycleRecord>): Int? {
+        if (completeCycles(cycles).size < MIN_COMPLETE_CYCLES) return null
+        val raw = completeCycleLengths(cycles)
+        if (raw.size < MIN_COMPLETE_CYCLES) return null
+        val median = raw.sorted()[raw.size / 2]
+        val kept = raw.filter { it <= median * MISSED_LOG_FACTOR }
+        if (kept.size < MIN_COMPLETE_CYCLES) return null
+        return average(kept).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+    }
+
+    /**
+     * Average length of the last [HISTORY_WINDOW] periods from complete cycles, or null when
+     * fewer than [MIN_COMPLETE_CYCLES] complete cycles are logged.
+     */
+    fun learnedPeriodLength(cycles: List<CycleRecord>): Int? {
+        val complete = completeCycles(cycles)
+        if (complete.size < MIN_COMPLETE_CYCLES) return null
+        val periods = complete.map { it.periodLengthDays }
+            .filter { it in 1..15 }
+            .takeLast(HISTORY_WINDOW)
+        if (periods.isEmpty()) return null
+        return average(periods).coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
+    }
+
+    /**
+     * Days to mark as a period when a period starts on [start]: the start day plus the next
+     * days up to [periodLength], never past [today].
+     */
+    fun periodDaysFromStart(start: LocalDate, periodLength: Int, today: LocalDate): List<LocalDate> {
+        val length = periodLength.coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
+        return (0 until length)
+            .map { start.plusDays(it.toLong()) }
+            .filter { !it.isAfter(today) }
+    }
+
+    /** The run of consecutive period days that contains [day], oldest first. */
+    fun periodRunContaining(periodDays: Collection<LocalDate>, day: LocalDate): List<LocalDate> =
+        periodRuns(periodDays).firstOrNull { day in it } ?: emptyList()
 
     /**
      * Predicted state for any date. Dates up to today stay in the current cycle (so a late

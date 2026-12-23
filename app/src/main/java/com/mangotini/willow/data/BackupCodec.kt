@@ -53,6 +53,7 @@ object BackupCodec {
                 put("averageCycleLength", profile.averageCycleLength)
                 put("periodLength", profile.periodLength)
                 put("lutealPhase", profile.lutealPhase)
+                put("learnFromHistory", profile.learnFromHistory)
             }
         )
 
@@ -131,7 +132,8 @@ object BackupCodec {
             periodLength = (profileObj?.intOrNull("periodLength") ?: DEFAULT_PERIOD_LENGTH)
                 .coerceIn(CyclePredictor.MIN_PERIOD_LENGTH, CyclePredictor.MAX_PERIOD_LENGTH),
             lutealPhase = (profileObj?.intOrNull("lutealPhase") ?: DEFAULT_LUTEAL_PHASE)
-                .coerceIn(CyclePredictor.MIN_LUTEAL_PHASE, CyclePredictor.MAX_LUTEAL_PHASE)
+                .coerceIn(CyclePredictor.MIN_LUTEAL_PHASE, CyclePredictor.MAX_LUTEAL_PHASE),
+            learnFromHistory = profileObj?.optBoolean("learnFromHistory", true) ?: true
         )
 
         val remindersObj = root.optJSONObject("reminders")

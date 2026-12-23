@@ -14,6 +14,7 @@ import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDate
@@ -26,11 +27,18 @@ data class UserProfile(
     val lastPeriodStart: LocalDate = LocalDate.now(),
     val averageCycleLength: Int = 28,
     val periodLength: Int = 5,
-    val lutealPhase: Int = 14
+    val lutealPhase: Int = 14,
+    val learnFromHistory: Boolean = true
 ) {
     fun toCycleProfile(): CycleProfile =
-        CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase)
+        CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase, learnFromHistory)
 }
+
+/** Saved state of the in-app updater: last check day and the dismissed version name. */
+data class UpdatePreferences(
+    val lastCheckDay: Long?,
+    val dismissedKey: String?
+)
 
 data class ReminderSettings(
     val dailyLogEnabled: Boolean = false,
@@ -39,7 +47,7 @@ data class ReminderSettings(
     val periodDaysBefore: Int = 2
 )
 
-/** Stores profile settings and reminder settings in DataStore. No network, no account. */
+/** Stores profile settings and reminder settings in DataStore. No account, no ads. */
 class ProfileRepository(context: Context) {
 
     private val dataStore = context.applicationContext.willowDataStore
@@ -55,7 +63,8 @@ class ProfileRepository(context: Context) {
             lastPeriodStart = prefs[LAST_PERIOD_START]?.let { LocalDate.ofEpochDay(it) } ?: LocalDate.now(),
             averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
             periodLength = prefs[PERIOD_LENGTH] ?: 5,
-            lutealPhase = prefs[LUTEAL_PHASE] ?: 14
+            lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
+            learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true
         )
     }
 
@@ -91,7 +100,8 @@ class ProfileRepository(context: Context) {
                 lastPeriodStart = prefs[LAST_PERIOD_START]?.let { LocalDate.ofEpochDay(it) } ?: LocalDate.now(),
                 averageCycleLength = prefs[CYCLE_LENGTH] ?: 28,
                 periodLength = prefs[PERIOD_LENGTH] ?: 5,
-                lutealPhase = prefs[LUTEAL_PHASE] ?: 14
+                lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
+                learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true
             )
             val next = transform(current)
             prefs[ONBOARDED] = next.onboarded
@@ -100,6 +110,7 @@ class ProfileRepository(context: Context) {
             prefs[CYCLE_LENGTH] = next.averageCycleLength
             prefs[PERIOD_LENGTH] = next.periodLength
             prefs[LUTEAL_PHASE] = next.lutealPhase
+            prefs[LEARN_FROM_HISTORY] = next.learnFromHistory
         }
     }
 
@@ -137,6 +148,7 @@ class ProfileRepository(context: Context) {
             prefs[CYCLE_LENGTH] = profile.averageCycleLength
             prefs[PERIOD_LENGTH] = profile.periodLength
             prefs[LUTEAL_PHASE] = profile.lutealPhase
+            prefs[LEARN_FROM_HISTORY] = profile.learnFromHistory
             prefs[DAILY_ENABLED] = reminders.dailyLogEnabled
             prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
             prefs[PERIOD_ENABLED] = reminders.periodEnabled
@@ -146,6 +158,27 @@ class ProfileRepository(context: Context) {
 
     suspend fun reset() {
         dataStore.edit { it.clear() }
+    }
+
+    /** State of the updater: the last day a check ran and the version the user dismissed. */
+    suspend fun readUpdatePreferences(): UpdatePreferences {
+        val prefs = safeData.first()
+        return UpdatePreferences(
+            lastCheckDay = prefs[UPDATE_LAST_CHECK_DAY],
+            dismissedKey = prefs[UPDATE_DISMISSED_KEY]
+        )
+    }
+
+    suspend fun setUpdateLastCheckDay(epochDay: Long) {
+        dataStore.edit { prefs -> prefs[UPDATE_LAST_CHECK_DAY] = epochDay }
+    }
+
+    suspend fun setDismissedUpdateKey(key: String) {
+        dataStore.edit { prefs -> prefs[UPDATE_DISMISSED_KEY] = key }
+    }
+
+    suspend fun clearDismissedUpdateKey() {
+        dataStore.edit { prefs -> prefs.remove(UPDATE_DISMISSED_KEY) }
     }
 
     private companion object {
@@ -160,5 +193,8 @@ class ProfileRepository(context: Context) {
         val PERIOD_ENABLED = booleanPreferencesKey("period_reminder_enabled")
         val PERIOD_DAYS_BEFORE = intPreferencesKey("period_days_before")
         val HEALTH_CONNECT_ENABLED = booleanPreferencesKey("health_connect_enabled")
+        val LEARN_FROM_HISTORY = booleanPreferencesKey("learn_from_history")
+        val UPDATE_LAST_CHECK_DAY = longPreferencesKey("update_last_check_day")
+        val UPDATE_DISMISSED_KEY = stringPreferencesKey("update_dismissed_key")
     }
 }
