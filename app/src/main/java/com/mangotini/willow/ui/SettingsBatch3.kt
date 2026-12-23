@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -30,7 +32,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -39,6 +43,7 @@ import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.DateMath
+import com.mangotini.willow.domain.HelpContent
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackingFor
@@ -50,8 +55,8 @@ import java.time.DayOfWeek
 
 /**
  * Settings cards added in batch 3: flexible reminders, identity and wording, simple mode,
- * help and diagnostics. Each card has 48dp or larger touch targets and a heading for screen
- * readers.
+ * help and diagnostics, and start fresh. Each card has 48dp or larger touch targets and a
+ * heading for screen readers. All text comes from string resources.
  */
 @OptIn(ExperimentalLayoutApi::class)
 fun LazyListScope.settingsBatch3Items(
@@ -83,7 +88,7 @@ fun LazyListScope.settingsBatch3Items(
                 modifier = Modifier.padding(top = 2.dp)
             )
             Text(
-                text = "How Willow refers to you",
+                text = stringResource(R.string.settings_identity_how),
                 style = MaterialTheme.typography.titleSmall,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 12.dp)
@@ -101,14 +106,15 @@ fun LazyListScope.settingsBatch3Items(
                     )
                 }
             }
+            val hideTitle = stringResource(R.string.settings_identity_hide_title)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Hide gendered words", style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                    Text(hideTitle, style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
                     Text(
-                        text = "Uses \"person\" and \"people\" instead of woman, women or female.",
+                        text = stringResource(R.string.settings_identity_hide_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
@@ -116,18 +122,21 @@ fun LazyListScope.settingsBatch3Items(
                 Spacer(modifier = Modifier.width(10.dp))
                 Switch(
                     checked = state.privacy.hideGenderedWords,
-                    onCheckedChange = { viewModel.setHideGenderedWords(it) }
+                    onCheckedChange = { viewModel.setHideGenderedWords(it) },
+                    modifier = Modifier.semantics {
+                        contentDescription = hideTitle
+                    }
                 )
             }
             Text(
-                text = "Example: ${state.privacy.pronouns.sample}",
+                text = stringResource(R.string.settings_identity_example, state.privacy.pronouns.sample),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
             )
             SettingDivider()
             Text(
-                text = "Who is tracking",
+                text = stringResource(R.string.settings_identity_who),
                 style = MaterialTheme.typography.titleSmall,
                 color = WillowColors.Ink
             )
@@ -151,7 +160,7 @@ fun LazyListScope.settingsBatch3Items(
                 modifier = Modifier.padding(top = 8.dp)
             )
             Text(
-                text = "The wording changes on Today, in Learn and in the clinic summary. Nothing you logged changes.",
+                text = stringResource(R.string.settings_identity_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
@@ -187,7 +196,7 @@ fun LazyListScope.settingsBatch3Items(
                 )
             }
             Text(
-                text = "Text sizes follow your phone's font size setting in both modes, up to the largest size.",
+                text = stringResource(R.string.settings_simple_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
@@ -206,7 +215,7 @@ fun LazyListScope.settingsBatch3Items(
                 modifier = Modifier.padding(top = 8.dp).semantics { heading() }
             )
             Text(
-                text = "Help answers common questions offline. Diagnostics shows app facts and a short error log kept on this phone only.",
+                text = stringResource(R.string.settings_help_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 2.dp)
@@ -215,18 +224,83 @@ fun LazyListScope.settingsBatch3Items(
                 onClick = onOpenHelp,
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
-            ) { Text("Open Help") }
+            ) { Text(stringResource(R.string.action_open_help)) }
             FilledTonalButton(
                 onClick = onOpenClinician,
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
-            ) { Text("Clinician summary") }
+            ) { Text(stringResource(R.string.patterns_clinician_button)) }
             OutlinedButton(
                 onClick = onOpenDiagnostics,
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
-            ) { Text("Open diagnostics") }
+            ) { Text(stringResource(R.string.action_open_diagnostics)) }
         }
+    }
+
+    // ------------------------------------------------------------------ Start fresh
+    item(key = "batch3_start_fresh") {
+        StartFreshCard(viewModel = viewModel)
+    }
+}
+
+// ====================================================================== Start fresh card
+
+@Composable
+private fun StartFreshCard(viewModel: MainViewModel) {
+    var showDialog by remember { mutableStateOf(false) }
+    var typed by remember { mutableStateOf("") }
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.start_fresh_label), color = WillowColors.Plum)
+        Text(
+            text = stringResource(R.string.start_fresh_explainer),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        OutlinedButton(
+            onClick = {
+                typed = ""
+                showDialog = true
+            },
+            shape = CircleShape,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
+        ) {
+            Text(stringResource(R.string.start_fresh_button), color = MaterialTheme.colorScheme.error)
+        }
+    }
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text(stringResource(R.string.start_fresh_title)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.start_fresh_dialog_text, HelpContent.START_FRESH_WORD))
+                    OutlinedTextField(
+                        value = typed,
+                        onValueChange = { typed = it },
+                        singleLine = true,
+                        label = { Text(HelpContent.START_FRESH_WORD) },
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = typed.trim() == HelpContent.START_FRESH_WORD,
+                    onClick = {
+                        showDialog = false
+                        typed = ""
+                        viewModel.startFresh()
+                    }
+                ) {
+                    Text(stringResource(R.string.start_fresh_confirm), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDialog = false }) { Text(stringResource(R.string.action_cancel)) }
+            }
+        )
     }
 }
 
@@ -236,7 +310,7 @@ fun LazyListScope.settingsBatch3Items(
 @Composable
 private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel) {
     val settings = state.reminders
-    // Which time is being edited: "daily", "pill", "appointment", "backup", "quietStart", "quietEnd".
+    // Which time is being edited: "period", "daily", "pill", "appointment", "backup", "quietStart", "quietEnd".
     var timeTarget by remember { mutableStateOf<String?>(null) }
     val now = remember(settings) { java.time.LocalDateTime.now() }
     val lines = remember(settings) { ReminderPlan.describe(settings, now) }
@@ -252,7 +326,7 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             modifier = Modifier.padding(top = 8.dp).semantics { heading() }
         )
         Text(
-            text = "All reminders are off until you turn them on. Notifications show no cycle details on the lock screen by default.",
+            text = stringResource(R.string.reminders_explainer),
             style = MaterialTheme.typography.bodySmall,
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 2.dp)
@@ -262,7 +336,7 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
         Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
             lines.forEach { line ->
                 Text(
-                    text = "\u2022 $line",
+                    text = "• $line",
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 3.dp)
@@ -274,21 +348,21 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
                 onClick = { viewModel.setSilencedAll(false) },
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
-            ) { Text("Turn reminders back on") }
+            ) { Text(stringResource(R.string.reminders_turn_on)) }
         } else if (anyOn) {
             OutlinedButton(
                 onClick = { viewModel.setSilencedAll(true) },
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
-            ) { Text("Silence all reminders") }
+            ) { Text(stringResource(R.string.reminders_silence_all)) }
         }
 
         SettingDivider()
 
         // ------------------------------------------------ Period expected
         ReminderRow(
-            title = "Period expected",
-            subtitle = "Checked each morning. Says the period is coming soon. An estimate only.",
+            title = stringResource(R.string.reminder_period_title),
+            subtitle = stringResource(R.string.reminder_period_sub),
             checked = settings.periodEnabled,
             onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(periodEnabled = it) } },
             minutes = settings.periodMinutes,
@@ -303,7 +377,7 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
         ) {
             listOf(1, 2, 3).forEach { daysBefore ->
                 ChoiceChip(
-                    label = if (daysBefore == 1) "1 day before" else "$daysBefore days before",
+                    label = pluralStringResource(R.plurals.reminder_days_before, daysBefore, daysBefore),
                     selected = settings.periodDaysBefore == daysBefore,
                     onClick = { viewModel.setPeriodReminderDays(daysBefore) }
                 )
@@ -314,8 +388,8 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
 
         // ------------------------------------------------ Daily log nudge
         ReminderRow(
-            title = "Daily log nudge",
-            subtitle = "A gentle reminder to log how you feel.",
+            title = stringResource(R.string.reminder_daily_title),
+            subtitle = stringResource(R.string.reminder_daily_sub),
             checked = settings.dailyLogEnabled,
             onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(dailyLogEnabled = it) } },
             minutes = settings.dailyLogMinutes,
@@ -328,9 +402,9 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Skip when I already logged", style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                Text(stringResource(R.string.reminder_skip_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
                 Text(
-                    text = "No nudge on a day that already has a log.",
+                    text = stringResource(R.string.reminder_skip_sub),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -346,8 +420,8 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
 
         // ------------------------------------------------ Pill or contraception
         ReminderRow(
-            title = "Pill or contraception",
-            subtitle = "A reminder at the time you set. Willow is a reminder only, not contraception.",
+            title = stringResource(R.string.reminder_pill_title),
+            subtitle = stringResource(R.string.reminder_pill_sub),
             checked = settings.pillEnabled,
             onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(pillEnabled = it) } },
             minutes = settings.pillMinutes,
@@ -360,8 +434,8 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
 
         // ------------------------------------------------ Appointment
         ReminderRow(
-            title = "Appointment",
-            subtitle = "Rings the day before and on the day of an appointment you logged.",
+            title = stringResource(R.string.reminder_appointment_title),
+            subtitle = stringResource(R.string.reminder_appointment_sub),
             checked = settings.appointmentEnabled,
             onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(appointmentEnabled = it) } },
             minutes = settings.appointmentMinutes,
@@ -374,8 +448,8 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
 
         // ------------------------------------------------ Backup reminder
         ReminderRow(
-            title = "Backup reminder",
-            subtitle = "Rings when your automatic encrypted backup is due. Needs Encrypted local backup turned on.",
+            title = stringResource(R.string.reminder_backup_title),
+            subtitle = stringResource(R.string.reminder_backup_sub),
             checked = settings.backupEnabled,
             onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(backupEnabled = it) } },
             minutes = settings.backupMinutes,
@@ -392,9 +466,9 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Quiet hours", style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
+                Text(stringResource(R.string.reminder_quiet_title), style = MaterialTheme.typography.titleSmall, color = WillowColors.Ink)
                 Text(
-                    text = "A reminder inside quiet hours moves to the end of the window.",
+                    text = stringResource(R.string.reminder_quiet_sub),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
@@ -414,12 +488,12 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
                     onClick = { timeTarget = "quietStart" },
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).height(48.dp)
-                ) { Text("From ${DateMath.formatTime(settings.quietStartMinutes)}") }
+                ) { Text(stringResource(R.string.reminder_from, DateMath.formatTime(settings.quietStartMinutes))) }
                 OutlinedButton(
                     onClick = { timeTarget = "quietEnd" },
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).height(48.dp)
-                ) { Text("To ${DateMath.formatTime(settings.quietEndMinutes)}") }
+                ) { Text(stringResource(R.string.reminder_to, DateMath.formatTime(settings.quietEndMinutes))) }
             }
         }
     }
@@ -435,17 +509,17 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             "quietStart" -> settings.quietStartMinutes
             else -> settings.quietEndMinutes
         }
-        val title = when (target) {
-            "period" -> "Period reminder time"
-            "daily" -> "Daily log nudge time"
-            "pill" -> "Pill reminder time"
-            "appointment" -> "Appointment reminder time"
-            "backup" -> "Backup reminder time"
-            "quietStart" -> "Quiet hours start"
-            else -> "Quiet hours end"
+        val titleRes = when (target) {
+            "period" -> R.string.reminder_time_period
+            "daily" -> R.string.reminder_time_daily
+            "pill" -> R.string.reminder_time_pill
+            "appointment" -> R.string.reminder_time_appointment
+            "backup" -> R.string.reminder_time_backup
+            "quietStart" -> R.string.reminder_time_quiet_start
+            else -> R.string.reminder_time_quiet_end
         }
         ReminderTimeDialog(
-            title = title,
+            titleRes = titleRes,
             initialMinutes = initial,
             onDismiss = { timeTarget = null },
             onSave = { minutes ->
@@ -466,14 +540,16 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
     }
 }
 
-private val DAY_LABELS: List<Pair<DayOfWeek, String>> = listOf(
-    DayOfWeek.MONDAY to "M",
-    DayOfWeek.TUESDAY to "T",
-    DayOfWeek.WEDNESDAY to "W",
-    DayOfWeek.THURSDAY to "T",
-    DayOfWeek.FRIDAY to "F",
-    DayOfWeek.SATURDAY to "S",
-    DayOfWeek.SUNDAY to "S"
+private data class DayLabel(val day: DayOfWeek, val labelRes: Int)
+
+private val DAY_LABELS: List<DayLabel> = listOf(
+    DayLabel(DayOfWeek.MONDAY, R.string.reminder_day_mon),
+    DayLabel(DayOfWeek.TUESDAY, R.string.reminder_day_tue),
+    DayLabel(DayOfWeek.WEDNESDAY, R.string.reminder_day_wed),
+    DayLabel(DayOfWeek.THURSDAY, R.string.reminder_day_thu),
+    DayLabel(DayOfWeek.FRIDAY, R.string.reminder_day_fri),
+    DayLabel(DayOfWeek.SATURDAY, R.string.reminder_day_sat),
+    DayLabel(DayOfWeek.SUNDAY, R.string.reminder_day_sun)
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -508,10 +584,14 @@ private fun ReminderRow(
                 onClick = onTimeClick,
                 shape = CircleShape,
                 modifier = Modifier.height(48.dp)
-            ) { Text("Time: ${DateMath.formatTime(minutes)}") }
+            ) { Text(stringResource(R.string.reminder_time_button, DateMath.formatTime(minutes))) }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = if (days.isEmpty()) "No days chosen" else if (days.size == 7) "Every day" else "${days.size} days",
+                text = when {
+                    days.isEmpty() -> stringResource(R.string.reminder_no_days)
+                    days.size == 7 -> stringResource(R.string.reminder_every_day)
+                    else -> pluralStringResource(R.plurals.reminder_days_count, days.size, days.size)
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted
             )
@@ -521,12 +601,14 @@ private fun ReminderRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            DAY_LABELS.forEach { (day, label) ->
-                val on = day in days
+            DAY_LABELS.forEach { entry ->
+                val on = entry.day in days
+                val dayName = DateMath.formatWeekdayFull(entry.day)
                 ChoiceChip(
-                    label = label,
+                    label = stringResource(entry.labelRes),
                     selected = on,
-                    onClick = { onDaysChange(if (on) days - day else days + day) }
+                    onClick = { onDaysChange(if (on) days - entry.day else days + entry.day) },
+                    modifier = Modifier.semantics { contentDescription = dayName }
                 )
             }
         }
@@ -536,7 +618,7 @@ private fun ReminderRow(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReminderTimeDialog(
-    title: String,
+    titleRes: Int,
     initialMinutes: Int,
     onDismiss: () -> Unit,
     onSave: (Int) -> Unit
@@ -553,10 +635,10 @@ private fun ReminderTimeDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = title,
+                    text = stringResource(titleRes),
                     style = MaterialTheme.typography.titleLarge,
                     color = WillowColors.Ink,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().semantics { heading() }
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 TimePicker(state = timeState)
@@ -564,12 +646,13 @@ private fun ReminderTimeDialog(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.height(48.dp)) { Text(stringResource(R.string.action_cancel)) }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = { onSave(timeState.hour * 60 + timeState.minute) },
-                        shape = CircleShape
-                    ) { Text("Set time") }
+                        shape = CircleShape,
+                        modifier = Modifier.height(48.dp)
+                    ) { Text(stringResource(R.string.action_set_time)) }
                 }
             }
         }
