@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">%1$s sürümü (derleme %2$d) mevcut</string>
+    <string name="settail_version_installed">Yüklü: sürüm %1$s (derleme %2$d)</string>
+    <string name="vm_update_ready_build">Sürüm %1$s (derleme %2$d) indirilmeye hazır.</string>
+    <string name="today_update_ready_build">Willow %1$s (derleme %2$d) hazır.</string>
+</resources>

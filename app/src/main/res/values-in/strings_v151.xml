@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">Versi %1$s (build %2$d) tersedia</string>
+    <string name="settail_version_installed">Terpasang: versi %1$s (build %2$d)</string>
+    <string name="vm_update_ready_build">Versi %1$s (build %2$d) siap diunduh.</string>
+    <string name="today_update_ready_build">Willow %1$s (build %2$d) sudah siap.</string>
+</resources>

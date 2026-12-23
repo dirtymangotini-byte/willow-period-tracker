@@ -2,9 +2,10 @@ package com.mangotini.willow.updates
 
 import com.mangotini.willow.R
 import com.mangotini.willow.text.AppStrings
+import org.json.JSONArray
 import org.json.JSONObject
 
-/** Details of the latest published APK from the android-latest GitHub release. */
+/** Details of the latest published APK from a versioned GitHub release. */
 data class UpdateInfo(
     val versionName: String,
     val buildNumber: Int,
@@ -12,19 +13,22 @@ data class UpdateInfo(
     val apkUrl: String,
     val releaseUrl: String
 ) {
-    /** Used to remember a dismissed update for this version. */
-    val key: String get() = versionName
+    /** Used to remember a dismissed update for this version and build. */
+    val key: String get() = "$versionName-$buildNumber"
 }
 
 /**
  * Pure update logic: reads the GitHub release JSON and compares versions. No Android or
  * network code lives here, so it is unit tested on the JVM.
  *
- * The release asset name carries the version, for example `willow-1.5.0-debug.apk`. The check
- * reads the version from the release marker line and picks the asset with that version in its
- * name. If the exact name is absent it still accepts any `willow-*-debug.apk` asset, and the
- * old fixed name `willow-period-tracker-debug.apk` as a last fallback, so a rename of the asset
- * in a later release does not break the updater.
+ * Each app version has its own release tagged `v<version>`, for example `v1.5.1`. The check
+ * reads the release list and picks the newest versioned release, then compares the version
+ * name and the build number with the installed app. The old `android-latest` release is only
+ * a fallback and is ignored when a versioned release exists.
+ *
+ * The release asset name carries the version, for example `willow-1.5.1-debug.apk`. If the
+ * exact name is absent it still accepts any `willow-*-debug.apk` asset, and the old fixed
+ * name `willow-period-tracker-debug.apk` as a last fallback.
  */
 object UpdateCheck {
 
@@ -34,6 +38,7 @@ object UpdateCheck {
     /** Old fixed asset name, kept only as a fallback for older releases. */
     const val APK_ASSET_NAME = "willow-period-tracker-debug.apk"
     const val RELEASE_API_URL = "https://api.github.com/repos/$REPO/releases/tags/$RELEASE_TAG"
+    const val RELEASES_API_URL = "https://api.github.com/repos/$REPO/releases?per_page=30"
 
     private val VERSIONED_ASSET = Regex("""^willow-.*-debug\.apk$""", RegexOption.IGNORE_CASE)
 
@@ -42,16 +47,22 @@ object UpdateCheck {
         RegexOption.IGNORE_CASE
     )
 
-    /** The versioned APK file name for [versionName], for example `willow-1.5.0-debug.apk`. */
+    /** The versioned APK file name for [versionName], for example `willow-1.5.1-debug.apk`. */
     fun assetNameFor(versionName: String): String = "willow-${versionName.trim().removePrefix("v")}-debug.apk"
 
+    /** The release tag for [versionName], for example `v1.5.1`. */
+    fun releaseTagFor(versionName: String): String = "v${versionName.trim().removePrefix("v")}"
+
     /**
-     * Reads the release JSON. The release body must hold the marker line written by the
-     * GitHub Actions workflow, for example "Version 1.1.0 · build 42". Returns null when the
-     * JSON or the matching APK asset is missing.
+     * Reads one release JSON object. The release body must hold the marker line written by
+     * the GitHub Actions workflow, for example "Version 1.5.1 · build 114". Returns null when
+     * the JSON or the matching APK asset is missing.
      */
     fun parseReleaseJson(json: String): UpdateInfo? = runCatching {
-        val root = JSONObject(json)
+        parseReleaseObject(JSONObject(json))
+    }.getOrNull()
+
+    private fun parseReleaseObject(root: JSONObject): UpdateInfo? {
         val body = root.optString("body")
         val match = VERSION_MARKER.find(body) ?: return null
         val version = match.groupValues[1]
@@ -71,14 +82,44 @@ object UpdateCheck {
             ?: candidates.firstOrNull { VERSIONED_ASSET.matches(it.first) }?.second
             ?: candidates.firstOrNull { it.first == APK_ASSET_NAME }?.second
             ?: return null
-        UpdateInfo(
+        return UpdateInfo(
             versionName = version,
             buildNumber = build,
             notes = cleanNotes(body),
             apkUrl = url,
             releaseUrl = root.optString("html_url")
         )
+    }
+
+    /**
+     * Reads the GitHub releases list and returns the newest versioned release (tag `v<version>`).
+     * The `android-latest` release is ignored when a versioned release exists. Returns null when
+     * the JSON is bad or holds no usable release.
+     */
+    fun parseReleasesJson(json: String): UpdateInfo? = runCatching {
+        val list = JSONArray(json)
+        val parsed = ArrayList<Pair<String, UpdateInfo>>()
+        for (i in 0 until list.length()) {
+            val obj = list.optJSONObject(i) ?: continue
+            val tag = obj.optString("tag_name")
+            val info = parseReleaseObject(obj) ?: continue
+            parsed += tag to info
+        }
+        if (parsed.isEmpty()) return null
+        val versioned = parsed.filter { (tag, info) ->
+            tag.startsWith("v") && compareVersions(info.versionName, tag.removePrefix("v")) == 0
+        }
+        val pool = versioned.ifEmpty { parsed }
+        pool.reduceOrNull { best, next ->
+            if (compareReleaseOrder(next.second, best.second) > 0) next else best
+        }?.second
     }.getOrNull()
+
+    /** Compares two releases by version name first, then by build number. */
+    fun compareReleaseOrder(a: UpdateInfo, b: UpdateInfo): Int {
+        val cmp = compareVersions(a.versionName, b.versionName)
+        return if (cmp != 0) cmp else a.buildNumber.compareTo(b.buildNumber)
+    }
 
     /** Release notes without the version marker line. */
     fun cleanNotes(body: String): String =
@@ -104,9 +145,14 @@ object UpdateCheck {
         return 0
     }
 
-    /** True when the release is newer than this build, by version name or by build number. */
+    /**
+     * True when the release is newer than the installed app. A newer version name is always an
+     * update. For the same version name the build number decides: a higher remote build is an
+     * update, and the same or a lower remote build is up to date.
+     */
     fun isNewer(remote: UpdateInfo, localVersion: String, localBuild: Int): Boolean {
         val cmp = compareVersions(remote.versionName, localVersion)
-        return cmp > 0 || (cmp == 0 && remote.buildNumber > localBuild)
+        if (cmp != 0) return cmp > 0
+        return remote.buildNumber > localBuild
     }
 }

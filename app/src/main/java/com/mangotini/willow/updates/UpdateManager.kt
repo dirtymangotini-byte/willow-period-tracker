@@ -44,10 +44,10 @@ class UpdateManager(context: Context) {
 
     private val appContext = context.applicationContext
 
-    /** Asks the GitHub API for the android-latest release. Runs on the IO dispatcher. */
+    /** Asks the GitHub API for the release list and reads the newest versioned release. Runs on the IO dispatcher. */
     suspend fun fetchLatest(): UpdateResult<UpdateInfo> = withContext(Dispatchers.IO) {
         try {
-            val connection = openConnection(UpdateCheck.RELEASE_API_URL, accept = "application/vnd.github+json")
+            val connection = openConnection(UpdateCheck.RELEASES_API_URL, accept = "application/vnd.github+json")
             val code = connection.responseCode
             if (code == 403 || code == 429) {
                 connection.disconnect()
@@ -63,7 +63,7 @@ class UpdateManager(context: Context) {
             }
             val text = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
             connection.disconnect()
-            val info = UpdateCheck.parseReleaseJson(text)
+            val info = UpdateCheck.parseReleasesJson(text)
             if (info == null) {
                 UpdateResult.Error(AppStrings.get(R.string.update_unreadable_details))
             } else {

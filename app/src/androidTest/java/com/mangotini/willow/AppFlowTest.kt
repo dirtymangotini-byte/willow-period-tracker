@@ -86,6 +86,15 @@ class AppFlowTest {
         throw AssertionError("Text not found: '$text'. Screen:\n$dump")
     }
 
+    /** Fails when any of the given texts is on screen. Used to keep Settings top level clean. */
+    private fun assertTextAbsent(text: String, substring: Boolean = false) {
+        rule.waitForIdle()
+        val nodes = rule.onAllNodesWithText(text, substring = substring, ignoreCase = true).fetchSemanticsNodes()
+        if (nodes.isNotEmpty()) {
+            throw AssertionError("Text must not be on the Settings top level: '$text'")
+        }
+    }
+
     private fun scrollToText(text: String, substring: Boolean = false) {
         runCatching {
             rule.onAllNodes(hasScrollToNodeAction()).onFirst()
@@ -179,14 +188,33 @@ class AppFlowTest {
         // ------------------------------------------------------------ Settings groups
         tapTab("Settings")
         waitForText("Choose a group to open its settings.")
+
+        // The top level shows only the 6 groups, with no other buttons, cards or version footer.
+        val groupTitles = listOf(
+            "Logging",
+            "Reminders",
+            "Privacy and lock",
+            "Data and backup",
+            "Language and identity",
+            "About and diagnostics"
+        )
+        for (title in groupTitles) waitForText(title)
+        assertTextAbsent("Open privacy screen")
+        assertTextAbsent("Check for updates")
+        assertTextAbsent("Update")
+        assertTextAbsent("Open Learn")
+        assertTextAbsent("Patterns")
+        assertTextAbsent("Willow Period Tracker")
+        assertTextAbsent("Willow version", substring = true)
+        assertTextAbsent("App updates")
         shot("16-settings-groups")
 
         val groups = listOf(
             "Logging" to "Your goal",
             "Reminders" to "Notification detail",
-            "Privacy and lock" to "Lock Willow with a PIN",
+            "Privacy and lock" to "Open privacy screen",
             "Language and identity" to "App language",
-            "About and diagnostics" to "App updates",
+            "About and diagnostics" to "Check for updates",
             "Data and backup" to "Your data"
         )
         for ((group, expected) in groups) {

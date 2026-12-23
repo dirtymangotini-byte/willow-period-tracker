@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">वर्शन %1$s (बिल्ड %2$d) उपलब्ध है</string>
+    <string name="settail_version_installed">इंस्टॉल: वर्शन %1$s (बिल्ड %2$d)</string>
+    <string name="vm_update_ready_build">वर्शन %1$s (बिल्ड %2$d) डाउनलोड के लिए तैयार है।</string>
+    <string name="today_update_ready_build">Willow %1$s (बिल्ड %2$d) तैयार है।</string>
+</resources>

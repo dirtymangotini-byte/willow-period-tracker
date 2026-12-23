@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">La version %1$s (build %2$d) est disponible</string>
+    <string name="settail_version_installed">Installée : version %1$s (build %2$d)</string>
+    <string name="vm_update_ready_build">La version %1$s (build %2$d) est prête à être téléchargée.</string>
+    <string name="today_update_ready_build">Willow %1$s (build %2$d) est prête.</string>
+</resources>

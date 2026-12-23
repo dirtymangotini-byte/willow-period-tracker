@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settail_version_available_build">版本 %1$s（构建 %2$d）可用</string>
+    <string name="settail_version_installed">已安装：版本 %1$s（构建 %2$d）</string>
+    <string name="vm_update_ready_build">版本 %1$s（构建 %2$d）已可下载。</string>
+    <string name="today_update_ready_build">Willow %1$s（构建 %2$d）已准备好。</string>
+</resources>

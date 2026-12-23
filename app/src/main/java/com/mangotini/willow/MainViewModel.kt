@@ -798,7 +798,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             it.copy(
                                 checking = false,
                                 info = info,
-                                message = AppStrings.get(R.string.vm_update_ready, info.versionName)
+                                message = AppStrings.get(R.string.vm_update_ready_build, info.versionName, info.buildNumber)
                             )
                         }
                     } else {

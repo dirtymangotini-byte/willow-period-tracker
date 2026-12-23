@@ -103,6 +103,7 @@ fun TodayScreen(
             item {
                 UpdateBanner(
                     versionName = info.versionName,
+                    buildNumber = info.buildNumber,
                     onUpdate = onOpenSettings,
                     onDismiss = onDismissUpdate
                 )
@@ -230,13 +231,14 @@ fun TodayScreen(
 @Composable
 private fun UpdateBanner(
     versionName: String,
+    buildNumber: Int,
     onUpdate: () -> Unit,
     onDismiss: () -> Unit
 ) {
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
         SectionLabel(text = stringResource(R.string.today_update_available), color = WillowColors.Plum)
         Text(
-            text = stringResource(R.string.today_update_ready, versionName),
+            text = stringResource(R.string.today_update_ready_build, versionName, buildNumber),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 4.dp)
