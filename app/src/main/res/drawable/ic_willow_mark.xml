@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- In-app logo mark: plum leaf with cream veins and a rose berry dot. -->
+    <path
+        android:fillColor="#7B2D5E"
+        android:pathData="M54,25 C75,38 79,62 54,82 C29,62 33,38 54,25 Z" />
+    <path
+        android:pathData="M54,34 L54,81"
+        android:strokeColor="#FFF3EC"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,48 L44,42 M54,48 L64,42 M54,60 L42,54 M54,60 L66,54 M54,71 L46,66 M54,71 L62,66"
+        android:strokeColor="#FFF3EC"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#D94A78"
+        android:pathData="M74,31 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+</vector>
