@@ -14,10 +14,12 @@ import androidx.core.app.NotificationManagerCompat
 import com.mangotini.willow.MainActivity
 import com.mangotini.willow.R
 import com.mangotini.willow.WillowApp
+import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.ReminderSettings
 import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
+import com.mangotini.willow.domain.ReminderPlan
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -25,49 +27,86 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
-/** Local reminders built on AlarmManager and NotificationManager. No server is involved. */
+/**
+ * Local reminders built on AlarmManager and NotificationManager. No server is involved.
+ *
+ * Each reminder (period, daily log, pill, appointment, backup) has its own alarm, time and
+ * days of the week. One-shot alarms are used instead of repeating ones so quiet hours and
+ * chosen days are respected; after each alarm fires the receiver sets the next one.
+ */
 object Reminders {
 
     const val ACTION_DAILY = "com.mangotini.willow.action.DAILY_REMINDER"
     const val ACTION_PERIOD = "com.mangotini.willow.action.PERIOD_REMINDER"
+    const val ACTION_PILL = "com.mangotini.willow.action.PILL_REMINDER"
+    const val ACTION_APPOINTMENT = "com.mangotini.willow.action.APPOINTMENT_REMINDER"
+    const val ACTION_BACKUP = "com.mangotini.willow.action.BACKUP_REMINDER"
+
     const val CHANNEL_DAILY = "daily_log"
     const val CHANNEL_PERIOD = "period_reminder"
+    const val CHANNEL_PILL = "pill_reminder"
+    const val CHANNEL_APPOINTMENT = "appointment_reminder"
+    const val CHANNEL_BACKUP = "backup_reminder"
 
     private const val REQUEST_DAILY = 4101
     private const val REQUEST_PERIOD = 4102
+    private const val REQUEST_PILL = 4103
+    private const val REQUEST_APPOINTMENT = 4104
+    private const val REQUEST_BACKUP = 4105
     private const val NOTIFICATION_DAILY = 4201
     private const val NOTIFICATION_PERIOD = 4202
-    private const val PERIOD_CHECK_MINUTES = 9 * 60
+    private const val NOTIFICATION_PILL = 4203
+    private const val NOTIFICATION_APPOINTMENT = 4204
+    private const val NOTIFICATION_BACKUP = 4205
 
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        val daily = NotificationChannel(
-            CHANNEL_DAILY,
-            "Daily log reminder",
-            NotificationManager.IMPORTANCE_DEFAULT
-        ).apply { description = "A gentle nudge to log how you feel." }
-        val period = NotificationChannel(
-            CHANNEL_PERIOD,
-            "Period coming soon",
-            NotificationManager.IMPORTANCE_DEFAULT
-        ).apply { description = "A heads-up before your predicted period." }
-        manager.createNotificationChannels(listOf(daily, period))
+        fun channel(id: String, name: String, description: String) =
+            NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT).apply { this.description = description }
+        manager.createNotificationChannels(
+            listOf(
+                channel(CHANNEL_DAILY, "Daily log reminder", "A gentle nudge to log how you feel."),
+                channel(CHANNEL_PERIOD, "Period coming soon", "A heads-up before your predicted period."),
+                channel(CHANNEL_PILL, "Pill or contraception reminder", "A reminder at the time you set."),
+                channel(CHANNEL_APPOINTMENT, "Appointment reminder", "A reminder about an appointment you logged."),
+                channel(CHANNEL_BACKUP, "Backup reminder", "A reminder when a backup is due.")
+            )
+        )
     }
 
-    /** Sets or cancels both repeating alarms from the saved settings. */
+    private data class Slot(val action: String, val requestCode: Int, val enabled: Boolean, val minutes: Int, val days: Set<java.time.DayOfWeek>)
+
+    private fun slots(settings: ReminderSettings): List<Slot> = listOf(
+        Slot(ACTION_PERIOD, REQUEST_PERIOD, settings.periodEnabled, settings.periodMinutes, settings.periodDays),
+        Slot(ACTION_DAILY, REQUEST_DAILY, settings.dailyLogEnabled, settings.dailyLogMinutes, settings.dailyLogDays),
+        Slot(ACTION_PILL, REQUEST_PILL, settings.pillEnabled, settings.pillMinutes, settings.pillDays),
+        Slot(ACTION_APPOINTMENT, REQUEST_APPOINTMENT, settings.appointmentEnabled, settings.appointmentMinutes, settings.appointmentDays),
+        Slot(ACTION_BACKUP, REQUEST_BACKUP, settings.backupEnabled, settings.backupMinutes, settings.backupDays)
+    )
+
+    /** Sets or cancels every reminder alarm from the saved settings. */
     fun schedule(context: Context, settings: ReminderSettings) {
         val appContext = context.applicationContext
         val alarmManager = appContext.getSystemService(AlarmManager::class.java) ?: return
-        setAlarm(appContext, alarmManager, ACTION_DAILY, REQUEST_DAILY, settings.dailyLogEnabled, settings.dailyLogMinutes)
-        setAlarm(appContext, alarmManager, ACTION_PERIOD, REQUEST_PERIOD, settings.periodEnabled, PERIOD_CHECK_MINUTES)
+        for (slot in slots(settings)) {
+            setNext(
+                appContext, alarmManager, slot.action, slot.requestCode,
+                enabled = slot.enabled && !settings.silencedAll,
+                minutesOfDay = slot.minutes,
+                days = slot.days,
+                settings = settings
+            )
+        }
     }
 
     fun cancelAll(context: Context) {
         val appContext = context.applicationContext
         val alarmManager = appContext.getSystemService(AlarmManager::class.java) ?: return
-        alarmManager.cancel(pendingIntent(appContext, ACTION_DAILY, REQUEST_DAILY))
-        alarmManager.cancel(pendingIntent(appContext, ACTION_PERIOD, REQUEST_PERIOD))
+        for (slot in slots(ReminderSettings())) {
+            alarmManager.cancel(pendingIntent(appContext, slot.action, slot.requestCode))
+        }
     }
 
     fun scheduleFromStore(context: Context) {
@@ -78,23 +117,34 @@ object Reminders {
         }
     }
 
-    private fun setAlarm(
+    private fun setNext(
         context: Context,
         alarmManager: AlarmManager,
         action: String,
         requestCode: Int,
         enabled: Boolean,
-        minutesOfDay: Int
+        minutesOfDay: Int,
+        days: Set<java.time.DayOfWeek>,
+        settings: ReminderSettings,
+        now: LocalDateTime = LocalDateTime.now()
     ) {
         val intent = pendingIntent(context, action, requestCode)
         alarmManager.cancel(intent)
         if (!enabled) return
-
-        val now = LocalDateTime.now()
-        var trigger = now.toLocalDate().atTime((minutesOfDay / 60).coerceIn(0, 23), (minutesOfDay % 60).coerceIn(0, 59))
-        if (!trigger.isAfter(now)) trigger = trigger.plusDays(1)
-        val triggerMillis = trigger.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerMillis, AlarmManager.INTERVAL_DAY, intent)
+        val next = ReminderPlan.nextTrigger(
+            after = now,
+            minutesOfDay = minutesOfDay,
+            days = days,
+            quietStart = settings.quietStartMinutes,
+            quietEnd = settings.quietEndMinutes,
+            quietEnabled = settings.quietEnabled
+        ) ?: return
+        val triggerMillis = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        try {
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, intent)
+        } catch (_: SecurityException) {
+            // Exact alarms are not requested; if the system refuses, the reminder is skipped.
+        }
     }
 
     private fun pendingIntent(context: Context, action: String, requestCode: Int): PendingIntent {
@@ -150,11 +200,13 @@ object Reminders {
         return NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    /** Handles both repeating alarms. */
+    private val ALL_ACTIONS = setOf(ACTION_DAILY, ACTION_PERIOD, ACTION_PILL, ACTION_APPOINTMENT, ACTION_BACKUP)
+
+    /** Handles all reminder alarms and sets the next one for the kind that fired. */
     class ReminderReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action ?: return
-            if (action != ACTION_DAILY && action != ACTION_PERIOD) return
+            if (action !in ALL_ACTIONS) return
             val pending = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
@@ -162,36 +214,93 @@ object Reminders {
                     val repo = app.container.repository
                     val dao = app.container.logDao
                     val settings = repo.remindersFlow.first()
-                    val style = repo.privacyFlow.first().notificationStyle
+                    val privacy = repo.privacyFlow.first()
+                    val style = privacy.notificationStyle
                     val today = LocalDate.now()
+                    val slot = slots(settings).firstOrNull { it.action == action } ?: return@launch
 
-                    if (action == ACTION_DAILY && settings.dailyLogEnabled) {
-                        val loggedToday = dao.getAll().any { it.epochDay == today.toEpochDay() }
-                        val content = NotificationText.daily(style, loggedToday)
-                        if (content != null) {
-                            notify(context, CHANNEL_DAILY, NOTIFICATION_DAILY, content)
-                        }
-                    }
-
-                    if (action == ACTION_PERIOD && settings.periodEnabled) {
-                        val profile = repo.profileFlow.first()
-                        val periodDays = dao.getAll().map { it.toDomain() }.filter { it.isPeriodDay }.map { it.date }
-                        val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today)
-                        val days = prediction.daysUntilNextPeriod
-                        if (!prediction.isLate && days in 0..settings.periodDaysBefore.toLong()) {
-                            val whenText = when (days) {
-                                0L -> "today"
-                                1L -> "tomorrow"
-                                else -> "in $days days"
+                    if (!settings.silencedAll && slot.enabled) {
+                        when (action) {
+                            ACTION_DAILY -> {
+                                val loggedToday = dao.getAll().any { it.epochDay == today.toEpochDay() }
+                                if (ReminderPlan.shouldShowDaily(settings, loggedToday)) {
+                                    NotificationText.daily(style, logged = false, pronouns = privacy.pronouns, hideGendered = privacy.hideGenderedWords)
+                                        ?.let { notify(context, CHANNEL_DAILY, NOTIFICATION_DAILY, it) }
+                                }
                             }
-                            notify(
-                                context, CHANNEL_PERIOD, NOTIFICATION_PERIOD,
-                                NotificationText.period(style, whenText, DateMath.formatShortWithYear(prediction.nextPeriodStart))
-                            )
+                            ACTION_PERIOD -> {
+                                val profile = repo.profileFlow.first()
+                                val periodDays = dao.getAll().map { it.toDomain() }.filter { it.isPeriodDay }.map { it.date }
+                                val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today)
+                                val days = prediction.daysUntilNextPeriod
+                                if (!prediction.isLate && days in 0..settings.periodDaysBefore.toLong()) {
+                                    val whenText = when (days) {
+                                        0L -> "today"
+                                        1L -> "tomorrow"
+                                        else -> "in $days days"
+                                    }
+                                    notify(
+                                        context, CHANNEL_PERIOD, NOTIFICATION_PERIOD,
+                                        NotificationText.period(
+                                            style, whenText, DateMath.formatShortWithYear(prediction.nextPeriodStart),
+                                            pronouns = privacy.pronouns,
+                                            hideGendered = privacy.hideGenderedWords,
+                                            trackingFor = privacy.trackingFor
+                                        )
+                                    )
+                                }
+                            }
+                            ACTION_PILL -> {
+                                if (ReminderPlan.shouldShowPill(settings)) {
+                                    notify(context, CHANNEL_PILL, NOTIFICATION_PILL, NotificationText.pill(style))
+                                }
+                            }
+                            ACTION_APPOINTMENT -> {
+                                val allLogs = dao.getAll().map { it.toDomain() }
+                                val appointmentSoon = allLogs.any { log ->
+                                    val text = log.appointment
+                                    !text.isNullOrBlank() && !log.date.isBefore(today) &&
+                                        ChronoUnit.DAYS.between(today, log.date) <= 1
+                                }
+                                if (ReminderPlan.shouldShowAppointment(settings, appointmentSoon)) {
+                                    val appointmentToday = allLogs.any { log ->
+                                        val text = log.appointment
+                                        !text.isNullOrBlank() && log.date == today
+                                    }
+                                    notify(
+                                        context, CHANNEL_APPOINTMENT, NOTIFICATION_APPOINTMENT,
+                                        NotificationText.appointment(style, if (appointmentToday) "today" else "tomorrow")
+                                    )
+                                }
+                            }
+                            ACTION_BACKUP -> {
+                                val last = privacy.autoBackupLastDay
+                                val due = last == null || AutoBackup.isDue(last, today.toEpochDay(), privacy.autoBackupIntervalDays)
+                                if (ReminderPlan.shouldShowBackup(settings, privacy.autoBackupEnabled, due)) {
+                                    notify(context, CHANNEL_BACKUP, NOTIFICATION_BACKUP, NotificationText.backup(style))
+                                }
+                            }
                         }
                     }
-                } catch (_: Exception) {
+
+                    // Set the next one-shot alarm for this kind. If the settings changed, the
+                    // newest values win.
+                    val latest = repo.remindersFlow.first()
+                    val latestSlot = slots(latest).firstOrNull { it.action == action }
+                    val alarmManager = app.getSystemService(AlarmManager::class.java)
+                    if (latestSlot != null && alarmManager != null) {
+                        setNext(
+                            app, alarmManager, action, slot.requestCode,
+                            enabled = latestSlot.enabled && !latest.silencedAll,
+                            minutesOfDay = latestSlot.minutes,
+                            days = latestSlot.days,
+                            settings = latest,
+                            now = LocalDateTime.now().plusSeconds(5)
+                        )
+                    }
+                } catch (error: Exception) {
                     // A reminder must never crash the app.
+                    com.mangotini.willow.data.ErrorLog.record(context, "Reminder failed: ${error.javaClass.simpleName}")
                 } finally {
                     pending.finish()
                 }
