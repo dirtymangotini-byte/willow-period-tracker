@@ -272,7 +272,7 @@ fun PickerCalendar(
  * dot and a marker for the current cycle day.
  */
 @Composable
-fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier) {
+fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFertility: Boolean = true) {
     val cycleLength = prediction.effectiveCycleLength.toFloat()
     val periodLength = prediction.effectivePeriodLength.toFloat()
     val fertileStartOffset = ChronoUnit.DAYS.between(prediction.cycleStart, prediction.fertileStart).toFloat()
@@ -310,19 +310,21 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier) {
                 size = arcSize,
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
-            drawArc(
-                color = WillowColors.SageSoft,
-                startAngle = -90f + sweep(fertileStartOffset),
-                sweepAngle = sweep((ovulationOffset - fertileStartOffset + 1f).coerceAtLeast(1f)),
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = stroke, cap = StrokeCap.Round)
-            )
+            if (showFertility) {
+                drawArc(
+                    color = WillowColors.SageSoft,
+                    startAngle = -90f + sweep(fertileStartOffset),
+                    sweepAngle = sweep((ovulationOffset - fertileStartOffset + 1f).coerceAtLeast(1f)),
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = stroke, cap = StrokeCap.Round)
+                )
 
-            val ovulationPoint = pointAt(ovulationOffset + 0.5f)
-            drawCircle(color = Color.White, radius = stroke * 0.78f, center = ovulationPoint)
-            drawCircle(color = WillowColors.Sage, radius = stroke * 0.5f, center = ovulationPoint)
+                val ovulationPoint = pointAt(ovulationOffset + 0.5f)
+                drawCircle(color = Color.White, radius = stroke * 0.78f, center = ovulationPoint)
+                drawCircle(color = WillowColors.Sage, radius = stroke * 0.5f, center = ovulationPoint)
+            }
 
             val markerDay = ((prediction.cycleDay - 1).coerceIn(0, prediction.effectiveCycleLength - 1)) + 0.5f
             val markerPoint = pointAt(markerDay)
@@ -345,15 +347,15 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier) {
                     headline = "Period is late"
                     subline = "${DateMath.formatDays(prediction.lateDays)} past predicted"
                 }
-                prediction.daysUntilOvulation > 1L -> {
+                showFertility && prediction.daysUntilOvulation > 1L -> {
                     headline = "Ovulation in ${prediction.daysUntilOvulation} days"
                     subline = DateMath.formatShort(prediction.ovulation)
                 }
-                prediction.daysUntilOvulation == 1L -> {
+                showFertility && prediction.daysUntilOvulation == 1L -> {
                     headline = "Ovulation tomorrow"
                     subline = DateMath.formatShort(prediction.ovulation)
                 }
-                prediction.daysUntilOvulation == 0L -> {
+                showFertility && prediction.daysUntilOvulation == 0L -> {
                     headline = "Ovulation today"
                     subline = "Peak of fertile window"
                 }
