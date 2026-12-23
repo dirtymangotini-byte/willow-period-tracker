@@ -38,9 +38,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mangotini.willow.R
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
@@ -77,18 +82,22 @@ fun CalendarScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Calendar",
+                        text = stringResource(R.string.calendar_title),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = WillowColors.Ink
+                        color = WillowColors.Ink,
+                        modifier = Modifier.semantics { heading() }
                     )
                     Text(
-                        text = "Tap any past or present day to open its log.",
+                        text = stringResource(R.string.calendar_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
                 }
-                TextButton(onClick = { monthText = YearMonth.from(today).toString() }) {
-                    Text("Today", color = WillowColors.Plum)
+                TextButton(
+                    onClick = { monthText = YearMonth.from(today).toString() },
+                    modifier = Modifier.height(48.dp)
+                ) {
+                    Text(stringResource(R.string.action_today), color = WillowColors.Plum)
                 }
             }
         }
@@ -159,12 +168,27 @@ private fun DayCell(
     val loggedPeriod = log?.isPeriodDay == true
     val spotting = log?.flow == FlowLevel.SPOTTING
     val isToday = date == today
+    val statusText = when {
+        loggedPeriod -> stringResource(R.string.calendar_day_status_period)
+        status.isPredictedPeriod -> stringResource(R.string.calendar_day_status_predicted)
+        status.isFertile -> stringResource(R.string.calendar_day_status_fertile)
+        status.isPredictedOvulation -> stringResource(R.string.calendar_day_status_ovulation)
+        log?.hasAnything == true -> stringResource(R.string.calendar_day_status_logged)
+        isToday -> stringResource(R.string.calendar_day_status_today)
+        else -> ""
+    }
+    val dayDescription = if (statusText.isBlank()) {
+        DateMath.formatLong(date)
+    } else {
+        stringResource(R.string.calendar_day_description, DateMath.formatLong(date), statusText)
+    }
 
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .padding(3.dp)
             .clip(CircleShape)
+            .semantics { contentDescription = dayDescription }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -246,16 +270,16 @@ private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = "Period")
-        LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = "Predicted")
+        LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = stringResource(R.string.legend_period))
+        LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = stringResource(R.string.legend_predicted))
         if (showFertility) {
-            LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile (estimate)")
+            LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = stringResource(R.string.legend_fertile))
         }
-        LegendSwatch(fill = WillowColors.RoseSoft.copy(alpha = 0.45f), ring = WillowColors.RoseSoft, dashed = false, label = "Estimate range")
+        LegendSwatch(fill = WillowColors.RoseSoft.copy(alpha = 0.45f), ring = WillowColors.RoseSoft, dashed = false, label = stringResource(R.string.legend_range))
         if (showFertility) {
-            LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = "Ovulation")
+            LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = stringResource(R.string.legend_ovulation))
         }
-        LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = "Today")
+        LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = stringResource(R.string.action_today))
     }
 }
 
@@ -292,13 +316,16 @@ private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, predic
     val fertileDays = if (showFertility) statuses.count { it.second.isFertile } else 0
 
     WillowCard(containerColor = WillowColors.PlumSoft, contentPadding = PaddingValues(16.dp)) {
-        SectionLabel(text = "This month", color = WillowColors.Plum)
+        SectionLabel(
+            text = stringResource(R.string.calendar_this_month),
+            color = WillowColors.Plum,
+            modifier = Modifier.semantics { heading() }
+        )
         Text(
             text = if (periodDays > 0 || fertileDays > 0) {
-                "$periodDays predicted period days and $fertileDays fertile days in ${DateMath.formatMonthYear(month)}."
+                stringResource(R.string.calendar_month_summary, periodDays, fertileDays, DateMath.formatMonthYear(month))
             } else {
-                "No predicted period or fertile days in ${DateMath.formatMonthYear(month)}. " +
-                    "Look at a month closer to today."
+                stringResource(R.string.calendar_month_empty, DateMath.formatMonthYear(month))
             },
             style = MaterialTheme.typography.bodyMedium,
             color = WillowColors.PlumDark,
@@ -310,9 +337,12 @@ private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, predic
 @Composable
 private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = true) {
     WillowCard {
-        SectionLabel(text = "Coming up")
+        SectionLabel(
+            text = stringResource(R.string.calendar_coming_up),
+            modifier = Modifier.semantics { heading() }
+        )
         Text(
-            text = "Next predicted periods",
+            text = stringResource(R.string.calendar_next_periods),
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             modifier = Modifier.padding(top = 2.dp)
@@ -343,9 +373,13 @@ private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = t
                     )
                     Text(
                         text = if (showFertility) {
-                            "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)} · ovulation around ${DateMath.formatShort(ovulation)}"
+                            stringResource(
+                                R.string.calendar_estimate_fertility,
+                                DateMath.formatRange(rangeStart, rangeEnd),
+                                DateMath.formatShort(ovulation)
+                            )
                         } else {
-                            "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)}"
+                            stringResource(R.string.calendar_estimate, DateMath.formatRange(rangeStart, rangeEnd))
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
