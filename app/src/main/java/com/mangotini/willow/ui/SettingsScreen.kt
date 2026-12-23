@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -105,6 +107,7 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
     var showTimeDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showHealthDialog by remember { mutableStateOf(false) }
+    var showHealthRationale by remember { mutableStateOf(false) }
     var pendingBackup by remember { mutableStateOf<BackupData?>(null) }
     val hc = state.healthConnect
 
@@ -392,7 +395,8 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                     onCheckedChange = { enabled ->
                         if (enabled) {
                             if (viewModel.healthConnectAvailability() == HealthConnectAvailability.AVAILABLE) {
-                                healthPermissionLauncher.launch(HealthConnectManager.permissions)
+                                // Explain what is shared first. The permission screen opens after Continue.
+                                showHealthRationale = true
                             } else {
                                 showHealthDialog = true
                             }
@@ -735,6 +739,52 @@ fun SettingsScreen(state: WillowUiState, viewModel: MainViewModel) {
                 TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
             }
         )
+    }
+
+    if (showHealthRationale) {
+        Dialog(onDismissRequest = { showHealthRationale = false }) {
+            Surface(
+                shape = MaterialTheme.shapes.extraLarge,
+                color = androidx.compose.ui.graphics.Color.White,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp)
+                ) {
+                    Text(
+                        text = "Before you connect Health Connect",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = "Willow will ask for read and write access to these Health Connect data types. It uses each one only for the purpose below.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 8.dp, bottom = 12.dp)
+                    )
+                    HealthRationaleList()
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = { showHealthRationale = false }) { Text("Not now") }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                showHealthRationale = false
+                                healthPermissionLauncher.launch(HealthConnectManager.permissions)
+                            },
+                            shape = CircleShape
+                        ) {
+                            Text("Continue")
+                        }
+                    }
+                }
+            }
+        }
     }
 
     if (showHealthDialog) {
