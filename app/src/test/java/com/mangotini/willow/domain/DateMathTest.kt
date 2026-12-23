@@ -100,6 +100,8 @@ class DateMathTest {
         assertEquals("Wed 23 Dec 2026", DateMath.formatShortWithYear(day))
         assertEquals("December 2026", DateMath.formatMonthYear(YearMonth.of(2026, 12)))
         assertEquals("Dec", DateMath.formatMonthShort(YearMonth.of(2026, 12)))
+        assertEquals("3 Oct", DateMath.formatDayMonth(date("2026-10-03")))
+        assertEquals("31 Oct", DateMath.formatDayMonth(date("2026-10-31")))
     }
 
     @Test

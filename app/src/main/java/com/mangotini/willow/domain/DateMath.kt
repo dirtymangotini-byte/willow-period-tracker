@@ -21,6 +21,7 @@ object DateMath {
     private val shortDateWithYear = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.UK)
     private val monthYear = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.UK)
     private val monthShort = DateTimeFormatter.ofPattern("MMM", Locale.UK)
+    private val dayMonth = DateTimeFormatter.ofPattern("d MMM", Locale.UK)
 
     val weekdays: List<String> = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
@@ -60,6 +61,9 @@ object DateMath {
     fun formatMonthYear(month: YearMonth): String = month.format(monthYear)
 
     fun formatMonthShort(month: YearMonth): String = month.format(monthShort)
+
+    /** "3 Oct" – a compact day and month label. */
+    fun formatDayMonth(date: LocalDate): String = date.format(dayMonth)
 
     fun formatWeekdayNarrow(day: DayOfWeek): String = day.getDisplayName(java.time.format.TextStyle.NARROW, Locale.UK)
 

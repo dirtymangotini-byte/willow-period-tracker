@@ -45,6 +45,15 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+// Screenshot rendering tests are excluded from normal test runs. Run them with:
+//   gradle testDebugUnitTest -PwithScreenshots --tests "com.mangotini.willow.screenshots.*"
+tasks.withType<Test>().configureEach {
+    if (!project.hasProperty("withScreenshots")) {
+        exclude("**/screenshots/**")
     }
 }
 
@@ -72,7 +81,11 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test:core-ktx:1.6.1")
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }
