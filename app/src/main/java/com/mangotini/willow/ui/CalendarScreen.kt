@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,20 +40,28 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
+import com.mangotini.willow.domain.CalendarDayMarks
+import com.mangotini.willow.domain.CalendarMonthMarks
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.DayStatus
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.ui.components.MonthHeader
 import com.mangotini.willow.ui.components.WillowCard
@@ -78,6 +87,8 @@ fun CalendarScreen(
     var editingStartDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
     var editingRangeKey by rememberSaveable { mutableStateOf<String?>(null) }
     val editingRange = editingRangeKey?.let { key -> pregnantRanges.firstOrNull { it.key == key } }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val swipeThreshold = with(LocalDensity.current) { SWIPE_THRESHOLD_DP.dp.toPx() }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -124,7 +135,30 @@ fun CalendarScreen(
             }
         }
         item {
-            WillowCard(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
+            WillowCard(
+                modifier = Modifier
+                    .testTag("calendar_month")
+                    // Swipe right for the previous month and left for the next month (mirrored in RTL).
+                    .pointerInput(month, rtl) {
+                        var total = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = { total = 0f },
+                            onDragCancel = { total = 0f },
+                            onDragEnd = {
+                                if (total > swipeThreshold) {
+                                    monthText = (if (rtl) month.plusMonths(1) else month.minusMonths(1)).toString()
+                                } else if (total < -swipeThreshold) {
+                                    monthText = (if (rtl) month.minusMonths(1) else month.plusMonths(1)).toString()
+                                }
+                                total = 0f
+                            }
+                        ) { change, dragAmount ->
+                            total += dragAmount
+                            change.consume()
+                        }
+                    },
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
+            ) {
                 MonthHeader(
                     month = month,
                     onMonthChange = { monthText = it.toString() },
@@ -155,10 +189,12 @@ fun CalendarScreen(
                                     isFertileRange = false,
                                     isPredictedOvulation = false
                                 )
+                                val marks = CalendarMonthMarks.forDay(date, log, status)
                                 DayCell(
                                     date = date,
                                     today = today,
                                     log = log,
+                                    marks = marks,
                                     status = status,
                                     onClick = { onOpenLog(date) },
                                     modifier = Modifier.weight(1f)
@@ -216,21 +252,51 @@ private fun DayCell(
     date: LocalDate,
     today: LocalDate,
     log: DayLog?,
+    marks: CalendarDayMarks,
     status: DayStatus,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val loggedPeriod = log?.isPeriodDay == true
-    val spotting = log?.flow == FlowLevel.SPOTTING
+    val loggedPeriod = marks.loggedPeriod
+    val spotting = marks.spotting
     val isToday = date == today
     val pregnant = status.isPregnant
+    val flowLabel = when (marks.flow) {
+        FlowLevel.SPOTTING -> stringResource(R.string.model_flow_spotting)
+        FlowLevel.LIGHT -> stringResource(R.string.model_flow_light)
+        FlowLevel.MEDIUM -> stringResource(R.string.model_flow_medium)
+        FlowLevel.HEAVY -> stringResource(R.string.model_flow_heavy)
+        null -> null
+    }
+    val symptoms = log?.symptoms.orEmpty().joinToString(", ") { LogOptions.symptomLabel(it) }
+    val moods = log?.moods.orEmpty().joinToString(", ") { LogOptions.moodLabel(it) }
+    // Logged history for this date: period day with its flow level, spotting, symptoms and moods.
+    val loggedText = buildString {
+        when {
+            spotting -> append(stringResource(R.string.model_flow_spotting))
+            loggedPeriod && flowLabel != null -> {
+                append(stringResource(R.string.calendar_day_status_period))
+                append(", ")
+                append(stringResource(R.string.today_flow_chip, flowLabel))
+            }
+            loggedPeriod -> append(stringResource(R.string.calendar_day_status_period))
+            marks.hasOtherLog -> append(stringResource(R.string.calendar_day_status_logged))
+        }
+        if (symptoms.isNotEmpty()) {
+            if (isNotEmpty()) append(", ")
+            append(stringResource(R.string.log_symptoms) + ": " + symptoms)
+        }
+        if (moods.isNotEmpty()) {
+            if (isNotEmpty()) append(", ")
+            append(stringResource(R.string.log_mood) + ": " + moods)
+        }
+    }
     val statusText = when {
         pregnant -> stringResource(R.string.calendar_day_status_pregnant)
-        loggedPeriod -> stringResource(R.string.calendar_day_status_period)
+        loggedText.isNotEmpty() -> loggedText
         status.isPredictedPeriod -> stringResource(R.string.calendar_day_status_predicted)
         status.isFertile -> stringResource(R.string.calendar_day_status_fertile)
         status.isPredictedOvulation -> stringResource(R.string.calendar_day_status_ovulation)
-        log?.hasAnything == true -> stringResource(R.string.calendar_day_status_logged)
         isToday -> stringResource(R.string.calendar_day_status_today)
         else -> ""
     }
@@ -255,7 +321,7 @@ private fun DayCell(
 
             when {
                 pregnant -> drawCircle(WillowColors.PregnancySoft, radius = radius, center = center)
-                loggedPeriod -> drawCircle(WillowColors.Rose, radius = radius, center = center)
+                loggedPeriod -> drawCircle(periodFill(marks.flow), radius = radius, center = center)
                 status.isPredictedPeriod -> drawCircle(WillowColors.RoseSoft, radius = radius, center = center)
                 status.isPeriodRange -> drawCircle(WillowColors.RoseSoft.copy(alpha = 0.45f), radius = radius, center = center)
                 status.isFertile -> drawCircle(WillowColors.SageSoft, radius = radius, center = center)
@@ -311,23 +377,47 @@ private fun DayCell(
             fontWeight = if (isToday || loggedPeriod) FontWeight.Bold else FontWeight.Normal,
             color = when {
                 pregnant -> WillowColors.Pregnancy
-                loggedPeriod -> Color.White
+                loggedPeriod -> if (marks.flow == FlowLevel.LIGHT) WillowColors.Ink else Color.White
                 status.isPredictedPeriod -> WillowColors.Rose
                 isToday -> WillowColors.Plum
                 else -> WillowColors.Ink
             }
         )
-        if (log?.hasAnything == true && !loggedPeriod) {
-            Box(
+        // Small dots for logged symptoms, moods and other details. They show on every month
+        // and also on period days, so old history keeps the same marks as the latest month.
+        val dots = buildList {
+            if (marks.hasSymptoms) add(WillowColors.Amber)
+            if (marks.hasMoods) add(WillowColors.Sage)
+            if (marks.hasOtherLog) add(WillowColors.Plum)
+        }
+        if (dots.isNotEmpty()) {
+            Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 6.dp)
-                    .size(4.dp)
-                    .clip(CircleShape)
-                    .background(WillowColors.Plum)
-            )
+                    .padding(bottom = 3.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                dots.forEach { dotColor ->
+                    Box(
+                        modifier = Modifier
+                            .size(4.dp)
+                            .clip(CircleShape)
+                            .background(dotColor)
+                    )
+                }
+            }
         }
     }
+}
+
+private const val SWIPE_THRESHOLD_DP = 56f
+private val LightPeriodFill = Color(0xFFF6B8C8)
+private val HeavyPeriodFill = Color(0xFFA83258)
+
+private fun periodFill(flow: FlowLevel?): Color = when (flow) {
+    FlowLevel.LIGHT -> LightPeriodFill
+    FlowLevel.HEAVY -> HeavyPeriodFill
+    else -> WillowColors.Rose
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -339,6 +429,18 @@ private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = stringResource(R.string.legend_period))
+        LegendSwatch(
+            fill = LightPeriodFill,
+            ring = LightPeriodFill,
+            dashed = false,
+            label = stringResource(R.string.today_flow_chip, stringResource(R.string.model_flow_light))
+        )
+        LegendSwatch(
+            fill = HeavyPeriodFill,
+            ring = HeavyPeriodFill,
+            dashed = false,
+            label = stringResource(R.string.today_flow_chip, stringResource(R.string.model_flow_heavy))
+        )
         LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = stringResource(R.string.legend_predicted))
         if (showFertility) {
             LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = stringResource(R.string.legend_fertile))
@@ -349,6 +451,8 @@ private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean
         }
         LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = stringResource(R.string.action_today))
         LegendSwatch(fill = WillowColors.PregnancySoft, ring = WillowColors.Pregnancy, dashed = false, label = stringResource(R.string.legend_pregnant))
+        LegendSwatch(fill = WillowColors.Amber, ring = WillowColors.Amber, dashed = false, label = stringResource(R.string.log_symptoms))
+        LegendSwatch(fill = WillowColors.Sage, ring = WillowColors.Sage, dashed = false, label = stringResource(R.string.log_mood))
     }
 }
 

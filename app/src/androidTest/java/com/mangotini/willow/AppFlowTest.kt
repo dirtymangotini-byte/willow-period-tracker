@@ -24,6 +24,11 @@ import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -84,6 +89,27 @@ class AppFlowTest {
                 .take(2500)
         }.getOrDefault("")
         throw AssertionError("Text not found: '$text'. Screen:\n$dump")
+    }
+
+    /** Waits for a node with the given content description, scrolling lazy lists when needed. */
+    private fun waitForContentDescription(part: String, timeout: Long = 20_000) {
+        val deadline = System.currentTimeMillis() + timeout
+        while (System.currentTimeMillis() < deadline) {
+            if (rule.onAllNodesWithContentDescription(part, substring = true).fetchSemanticsNodes().isNotEmpty()) return
+            runCatching {
+                rule.onAllNodes(hasScrollToNodeAction()).onFirst()
+                    .performScrollToNode(androidx.compose.ui.test.hasContentDescription(part, substring = true))
+            }
+            rule.waitForIdle()
+            Thread.sleep(250)
+        }
+        val dump = runCatching {
+            rule.onRoot().printToString(maxDepth = 100).lines()
+                .filter { "ContentDescription" in it }
+                .joinToString("\n") { it.trim() }
+                .take(2500)
+        }.getOrDefault("")
+        throw AssertionError("Content description not found: '$part'. Screen:\n$dump")
     }
 
     /** Fails when any of the given texts is on screen. Used to keep Settings top level clean. */
@@ -159,15 +185,6 @@ class AppFlowTest {
         rule.onAllNodesWithContentDescription("Back").onFirst().performClick()
         rule.waitForIdle()
 
-        // ------------------------------------------------------------ Calendar: pregnant range
-        tapTab("Calendar")
-        tapText("Mark pregnant dates")
-        waitForText("Pregnant dates")
-        shot("11-pregnant-dialog")
-        tapText("Save")
-        waitForText("Pregnant dates")
-        shot("12-calendar-pregnant-range")
-
         // ------------------------------------------------------------ Charts tab
         tapTab("Cycles")
         waitForText("Charts")
@@ -181,9 +198,52 @@ class AppFlowTest {
         rule.waitForIdle()
         waitForText("Your cycles")
         shot("15-cycles-list")
-        rule.onAllNodesWithContentDescription("Back to charts").onFirst().performClick()
+
+        // ------------------------------------------------------------ Past period and earlier calendar month
+        // Log a period two months back, then move the calendar to that month and find its marks.
+        val today = LocalDate.now()
+        val pastStart = today.minusMonths(2).withDayOfMonth(10)
+        val pastMonthName = pastStart.format(DateTimeFormatter.ofPattern("MMMM", Locale.US))
+        tapText("Log past period")
+        waitForText("Log a past period")
+        var sawDay = false
+        for (i in 0 until 6) {
+            rule.waitForIdle()
+            if (rule.onAllNodesWithContentDescription("10 $pastMonthName", substring = true).fetchSemanticsNodes().isNotEmpty()) {
+                sawDay = true
+                break
+            }
+            rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
+            rule.waitForIdle()
+        }
+        if (!sawDay) throw AssertionError("Could not find 10 $pastMonthName in the past period picker")
+        rule.onAllNodesWithContentDescription("10 $pastMonthName", substring = true).onFirst().performClick()
         rule.waitForIdle()
-        waitForText("Charts")
+        shot("15b-past-period-picker")
+        tapText("Log period")
+        rule.waitForIdle()
+
+        tapTab("Calendar")
+        val monthsBack = ChronoUnit.MONTHS.between(YearMonth.from(today), YearMonth.from(pastStart)).toInt()
+        repeat(monthsBack) {
+            rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
+            rule.waitForIdle()
+        }
+        waitForContentDescription("10 $pastMonthName, period day")
+        shot("15c-calendar-earlier-month")
+        repeat(monthsBack) {
+            rule.onAllNodesWithContentDescription("Next month").onFirst().performClick()
+            rule.waitForIdle()
+        }
+        waitForText("Mark pregnant dates")
+
+        // ------------------------------------------------------------ Calendar: pregnant range (current month)
+        tapText("Mark pregnant dates")
+        waitForText("Pregnant dates")
+        shot("11-pregnant-dialog")
+        tapText("Save")
+        waitForText("Pregnant dates")
+        shot("12-calendar-pregnant-range")
 
         // ------------------------------------------------------------ Settings groups
         tapTab("Settings")
