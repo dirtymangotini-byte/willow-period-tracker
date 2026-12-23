@@ -95,6 +95,8 @@ fun CyclesScreen(
             )
         }
 
+        item { PredictionBasisCard(prediction) }
+
         item {
             WillowCard(contentPadding = PaddingValues(16.dp)) {
                 Row(

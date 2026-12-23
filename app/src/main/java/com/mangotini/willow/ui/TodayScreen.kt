@@ -103,7 +103,8 @@ fun TodayScreen(
                 CountdownCard(
                     label = "Next period",
                     headline = if (prediction.isLate) DateMath.formatDays(prediction.lateDays) + " late" else DateMath.formatCountdown(prediction.daysUntilNextPeriod),
-                    dateText = DateMath.formatShortWithYear(prediction.nextPeriodStart),
+                    dateText = "Estimate " + DateMath.formatDayMonth(prediction.nextPeriodEarliest) + " – " +
+                        DateMath.formatDayMonth(prediction.nextPeriodLatest),
                     accent = WillowColors.Rose,
                     modifier = Modifier.weight(1f)
                 )
@@ -116,7 +117,8 @@ fun TodayScreen(
                 CountdownCard(
                     label = "Ovulation",
                     headline = ovulationHeadline,
-                    dateText = DateMath.formatShortWithYear(prediction.ovulation),
+                    dateText = "Estimate " + DateMath.formatDayMonth(prediction.ovulationEarliest) + " – " +
+                        DateMath.formatDayMonth(prediction.ovulationLatest),
                     accent = WillowColors.Sage,
                     modifier = Modifier.weight(1f)
                 )
@@ -131,6 +133,7 @@ fun TodayScreen(
             )
         }
         item { TipCard(prediction) }
+        item { PredictionBasisCard(prediction) }
         item {
             CycleLengthSourceCard(
                 prediction = prediction,
@@ -140,7 +143,7 @@ fun TodayScreen(
         item { MyCyclesCard(prediction, onOpenCalendar = onOpenCalendar, onOpenCycles = onOpenCycles) }
         item {
             Text(
-                text = "Willow predictions are estimates based on the dates you log. They are not medical advice or contraception.",
+                text = "Willow predictions are estimates based on the dates you log. They are not medical advice, and Willow is not contraception.",
                 style = MaterialTheme.typography.bodySmall,
                 color = WillowColors.Muted,
                 textAlign = TextAlign.Center,
@@ -264,9 +267,9 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
         }
         if (goal == Goal.TRYING_TO_CONCEIVE) {
             val message = if (prediction.chance == PregnancyChance.HIGH) {
-                "Today is one of your most fertile days. Trying every 1–2 days gives the best chance."
+                "Today is inside your estimated fertile window. Trying every 1–2 days gives the best chance."
             } else {
-                "Your fertile window is ${DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)}."
+                "Your fertile window is estimated as ${DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest)}."
             }
             Surface(
                 color = WillowColors.SageSoft,
@@ -348,35 +351,39 @@ private fun FertileWindowCard(prediction: CyclePrediction, goal: Goal) {
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel(text = "Fertile window", color = WillowColors.Sage)
+                SectionLabel(text = "Fertile window · estimate", color = WillowColors.Sage)
                 Text(
-                    text = DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd),
+                    text = DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
                     style = MaterialTheme.typography.titleMedium,
                     color = WillowColors.Ink
                 )
                 Text(
-                    text = "Ovulation predicted on ${DateMath.formatLong(prediction.ovulation)}.",
+                    text = "Most likely ${DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)} · " +
+                        "ovulation estimated around ${DateMath.formatLong(prediction.ovulation)}.",
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted
                 )
             }
             Surface(color = WillowColors.Sand, shape = CircleShape) {
                 Text(
-                    text = "${prediction.chance.label} chance",
+                    text = "${prediction.chance.label} chance (est.)",
                     style = MaterialTheme.typography.labelMedium,
                     color = WillowColors.Plum,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                 )
             }
         }
-        if (goal == Goal.TRYING_TO_CONCEIVE) {
-            Text(
-                text = "Most fertile days are the three days before ovulation and ovulation day itself.",
-                style = MaterialTheme.typography.bodySmall,
-                color = WillowColors.Muted,
-                modifier = Modifier.padding(top = 10.dp)
-            )
-        }
+        Text(
+            text = if (goal == Goal.TRYING_TO_CONCEIVE) {
+                "Most fertile days are the three days before ovulation and ovulation day itself. " +
+                    "This is an estimate, not contraception."
+            } else {
+                "Fertile days are an estimate from your logged dates. They are never certain, and Willow is not contraception."
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 10.dp)
+        )
     }
 }
 

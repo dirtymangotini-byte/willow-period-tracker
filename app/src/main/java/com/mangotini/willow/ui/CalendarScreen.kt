@@ -166,7 +166,9 @@ private fun DayCell(
             when {
                 loggedPeriod -> drawCircle(WillowColors.Rose, radius = radius, center = center)
                 status.isPredictedPeriod -> drawCircle(WillowColors.RoseSoft, radius = radius, center = center)
+                status.isPeriodRange -> drawCircle(WillowColors.RoseSoft.copy(alpha = 0.45f), radius = radius, center = center)
                 status.isFertile -> drawCircle(WillowColors.SageSoft, radius = radius, center = center)
+                status.isFertileRange -> drawCircle(Color(0xFFE6F6F1), radius = radius, center = center)
                 isToday -> drawCircle(WillowColors.PlumSoft, radius = radius, center = center)
             }
 
@@ -237,7 +239,8 @@ private fun CalendarLegend(modifier: Modifier = Modifier) {
     ) {
         LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = "Period")
         LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = "Predicted")
-        LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile")
+        LegendSwatch(fill = WillowColors.SageSoft, ring = WillowColors.SageSoft, dashed = false, label = "Fertile (estimate)")
+        LegendSwatch(fill = WillowColors.RoseSoft.copy(alpha = 0.45f), ring = WillowColors.RoseSoft, dashed = false, label = "Estimate range")
         LegendSwatch(fill = Color.White, ring = WillowColors.Sage, dashed = false, label = "Ovulation")
         LegendSwatch(fill = WillowColors.PlumSoft, ring = WillowColors.PlumSoft, dashed = false, label = "Today")
     }
@@ -308,6 +311,8 @@ private fun ComingUpCard(prediction: CyclePrediction) {
         for (k in 1..3) {
             val cycleStart = start.plusDays(cycleLength * k)
             val cycleEnd = cycleStart.plusDays(periodLength - 1)
+            val rangeStart = start.plusDays(prediction.cycleLengthEarliest.toLong() * k)
+            val rangeEnd = start.plusDays(prediction.cycleLengthLatest.toLong() * k).plusDays(periodLength - 1)
             val ovulation = cycleStart.plusDays(cycleLength - luteal)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -324,7 +329,7 @@ private fun ComingUpCard(prediction: CyclePrediction) {
                         color = WillowColors.Ink
                     )
                     Text(
-                        text = "Period expected · ovulation around ${DateMath.formatShort(ovulation)}",
+                        text = "Estimate ${DateMath.formatRange(rangeStart, rangeEnd)} · ovulation around ${DateMath.formatShort(ovulation)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
