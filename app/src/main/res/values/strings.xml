@@ -4,6 +4,15 @@
     <!-- Shared actions -->
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_close">Close</string>
+    <string name="action_set_time">Set time</string>
+    <string name="action_log_period">Log period</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_see_patterns">See patterns</string>
+    <string name="action_today">Today</string>
     <!-- Help -->
     <string name="help_title">Help</string>
     <string name="help_subtitle">Answers work offline. Nothing is sent anywhere.</string>
@@ -29,17 +38,169 @@
     <!-- Clinician summary -->
     <string name="clinician_title">Clinician summary</string>
     <string name="clinician_subtitle">Pick a date range, then share as text or PDF.</string>
+    <!-- Patterns / clinician links -->
+    <string name="patterns_clinician_button">Clinician summary</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">Reminders</string>
     <string name="settings_reminders_title">Quiet, flexible reminders</string>
     <string name="settings_identity_label">Identity</string>
     <string name="settings_identity_title">How Willow refers to you</string>
     <string name="settings_identity_explainer">Pick pronouns or a plain \'you\' style, hide gendered words, and say who is tracking.</string>
+    <string name="settings_identity_how">How Willow refers to you</string>
+    <string name="settings_identity_hide_title">Hide gendered words</string>
+    <string name="settings_identity_hide_desc">Uses \"person\" and \"people\" instead of woman, women or female.</string>
+    <string name="settings_identity_example">Example: %1$s</string>
+    <string name="settings_identity_who">Who is tracking</string>
+    <string name="settings_identity_note">The wording changes on Today, in Learn and in the clinic summary. Nothing you logged changes.</string>
     <string name="settings_simple_label">Accessibility</string>
     <string name="settings_simple_title">Simple mode</string>
     <string name="settings_simple_explainer">Bigger text, fewer cards, and the extra screens behind one button.</string>
+    <string name="settings_simple_note">Text sizes follow your phone\'s font size setting in both modes, up to the largest size.</string>
     <string name="settings_help_label">Help and diagnostics</string>
     <string name="settings_help_title">Help and diagnostics</string>
-    <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">Clinician summary</string>
+    <string name="settings_help_note">Help answers common questions offline. Diagnostics shows app facts and a short error log kept on this phone only.</string>
+    <string name="action_open_help">Open Help</string>
+    <string name="action_open_diagnostics">Open diagnostics</string>
+    <!-- Flexible reminders card -->
+    <string name="reminders_explainer">All reminders are off until you turn them on. Notifications show no cycle details on the lock screen by default.</string>
+    <string name="reminders_turn_on">Turn reminders back on</string>
+    <string name="reminders_silence_all">Silence all reminders</string>
+    <string name="reminder_period_title">Period expected</string>
+    <string name="reminder_period_sub">Checked each morning. Says the period is coming soon. An estimate only.</string>
+    <string name="reminder_daily_title">Daily log nudge</string>
+    <string name="reminder_daily_sub">A gentle reminder to log how you feel.</string>
+    <string name="reminder_skip_title">Skip when I already logged</string>
+    <string name="reminder_skip_sub">No nudge on a day that already has a log.</string>
+    <string name="reminder_pill_title">Pill or contraception</string>
+    <string name="reminder_pill_sub">A reminder at the time you set. Willow is a reminder only, not contraception.</string>
+    <string name="reminder_appointment_title">Appointment</string>
+    <string name="reminder_appointment_sub">Rings the day before and on the day of an appointment you logged.</string>
+    <string name="reminder_backup_title">Backup reminder</string>
+    <string name="reminder_backup_sub">Rings when your automatic encrypted backup is due. Needs Encrypted local backup turned on.</string>
+    <string name="reminder_quiet_title">Quiet hours</string>
+    <string name="reminder_quiet_sub">A reminder inside quiet hours moves to the end of the window.</string>
+    <string name="reminder_from">From %1$s</string>
+    <string name="reminder_to">To %1$s</string>
+    <string name="reminder_time_button">Time: %1$s</string>
+    <string name="reminder_no_days">No days chosen</string>
+    <string name="reminder_every_day">Every day</string>
+    <plurals name="reminder_days_count">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <string name="reminder_time_period">Period reminder time</string>
+    <string name="reminder_time_daily">Daily log nudge time</string>
+    <string name="reminder_time_pill">Pill reminder time</string>
+    <string name="reminder_time_appointment">Appointment reminder time</string>
+    <string name="reminder_time_backup">Backup reminder time</string>
+    <string name="reminder_time_quiet_start">Quiet hours start</string>
+    <string name="reminder_time_quiet_end">Quiet hours end</string>
+    <string name="reminder_day_mon">M</string>
+    <string name="reminder_day_tue">T</string>
+    <string name="reminder_day_wed">W</string>
+    <string name="reminder_day_thu">T</string>
+    <string name="reminder_day_fri">F</string>
+    <string name="reminder_day_sat">S</string>
+    <string name="reminder_day_sun">S</string>
+    <!-- App lock -->
+    <string name="lock_title">Willow is locked</string>
+    <string name="lock_subtitle">Enter your PIN to see your logs. Nothing is shown until you unlock.</string>
+    <string name="lock_pin_label">PIN</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_unlock_biometric">Unlock with fingerprint or face</string>
+    <string name="lock_wrong_pin">That PIN is not right. Try again.</string>
+    <string name="lock_forgot">Forgot your PIN? Willow cannot recover it. Erase the app data in Android settings to start over.</string>
+    <string name="lock_biometric_title">Unlock Willow</string>
+    <string name="lock_biometric_subtitle">Use your fingerprint or face</string>
+    <string name="lock_biometric_negative">Use PIN</string>
+    <!-- Log a past period dialog -->
+    <string name="log_past_title">Log a past period</string>
+    <string name="log_past_explainer">Pick the first day of the period. Willow marks that day and the next days up to your period length as period days. You can change or delete them later.</string>
+    <string name="log_past_one_month">1 month ago</string>
+    <string name="log_past_one_year">1 year ago</string>
+    <string name="log_past_start_date">Start date: %1$s</string>
+    <!-- Prediction basis card -->
+    <string name="prediction_basis_label">How this is predicted</string>
+    <string name="prediction_basis_ranges">Next period estimate: %1$s. Fertile window estimate: %2$s.</string>
+    <string name="prediction_basis_late">Today is past the middle estimate. That is common when cycles vary. A new period starts when you log it.</string>
+    <string name="prediction_basis_footer">These dates are estimates, not facts. Willow is not contraception.</string>
+    <!-- Cycle length source card -->
+    <string name="cycle_lengths_label">Cycle lengths</string>
+    <string name="cycle_source_history">Using your history: %1$d day cycle, %2$d day period</string>
+    <string name="cycle_source_history_note">Learned from your last complete logged periods. Gaps that look like missed logs are ignored.</string>
+    <string name="cycle_source_use_settings">Use my settings instead</string>
+    <string name="cycle_source_settings">Using your settings: %1$d day cycle, %2$d day period</string>
+    <string name="cycle_source_logs_average">Your logs average a %1$d day cycle and a %2$d day period.</string>
+    <string name="cycle_source_use_history">Use my history</string>
+    <string name="cycle_source_needs_two">After 2 complete logged cycles, Willow will learn your cycle and period lengths here.</string>
+    <!-- Life-stage cards -->
+    <string name="pregnancy_label">Pregnancy · trimester %1$d</string>
+    <string name="pregnancy_due">Due %1$s · %2$s</string>
+    <string name="pregnancy_due_from_period">This due date is worked out from your last period start (%1$s). You can set or change it in Settings.</string>
+    <string name="pregnancy_disclaimer">General information, not medical advice. Your midwife or GP is the best source for your care.</string>
+    <string name="appointments_label">Appointments</string>
+    <string name="appointment_entry">%1$s · %2$s</string>
+    <string name="appointment_edit_hint">To add or change an appointment, open that day in the calendar and use the Appointment field in the detailed log.</string>
+    <string name="appointment_none">No appointment logged yet.</string>
+    <string name="appointment_add_hint">Log a future day, open its detailed log and add an appointment note (for example \"Midwife, 10:30\"). It will show here.</string>
+    <string name="perimenopause_label">Perimenopause</string>
+    <string name="perimenopause_vary_many">Your cycles vary by %1$d days. Changing cycle length is common in perimenopause.</string>
+    <plurals name="perimenopause_vary">
+        <item quantity="one">Your recent cycles vary by %1$d day.</item>
+        <item quantity="other">Your recent cycles vary by %1$d days.</item>
+    </plurals>
+    <string name="perimenopause_vary_none">Log two complete cycles to see how much your cycle changes.</string>
+    <string name="perimenopause_no_signs">No perimenopause signs logged yet. Add them in the detailed log on a day: hot flushes, night sweats, sleep, mood and more.</string>
+    <string name="perimenopause_most_signs">Most logged signs: %1$s</string>
+    <plurals name="perimenopause_sign_days">
+        <item quantity="one">%1$s (%2$d day)</item>
+        <item quantity="other">%1$s (%2$d days)</item>
+    </plurals>
+    <string name="perimenopause_steady_note">Predictions use your logged dates and are less steady when cycles change. That is expected, not a mistake.</string>
+    <string name="contraception_label">Contraception mode</string>
+    <string name="contraception_body">This mode tracks your periods and reminders only. It shows no fertile window and no chance-of-pregnancy estimate.</string>
+    <string name="contraception_note">Willow is not contraception. Talk to a GP, sexual health clinic or pharmacy about birth control that suits you.</string>
+    <!-- Calendar -->
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_subtitle">Tap any past or present day to open its log.</string>
+    <string name="legend_period">Period</string>
+    <string name="legend_predicted">Predicted</string>
+    <string name="legend_fertile">Fertile (estimate)</string>
+    <string name="legend_range">Estimate range</string>
+    <string name="legend_ovulation">Ovulation</string>
+    <string name="calendar_day_status_period">period day</string>
+    <string name="calendar_day_status_predicted">predicted period</string>
+    <string name="calendar_day_status_fertile">fertile day, estimate</string>
+    <string name="calendar_day_status_ovulation">estimated ovulation</string>
+    <string name="calendar_day_status_logged">has a log</string>
+    <string name="calendar_day_status_today">today</string>
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <string name="calendar_this_month">This month</string>
+    <string name="calendar_month_summary">%1$d predicted period days and %2$d fertile days in %3$s.</string>
+    <string name="calendar_month_empty">No predicted period or fertile days in %1$s. Look at a month closer to today.</string>
+    <string name="calendar_coming_up">Coming up</string>
+    <string name="calendar_next_periods">Next predicted periods</string>
+    <string name="calendar_estimate_fertility">Estimate %1$s · ovulation around %2$s</string>
+    <string name="calendar_estimate">Estimate %1$s</string>
+    <!-- Shared components -->
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+    <string name="cd_decrease">Decrease</string>
+    <string name="cd_increase">Increase</string>
+    <string name="cd_date_selected">selected</string>
+    <string name="ring_label">Cycle day</string>
+    <string name="ring_day">Day %1$d</string>
+    <string name="ring_late">Period is late</string>
+    <string name="ring_late_sub">%1$s past predicted</string>
+    <string name="ring_ovulation_in">Ovulation in %1$d days</string>
+    <string name="ring_ovulation_tomorrow">Ovulation tomorrow</string>
+    <string name="ring_ovulation_today">Ovulation today</string>
+    <string name="ring_ovulation_peak">Peak of fertile window</string>
+    <string name="ring_period_today">Period expected today</string>
+    <string name="ring_period_today_sub">Take it easy</string>
+    <string name="ring_period_in">Period in %1$d days</string>
 </resources>

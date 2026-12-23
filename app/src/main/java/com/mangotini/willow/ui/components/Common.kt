@@ -39,6 +39,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -127,7 +133,7 @@ fun LegendDot(color: Color, filled: Boolean, modifier: Modifier = Modifier) {
 fun LogoMark(modifier: Modifier = Modifier) {
     androidx.compose.foundation.Image(
         painter = painterResource(id = R.drawable.ic_willow_mark),
-        contentDescription = null,
+        contentDescription = stringResource(R.string.app_name),
         modifier = modifier
     )
 }
@@ -141,15 +147,15 @@ fun Stepper(
     modifier: Modifier = Modifier,
     canDecrease: Boolean = true,
     canIncrease: Boolean = true,
-    decreaseDescription: String = "Decrease",
-    increaseDescription: String = "Increase"
+    decreaseDescription: String = stringResource(R.string.cd_decrease),
+    increaseDescription: String = stringResource(R.string.cd_increase)
 ) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         IconButton(
             onClick = onDecrease,
             enabled = canDecrease,
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .clip(CircleShape)
                 .background(WillowColors.Sand)
         ) {
@@ -160,13 +166,13 @@ fun Stepper(
             style = MaterialTheme.typography.titleMedium,
             color = WillowColors.Ink,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 14.dp)
+            modifier = Modifier.padding(horizontal = 12.dp)
         )
         IconButton(
             onClick = onIncrease,
             enabled = canIncrease,
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .clip(CircleShape)
                 .background(WillowColors.Sand)
         ) {
@@ -187,15 +193,22 @@ fun MonthHeader(
             text = DateMath.formatMonthYear(month),
             style = MaterialTheme.typography.titleLarge,
             color = WillowColors.Ink,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).semantics { heading() }
         )
-        IconButton(onClick = { onMonthChange(month.minusMonths(1)) }) {
-            Icon(Icons.Rounded.ChevronLeft, contentDescription = "Previous month", tint = WillowColors.Plum)
+        IconButton(
+            onClick = { onMonthChange(month.minusMonths(1)) },
+            modifier = Modifier.size(48.dp)
+        ) {
+            Icon(Icons.Rounded.ChevronLeft, contentDescription = stringResource(R.string.cd_previous_month), tint = WillowColors.Plum)
         }
-        IconButton(onClick = { onMonthChange(month.plusMonths(1)) }, enabled = canGoNext) {
+        IconButton(
+            onClick = { onMonthChange(month.plusMonths(1)) },
+            enabled = canGoNext,
+            modifier = Modifier.size(48.dp)
+        ) {
             Icon(
                 Icons.Rounded.ChevronRight,
-                contentDescription = "Next month",
+                contentDescription = stringResource(R.string.cd_next_month),
                 tint = if (canGoNext) WillowColors.Plum else WillowColors.Line
             )
         }
@@ -238,12 +251,24 @@ fun PickerCalendar(
                             val enabled = maxDate == null || !date.isAfter(maxDate)
                             val isSelected = date == selected
                             val isToday = date == today
+                            val selectedText = stringResource(R.string.cd_date_selected)
+                            val dateLabel = DateMath.formatLong(date)
+                            val stateLabel = when {
+                                isSelected -> dateLabel + ", " + selectedText
+                                isToday -> dateLabel + ", " + stringResource(R.string.calendar_day_status_today)
+                                else -> dateLabel
+                            }
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .clip(CircleShape)
                                     .background(if (isSelected) WillowColors.Plum else Color.Transparent)
                                     .then(if (isToday && !isSelected) Modifier.border(1.5.dp, WillowColors.Plum, CircleShape) else Modifier)
+                                    .semantics {
+                                        contentDescription = stateLabel
+                                        this.selected = isSelected
+                                        stateDescription = if (isSelected) selectedText else ""
+                                    }
                                     .clickable(enabled = enabled) { onSelect(date) },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -333,41 +358,47 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
             drawCircle(color = Color.White, radius = stroke * 0.14f, center = markerPoint)
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            SectionLabel(text = "Cycle day", color = WillowColors.Muted)
+        val dayText = stringResource(R.string.ring_day, prediction.cycleDay)
+        val headline: String
+        val subline: String
+        when {
+            prediction.isLate -> {
+                headline = stringResource(R.string.ring_late)
+                subline = stringResource(R.string.ring_late_sub, DateMath.formatDays(prediction.lateDays))
+            }
+            showFertility && prediction.daysUntilOvulation > 1L -> {
+                headline = stringResource(R.string.ring_ovulation_in, prediction.daysUntilOvulation.toInt())
+                subline = DateMath.formatShort(prediction.ovulation)
+            }
+            showFertility && prediction.daysUntilOvulation == 1L -> {
+                headline = stringResource(R.string.ring_ovulation_tomorrow)
+                subline = DateMath.formatShort(prediction.ovulation)
+            }
+            showFertility && prediction.daysUntilOvulation == 0L -> {
+                headline = stringResource(R.string.ring_ovulation_today)
+                subline = stringResource(R.string.ring_ovulation_peak)
+            }
+            prediction.daysUntilNextPeriod == 0L -> {
+                headline = stringResource(R.string.ring_period_today)
+                subline = stringResource(R.string.ring_period_today_sub)
+            }
+            else -> {
+                headline = stringResource(R.string.ring_period_in, prediction.daysUntilNextPeriod.toInt())
+                subline = DateMath.formatShort(prediction.nextPeriodStart)
+            }
+        }
+        val ringDescription = dayText + ", " + headline + ", " + subline
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.semantics { contentDescription = ringDescription }
+        ) {
+            SectionLabel(text = stringResource(R.string.ring_label), color = WillowColors.Muted)
             Text(
-                text = "Day ${prediction.cycleDay}",
+                text = dayText,
                 style = MaterialTheme.typography.displayMedium,
                 color = WillowColors.Ink
             )
-            val headline: String
-            val subline: String
-            when {
-                prediction.isLate -> {
-                    headline = "Period is late"
-                    subline = "${DateMath.formatDays(prediction.lateDays)} past predicted"
-                }
-                showFertility && prediction.daysUntilOvulation > 1L -> {
-                    headline = "Ovulation in ${prediction.daysUntilOvulation} days"
-                    subline = DateMath.formatShort(prediction.ovulation)
-                }
-                showFertility && prediction.daysUntilOvulation == 1L -> {
-                    headline = "Ovulation tomorrow"
-                    subline = DateMath.formatShort(prediction.ovulation)
-                }
-                showFertility && prediction.daysUntilOvulation == 0L -> {
-                    headline = "Ovulation today"
-                    subline = "Peak of fertile window"
-                }
-                prediction.daysUntilNextPeriod == 0L -> {
-                    headline = "Period expected today"
-                    subline = "Take it easy"
-                }
-                else -> {
-                    headline = "Period in ${prediction.daysUntilNextPeriod} days"
-                    subline = DateMath.formatShort(prediction.nextPeriodStart)
-                }
-            }
             Text(
                 text = headline,
                 style = MaterialTheme.typography.titleSmall,
