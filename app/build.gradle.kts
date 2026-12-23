@@ -5,6 +5,10 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// The GitHub Actions run number is embedded so the in-app updater can tell a newer
+// build of the same version apart. Local builds get 0.
+val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
+
 android {
     namespace = "com.mangotini.willow"
     compileSdk = 36
@@ -13,8 +17,20 @@ android {
         applicationId = "com.mangotini.willow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
+        buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
+    }
+
+    // A fixed debug key, committed in the repo, so every GitHub Actions APK has the same
+    // signature and the in-app updater can install over the previous build.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("willow-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

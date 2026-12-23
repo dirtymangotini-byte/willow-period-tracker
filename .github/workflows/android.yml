@@ -68,6 +68,15 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      # The in-app updater reads the version marker line below from the release body.
+      - name: Read app version
+        id: version
+        run: |
+          version_name=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
+          version_code=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)
+          echo "name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "code=$version_code" >> "$GITHUB_OUTPUT"
+
       # Same idea as the other Android builds: every green main build also lands
       # on the android-latest release so there is one stable download link.
       - name: Publish to android-latest release
@@ -77,8 +86,10 @@ jobs:
           tag_name: android-latest
           name: Willow Period Tracker — Android APK
           body: |
-            Debug build from run ${{ github.run_number }} (commit ${{ github.sha }}).
+            Version ${{ steps.version.outputs.name }} · build ${{ github.run_number }}
 
-            Built by GitHub Actions. Install with `adb install willow-period-tracker-debug.apk`, or copy the file to an Android 8.0+ phone and open it.
+            Debug build of Willow for Android, from run ${{ github.run_number }} (commit ${{ github.sha }}).
+
+            Built by GitHub Actions. Install with `adb install willow-period-tracker-debug.apk`, or copy the file to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
           files: willow-period-tracker-debug.apk
           fail_on_unmatched_files: true

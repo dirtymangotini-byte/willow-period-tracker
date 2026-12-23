@@ -4,6 +4,14 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Used only by the in-app updater: check GitHub Releases and download the APK.
+         All other features work with no network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets Willow open the Android package installer for its own downloaded update.
+         Android asks the user to allow installs from Willow, and Willow never installs
+         anything unless the user taps Update. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <!-- Health Connect (on-device health store). No internet permission is needed or used. -->
     <uses-permission android:name="android.permission.health.READ_MENSTRUATION" />
     <uses-permission android:name="android.permission.health.WRITE_MENSTRUATION" />
@@ -25,6 +33,11 @@
     <!-- Lets Willow see whether the Health Connect app is installed on Android 11 and newer. -->
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Lets Willow find the Android package installer for its own update. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+        </intent>
     </queries>
 
     <application

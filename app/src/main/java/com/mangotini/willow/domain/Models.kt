@@ -66,7 +66,8 @@ data class CycleProfile(
     val lastPeriodStart: LocalDate,
     val averageCycleLength: Int = 28,
     val periodLength: Int = 5,
-    val lutealPhase: Int = 14
+    val lutealPhase: Int = 14,
+    val learnFromHistory: Boolean = true
 )
 
 /** One menstrual cycle, from the first period day to the day before the next period starts. */
@@ -103,6 +104,8 @@ data class CyclePrediction(
     val isLate: Boolean,
     val lateDays: Int,
     val chance: PregnancyChance,
+    /** True when the effective lengths above come from logged history instead of settings. */
+    val usingHistory: Boolean,
     val insights: CycleInsights,
     val cycles: List<CycleRecord>
 )

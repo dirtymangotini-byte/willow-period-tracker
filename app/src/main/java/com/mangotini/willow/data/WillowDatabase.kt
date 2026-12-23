@@ -25,6 +25,9 @@ interface DayLogDao {
     @Upsert
     suspend fun upsertAll(logs: List<DayLogEntity>)
 
+    @Query("DELETE FROM day_logs WHERE epochDay = :epochDay")
+    suspend fun delete(epochDay: Long)
+
     @Query("DELETE FROM day_logs")
     suspend fun clear()
 }
