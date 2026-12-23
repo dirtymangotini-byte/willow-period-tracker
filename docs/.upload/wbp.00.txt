@@ -1,0 +1,166 @@
+# Build prompt: real import, safer predictions, off-phone encrypted backup
+
+**Paste this whole file into the Willow app chat.** It is a build-ready brief for the three top priorities in [Edition 2 of the Willow review](willow-current-vs-market.md).
+
+**Baseline:** public Willow repo at commit `b4f655b`, version 1.4.0 (versionCode 5).  
+**Date:** 23 December 2026.  
+**Scope:** only the three workstreams below. Do not start the other six priorities in Edition 2.
+
+---
+
+## 1. Ground rules
+
+1. Keep Willow offline and local-only. No account, no ads, no cloud service, no paid API, no analytics and no new network call. Do not add a backend for backup or import.
+2. Keep the existing Android stack: Kotlin, Compose, Room, DataStore, Health Connect and biometric. Keep `minSdk 26`.
+3. Import and backup read files through Android's system file picker and Storage Access Framework (SAF). The user chooses every file and folder. Willow never scans storage on its own.
+4. Do not change the encrypted backup format. Reuse `EncryptedBackup` and `BackupCodec` as they are. An existing `.willowbackup` file must still open.
+5. Do not commit a real user export. Build tests from the small synthetic fixtures in this prompt.
+6. Put every new user-facing string in `app/src/main/res/values/strings.xml`. Move each changed hard-coded string listed in this prompt into `strings.xml` at the same time. Use the exact copy in the tables. Do not reword it.
+7. Add these runtime dependencies and one test-only dependency. Do not add other libraries:
+   - `implementation("androidx.documentfile:documentfile:1.0.1")`
+   - `implementation("net.lingala.zip4j:zip4j:2.11.5")`
+   - `implementation("androidx.work:work-runtime-ktx:2.10.0")`
+   - `testImplementation("androidx.work:work-testing:2.10.0")`
+8. Run the checks in section 6 before you report back. Report what passed and what you could not check on a device.
+
+**Definition of done:** all three workstreams work end to end; the listed acceptance tests exist and pass; the copy table is applied exactly; no out-of-scope item is started.
+
+---
+
+## 2. Baseline map
+
+| Area | Current code | What this prompt changes |
+|---|---|---|
+| Import UI | `ui/ImportScreen.kt`: paste-only CSV. Says Flo, Clue and Apple exports can be copied and pasted. | Add file picker. Add Flo, Clue and Apple parsers. Keep CSV paste and column mapping. |
+| CSV import | `domain/TrackerImport.kt`: `parse`, `detectSource`, `guess*Column`, `buildLogs`, `merge`. | Keep CSV functions. Add structured file import. Make `merge` fill every empty field. |
+| Predictions | `domain/CyclePredictor.kt`, `domain/Models.kt`, `ui/TodayScreen.kt`, `ui/PredictionBasisCard.kt`, `ui/CalendarScreen.kt`, `ui/components/Common.kt`. | Remove the chance score and "late" counter. Hide fertile and ovulation estimates when history is irregular. Replace "Most likely" and single-day ovulation copy with ranges. |
+| Summaries | `domain/ClinicSummary.kt`, `domain/DataSummary.kt`, `domain/Tips.kt`. | Use the same safe wording and suppress fertile estimates when irregular. |
+| Backup core | `data/EncryptedBackup.kt`: `EncryptedBackup`, `AutoBackup`. `security/PassphraseVault.kt`. | Keep the envelope. Add a folder copy, restore path and schedule. |
+| Backup UI/state | `ui/SettingsTail.kt`, `ui/SettingsScreen.kt`, `MainViewModel.kt`, `data/ProfileRepository.kt`. | Add folder choice, folder status, "Back up now", warning state and new copy. |
+| Help | `domain/HelpContent.kt`. | Replace the import and backup answers. |
+
+---
+
+## 3. Workstream A: real Flo, Clue and Apple Health import
+
+### A1. User flow
+
+Keep the screen title **"Import from another tracker"**. Change the flow to this order:
+
+1. The user taps **"Choose file"**. The system file picker opens with `ActivityResultContracts.OpenDocument()` and MIME type `*/*`. (Export files often arrive as `application/octet-stream`, so a narrow MIME filter hides them.)
+2. Read the file on a background thread (`Dispatchers.IO`). Do not block the UI. Show a progress row while a large Apple ZIP is reading.
+3. Detect the format from the file content, not only the file name:
+   - ZIP signature `PK` and an entry ending in `export.xml` → Apple Health.
+   - ZIP signature `PK` with an entry ending in `measurements.json` or `cycle_settings.json` → Clue ZIP.
+   - ZIP signature `PK` that cannot be listed without a password → Clue ZIP. Ask for the password if the ZIP needs one. Apple exports are not encrypted, so a ZIP that needs a password is treated as Clue.
+   - Any other ZIP that cannot be listed or has no matching entry → send it to the Apple ZIP check, which returns `import_error_apple_zip`. This keeps a ZIP with only `other.xml` on the Apple error path.
+   - JSON whose text contains `operationalData` or `pointEventsManualData` or `point_events_manual_v2` → Flo JSON. Accept a top-level array only if its objects look like Clue measurements (`date` + `type` + `value`).
+   - JSON with a top-level array, or an object with `data` or `measurements`, → Clue JSON.
+   - XML that contains `<HealthData` → raw Apple `export.xml`.
+   - Bytes that start with `%PDF` → return `Failed` with `import_error_apple_pdf`. Apple Cycle History is the common PDF case.
+   - `.csv`, or text with a first line that matches the existing CSV parser → put the text in the existing CSV box and use the existing **"Check the columns"** step.
+   - A Flo `.txt` export is plain text, not structured data. If a `.txt` file is not JSON and not CSV, show `import_error_flo_txt` and tell the user to request JSON from Flo. Do not try to guess a Flo TXT layout.
+4. For a structured file, skip the column mapping step and go straight to the preview. The preview heading is **"Step 2 · Preview"**. For CSV, keep **"Step 2 · Check the columns"** and **"Step 3 · Preview"**.
+5. The preview shows: source name, day count, period count, first and last date, how many items went into notes, how many rows were skipped, and how many values were not supported. List the first 14 days. For each day, list every imported field in plain words, for example "Medium flow · Cramps · Happy · Egg white · Positive test · Note".
+6. The user taps one confirm button: **"Import N days"**. Call `viewModel.importLogs(logs)`. Show the toast "Imported N days" and return. Do not save anything before the confirm tap.
+7. Cancelling the picker or the password dialog leaves the screen unchanged.
+
+Keep the existing paste box below the file button, under a label **"Or paste a CSV"**. It still uses the 200,000-character limit and the existing mapping UI.
+
+### A2. Contracts and limits
+
+Add a new file `domain/TrackerFileImport.kt` with these public shapes (names are a guide; keep the behavior exact):
+
+```kotlin
+sealed interface FileImportResult {
+    data class Preview(
+        val source: ImportSource,      // FLO, CLUE, APPLE_HEALTH
+        val logs: List<DayLog>,
+        val skipped: Int,              // rows or values dropped because of bad date/range
+        val keptInNotes: Int,          // values with no Willow field, saved as note text
+        val dayCount: Int,
+        val periodDayCount: Int,
+        val firstDate: LocalDate?,
+        val lastDate: LocalDate?
+    ) : FileImportResult
+    data class NeedPassword(val displayName: String) : FileImportResult
+    data class Failed(val message: String) : FileImportResult
+}
+
+object TrackerFileImport {
+    fun read(displayName: String, open: () -> InputStream, password: String? = null): FileImportResult
+}
+```
+
+`ImportPreview` in `TrackerImport.kt` gets two defaulted fields so existing CSV tests keep compiling:
+
+```kotlin
+val keptInNotes: Int = 0,
+val unsupported: Int = 0
+```
+
+Rules for all formats:
+
+- Only import dates on or before `LocalDate.now()`.
+- Skip impossible dates. Count one skipped row for each bad date or bad period start.
+- Future dates: skip a future event or measurement record and count it in `skipped`. For a period or multi-day flow span that crosses today, fill only dates up to today and count one skipped row for the cut span. Skip a whole period cycle whose start is in the future and count one skipped row.
+- Merge values for the same date into one `DayLog`. A real flow level beats Spotting on the same day. If two real flow levels occur on one day, the heavier one wins.
+- Do not create a day with no usable field. Drop "Everything fine" and "No sex" values and do not count them as skipped.
+- `note` is capped at 1,000 characters, the same as the manual log. Join multiple note parts with a newline.
+- Parse on the phone only. Do not copy the picked file into app storage. For Clue ZIP, extract only `measurements.json` in memory and never write the JSON to disk.
+- Limits:
+  - Flo or Clue JSON text: 20 MB. Over that → error **"This file is too large to import on this phone."**
+  - Clue ZIP entry `measurements.json`: 20 MB uncompressed. Reject larger entries.
+  - Total imported days: 15,000. Stop and report **"This file has more than 15,000 days. Import a smaller date range."**
+  - A filled period from cycle start/end: at most 15 days. Cut longer cycles at 15 days and count one skipped period.
+  - Apple XML: stream it. Never read the whole XML into a string. Cap the total at 2,000,000 `<Record>` elements; if the cap is hit, stop and show **"This Apple export is too large to import on this phone."**
+
+### A3. Flo JSON mapping
+
+Accept these three layouts from real Flo exports:
+
+- `operationalData.cycles[]`, `operationalData.point_events_manual_v2[]`, `operationalData.notes[]`
+- Top-level `point_events_manual_v2[]` with `operationalData.cycles[]`
+- `pointEventsManualData.point_events_manual_v2[]` with `operationalData.cycles[]` and `operationalData.notes[]`
+
+**Ignore `predictions` everywhere.** Never import `operationalData.predictions` or a top-level `predictions` object. This is a safety rule.
+
+**Cycles.** For each valid cycle:
+
+- `period_start_date` → start date. It may be `"2024-01-03"`, `"2024-01-03 00:00:00"` or `"2024-01-03 00:00:00.0"`. Take the first 10 characters and parse `yyyy-MM-dd`.
+- `period_end_date` → end date in the same shapes. Null or missing means the period is open. Use the start day only. An end before the start is a bad cycle: skip it and count one skipped row.
+- Fill each date from start through end (max 15 days) with **Medium** flow, then replace a day's flow from `period_intensity` if present.
+- `period_intensity` can be a JSON string such as `"{\"0\": 3, \"1\": 1, \"2\": 2}"` or an object/array. Keys are 0-based day offsets from start. Value map: `0` → Spotting, `1` → Light, `2` → Medium, `3` → Heavy. Missing or unknown value → Medium.
+- A flow event (below) on the same day replaces the cycle flow. Real flow beats Spotting.
+
+**Events.** Read all three event paths and combine them. Each event has `category`, `subcategory`, `date`, `local_date` and sometimes a numeric `value`.
+
+- Use the first 10 characters of `local_date` when present and valid. Else use the first 10 characters of `date`. A bad date counts one skipped row.
+- Normalise tokens for matching: lowercase, split CamelCase, replace spaces, `-` and `/` with `_`, and drop punctuation. `TenderBreasts` → `tender_breasts`; `Mood Swings` → `mood_swings`.
+- Map categories and values as follows. Any unmatched value goes into the day note as `"Flo: <Category label>: <value in words>"` (for example `"Flo: Symptom: Abdominal pain"`). Count it in `keptInNotes`. Do not invent a field.
+
+| Flo category | Flo subcategory / value | Willow field |
+|---|---|---|
+| `period` | `light`; value `1` | `flow = LIGHT` |
+| `period` | `medium`; value `2` | `flow = MEDIUM` |
+| `period` | `heavy`, `very_heavy`, `super_heavy`; value `3` or more | `flow = HEAVY` |
+| `period` | `spotting`; value `0` | `flow = SPOTTING` |
+| `symptom`, `pain` | `cramps`, `drawing_pain` | symptoms + `"Cramps"` |
+| `symptom` | `headache`, `migraine` | symptoms + `"Headache"` |
+| `symptom` | `bloating` | symptoms + `"Bloating"` |
+| `symptom` | `tender_breasts` | symptoms + `"Tender breasts"` |
+| `symptom` | `backache`, `lower_back_pain` | symptoms + `"Backache"` |
+| `symptom` | `fatigue`, `tiredness` | symptoms + `"Fatigue"` |
+| `symptom` | `acne` | symptoms + `"Acne"` |
+| `symptom` | `cravings`, `food_cravings` | symptoms + `"Cravings"` |
+| `symptom` | `nausea`, `nauseous` | symptoms + `"Nausea"` |
+| `symptom` | `dizziness` | symptoms + `"Dizziness"` |
+| `symptom` | `diarrhea`, `diarrhoea` | symptoms + `"Diarrhea"` |
+| `symptom` | `constipation` | symptoms + `"Constipation"` |
+| `symptom` | `insomnia` | symptoms + `"Insomnia"` |
+| `symptom` | `everything_fine` | Drop this item. Do not add a note. |
+| `mood` | `happy` | moods + `"Happy"` |
+| `mood` | `sad`, `depressed` | moods + `"Sad"` |
+| `mood` | `anxious`, `panic`, `nervous` | moods + `"Anxious"` |
+| `mood` | `irritable`, `angry`, `irritated` | moods + `"Irritable"` |
+| `mood` | `mood_swings`, `swings` | moods + `"Mood swings"` |
