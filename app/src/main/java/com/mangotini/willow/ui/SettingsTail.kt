@@ -116,7 +116,9 @@ internal fun LazyListScope.settingsTailItems(
     onChangePin: () -> Unit,
     onEnableBackup: () -> Unit,
     showLogGroups: Boolean = false,
-    onOpenLogGroups: () -> Unit = {}
+    onOpenLogGroups: () -> Unit = {},
+    onOpenCustomSymptoms: () -> Unit = {},
+    onOpenCustomMoods: () -> Unit = {}
 ) {
         // ------------------------------------------------------------------ App lock
         if (section == "PRIVACY_LOCK") item {
@@ -517,6 +519,22 @@ internal fun LazyListScope.settingsTailItems(
                         Spacer(modifier = Modifier.width(12.dp))
                     },
                     onClick = onOpenImport
+                )
+            }
+        }
+
+        // ------------------------------------------------------------------ Custom symptoms and moods
+        if (section == "LOGGING" && !showLogGroups) item(key = "settings_custom_entries_card") {
+            WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 8.dp)) {
+                WillowRow(
+                    title = stringResource(R.string.custom_open_symptoms),
+                    subtitle = stringResource(R.string.custom_open_sub),
+                    onClick = onOpenCustomSymptoms
+                )
+                WillowRow(
+                    title = stringResource(R.string.custom_open_moods),
+                    subtitle = stringResource(R.string.custom_open_sub),
+                    onClick = onOpenCustomMoods
                 )
             }
         }

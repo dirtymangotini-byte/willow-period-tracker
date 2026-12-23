@@ -3,6 +3,7 @@ package com.mangotini.willow
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -34,7 +35,22 @@ class MainActivity : FragmentActivity() {
         )
         setContent {
             WillowTheme {
-                WillowRoot(viewModel = viewModel)
+                WillowRoot(
+                    viewModel = viewModel,
+                    onSecureChange = { secure -> applySecureFlag(secure) }
+                )
+            }
+        }
+    }
+
+    /** Adds or clears FLAG_SECURE on the window: blank app-switcher card and no screenshots. */
+    private fun applySecureFlag(secure: Boolean) {
+        runOnUiThread {
+            if (window == null) return@runOnUiThread
+            if (secure) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
         }
     }
@@ -47,6 +63,10 @@ class MainActivity : FragmentActivity() {
 
     override fun onStop() {
         super.onStop()
+        // Keep the app-switcher card blank while Willow is in the background too.
+        if (viewModel.state.value.privacy.blockScreenshots) {
+            applySecureFlag(true)
+        }
         viewModel.onAppBackground()
     }
 

@@ -39,7 +39,9 @@ object ClinicSummary {
         val summary = mutableListOf<String>()
         summary += AppStrings.get(R.string.clinic_as_of, DateMath.formatFull(today))
         summary += AppStrings.get(R.string.clinic_goal_in_app, goal.title)
-        summary += AppStrings.get(R.string.clinic_last_period_started, DateMath.formatFull(prediction.cycleStart))
+        val recordedTag = AppStrings.get(R.string.clinician_source_recorded)
+        summary += AppStrings.get(R.string.clinic_last_period_started, DateMath.formatFull(prediction.cycleStart)) +
+            " ($recordedTag)"
         summary += AppStrings.get(
             R.string.clinic_avg_cycle,
             prediction.effectiveCycleLength,
@@ -54,16 +56,16 @@ object ClinicSummary {
             else -> AppStrings.get(R.string.clinic_variation_not_enough)
         }
         summary += AppStrings.get(R.string.clinic_logged_cycles, insights.cycleCount)
-        summary += AppStrings.get(
-            R.string.clinic_next_period_estimate,
-            DateMath.formatRange(prediction.nextPeriodEarliest, prediction.nextPeriodLatest),
-            DateMath.formatShortWithYear(prediction.nextPeriodStart)
-        )
-        summary += AppStrings.get(
-            R.string.clinic_fertile_estimate,
-            DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
-            DateMath.formatShort(prediction.ovulation)
-        )
+        // Range first, then the single most likely date, labelled Estimated. When the honest
+        // forecast rule refuses, no date is written and the plain reason is given instead.
+        summary += ForecastWording.clinicianNextPeriodLine(prediction)
+        if (prediction.forecastable) {
+            summary += AppStrings.get(
+                R.string.clinic_fertile_estimate,
+                DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
+                DateMath.formatShort(prediction.ovulation)
+            )
+        }
         summary += AppStrings.get(R.string.clinic_estimate_confidence, prediction.certainty.label)
         summary += prediction.explanation
         prediction.irregularNote?.let { summary += AppStrings.get(R.string.clinic_note_prefix, it) }
@@ -76,7 +78,7 @@ object ClinicSummary {
                     ?: AppStrings.get(R.string.clinic_ongoing)
                 AppStrings.get(
                     R.string.clinic_cycle_line,
-                    DateMath.formatFull(cycle.start),
+                    DateMath.formatFull(cycle.start) + " ($recordedTag)",
                     length,
                     cycle.periodLengthDays
                 )

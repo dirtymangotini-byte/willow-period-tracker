@@ -53,6 +53,7 @@ import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.ForecastWording
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.Phase
@@ -145,7 +146,8 @@ fun TodayScreen(
             item {
                 HeroCard(
                     prediction = prediction,
-                    goal = goal
+                    goal = goal,
+                    periodStartRecorded = state.logs[prediction.cycleStart]?.isPeriodDay == true
                 )
             }
             item {
@@ -154,43 +156,50 @@ fun TodayScreen(
                     onOpenLog = { onOpenLog(today) }
                 )
             }
+            if (!prediction.forecastable) {
+                // Honest forecast: no date is invented. Say why and what will help instead.
+                item { ForecastRefusalCard(prediction) }
+            }
             if (!simpleMode) {
-                item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CountdownCard(
-                            label = stringResource(R.string.today_next_period),
-                            headline = if (prediction.isLate) {
+                if (prediction.forecastable) {
+                    item {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            val nextPeriodCountdown = if (prediction.isLate) {
                                 stringResource(R.string.today_days_late, DateMath.formatDays(prediction.lateDays))
                             } else {
                                 DateMath.formatCountdown(prediction.daysUntilNextPeriod)
-                            },
-                            dateText = stringResource(
-                                R.string.today_estimate_range,
-                                DateMath.formatDayMonth(prediction.nextPeriodEarliest),
-                                DateMath.formatDayMonth(prediction.nextPeriodLatest)
-                            ),
-                            accent = WillowColors.RoseText,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (goal.showsFertility) {
-                            val daysAgo = (-prediction.daysUntilOvulation).toInt()
-                            val ovulationHeadline = when {
-                                prediction.daysUntilOvulation > 1L -> stringResource(R.string.today_in_days, prediction.daysUntilOvulation.toInt())
-                                prediction.daysUntilOvulation == 1L -> stringResource(R.string.today_tomorrow)
-                                prediction.daysUntilOvulation == 0L -> stringResource(R.string.today_today)
-                                else -> pluralStringResource(R.plurals.today_days_ago, daysAgo, daysAgo)
                             }
                             CountdownCard(
-                                label = stringResource(R.string.legend_ovulation),
-                                headline = ovulationHeadline,
-                                dateText = stringResource(
-                                    R.string.today_most_likely,
-                                    DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd),
-                                    DateMath.formatLong(prediction.ovulation)
-                                ),
-                                accent = WillowColors.SageText,
+                                label = stringResource(R.string.today_next_period),
+                                headline = ForecastWording.periodRangeLine(prediction),
+                                dateText = ForecastWording.mostLikelyLine(prediction) + "\n" + nextPeriodCountdown,
+                                accent = WillowColors.RoseText,
+                                estimated = true,
                                 modifier = Modifier.weight(1f)
                             )
+                            if (goal.showsFertility) {
+                                val daysAgo = (-prediction.daysUntilOvulation).toInt()
+                                val ovulationHeadline = when {
+                                    prediction.daysUntilOvulation > 1L -> stringResource(R.string.today_in_days, prediction.daysUntilOvulation.toInt())
+                                    prediction.daysUntilOvulation == 1L -> stringResource(R.string.today_tomorrow)
+                                    prediction.daysUntilOvulation == 0L -> stringResource(R.string.today_today)
+                                    else -> pluralStringResource(R.plurals.today_days_ago, daysAgo, daysAgo)
+                                }
+                                CountdownCard(
+                                    label = stringResource(R.string.legend_ovulation),
+                                    headline = ovulationHeadline,
+                                    dateText = stringResource(
+                                        R.string.today_fertile_estimated,
+                                        DateMath.formatRange(prediction.fertileStart, prediction.fertileEnd)
+                                    ) + "\n" + stringResource(
+                                        R.string.today_ovulation_estimated,
+                                        DateMath.formatLong(prediction.ovulation)
+                                    ),
+                                    accent = WillowColors.SageText,
+                                    estimated = true,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     }
                 }
@@ -289,12 +298,14 @@ private fun PredictionDisclosureRow(
                 color = WillowColors.Ink,
                 modifier = Modifier.weight(1f)
             )
-            Text(
-                text = prediction.certainty.label,
-                style = MaterialTheme.typography.labelMedium,
-                color = WillowColors.Muted,
-                modifier = Modifier.padding(end = 6.dp)
-            )
+            if (prediction.forecastable) {
+                Text(
+                    text = prediction.certainty.label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(end = 6.dp)
+                )
+            }
             Icon(
                 if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                 contentDescription = null,
@@ -334,7 +345,11 @@ private fun TodayHeader(today: LocalDate) {
 }
 
 @Composable
-private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
+private fun HeroCard(
+    prediction: CyclePrediction,
+    goal: Goal,
+    periodStartRecorded: Boolean = false
+) {
     val shape = MaterialTheme.shapes.extraLarge
     Column(
         modifier = Modifier
@@ -354,8 +369,12 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             PhasePill(prediction.phase)
+            if (periodStartRecorded && prediction.phase == Phase.PERIOD) {
+                Spacer(modifier = Modifier.width(8.dp))
+                RecordedTag()
+            }
             Spacer(modifier = Modifier.weight(1f))
-            if (goal.showsFertility) {
+            if (goal.showsFertility && prediction.forecastable) {
                 Text(
                     text = stringResource(R.string.today_chance_of_pregnancy, prediction.chance.label),
                     style = MaterialTheme.typography.labelMedium,
@@ -374,12 +393,42 @@ private fun HeroCard(prediction: CyclePrediction, goal: Goal) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             RingLegendItem(WillowColors.Rose, filled = true, label = stringResource(R.string.legend_period))
-            if (goal.showsFertility) {
-                RingLegendItem(WillowColors.SageSoft, filled = true, label = stringResource(R.string.today_fertile))
-                RingLegendItem(WillowColors.Sage, filled = false, label = stringResource(R.string.legend_ovulation))
+            if (goal.showsFertility && prediction.forecastable) {
+                RingLegendItem(WillowColors.SageSoft, filled = true, dashed = true, label = stringResource(R.string.today_fertile))
+                RingLegendItem(WillowColors.Sage, filled = false, dashed = true, label = stringResource(R.string.legend_ovulation))
+            }
+            if (prediction.forecastable) {
+                RingLegendItem(WillowColors.Sage, filled = false, dashed = true, label = stringResource(R.string.label_estimated))
             }
         }
-        if (goal == Goal.TRYING_TO_CONCEIVE) {
+        if (prediction.forecastable) {
+            // Range first, then the single most likely date, both labelled Estimated.
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SectionLabel(text = stringResource(R.string.today_next_period), color = WillowColors.RoseText)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    EstimatedTag()
+                }
+                Text(
+                    text = ForecastWording.periodRangeLine(prediction),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = WillowColors.Ink,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Text(
+                    text = ForecastWording.mostLikelyLine(prediction),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Muted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
+            }
+        }
+        if (goal == Goal.TRYING_TO_CONCEIVE && prediction.forecastable) {
             val message = if (prediction.chance == PregnancyChance.HIGH) {
                 stringResource(R.string.today_ttc_fertile_now)
             } else {
@@ -420,11 +469,85 @@ private fun PhasePill(phase: Phase) {
 }
 
 @Composable
-private fun RingLegendItem(color: Color, filled: Boolean, label: String) {
+private fun RingLegendItem(color: Color, filled: Boolean, label: String, dashed: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LegendDot(color = color, filled = filled)
+        if (dashed) {
+            LegendDashedDot(color = color)
+        } else {
+            LegendDot(color = color, filled = filled)
+        }
         Spacer(modifier = Modifier.width(5.dp))
         Text(text = label, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+    }
+}
+
+/** Small dashed ring for estimated items in the ring legend. Same palette, dashed = estimated. */
+@Composable
+private fun LegendDashedDot(color: Color) {
+    androidx.compose.foundation.Canvas(modifier = Modifier.size(14.dp)) {
+        val stroke = 2.dp.toPx()
+        drawCircle(
+            color = color,
+            radius = size.minDimension / 2 - stroke / 2,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(
+                width = stroke,
+                pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
+                    floatArrayOf(3.dp.toPx(), 2.5.dp.toPx()),
+                    0f
+                )
+            )
+        )
+    }
+}
+
+/** Small pill that marks where a value came from. */
+@Composable
+private fun SourceTag(text: String, foreground: Color) {
+    Surface(color = WillowColors.Sand, shape = CircleShape) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = foreground,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+        )
+    }
+}
+
+@Composable
+private fun RecordedTag() {
+    SourceTag(text = stringResource(R.string.label_recorded), foreground = WillowColors.Ink)
+}
+
+@Composable
+private fun EstimatedTag() {
+    SourceTag(text = stringResource(R.string.label_estimated), foreground = WillowColors.AmberText)
+}
+
+/** Honest forecast refusal: plain sentence naming the history, then what will help. No date. */
+@Composable
+private fun ForecastRefusalCard(prediction: CyclePrediction) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.forecast_refused_title), color = WillowColors.AmberText)
+        Text(
+            text = ForecastWording.refusalReason(prediction).orEmpty(),
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        ForecastWording.refusalHelp(prediction)?.let { help ->
+            Text(
+                text = help,
+                style = MaterialTheme.typography.bodyMedium,
+                color = WillowColors.Muted,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+        Text(
+            text = stringResource(R.string.forecast_refused_calendar_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }
 
@@ -434,10 +557,14 @@ private fun CountdownCard(
     headline: String,
     dateText: String,
     accent: Color,
+    estimated: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     WillowCard(modifier = modifier, contentPadding = PaddingValues(16.dp)) {
-        SectionLabel(text = label, color = accent)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(text = label, color = accent, modifier = Modifier.weight(1f))
+            if (estimated) EstimatedTag()
+        }
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = headline,
@@ -467,7 +594,13 @@ private fun DailyLogPromptCard(todayLog: DayLog?, onOpenLog: () -> Unit) {
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel(text = stringResource(R.string.today_daily_log_label))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SectionLabel(text = stringResource(R.string.today_daily_log_label))
+                    if (logged) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        RecordedTag()
+                    }
+                }
                 Text(
                     text = if (logged) stringResource(R.string.today_todays_log) else stringResource(R.string.today_how_are_you),
                     style = MaterialTheme.typography.titleMedium,

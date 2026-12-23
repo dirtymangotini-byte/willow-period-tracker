@@ -199,7 +199,20 @@ data class CyclePrediction(
     /** Number of complete cycle lengths used for the learned average. */
     val cyclesUsed: Int = 0,
     /** Pregnant date ranges. Predictions stay off inside them. */
-    val pregnantRanges: List<PregnantRange> = emptyList()
+    val pregnantRanges: List<PregnantRange> = emptyList(),
+    /**
+     * True only when the honest-forecast rule allows a predicted date:
+     * at least [CyclePredictor.MIN_FORECAST_CYCLES] complete cycles are logged and the spread of
+     * their lengths is at most [CyclePredictor.MAX_FORECAST_VARIATION_DAYS] days.
+     * When false, no predicted date may be shown anywhere; the UI explains why instead.
+     */
+    val forecastable: Boolean = true,
+    /** Complete cycles used for the forecast rule, shown in the refusal sentence. */
+    val blockedCyclesLogged: Int = 0,
+    /** How many more complete cycles are needed to reach [CyclePredictor.MIN_FORECAST_CYCLES]. */
+    val blockedCyclesNeeded: Int = 0,
+    /** Spread in days between the shortest and longest recent complete cycle lengths. */
+    val variationDays: Int = 0
 )
 
 /**

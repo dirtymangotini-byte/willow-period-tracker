@@ -198,4 +198,29 @@ object LogOptions {
 
     fun severityLabel(level: Int?): String =
         if (level == null || level !in 1..3) AppStrings.get(R.string.opt_none) else AppStrings.get(severityLabels[level - 1])
+
+    /** One chip choice in the log: either a built-in option or a user-defined custom entry. */
+    data class LogChoice(
+        val value: String,
+        val label: String,
+        val icon: String? = null,
+        val colorHex: String? = null,
+        val custom: Boolean = false
+    )
+
+    /** Built-in symptoms first, then the visible custom symptoms in the user's order. */
+    fun symptomChoices(customEntries: List<CustomEntry>): List<LogChoice> =
+        symptoms.map { LogChoice(value = it, label = symptomLabel(it)) } +
+            customEntries
+                .filter { it.kind == CustomKind.SYMPTOM && !it.hidden }
+                .sortedWith(compareBy<CustomEntry> { it.position }.thenBy { it.id })
+                .map { LogChoice(value = it.name, label = it.name, icon = it.icon, colorHex = it.colorHex, custom = true) }
+
+    /** Built-in moods first, then the visible custom moods in the user's order. */
+    fun moodChoices(customEntries: List<CustomEntry>): List<LogChoice> =
+        moods.map { LogChoice(value = it, label = moodLabel(it)) } +
+            customEntries
+                .filter { it.kind == CustomKind.MOOD && !it.hidden }
+                .sortedWith(compareBy<CustomEntry> { it.position }.thenBy { it.id })
+                .map { LogChoice(value = it.name, label = it.name, icon = it.icon, colorHex = it.colorHex, custom = true) }
 }

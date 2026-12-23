@@ -25,6 +25,12 @@ import kotlin.math.roundToInt
  *   effective cycle length plus or minus [DEFAULT_RANGE_DAYS].
  * - If today is past the predicted next period start and no new period is logged, the prediction
  *   is marked late. Dates stay anchored to the last period start.
+ * - Honest forecast rule: Willow shows a predicted date only when at least
+ *   [MIN_FORECAST_CYCLES] complete cycles are logged and their lengths (the recent plausible
+ *   complete cycles used for the learned average, see [keptCycleLengths]) vary by no more than
+ *   [MAX_FORECAST_VARIATION_DAYS] days (longest minus shortest). Otherwise [CyclePrediction.forecastable]
+ *   is false, [CyclePrediction.isLate] is false, [statusFor] returns no predicted marks and the UI
+ *   must not show any single date.
  */
 object CyclePredictor {
 
@@ -36,6 +42,16 @@ object CyclePredictor {
     const val MAX_LUTEAL_PHASE = 16
     const val HISTORY_WINDOW = 6
     const val MIN_COMPLETE_CYCLES = 2
+    /**
+     * Honest forecast rule: fewer than this many complete logged cycles is too little history
+     * to show a predicted date.
+     */
+    const val MIN_FORECAST_CYCLES = 3
+    /**
+     * Honest forecast rule: when the recent complete cycle lengths vary by more than this many
+     * days (longest minus shortest), no single predicted date is shown.
+     */
+    const val MAX_FORECAST_VARIATION_DAYS = 9
     /** A gap longer than this times the median gap looks like a missed log. */
     const val MISSED_LOG_FACTOR = 1.75
     const val FERTILE_DAYS_BEFORE_OVULATION = 5
@@ -152,6 +168,19 @@ object CyclePredictor {
         val rawCycleDay = ChronoUnit.DAYS.between(cycleStart, today).toInt() + 1
         val cycleDay = rawCycleDay.coerceAtLeast(1)
 
+        // Honest forecast rule. Variation is longest minus shortest of the recent plausible
+        // complete cycle lengths that feed the learned average. With fewer than three cycles the
+        // spread is still reported (all plausible complete cycles) so the refusal sentence can
+        // name it when relevant.
+        val loggedCompleteCount = rawLengths.size
+        val forecastVariation = when {
+            keptLengths.size >= MIN_COMPLETE_CYCLES -> keptLengths.max() - keptLengths.min()
+            rawLengths.size >= 2 -> rawLengths.max() - rawLengths.min()
+            else -> 0
+        }
+        val forecastable = loggedCompleteCount >= MIN_FORECAST_CYCLES &&
+            forecastVariation <= MAX_FORECAST_VARIATION_DAYS
+
         val daysUntilNextPeriod = ChronoUnit.DAYS.between(today, nextPeriodStart)
         // Pregnant days never count as late or missed: suppress the late state while today,
         // the expected period start, or any day from the expected start to today is pregnant.
@@ -167,7 +196,7 @@ object CyclePredictor {
                 cursor = cursor.plusDays(1)
             }
         }
-        val isLate = daysUntilNextPeriod < 0 && !todayPregnant && !expectedInPregnancy
+        val isLate = forecastable && daysUntilNextPeriod < 0 && !todayPregnant && !expectedInPregnancy
         val lateDays = if (isLate) (-daysUntilNextPeriod).toInt() else 0
         val daysUntilOvulation = ChronoUnit.DAYS.between(today, ovulation)
 
@@ -258,7 +287,11 @@ object CyclePredictor {
             explanation = explanation,
             irregularNote = irregularNote,
             cyclesUsed = if (keptLengths.size >= MIN_COMPLETE_CYCLES) keptLengths.size else 0,
-            pregnantRanges = ranges
+            pregnantRanges = ranges,
+            forecastable = forecastable,
+            blockedCyclesLogged = loggedCompleteCount,
+            blockedCyclesNeeded = (MIN_FORECAST_CYCLES - loggedCompleteCount).coerceAtLeast(0),
+            variationDays = forecastVariation
         )
     }
 
@@ -342,6 +375,8 @@ object CyclePredictor {
             return DayStatus(isPregnant = true)
         }
         val cycleStart = prediction.cycleStart
+        // Refused forecast: no predicted period, fertile, ovulation or range marks anywhere.
+        if (!prediction.forecastable) return DayStatus()
         if (date.isBefore(cycleStart)) return DayStatus()
 
         val cycleLength = prediction.effectiveCycleLength
@@ -391,6 +426,7 @@ object CyclePredictor {
      * window (future days only). Used by the calendar to draw the range around the main estimate.
      */
     fun rangeFlags(prediction: CyclePrediction, date: LocalDate): Pair<Boolean, Boolean> {
+        if (!prediction.forecastable) return false to false
         if (PregnantRange.anyContains(prediction.pregnantRanges, date)) return false to false
         val cycleStart = prediction.cycleStart
         val cycleLength = prediction.effectiveCycleLength.toLong()

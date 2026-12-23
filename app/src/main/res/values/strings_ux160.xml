@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.6.0 strings: honest forecast, range-first wording, Recorded/Estimated labels,
+     screenshot blocking, custom symptoms and moods, encrypted database. -->
+<resources>
+    <!-- Recorded / Estimated labels -->
+    <string name="label_recorded">Recorded</string>
+    <string name="label_estimated">Estimated</string>
+
+    <!-- Range-first wording -->
+    <string name="today_likely_between">Likely between %1$s and %2$s</string>
+    <string name="today_likely_between_same_month">Likely between %1$d and %2$d %3$s</string>
+    <string name="today_most_likely_date">Most likely %1$s</string>
+    <string name="today_ovulation_estimated">Estimated ovulation around %1$s</string>
+    <string name="today_fertile_estimated">Estimated fertile window %1$s</string>
+    <string name="today_recorded_period_start">Recorded period start</string>
+    <string name="today_estimated_basis">Estimated from your logged cycles</string>
+
+    <!-- Honest forecast refusal -->
+    <string name="forecast_refused_title">Not enough to predict yet</string>
+    <string name="forecast_refused_no_history">Willow cannot predict your next period yet. Log the start of your period to get an estimate.</string>
+    <string name="forecast_refused_no_cycles">Willow cannot predict your next period yet. You have %1$d complete cycles logged, and %2$d are needed.</string>
+    <string name="forecast_refused_varied">Willow cannot predict your next period yet. Your last %1$d cycles varied by %2$d days.</string>
+    <string name="forecast_refused_help_cycles">Log the start of each period. Cycles still needed: %1$d.</string>
+    <string name="forecast_refused_help_varied">Log the start of each period. Your cycles need to vary by no more than %1$d days before Willow can show a date.</string>
+    <string name="forecast_refused_calendar_note">No predicted dates are shown until Willow has enough steady cycles.</string>
+
+    <!-- Cycle ring and calendar -->
+    <string name="ring_estimated_segment">Estimated period days</string>
+    <string name="ring_recorded_segment">Recorded period days</string>
+    <string name="calendar_legend_recorded">Recorded</string>
+    <string name="calendar_legend_estimated">Estimated</string>
+    <string name="calendar_cell_recorded">Recorded</string>
+    <string name="calendar_cell_estimated">Estimated</string>
+
+    <!-- Clinician summary -->
+    <string name="clinician_range_first">Next period: likely between %1$s and %2$s. Most likely %3$s. Estimated.</string>
+    <string name="clinician_refused">Next period: Willow cannot predict it yet. %1$s</string>
+    <string name="clinician_source_recorded">Recorded</string>
+    <string name="clinician_source_estimated">Estimated</string>
+
+    <!-- Screenshot and app-switcher blocking -->
+    <string name="privacy_block_screenshots">Hide Willow in the app switcher and block screenshots</string>
+    <string name="privacy_block_screenshots_sub">Blanks the app-switcher card and blocks screenshots and screen recording on Today, Log, Cycles, Patterns, Clinician summary, Import, Privacy and backup screens.</string>
+    <string name="privacy_block_screenshots_limit">This does not cover a rooted phone, and it cannot hide the preview text shown in the notification shade.</string>
+    <string name="privacy_db_heading">Encrypted database</string>
+    <string name="privacy_db_line">Your logs are kept in an encrypted database on this phone. The key is random and sealed with the Android keystore, so the file cannot be read on its own.</string>
+    <string name="privacy_db_limit">This does not cover a rooted phone. If App lock is on, that same gate unlocks the database key.</string>
+
+    <!-- Custom symptoms and moods -->
+    <string name="custom_symptoms_title">Manage custom symptoms</string>
+    <string name="custom_moods_title">Manage custom moods</string>
+    <string name="custom_open_symptoms">Manage custom symptoms</string>
+    <string name="custom_open_moods">Manage custom moods</string>
+    <string name="custom_open_sub">Add your own names, colours and icons.</string>
+    <string name="custom_add_symptom">Add a symptom</string>
+    <string name="custom_add_mood">Add a mood</string>
+    <string name="custom_edit_title">Edit entry</string>
+    <string name="custom_name_label">Name</string>
+    <string name="custom_name_hint">Type a name</string>
+    <string name="custom_color_label">Colour</string>
+    <string name="custom_icon_label">Icon</string>
+    <string name="custom_save">Save</string>
+    <string name="custom_cancel">Cancel</string>
+    <string name="custom_empty">No custom entries yet. Add one and it will show in your logs.</string>
+    <string name="custom_move_up">Move up</string>
+    <string name="custom_move_down">Move down</string>
+    <string name="custom_hide">Hide</string>
+    <string name="custom_show">Show</string>
+    <string name="custom_hidden_label">Hidden</string>
+    <string name="custom_edit">Edit</string>
+    <string name="custom_delete">Delete</string>
+    <string name="custom_delete_title">Delete \"%1$s\"?</string>
+    <string name="custom_delete_no_data">This entry has not been logged yet. Delete it?</string>
+    <string name="custom_delete_with_data">This entry is in %1$d logged days. Deleting it will remove it from those days.</string>
+    <string name="custom_name_taken">That name is already used.</string>
+    <string name="custom_name_blank">Type a name first.</string>
+    <string name="custom_manage">Manage</string>
+    <string name="custom_chip_content_desc">%1$s, custom</string>
+
+    <!-- More trends: custom and built-in symptoms and moods -->
+    <string name="patterns_trends_symptoms_title">Symptoms logged</string>
+    <string name="patterns_trends_moods_title">Moods logged</string>
+    <string name="patterns_trends_none">Nothing logged yet.</string>
+</resources>

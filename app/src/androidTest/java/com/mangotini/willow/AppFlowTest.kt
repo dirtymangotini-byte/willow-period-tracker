@@ -183,16 +183,19 @@ class AppFlowTest {
         // ------------------------------------------------------------ Today: one job, one primary action
         waitForText("Log today")
         shot("05-today")
+        // Honest forecast: with no logged cycles Today refuses to invent a date.
+        waitForText("Willow cannot predict your next period yet.", substring = true)
         waitForText("How this is predicted")
         assertTextAbsent("Log period")
         assertTextAbsent("Log a past period")
         assertTextAbsent("View cycle history")
         tapText("How this is predicted")
-        waitForText("Next period estimate", substring = true)
+        waitForText("Not enough to predict yet")
+        waitForText("Willow cannot predict your next period yet.", substring = true)
         shot("05b-today-prediction")
         tapText("How this is predicted")
         rule.waitUntil(10_000) {
-            rule.onAllNodesWithText("Next period estimate", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty()
+            rule.onAllNodesWithText("Not enough to predict yet", ignoreCase = true).fetchSemanticsNodes().isEmpty()
         }
 
         // ------------------------------------------------------------ Quick log: one-tap flow, Undo below, Done, overflow menu
@@ -281,7 +284,7 @@ class AppFlowTest {
             rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
             rule.waitForIdle()
         }
-        waitForContentDescription("10 $pastMonthName, period day")
+        waitForContentDescription("10 $pastMonthName, Recorded: period day")
         shot("15c-calendar-earlier-month")
         repeat(monthsBack) {
             rule.onAllNodesWithContentDescription("Next month").onFirst().performClick()
@@ -314,7 +317,7 @@ class AppFlowTest {
         waitForText(" · 28 days", substring = true)
         waitForText("App lock off · Health Connect off")
         waitForText("Automatic backup off")
-        waitForText("Willow version 1.5.4 (build ", substring = true)
+        waitForText("Willow version 1.6.0 (build ", substring = true)
         assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
@@ -360,6 +363,12 @@ class AppFlowTest {
                 }
                 assertTextAbsent("Back to settings")
                 shot("26-privacy")
+                scrollToText("Hide Willow in the app switcher and block screenshots")
+                waitForText("Hide Willow in the app switcher and block screenshots")
+                waitForText("This does not cover a rooted phone", substring = true)
+                scrollToText("Encrypted database")
+                waitForText("Encrypted database")
+                shot("26b-privacy-screenshots")
                 pressBack()
                 scrollToText("Notification detail")
                 waitForText("Notification detail")
@@ -377,6 +386,18 @@ class AppFlowTest {
             if (group == "Logging") {
                 // Everyday numbers first; prediction controls and log groups stay folded.
                 assertTextAbsent("Luteal phase")
+                tapText("Manage custom symptoms")
+                waitForText("Add a symptom")
+                shot("17c0-custom-symptoms-empty")
+                tapText("Add a symptom")
+                waitForText("Type a name")
+                rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Pelvic ache")
+                shot("17c0b-custom-symptom-form")
+                tapText("Save")
+                waitForText("Pelvic ache")
+                shot("17c0c-custom-symptom-added")
+                pressBack()
+                waitForText("Your goal")
                 tapText("Prediction settings")
                 waitForText("Luteal phase")
                 waitForText("Learn from my history")
@@ -392,6 +413,22 @@ class AppFlowTest {
             pressBack()
             waitForText("Private by design.", substring = true)
         }
+
+        // ------------------------------------------------------------ Custom symptom shows in the daily log
+        tapTab("Today")
+        waitForText("How this is predicted")
+        tapText("Edit today's log")
+        rule.waitForIdle()
+        if (rule.onAllNodesWithText("Add more details", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) {
+            tapText("Add more details")
+        }
+        scrollToText("Pelvic ache")
+        waitForText("Pelvic ache")
+        shot("17c1-quick-log-custom-symptom")
+        pressBack()
+        waitForText("How this is predicted")
+        tapTab("Settings")
+        waitForText("Private by design.", substring = true)
 
         // ------------------------------------------------------------ Data and backup: one erase entry
         tapText("Data and backup")
@@ -422,7 +459,7 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
-        waitForText("Willow version 1.5.4 (build ", substring = true)
+        waitForText("Willow version 1.6.0 (build ", substring = true)
         assertTextAbsent("Patterns")
         assertTextAbsent("Clinician summary")
         scrollToText("Open Help")

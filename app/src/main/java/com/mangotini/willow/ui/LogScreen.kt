@@ -63,6 +63,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
+import com.mangotini.willow.domain.CustomKind
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
@@ -91,7 +92,9 @@ fun LogScreen(
     onRestoreLogs: (Map<LocalDate, DayLog?>) -> Unit = {},
     pregnantRanges: List<PregnantRange> = emptyList(),
     onSavePregnantRange: (PregnantRange?, LocalDate, LocalDate?) -> Unit = { _, _, _ -> },
-    onRemovePregnantRange: (PregnantRange) -> Unit = {}
+    onRemovePregnantRange: (PregnantRange) -> Unit = {},
+    onManageCustomSymptoms: () -> Unit = {},
+    onManageCustomMoods: () -> Unit = {}
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -155,6 +158,22 @@ fun LogScreen(
 
     val periodDays = state.logs.values.filter { it.isPeriodDay }.map { it.date }
     val periodRun = remember(periodDays, date) { CyclePredictor.periodRunContaining(periodDays, date) }
+    // Built-in options plus the visible custom entries of each kind.
+    val symptomChoices = remember(state.customEntries) { LogOptions.symptomChoices(state.customEntries) }
+    val moodChoices = remember(state.customEntries) { LogOptions.moodChoices(state.customEntries) }
+    val customSymptomsByName = remember(state.customEntries) {
+        state.customEntries.filter { it.kind == CustomKind.SYMPTOM }.associateBy { it.name }
+    }
+    val customMoodsByName = remember(state.customEntries) {
+        state.customEntries.filter { it.kind == CustomKind.MOOD }.associateBy { it.name }
+    }
+    // Selected custom names that are hidden or deleted stay visible so they can be removed.
+    val extraSymptomNames = symptoms.filter { name ->
+        name !in LogOptions.symptoms && symptomChoices.none { it.value == name }
+    }
+    val extraMoodNames = moods.filter { name ->
+        name !in LogOptions.moods && moodChoices.none { it.value == name }
+    }
 
     val subtitle = buildString {
         append(DateMath.formatFull(date))
@@ -472,13 +491,40 @@ fun LogScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            LogOptions.symptoms.forEach { symptom ->
-                                ChoiceChip(
-                                    label = LogOptions.symptomLabel(symptom),
-                                    selected = symptom in symptoms,
-                                    onClick = { symptoms = toggle(symptoms, symptom) }
+                            symptomChoices.forEach { option ->
+                                val selected = option.value in symptoms
+                                if (option.custom) {
+                                    CustomLogChip(
+                                        label = option.label,
+                                        icon = option.icon,
+                                        colorHex = option.colorHex,
+                                        selected = selected,
+                                        onClick = { symptoms = toggle(symptoms, option.value) }
+                                    )
+                                } else {
+                                    ChoiceChip(
+                                        label = option.label,
+                                        selected = selected,
+                                        onClick = { symptoms = toggle(symptoms, option.value) }
+                                    )
+                                }
+                            }
+                            extraSymptomNames.forEach { name ->
+                                val entry = customSymptomsByName[name]
+                                CustomLogChip(
+                                    label = name,
+                                    icon = entry?.icon,
+                                    colorHex = entry?.colorHex,
+                                    selected = true,
+                                    onClick = { symptoms = toggle(symptoms, name) }
                                 )
                             }
+                        }
+                        TextButton(
+                            onClick = onManageCustomSymptoms,
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(min = 48.dp)
+                        ) {
+                            Text(stringResource(R.string.custom_manage), color = WillowColors.Plum)
                         }
                     }
                 }
@@ -496,13 +542,40 @@ fun LogScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            LogOptions.moods.forEach { mood ->
-                                ChoiceChip(
-                                    label = LogOptions.moodLabel(mood),
-                                    selected = mood in moods,
-                                    onClick = { moods = toggle(moods, mood) }
+                            moodChoices.forEach { option ->
+                                val selected = option.value in moods
+                                if (option.custom) {
+                                    CustomLogChip(
+                                        label = option.label,
+                                        icon = option.icon,
+                                        colorHex = option.colorHex,
+                                        selected = selected,
+                                        onClick = { moods = toggle(moods, option.value) }
+                                    )
+                                } else {
+                                    ChoiceChip(
+                                        label = option.label,
+                                        selected = selected,
+                                        onClick = { moods = toggle(moods, option.value) }
+                                    )
+                                }
+                            }
+                            extraMoodNames.forEach { name ->
+                                val entry = customMoodsByName[name]
+                                CustomLogChip(
+                                    label = name,
+                                    icon = entry?.icon,
+                                    colorHex = entry?.colorHex,
+                                    selected = true,
+                                    onClick = { moods = toggle(moods, name) }
                                 )
                             }
+                        }
+                        TextButton(
+                            onClick = onManageCustomMoods,
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(min = 48.dp)
+                        ) {
+                            Text(stringResource(R.string.custom_manage), color = WillowColors.Plum)
                         }
                     }
                 }

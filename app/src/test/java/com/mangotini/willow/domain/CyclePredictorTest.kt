@@ -24,6 +24,15 @@ class CyclePredictorTest {
         lutealPhase = 14
     )
 
+    /**
+     * Steady logged history: [complete] complete cycles of 28 days (each period 5 days) followed
+     * by a last period start at [lastStart]. Enough for the honest forecast rule to allow a date.
+     */
+    private fun steadyHistory(lastStart: LocalDate, complete: Int = 3): Set<LocalDate> =
+        (0..complete).flatMap { back ->
+            run(lastStart.minusDays(28L * (complete - back)), 5)
+        }.toSet()
+
     // ---------------------------------------------------------------- period runs and history
 
     @Test
@@ -162,7 +171,9 @@ class CyclePredictorTest {
 
     @Test
     fun predict_periodPastPredictedDateIsLate() {
-        val prediction = CyclePredictor.predict(profile, emptyList(), date("2026-03-30"))
+        // A steady logged history keeps the forecast allowed, so the late flow still works.
+        val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-30"))
+        assertTrue(prediction.forecastable)
         assertTrue(prediction.isLate)
         assertEquals(1, prediction.lateDays)
         assertEquals(-1L, prediction.daysUntilNextPeriod)
@@ -317,7 +328,7 @@ class CyclePredictorTest {
 
     @Test
     fun statusFor_currentCycleMarksPeriodFertileAndOvulation() {
-        val prediction = CyclePredictor.predict(profile, emptyList(), date("2026-03-04"))
+        val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-04"))
 
         assertEquals(DayStatus(), CyclePredictor.statusFor(prediction, date("2026-02-28")))
 
@@ -351,7 +362,7 @@ class CyclePredictorTest {
 
     @Test
     fun statusFor_futureCyclesRollForward() {
-        val prediction = CyclePredictor.predict(profile, emptyList(), date("2026-03-04"))
+        val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-04"))
 
         val nextDay1 = CyclePredictor.statusFor(prediction, date("2026-03-29"))
         assertTrue(nextDay1.isPredictedPeriod)
@@ -384,13 +395,14 @@ class CyclePredictorTest {
 
     @Test
     fun statusFor_farFutureHasNoPrediction() {
-        val prediction = CyclePredictor.predict(profile, emptyList(), date("2026-03-04"))
+        val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-04"))
         assertEquals(DayStatus(), CyclePredictor.statusFor(prediction, date("2028-03-01")))
     }
 
     @Test
     fun statusFor_latePeriodTodayStaysInCurrentCycle() {
-        val prediction = CyclePredictor.predict(profile, emptyList(), date("2026-04-10"))
+        val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-04-10"))
+        assertTrue(prediction.forecastable)
         assertTrue(prediction.isLate)
         assertEquals(12, prediction.lateDays)
 
@@ -410,7 +422,8 @@ class CyclePredictorTest {
     @Test
     fun predict_worksAcrossYearBoundary() {
         val newYearProfile = CycleProfile(date("2025-12-20"), 28, 5, 14)
-        val prediction = CyclePredictor.predict(newYearProfile, emptyList(), date("2025-12-31"))
+        val history = steadyHistory(date("2025-12-20"))
+        val prediction = CyclePredictor.predict(newYearProfile, history, date("2025-12-31"))
 
         assertEquals(12, prediction.cycleDay)
         assertEquals(Phase.OVULATION, prediction.phase)

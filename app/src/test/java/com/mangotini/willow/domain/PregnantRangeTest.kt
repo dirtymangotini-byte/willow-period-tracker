@@ -20,6 +20,10 @@ class PregnantRangeTest {
     private fun periodDays(from: LocalDate, count: Int): List<LocalDate> =
         (0 until count).map { from.plusDays(it.toLong()) }
 
+    /** Steady logged history: 3 complete 28-day cycles ending with a start at [lastStart]. */
+    private fun steadyHistory(lastStart: LocalDate): List<LocalDate> =
+        (0..3).flatMap { back -> periodDays(lastStart.minusDays(28L * (3 - back)), 5) }
+
     @Test
     fun contains_includesBothEndsAndOngoing() {
         val closed = PregnantRange(LocalDate.of(2026, 1, 10), LocalDate.of(2026, 1, 20))
@@ -57,28 +61,33 @@ class PregnantRangeTest {
 
     @Test
     fun pregnantDaysAreNotCountedAsLate() {
-        // Last period 1 May with a 28 day cycle: expected next on 29 May. Still no period on 20 June.
+        // Steady history ending 1 May with a 28 day cycle: expected next on 29 May. Still no period on 20 June.
         val lateProfile = CycleProfile(lastPeriodStart = LocalDate.of(2026, 5, 1), averageCycleLength = 28, periodLength = 5)
-        val noRanges = CyclePredictor.predict(lateProfile, emptyList(), today)
+        val history = steadyHistory(LocalDate.of(2026, 5, 1))
+        val noRanges = CyclePredictor.predict(lateProfile, history, today)
+        assertTrue(noRanges.forecastable)
         assertTrue(noRanges.isLate)
         val ranges = listOf(PregnantRange(LocalDate.of(2026, 5, 25), null))
-        val withPregnancy = CyclePredictor.predict(lateProfile, emptyList(), today, ranges)
+        val withPregnancy = CyclePredictor.predict(lateProfile, history, today, ranges)
         assertFalse(withPregnancy.isLate)
         assertEquals(0, withPregnancy.lateDays)
     }
 
     @Test
     fun pregnantDaysStayInTheDataAndOtherDaysStillPredict() {
-        val logs = periodDays(LocalDate.of(2026, 5, 20), 5)
+        // Steady 28-day history ending 20 May so the honest forecast rule allows a prediction.
+        val logs = steadyHistory(LocalDate.of(2026, 5, 20))
         val ranges = listOf(PregnantRange(LocalDate.of(2026, 6, 10), LocalDate.of(2026, 6, 25)))
         val prediction = CyclePredictor.predict(profile, logs, today, ranges)
         assertEquals(ranges, prediction.pregnantRanges)
+        assertTrue(prediction.forecastable)
         // A day outside the range still has its normal prediction status.
         val outside = CyclePredictor.statusFor(prediction, LocalDate.of(2026, 5, 21))
         assertFalse(outside.isPregnant)
         assertEquals(2, outside.cycleDay)
-        // Logged period days are untouched.
-        assertEquals(5, logs.size)
+        // Logged period days are untouched: 4 runs of 5 days, May 20 to May 24 included.
+        assertEquals(20, logs.size)
+        assertEquals(5, logs.count { !it.isBefore(LocalDate.of(2026, 5, 20)) && !it.isAfter(LocalDate.of(2026, 5, 24)) })
     }
 
     @Test

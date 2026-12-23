@@ -38,6 +38,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.R
+import com.mangotini.willow.domain.CustomKind
 import com.mangotini.willow.ui.theme.WillowColors
 import com.mangotini.willow.ui.theme.WillowTypeScale
 import java.time.LocalDate
@@ -54,12 +55,43 @@ private val allTabs = listOf(
 /** Simple mode keeps only Today and Settings in the bottom bar. Extra screens sit behind More. */
 private val simpleTabs = allTabs.filter { it.route == "today" || it.route == "settings" }
 
+/**
+ * Routes where window flags hide Willow in the app switcher and block screenshots when the
+ * Privacy setting is on. "backup" and "restore" cover the backup/restore screens inside Settings.
+ */
+private val secureRoutes = setOf(
+    "today", "log/{day}", "cycles", "patterns", "clinician", "import", "privacy",
+    "backup", "restore", "settings", "diagnostics"
+)
+
 @Composable
-fun WillowRoot(viewModel: MainViewModel) {
+fun WillowRoot(
+    viewModel: MainViewModel,
+    onSecureChange: (Boolean) -> Unit = {}
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val route = backStackEntry?.destination?.route
+    // Settings can be opened with a group argument, e.g. "settings?group=LOGGING".
+    val baseRoute = route?.substringBefore("?")
+
+    // The optional app lock hides every screen until the PIN or biometric check passes.
+    // It is checked before the database opens, so a locked app never reads logs.
+    if (state.lock.locked) {
+        LaunchedEffect(state.privacy.blockScreenshots) {
+            onSecureChange(state.privacy.blockScreenshots)
+        }
+        AppLockScreen(
+            lock = state.lock,
+            onTryPin = { pin -> viewModel.verifyPin(pin) },
+            onBiometricUnlocked = { viewModel.unlockWithBiometric() }
+        )
+        return
+    }
 
     if (!state.loaded) {
+        LaunchedEffect(Unit) { onSecureChange(false) }
         Box(
             modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
             contentAlignment = Alignment.Center
@@ -69,14 +101,9 @@ fun WillowRoot(viewModel: MainViewModel) {
         return
     }
 
-    // The optional app lock hides every screen until the PIN or biometric check passes.
-    if (state.lock.locked) {
-        AppLockScreen(
-            lock = state.lock,
-            onTryPin = { pin -> viewModel.verifyPin(pin) },
-            onBiometricUnlocked = { viewModel.unlockWithBiometric() }
-        )
-        return
+    // Hide Willow in the app switcher and block screenshots on sensitive screens when on.
+    LaunchedEffect(state.privacy.blockScreenshots, baseRoute) {
+        onSecureChange(state.privacy.blockScreenshots && baseRoute in secureRoutes)
     }
 
     val startDestination = remember {
@@ -93,10 +120,6 @@ fun WillowRoot(viewModel: MainViewModel) {
         }
     }
 
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val route = backStackEntry?.destination?.route
-    // Settings can be opened with a group argument, e.g. "settings?group=LOGGING".
-    val baseRoute = route?.substringBefore("?")
     val simpleMode = state.privacy.simpleMode
     val tabs = if (simpleMode) simpleTabs else allTabs
     val showBar = tabs.any { it.route == baseRoute }
@@ -212,7 +235,8 @@ fun WillowRoot(viewModel: MainViewModel) {
                             logs = state.logs.values.toList(),
                             prediction = prediction,
                             onBack = { navController.popBackStack() },
-                            onOpenClinicianSummary = { navController.navigate("clinician") }
+                            onOpenClinicianSummary = { navController.navigate("clinician") },
+                            customEntries = state.customEntries
                         )
                     }
                 }
@@ -256,13 +280,17 @@ fun WillowRoot(viewModel: MainViewModel) {
                         onOpenPatterns = { navController.navigate("patterns") },
                         onOpenHelp = { navController.navigate("help") },
                         onOpenDiagnostics = { navController.navigate("diagnostics") },
-                        onOpenClinician = { navController.navigate("clinician") }
+                        onOpenClinician = { navController.navigate("clinician") },
+                        onOpenCustomSymptoms = { navController.navigate("custom/${CustomKind.SYMPTOM.name}") },
+                        onOpenCustomMoods = { navController.navigate("custom/${CustomKind.MOOD.name}") }
                     )
                 }
                 composable("privacy") {
                     PrivacyScreen(
                         onBack = { navController.popBackStack() },
-                        onOpenUpdates = { navController.navigate("settings?group=ABOUT_DIAG") }
+                        onOpenUpdates = { navController.navigate("settings?group=ABOUT_DIAG") },
+                        blockScreenshots = state.privacy.blockScreenshots,
+                        onBlockScreenshotsChange = { enabled -> viewModel.setBlockScreenshots(enabled) }
                     )
                 }
                 composable("import") {
@@ -290,7 +318,26 @@ fun WillowRoot(viewModel: MainViewModel) {
                         onRestoreLogs = { before -> viewModel.restoreLogs(before) },
                         pregnantRanges = state.pregnantRanges,
                         onSavePregnantRange = { original, start, end -> viewModel.savePregnantRange(original, start, end) },
-                        onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) }
+                        onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) },
+                        onManageCustomSymptoms = { navController.navigate("custom/${CustomKind.SYMPTOM.name}") },
+                        onManageCustomMoods = { navController.navigate("custom/${CustomKind.MOOD.name}") }
+                    )
+                }
+                composable(
+                    route = "custom/{kind}",
+                    arguments = listOf(navArgument("kind") { type = NavType.StringType })
+                ) { entry ->
+                    val kind = CustomKind.fromName(entry.arguments?.getString("kind"))
+                    CustomEntriesScreen(
+                        kind = kind,
+                        entries = state.customEntries,
+                        logs = state.logs.values,
+                        onBack = { navController.popBackStack() },
+                        onAdd = { name, colorHex, icon -> viewModel.addCustomEntry(kind, name, colorHex, icon) },
+                        onUpdate = { item, name, colorHex, icon -> viewModel.updateCustomEntry(item, name, colorHex, icon) },
+                        onSetHidden = { item, hidden -> viewModel.setCustomEntryHidden(item, hidden) },
+                        onMove = { item, up -> viewModel.moveCustomEntry(item, up) },
+                        onDelete = { item -> viewModel.deleteCustomEntry(item) }
                     )
                 }
             }

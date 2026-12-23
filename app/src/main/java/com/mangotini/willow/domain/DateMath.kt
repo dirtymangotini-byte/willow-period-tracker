@@ -82,6 +82,10 @@ object DateMath {
     fun formatDayMonth(date: LocalDate, locale: Locale = Locale.getDefault()): String =
         date.format(formatter("d MMM", locale))
 
+    /** "October" – the month name alone, used in range sentences like "between 12 and 16 January". */
+    fun formatMonthName(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        date.format(formatter("MMMM", locale))
+
     fun formatWeekdayNarrow(day: DayOfWeek, locale: Locale = Locale.getDefault()): String =
         day.getDisplayName(java.time.format.TextStyle.NARROW, activeLocale(locale))
 

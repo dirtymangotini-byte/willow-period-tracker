@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
+import com.mangotini.willow.domain.CustomEntry
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
@@ -76,7 +77,8 @@ fun PatternsScreen(
     logs: List<DayLog>,
     prediction: CyclePrediction,
     onBack: () -> Unit,
-    onOpenClinicianSummary: () -> Unit = {}
+    onOpenClinicianSummary: () -> Unit = {},
+    customEntries: List<CustomEntry> = emptyList()
 ) {
     val report = remember(logs, prediction) { PatternsFindings.build(prediction, logs) }
     val findings = report.findings
@@ -110,8 +112,12 @@ fun PatternsScreen(
     val hasBody = skin.isNotEmpty() || digestion.isNotEmpty() || libido.isNotEmpty()
     val signs = Trends.menopauseSignCounts(logs).map { TrendCount(LogOptions.menopauseSignLabel(it.label), it.count) }
     val hasSigns = signs.isNotEmpty()
+    // Every logged symptom and mood, built-in and custom, counted by day.
+    val symptomCounts = remember(logs, customEntries) { Trends.symptomCounts(logs) }
+    val moodCounts = remember(logs, customEntries) { Trends.moodCounts(logs) }
+    val hasSymptomsOrMoods = symptomCounts.isNotEmpty() || moodCounts.isNotEmpty()
     val hasMoreTrends = hasVariation || sleepPoints.isNotEmpty() || exercisePoints.isNotEmpty() ||
-        hasPain || hasCravings || hasBody || hasSigns
+        hasPain || hasCravings || hasBody || hasSigns || hasSymptomsOrMoods
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -281,6 +287,23 @@ fun PatternsScreen(
                 }
             }
             if (showMoreTrends) {
+                if (hasSymptomsOrMoods) {
+                    item(key = "trend_symptoms_moods") {
+                        WillowCard {
+                            CountBlock(
+                                title = stringResource(R.string.patterns_trends_symptoms_title),
+                                items = symptomCounts,
+                                emptyText = stringResource(R.string.patterns_trends_none)
+                            )
+                            CountBlock(
+                                title = stringResource(R.string.patterns_trends_moods_title),
+                                items = moodCounts,
+                                emptyText = stringResource(R.string.patterns_trends_none),
+                                modifier = Modifier.padding(top = 12.dp)
+                            )
+                        }
+                    }
+                }
                 if (hasVariation) {
                     item(key = "trend_variation") {
                         WillowCard {

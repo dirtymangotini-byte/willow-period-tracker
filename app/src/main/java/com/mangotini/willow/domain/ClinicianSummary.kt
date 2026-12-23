@@ -46,7 +46,8 @@ object ClinicianSummary {
             val runStart = run.first()
             val runEnd = run.last()
             val nextStart = runs.getOrNull(index + 1)?.first()
-            val daysText = if (run.first() == run.last()) {
+            // Every period run here comes from logged period days, so it is labelled Recorded.
+            val daysRangeText = if (run.first() == run.last()) {
                 DateMath.formatFull(runStart)
             } else {
                 AppStrings.get(
@@ -55,6 +56,8 @@ object ClinicianSummary {
                     DateMath.formatFull(runEnd)
                 )
             }
+            val recordedTag = AppStrings.get(R.string.clinician_source_recorded)
+            val daysText = "$daysRangeText ($recordedTag)"
             val cyclePart = if (nextStart != null) {
                 val length = ChronoUnit.DAYS.between(runStart, nextStart).toInt()
                 AppStrings.get(R.string.clin_timeline_cycle_length, length)
@@ -117,6 +120,16 @@ object ClinicianSummary {
             )
         )
         averages += AppStrings.get(R.string.clin_avg_period_used, prediction.effectivePeriodLength)
+        // Range first, then the single most likely date, labelled Estimated. When the honest
+        // forecast rule refuses, no date is written and the plain reason is given instead.
+        averages += ForecastWording.clinicianNextPeriodLine(prediction)
+        if (prediction.forecastable) {
+            averages += AppStrings.get(
+                R.string.clinic_fertile_estimate,
+                DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest),
+                DateMath.formatShort(prediction.ovulation)
+            )
+        }
 
         // ---------------------------------------------------------------- symptom patterns
         val symptomLines = mutableListOf<String>()

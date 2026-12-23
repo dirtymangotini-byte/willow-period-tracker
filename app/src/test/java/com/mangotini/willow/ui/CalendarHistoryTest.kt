@@ -58,8 +58,19 @@ class CalendarHistoryTest {
         // Spotting day with a symptom, and a mood-only day, in July.
         logs[day("2026-07-05")] = DayLog(date = day("2026-07-05"), flow = FlowLevel.SPOTTING, symptoms = setOf("Cramps"))
         logs[day("2026-07-06")] = DayLog(date = day("2026-07-06"), moods = setOf("Calm"))
-        // Light flow day in August.
+        // Period starting with a light flow day in August (5 days, so the learned period length stays 5).
         logs[day("2026-08-01")] = DayLog(date = day("2026-08-01"), flow = FlowLevel.LIGHT)
+        for (offset in 1L..4L) {
+            val date = day("2026-08-01").plusDays(offset)
+            logs[date] = DayLog(date = date, flow = FlowLevel.MEDIUM)
+        }
+        // Steady recent periods so the 1.6.0 honest forecast rule allows a predicted date.
+        for (start in listOf("2026-08-29", "2026-09-26", "2026-10-24", "2026-11-21")) {
+            for (offset in 0L..4L) {
+                val date = day(start).plusDays(offset)
+                logs[date] = DayLog(date = date, flow = FlowLevel.MEDIUM)
+            }
+        }
         // Latest period, ending today.
         for (offset in 0L..3L) {
             val date = day("2026-12-20").plusDays(offset)
@@ -133,9 +144,10 @@ class CalendarHistoryTest {
         }
         compose.waitForIdle()
 
-        // The latest month still works as before: logged period days and predicted days.
-        assertDescription("21 December, period day, Medium flow", "December period mark missing")
-        assertDescription("24 December, predicted period", "December predicted mark missing")
+        // The latest month still works as before: logged period days (Recorded) and predicted
+        // days (Estimated).
+        assertDescription("21 December, Recorded: period day, Medium flow", "December period mark missing")
+        assertDescription("24 December, Estimated: predicted period", "December predicted mark missing")
 
         // Swipes move back and forward between months.
         swipeBackAMonth()
@@ -148,29 +160,29 @@ class CalendarHistoryTest {
         assertDescription("3 April, pregnant day", "Pregnant band missing in April")
         assertDescription("10 April, pregnant day", "Pregnant band missing at the end of the range")
         goBackAMonth()
-        assertDescription("4 March, period day, Heavy flow", "First month of data must show its period day")
+        assertDescription("4 March, Recorded: period day, Heavy flow", "First month of data must show its period day")
 
         // Move forward through every month: marks stay in each earlier month.
         goForwardAMonth()
         assertDescription("3 April, pregnant day", "Pregnant band missing after going forward")
         goForwardAMonth()
-        assertDescription("9 May, Symptoms: Cramps", "Symptom day missing in May")
+        assertDescription("9 May, Recorded: Symptoms: Cramps", "Symptom day missing in May")
         goForwardAMonth()
-        val june = "10 June, period day, Medium flow"
+        val june = "10 June, Recorded: period day, Medium flow"
         assertDescription(june, "Older period missing in June")
-        assertDescription("14 June, period day, Medium flow", "Last day of the older period missing in June")
+        assertDescription("14 June, Recorded: period day, Medium flow", "Last day of the older period missing in June")
         goForwardAMonth()
-        assertDescription("5 July, Spotting, Symptoms: Cramps", "Spotting and symptom mark missing in July")
-        assertDescription("6 July, Mood: Calm", "Mood mark missing in July")
+        assertDescription("5 July, Recorded: Spotting, Symptoms: Cramps", "Spotting and symptom mark missing in July")
+        assertDescription("6 July, Recorded: Mood: Calm", "Mood mark missing in July")
         goForwardAMonth()
-        assertDescription("1 August, period day, Light flow", "Light flow day missing in August")
+        assertDescription("1 August, Recorded: period day, Light flow", "Light flow day missing in August")
         repeat(4) { goForwardAMonth() }
-        assertDescription("21 December, period day, Medium flow", "December period missing after going forward")
+        assertDescription("21 December, Recorded: period day, Medium flow", "December period missing after going forward")
 
         // And back again to June with the arrow, then to December with a swipe.
         repeat(6) { goBackAMonth() }
         assertDescription(june, "June period missing after going back again")
         repeat(6) { swipeForwardAMonth() }
-        assertDescription("21 December, period day, Medium flow", "December period missing after swiping forward again")
+        assertDescription("21 December, Recorded: period day, Medium flow", "December period missing after swiping forward again")
     }
 }

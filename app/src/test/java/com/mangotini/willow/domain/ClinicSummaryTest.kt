@@ -17,7 +17,8 @@ class ClinicSummaryTest {
 
     @Test
     fun summary_hasCycleHistoryAveragesSymptomsAndNotes() {
-        val periodDays = (run(date("2026-10-03"), 5) + run(date("2026-10-31"), 5) + run(date("2026-11-28"), 5)).toSet()
+        // Four steady starts (three complete 28-day cycles) so the honest forecast rule allows a date.
+        val periodDays = (run(date("2026-09-05"), 5) + run(date("2026-10-03"), 5) + run(date("2026-10-31"), 5) + run(date("2026-11-28"), 5)).toSet()
         val logs = periodDays.map { DayLog(date = it, flow = FlowLevel.MEDIUM) } + listOf(
             DayLog(date = date("2026-12-08"), symptoms = setOf("Cramps", "Bloating"), moods = setOf("Irritable"), note = "Twinge on the right side."),
             DayLog(date = date("2026-12-09"), symptoms = setOf("Cramps"), discharge = "Egg white", temperatureC = 36.6),
@@ -35,8 +36,13 @@ class ClinicSummaryTest {
         assertTrue(text.contains("Average cycle:"))
         assertTrue(text.contains("Average period:"))
         assertTrue(text.contains("Cycle variation:"))
-        assertTrue(text.contains("Next period estimate:"))
+        // Range first, then the single most likely date, labelled Estimated.
+        assertTrue(text.contains("Next period: likely between "))
+        assertTrue(text.contains(". Most likely "))
+        assertTrue(text.contains("Estimated."))
         assertTrue(text.contains("Estimate confidence:"))
+        // Logged period starts are labelled Recorded.
+        assertTrue(text.contains("(Recorded)"))
         // Cycle history lists the logged starts.
         assertTrue(text.contains("Started 3 October 2026"))
         // Symptoms are counted over time, most frequent first.
@@ -73,5 +79,8 @@ class ClinicSummaryTest {
         val summaryLines = report.sections.first { it.heading == "Summary" }.lines.joinToString("\n")
         assertTrue(summaryLines.contains("varied by 12 days"))
         assertTrue(summaryLines.contains("History is too irregular"))
+        // Only two complete cycles were logged, so no predicted date is written at all.
+        assertTrue(summaryLines.contains("Willow cannot predict it yet"))
+        assertFalse(summaryLines.contains("likely between"))
     }
 }

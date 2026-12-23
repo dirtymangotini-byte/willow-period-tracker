@@ -151,6 +151,8 @@ fun SettingsScreen(
     onOpenHelp: () -> Unit = {},
     onOpenDiagnostics: () -> Unit = {},
     onOpenClinician: () -> Unit = {},
+    onOpenCustomSymptoms: () -> Unit = {},
+    onOpenCustomMoods: () -> Unit = {},
     initialGroup: String? = null
 ) {
     val context = LocalContext.current
@@ -724,7 +726,9 @@ fun SettingsScreen(
                 showBackupDialog = true
             },
             showLogGroups = showLogGroups,
-            onOpenLogGroups = { showLogGroups = true }
+            onOpenLogGroups = { showLogGroups = true },
+            onOpenCustomSymptoms = onOpenCustomSymptoms,
+            onOpenCustomMoods = onOpenCustomMoods
         )
 
         if (!showLogGroups) {

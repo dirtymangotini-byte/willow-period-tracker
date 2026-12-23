@@ -232,11 +232,13 @@ fun CyclesScreen(
                                 color = WillowColors.Ink,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text(
-                                text = prediction.certainty.label,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = WillowColors.Muted
-                            )
+                            if (prediction.forecastable) {
+                                Text(
+                                    text = prediction.certainty.label,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = WillowColors.Muted
+                                )
+                            }
                             Spacer(modifier = Modifier.width(6.dp))
                             Icon(
                                 if (showBasis) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,

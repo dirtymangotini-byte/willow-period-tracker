@@ -72,6 +72,26 @@ object Trends {
             .map { TrendCount(it.key, it.value) }
     }
 
+    /**
+     * How many days each symptom was logged, most common first. Built-in names are shown in
+     * the current language; custom names are shown as the user typed them.
+     */
+    fun symptomCounts(logs: Collection<DayLog>): List<TrendCount> =
+        nameCounts(logs.flatMap { it.symptoms }) { LogOptions.symptomLabel(it) }
+
+    /**
+     * How many days each mood was logged, most common first. Built-in names are shown in the
+     * current language; custom names are shown as the user typed them.
+     */
+    fun moodCounts(logs: Collection<DayLog>): List<TrendCount> =
+        nameCounts(logs.flatMap { it.moods }) { LogOptions.moodLabel(it) }
+
+    private fun nameCounts(names: List<String>, display: (String) -> String): List<TrendCount> =
+        names.filter { it.isNotBlank() }
+            .groupingBy { it }.eachCount()
+            .map { (name, count) -> TrendCount(display(name), count) }
+            .sortedWith(compareByDescending<TrendCount> { it.count }.thenBy { it.label })
+
     /** True when there is at least one of the newer optional fields to chart. */
     fun hasData(logs: Collection<DayLog>): Boolean = logs.any {
         it.sleepHours != null || it.exerciseMinutes != null || it.headache != null ||

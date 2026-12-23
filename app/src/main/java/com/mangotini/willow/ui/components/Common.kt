@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -402,8 +403,12 @@ fun PickerCalendar(
 }
 
 /**
- * The hero cycle wheel. Shows the period arc (rose), the fertile window (sage), the ovulation
- * dot and a marker for the current cycle day.
+ * The hero cycle wheel. Shows the recorded period arc (solid rose), the estimated fertile
+ * window and ovulation (dashed sage), and a marker for the current cycle day.
+ *
+ * Recorded days are solid; estimated days are dashed, in the same palette. When the honest
+ * forecast rule refuses ([CyclePrediction.forecastable] is false) no estimated arc, ovulation
+ * marker or date is drawn: only the recorded period arc and the cycle-day marker stay.
  */
 @Composable
 fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFertility: Boolean = true) {
@@ -411,6 +416,8 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
     val periodLength = prediction.effectivePeriodLength.toFloat()
     val fertileStartOffset = ChronoUnit.DAYS.between(prediction.cycleStart, prediction.fertileStart).toFloat()
     val ovulationOffset = ChronoUnit.DAYS.between(prediction.cycleStart, prediction.ovulation).toFloat()
+    val forecastable = prediction.forecastable
+    val showEstimates = forecastable && showFertility
 
     Box(modifier = modifier.size(250.dp), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -435,6 +442,7 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
                 size = arcSize,
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
+            // Recorded period days of the current cycle: solid rose.
             drawArc(
                 color = WillowColors.Rose,
                 startAngle = -90f,
@@ -444,20 +452,46 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
                 size = arcSize,
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
-            if (showFertility) {
+            if (showEstimates) {
+                // Estimated fertile window: pale sage arc with a dashed sage stroke on top.
+                val fertileStart = -90f + sweep(fertileStartOffset)
+                val fertileSweep = sweep((ovulationOffset - fertileStartOffset + 1f).coerceAtLeast(1f))
                 drawArc(
                     color = WillowColors.SageSoft,
-                    startAngle = -90f + sweep(fertileStartOffset),
-                    sweepAngle = sweep((ovulationOffset - fertileStartOffset + 1f).coerceAtLeast(1f)),
+                    startAngle = fertileStart,
+                    sweepAngle = fertileSweep,
                     useCenter = false,
                     topLeft = topLeft,
                     size = arcSize,
-                    style = Stroke(width = stroke, cap = StrokeCap.Round)
+                    style = Stroke(width = stroke, cap = StrokeCap.Butt)
+                )
+                drawArc(
+                    color = WillowColors.Sage,
+                    startAngle = fertileStart,
+                    sweepAngle = fertileSweep,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(
+                        width = stroke,
+                        cap = StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 7.dp.toPx()), 0f)
+                    )
                 )
 
+                // Estimated ovulation: white hub with a dashed sage ring so it reads as estimated.
                 val ovulationPoint = pointAt(ovulationOffset + 0.5f)
-                drawCircle(color = Color.White, radius = stroke * 0.78f, center = ovulationPoint)
-                drawCircle(color = WillowColors.Sage, radius = stroke * 0.5f, center = ovulationPoint)
+                drawCircle(color = Color.White, radius = stroke * 0.82f, center = ovulationPoint)
+                drawCircle(
+                    color = WillowColors.Sage,
+                    radius = stroke * 0.62f,
+                    center = ovulationPoint,
+                    style = Stroke(
+                        width = 2.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()), 0f)
+                    )
+                )
+                drawCircle(color = WillowColors.Sage, radius = stroke * 0.34f, center = ovulationPoint)
             }
 
             val markerDay = ((prediction.cycleDay - 1).coerceIn(0, prediction.effectiveCycleLength - 1)) + 0.5f
@@ -471,6 +505,11 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
         val headline: String
         val subline: String
         when {
+            !forecastable -> {
+                // No predicted date: say plainly that there is no forecast yet.
+                headline = stringResource(R.string.forecast_refused_title)
+                subline = ""
+            }
             prediction.isLate -> {
                 headline = stringResource(R.string.ring_late)
                 subline = stringResource(R.string.ring_late_sub, DateMath.formatDays(prediction.lateDays))
@@ -496,7 +535,23 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
                 subline = DateMath.formatShort(prediction.nextPeriodStart)
             }
         }
-        val ringDescription = dayText + ", " + headline + ", " + subline
+        val recordedDesc = stringResource(R.string.ring_recorded_segment)
+        val estimatedDesc = stringResource(R.string.ring_estimated_segment)
+        val ringDescription = buildString {
+            append(dayText)
+            append(", ")
+            append(headline)
+            if (subline.isNotBlank()) {
+                append(", ")
+                append(subline)
+            }
+            append(", ")
+            append(recordedDesc)
+            if (forecastable) {
+                append(", ")
+                append(estimatedDesc)
+            }
+        }
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
@@ -515,12 +570,14 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 6.dp)
             )
-            Text(
-                text = subline,
-                style = MaterialTheme.typography.bodySmall,
-                color = WillowColors.Muted,
-                textAlign = TextAlign.Center
-            )
+            if (subline.isNotBlank()) {
+                Text(
+                    text = subline,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

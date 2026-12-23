@@ -113,6 +113,8 @@ data class PrivacySettings(
     val trackingFor: TrackingFor = TrackingFor.MYSELF,
     /** Simple mode: bigger text, fewer cards, extra screens behind one button. */
     val simpleMode: Boolean = false,
+    /** Hides Willow in the app switcher and blocks screenshots on sensitive screens. On by default. */
+    val blockScreenshots: Boolean = true,
     /** Days since the last Health Connect sync, 0 when never. Not a log; only a sync marker. */
     val healthConnectLastSyncDay: Long? = null
 )
@@ -182,6 +184,7 @@ class ProfileRepository(context: Context) {
             hideGenderedWords = prefs[HIDE_GENDERED] ?: false,
             trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
             simpleMode = prefs[SIMPLE_MODE] ?: false,
+            blockScreenshots = prefs[BLOCK_SCREENSHOTS] ?: true,
             healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
         )
     }
@@ -216,6 +219,7 @@ class ProfileRepository(context: Context) {
                 hideGenderedWords = prefs[HIDE_GENDERED] ?: false,
                 trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
                 simpleMode = prefs[SIMPLE_MODE] ?: false,
+                blockScreenshots = prefs[BLOCK_SCREENSHOTS] ?: true,
                 healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
             )
             val next = transform(current)
@@ -234,6 +238,7 @@ class ProfileRepository(context: Context) {
             prefs[HIDE_GENDERED] = next.hideGenderedWords
             prefs[TRACKING_FOR] = next.trackingFor.name
             prefs[SIMPLE_MODE] = next.simpleMode
+            prefs[BLOCK_SCREENSHOTS] = next.blockScreenshots
             if (next.healthConnectLastSyncDay == null) prefs.remove(HC_LAST_SYNC) else prefs[HC_LAST_SYNC] = next.healthConnectLastSyncDay
         }
     }
@@ -427,6 +432,7 @@ class ProfileRepository(context: Context) {
         val HIDE_GENDERED = booleanPreferencesKey("hide_gendered")
         val TRACKING_FOR = stringPreferencesKey("tracking_for")
         val SIMPLE_MODE = booleanPreferencesKey("simple_mode")
+        val BLOCK_SCREENSHOTS = booleanPreferencesKey("block_screenshots")
         val HC_LAST_SYNC = longPreferencesKey("health_connect_last_sync_day")
         val PREGNANT_RANGES = stringPreferencesKey("pregnant_ranges")
 

@@ -14,6 +14,9 @@ import com.mangotini.willow.data.BackupCodec
 import com.mangotini.willow.data.BackupData
 import com.mangotini.willow.data.BackupSaveResult
 import com.mangotini.willow.data.BackupService
+import com.mangotini.willow.data.CustomEntryDao
+import com.mangotini.willow.data.CustomEntryEntity
+import com.mangotini.willow.data.DayLogDao
 import com.mangotini.willow.data.DayLogEntity
 import com.mangotini.willow.data.EncryptedBackup
 import com.mangotini.willow.data.ErrorLog
@@ -27,6 +30,8 @@ import com.mangotini.willow.domain.ClinicSummary
 import com.mangotini.willow.domain.ClinicianSummary
 import com.mangotini.willow.domain.ClinicianSummaryData
 import com.mangotini.willow.domain.CyclePrediction
+import com.mangotini.willow.domain.CustomEntry
+import com.mangotini.willow.domain.CustomKind
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DataSummary
 import com.mangotini.willow.domain.DayLog
@@ -35,6 +40,7 @@ import com.mangotini.willow.domain.DiagnosticsReport
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
+import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.domain.Pronouns
@@ -52,13 +58,19 @@ import com.mangotini.willow.updates.UpdateCheck
 import com.mangotini.willow.updates.UpdateInfo
 import com.mangotini.willow.updates.UpdateManager
 import com.mangotini.willow.updates.UpdateResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
 
@@ -98,6 +110,8 @@ data class WillowUiState(
     val lock: LockUiState = LockUiState(),
     /** Pregnant date ranges. Predictions stay off inside them. */
     val pregnantRanges: List<PregnantRange> = emptyList(),
+    /** User-defined symptoms and moods, oldest position first. */
+    val customEntries: List<CustomEntry> = emptyList(),
     /** Last backup save error, shown in Settings until the next try. */
     val backupError: String? = null
 )
@@ -107,7 +121,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app = application as WillowApp
     private val repo = app.container.repository
-    private val dao = app.container.logDao
+    private val dao: DayLogDao get() = app.container.logDao
+    private val customDao: CustomEntryDao get() = app.container.customDao
     private val health = HealthConnectManager(application)
     private val updates = UpdateManager(application)
     private val todayFlow = MutableStateFlow(LocalDate.now())
@@ -118,23 +133,62 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val backupErrorFlow = MutableStateFlow<String?>(null)
     private var backgroundAt: Long? = null
 
+    /**
+     * The database stays closed until the privacy settings are known and, when App lock is on,
+     * until the lock gate has passed. While the gate is closed, logs are not read at all.
+     */
+    private val privacyKnown = MutableStateFlow(false)
+    private val dbGate = MutableStateFlow(false)
+
+    private val logsFlow: Flow<List<DayLogEntity>?> =
+        combine(privacyKnown, dbGate) { known, open -> known to open }
+            .flatMapLatest { (known, open) ->
+                if (known && open) {
+                    app.container.logDao.observeAll().map { it as List<DayLogEntity>? }
+                } else {
+                    flowOf(null)
+                }
+            }
+
+    private val customEntriesFlow: Flow<List<CustomEntry>> =
+        combine(privacyKnown, dbGate) { known, open -> known to open }
+            .flatMapLatest { (known, open) ->
+                if (known && open) {
+                    app.container.customDao.observeAll().map { list ->
+                        list.map { it.toDomain() }
+                    }
+                } else {
+                    flowOf(emptyList())
+                }
+            }
+
     private val baseState =
         combine(
-            combine(repo.profileFlow, repo.remindersFlow, dao.observeAll(), todayFlow, repo.pregnantRangesFlow) { profile, reminders, entities, today, pregnant ->
-                val logs = entities.map { it.toDomain() }.associateBy { it.date }
-                val periodDays = logs.values.filter { it.isPeriodDay }.map { it.date }
-                val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today, pregnant)
-                WillowUiState(
-                    loaded = true,
-                    profile = profile,
-                    reminders = reminders,
-                    logs = logs,
-                    prediction = prediction,
-                    pregnantRanges = pregnant
-                )
+            combine(repo.profileFlow, repo.remindersFlow, logsFlow) { profile, reminders, entities ->
+                Triple(profile, reminders, entities)
             },
-            combine(healthFlow, privacyFlow) { hc, privacy -> hc to privacy }
-        ) { ui, (hc, privacy) -> ui.copy(healthConnect = hc, privacy = privacy) }
+            combine(todayFlow, repo.pregnantRangesFlow, customEntriesFlow) { today, pregnant, custom ->
+                Triple(today, pregnant, custom)
+            }
+        ) { (profile, reminders, entities), (today, pregnant, custom) ->
+            val ready = entities != null
+            val logs = entities?.map { it.toDomain() }?.associateBy { it.date } ?: emptyMap()
+            val periodDays = logs.values.filter { it.isPeriodDay }.map { it.date }
+            val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today, pregnant)
+            WillowUiState(
+                loaded = ready,
+                profile = profile,
+                reminders = reminders,
+                logs = logs,
+                prediction = if (ready) prediction else null,
+                pregnantRanges = pregnant,
+                customEntries = custom
+            )
+        }.let { base ->
+            combine(base, combine(healthFlow, privacyFlow) { hc, privacy -> hc to privacy }) { ui, (hc, privacy) ->
+                ui.copy(healthConnect = hc, privacy = privacy)
+            }
+        }
 
     val state: StateFlow<WillowUiState> =
         combine(
@@ -152,11 +206,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repo.healthConnectEnabledFlow.collect { enabled -> refreshHealthConnect(enabled) }
         }
         // Privacy settings: the lock starts closed on a cold start when it is turned on.
+        // The database opens only after the settings are known and the gate is open.
         viewModelScope.launch {
             var first = true
             repo.privacyFlow.collect { privacy ->
                 privacyFlow.value = privacy
                 val biometric = privacy.biometricEnabled && biometricHardwareAvailable()
+                if (first) {
+                    privacyKnown.value = true
+                    if (!privacy.lockEnabled) openDatabaseForSession()
+                }
                 lockFlow.update { current ->
                     val locked = when {
                         !privacy.lockEnabled -> false
@@ -170,6 +229,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         // One quiet update check at app start, at most once a day, never blocking the UI.
         viewModelScope.launch { autoCheckForUpdate() }
+    }
+
+    /** Opens the encrypted database (or plain Room under Robolectric) and starts reading logs. */
+    private fun openDatabaseForSession() {
+        if (dbGate.value) return
+        viewModelScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) { app.container.openDatabase() }
+            }.onSuccess {
+                dbGate.value = true
+            }.onFailure { error ->
+                ErrorLog.record(app, "Database open failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
+        }
+    }
+
+    /** Closes the database and stops reading logs. Used when the lock gate closes. */
+    private fun lockSession(lockApp: Boolean) {
+        if (lockApp) lockFlow.update { it.copy(locked = true) }
+        dbGate.value = false
+        viewModelScope.launch(Dispatchers.IO) {
+            app.container.closeDatabase()
+        }
     }
 
     /** Call when the app comes back to the foreground, so "today" never goes stale. */
@@ -413,9 +495,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setSimpleMode(enabled: Boolean) = updatePrivacySettings { it.copy(simpleMode = enabled) }
 
+    /** Hides Willow in the app switcher and blocks screenshots on sensitive screens. */
+    fun setBlockScreenshots(enabled: Boolean) = updatePrivacySettings { it.copy(blockScreenshots = enabled) }
+
     fun resetAllData() {
         viewModelScope.launch {
             dao.clear()
+            customDao.clear()
             repo.reset()
             PassphraseVault.clear(app)
             Reminders.cancelAll(app)
@@ -427,6 +513,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             ErrorLog.clear(app)
             dao.clear()
+            customDao.clear()
             repo.reset()
             PassphraseVault.clear(app)
             Reminders.cancelAll(app)
@@ -460,7 +547,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 androidVersion = Build.VERSION.RELEASE ?: "unknown",
                 sdkInt = Build.VERSION.SDK_INT,
                 device = "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
-                databaseVersion = 3,
+                databaseVersion = 4,
                 totalRows = current.logs.size,
                 periodDays = periodDays,
                 healthConnectEnabled = current.healthConnect.enabled,
@@ -511,6 +598,99 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }.onFailure { error ->
                 ErrorLog.record(app, "Restore failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
             }
+        }
+    }
+
+    // ---------------------------------------------------------------- Custom symptoms and moods
+
+    /**
+     * Adds a custom symptom or mood. Returns false when the name is blank, too long after
+     * trimming, or already used by a built-in option or another custom entry of the same kind.
+     */
+    fun addCustomEntry(kind: CustomKind, name: String, colorHex: String, icon: String): Boolean {
+        val clean = CustomEntry.cleanName(name)
+        if (clean.isEmpty()) return false
+        val existing = state.value.customEntries.filter { it.kind == kind }.map { it.name.lowercase() }
+        val builtIn = if (kind == CustomKind.SYMPTOM) LogOptions.symptoms else LogOptions.moods
+        if (clean.lowercase() in existing || builtIn.any { it.lowercase() == clean.lowercase() }) return false
+        val entry = CustomEntry(kind = kind, name = clean, colorHex = colorHex, icon = icon)
+        viewModelScope.launch {
+            val next = customDao.nextPosition(kind.name)
+            customDao.upsert(entry.copy(position = next).toEntity())
+        }
+        return true
+    }
+
+    /** Renames or restyles a custom entry. A rename also updates the logs that use the old name. */
+    fun updateCustomEntry(entry: CustomEntry, name: String, colorHex: String, icon: String): Boolean {
+        val clean = CustomEntry.cleanName(name)
+        if (clean.isEmpty()) return false
+        val existing = state.value.customEntries
+            .filter { it.kind == entry.kind && it.id != entry.id }
+            .map { it.name.lowercase() }
+        val builtIn = if (entry.kind == CustomKind.SYMPTOM) LogOptions.symptoms else LogOptions.moods
+        if (clean.lowercase() in existing || builtIn.any { it.lowercase() == clean.lowercase() }) return false
+        viewModelScope.launch {
+            if (clean != entry.name) {
+                val all = dao.getAll()
+                val updated = all.mapNotNull { entity ->
+                    val log = entity.toDomain()
+                    val changed = if (entry.kind == CustomKind.SYMPTOM && entry.name in log.symptoms) {
+                        log.copy(symptoms = log.symptoms - entry.name + clean)
+                    } else if (entry.kind == CustomKind.MOOD && entry.name in log.moods) {
+                        log.copy(moods = log.moods - entry.name + clean)
+                    } else {
+                        null
+                    }
+                    changed?.toEntity()
+                }
+                if (updated.isNotEmpty()) dao.upsertAll(updated)
+            }
+            customDao.upsert(entry.copy(name = clean, colorHex = colorHex, icon = icon).toEntity())
+        }
+        return true
+    }
+
+    fun setCustomEntryHidden(entry: CustomEntry, hidden: Boolean) {
+        viewModelScope.launch { customDao.upsert(entry.copy(hidden = hidden).toEntity()) }
+    }
+
+    /** Moves a custom entry one place up or down inside its own kind. */
+    fun moveCustomEntry(entry: CustomEntry, up: Boolean) {
+        viewModelScope.launch {
+            val sameKind = customDao.getAll().filter { it.kind == entry.kind.name }.sortedWith(
+                compareBy<CustomEntryEntity> { it.position }.thenBy { it.id }
+            ).toMutableList()
+            val index = sameKind.indexOfFirst { it.id == entry.id }
+            val swapWith = if (up) index - 1 else index + 1
+            if (index < 0 || swapWith !in sameKind.indices) return@launch
+            val a = sameKind[index]
+            val b = sameKind[swapWith]
+            val posA = a.position
+            val posB = b.position
+            sameKind[index] = b.copy(position = if (posA == posB) posB + (if (up) 1 else -1) else posA)
+            sameKind[swapWith] = a.copy(position = if (posA == posB) posA + (if (up) -1 else 1) else posB)
+            customDao.upsertAll(sameKind)
+        }
+    }
+
+    /** Removes the custom entry and removes its name from every log that used it. */
+    fun deleteCustomEntry(entry: CustomEntry) {
+        viewModelScope.launch {
+            val all = dao.getAll()
+            val updated = all.mapNotNull { entity ->
+                val log = entity.toDomain()
+                val changed = when {
+                    entry.kind == CustomKind.SYMPTOM && entry.name in log.symptoms ->
+                        log.copy(symptoms = log.symptoms - entry.name)
+                    entry.kind == CustomKind.MOOD && entry.name in log.moods ->
+                        log.copy(moods = log.moods - entry.name)
+                    else -> null
+                }
+                changed?.toEntity()
+            }
+            if (updated.isNotEmpty()) dao.upsertAll(updated)
+            customDao.delete(entry.id)
         }
     }
 
@@ -572,7 +752,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (privacy.lockEnabled && stoppedAt != null &&
             System.currentTimeMillis() - stoppedAt >= privacy.lockAfterMinutes * 60_000L
         ) {
-            lockFlow.update { it.copy(locked = true) }
+            lockSession(lockApp = true)
         }
         refreshToday()
     }
@@ -611,22 +791,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun verifyPin(pin: String): Boolean {
         val privacy = privacyFlow.value
         val ok = PinLock.verify(pin, privacy.pinSalt, privacy.pinHash)
-        if (ok) lockFlow.update { it.copy(locked = false) }
+        if (ok) {
+            lockFlow.update { it.copy(locked = false) }
+            openDatabaseForSession()
+        }
         return ok
     }
 
     /** Called only after Android's own fingerprint or face prompt has succeeded. */
     fun unlockWithBiometric() {
-        if (privacyFlow.value.biometricEnabled) lockFlow.update { it.copy(locked = false) }
+        if (privacyFlow.value.biometricEnabled) {
+            lockFlow.update { it.copy(locked = false) }
+            openDatabaseForSession()
+        }
     }
 
     fun lockNow() {
-        if (privacyFlow.value.lockEnabled) lockFlow.update { it.copy(locked = true) }
+        if (privacyFlow.value.lockEnabled) lockSession(lockApp = true)
     }
 
     fun disableAppLock() {
         privacyFlow.update { it.copy(lockEnabled = false, pinSalt = null, pinHash = null, biometricEnabled = false) }
         lockFlow.update { it.copy(locked = false) }
+        openDatabaseForSession()
         viewModelScope.launch {
             repo.updatePrivacy { it.copy(lockEnabled = false, pinSalt = null, pinHash = null, biometricEnabled = false) }
         }

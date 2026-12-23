@@ -9,6 +9,7 @@ import androidx.room.RoomDatabase
 import androidx.room.Upsert
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -32,9 +33,14 @@ interface DayLogDao {
     suspend fun clear()
 }
 
-@Database(entities = [DayLogEntity::class], version = 3, exportSchema = false)
+@Database(
+    entities = [DayLogEntity::class, CustomEntryEntity::class],
+    version = 4,
+    exportSchema = false
+)
 abstract class WillowDatabase : RoomDatabase() {
     abstract fun logDao(): DayLogDao
+    abstract fun customDao(): CustomEntryDao
 
     companion object {
         /** Version 2 adds the ovulation test column. Existing logs stay in place. */
@@ -64,9 +70,46 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
-        fun build(context: Context): WillowDatabase =
-            Room.databaseBuilder(context.applicationContext, WillowDatabase::class.java, "willow.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+        /** Version 4 (1.6.0) adds the custom symptoms and moods table. Existing logs stay. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `custom_entries` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`kind` TEXT NOT NULL, " +
+                        "`name` TEXT NOT NULL, " +
+                        "`colorHex` TEXT NOT NULL, " +
+                        "`icon` TEXT NOT NULL, " +
+                        "`position` INTEGER NOT NULL, " +
+                        "`hidden` INTEGER NOT NULL)"
+                )
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+
+        /**
+         * Opens the encrypted database with [passphrase]. A plain 1.5.4 database is encrypted in
+         * place first, so existing rows stay. The SQLCipher native library must be loaded.
+         */
+        fun buildEncrypted(context: Context, passphrase: String): WillowDatabase {
+            val app = context.applicationContext
+            DatabaseEncryption.loadLibrary()
+            DatabaseEncryption.encryptPlainIfNeeded(app.getDatabasePath(DatabaseEncryption.DB_NAME), passphrase)
+            return Room.databaseBuilder(app, WillowDatabase::class.java, DatabaseEncryption.DB_NAME)
+                .openHelperFactory(SupportOpenHelperFactory(passphrase.toByteArray(Charsets.UTF_8)))
+                .addMigrations(*MIGRATIONS)
+                .fallbackToDestructiveMigration()
+                .build()
+        }
+
+        /**
+         * Plain Room database for Robolectric unit tests only. Production always uses
+         * [buildEncrypted]. The JVM test runner cannot load the SQLCipher native library.
+         */
+        fun buildForTests(context: Context): WillowDatabase =
+            Room.databaseBuilder(context.applicationContext, WillowDatabase::class.java, DatabaseEncryption.DB_NAME)
+                .addMigrations(*MIGRATIONS)
                 .fallbackToDestructiveMigration()
                 .build()
     }

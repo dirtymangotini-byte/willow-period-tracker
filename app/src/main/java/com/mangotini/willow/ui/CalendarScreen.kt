@@ -61,6 +61,7 @@ import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.DayStatus
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.ForecastWording
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.ui.components.MonthHeader
@@ -291,12 +292,16 @@ private fun DayCell(
             append(stringResource(R.string.log_mood) + ": " + moods)
         }
     }
+    // Every cell says where its state came from: logged days are Recorded, predicted days
+    // (period, fertile window, ovulation) are Estimated.
+    val recordedLabel = stringResource(R.string.calendar_cell_recorded)
+    val estimatedLabel = stringResource(R.string.calendar_cell_estimated)
     val statusText = when {
         pregnant -> stringResource(R.string.calendar_day_status_pregnant)
-        loggedText.isNotEmpty() -> loggedText
-        status.isPredictedPeriod -> stringResource(R.string.calendar_day_status_predicted)
-        status.isFertile -> stringResource(R.string.calendar_day_status_fertile)
-        status.isPredictedOvulation -> stringResource(R.string.calendar_day_status_ovulation)
+        loggedText.isNotEmpty() -> recordedLabel + ": " + loggedText
+        status.isPredictedPeriod -> estimatedLabel + ": " + stringResource(R.string.calendar_day_status_predicted)
+        status.isFertile -> estimatedLabel + ": " + stringResource(R.string.calendar_day_status_fertile)
+        status.isPredictedOvulation -> estimatedLabel + ": " + stringResource(R.string.calendar_day_status_ovulation)
         isToday -> stringResource(R.string.calendar_day_status_today)
         else -> ""
     }
@@ -428,6 +433,9 @@ private fun CalendarLegend(modifier: Modifier = Modifier, showFertility: Boolean
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
+        // Recorded days are solid; estimated days are dashed, in the same palette.
+        LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = stringResource(R.string.calendar_legend_recorded))
+        LegendSwatch(fill = WillowColors.RoseSoft, ring = WillowColors.Rose, dashed = true, label = stringResource(R.string.calendar_legend_estimated))
         LegendSwatch(fill = WillowColors.Rose, ring = WillowColors.Rose, dashed = false, label = stringResource(R.string.legend_period))
         LegendSwatch(
             fill = LightPeriodFill,
@@ -495,7 +503,14 @@ private fun MonthNoteCard(month: YearMonth, logs: Map<LocalDate, DayLog>, predic
             modifier = Modifier.semantics { heading() }
         )
         Text(
-            text = if (periodDays > 0 || fertileDays > 0) {
+            text = if (!prediction.forecastable) {
+                // Honest forecast: no predicted dates for this month. Say why and what will help.
+                listOfNotNull(
+                    stringResource(R.string.forecast_refused_title),
+                    ForecastWording.refusalReason(prediction),
+                    ForecastWording.refusalHelp(prediction)
+                ).joinToString("\n\n")
+            } else if (periodDays > 0 || fertileDays > 0) {
                 stringResource(R.string.calendar_month_summary, periodDays, fertileDays, DateMath.formatMonthYear(month))
             } else {
                 stringResource(R.string.calendar_month_empty, DateMath.formatMonthYear(month))
@@ -514,12 +529,45 @@ private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = t
             text = stringResource(R.string.calendar_coming_up),
             modifier = Modifier.semantics { heading() }
         )
-        Text(
-            text = stringResource(R.string.calendar_next_periods),
-            style = MaterialTheme.typography.titleMedium,
-            color = WillowColors.Ink,
-            modifier = Modifier.padding(top = 2.dp)
-        )
+        if (!prediction.forecastable) {
+            // Honest forecast: no invented dates. A plain sentence and what will help instead.
+            Text(
+                text = stringResource(R.string.forecast_refused_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(top = 2.dp)
+            )
+            Text(
+                text = ForecastWording.refusalReason(prediction).orEmpty(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            ForecastWording.refusalHelp(prediction)?.let { help ->
+                Text(
+                    text = help,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            }
+            return@WillowCard
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.calendar_next_periods),
+                style = MaterialTheme.typography.titleMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.weight(1f)
+            )
+            SectionLabel(
+                text = stringResource(R.string.label_estimated),
+                color = WillowColors.AmberText
+            )
+        }
         val cycleLength = prediction.effectiveCycleLength.toLong()
         val periodLength = prediction.effectivePeriodLength.toLong()
         val luteal = java.time.temporal.ChronoUnit.DAYS.between(prediction.ovulation, prediction.nextPeriodStart)
@@ -549,24 +597,31 @@ private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = t
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
+                    // Range first, then the single most likely span, labelled Estimated.
                     Text(
-                        text = DateMath.formatRange(cycleStart, cycleEnd),
+                        text = DateMath.formatRange(rangeStart, rangeEnd),
                         style = MaterialTheme.typography.titleSmall,
                         color = WillowColors.Ink
                     )
                     Text(
-                        text = if (showFertility) {
-                            stringResource(
-                                R.string.calendar_estimate_fertility,
-                                DateMath.formatRange(rangeStart, rangeEnd),
-                                DateMath.formatShort(ovulation)
-                            )
-                        } else {
-                            stringResource(R.string.calendar_estimate, DateMath.formatRange(rangeStart, rangeEnd))
-                        },
+                        text = stringResource(
+                            R.string.today_most_likely_date,
+                            DateMath.formatRange(cycleStart, cycleEnd)
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted
                     )
+                    if (showFertility) {
+                        Text(
+                            text = stringResource(
+                                R.string.calendar_estimate_fertility,
+                                DateMath.formatRange(rangeStart, rangeEnd),
+                                DateMath.formatShort(ovulation)
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
                 }
             }
         }

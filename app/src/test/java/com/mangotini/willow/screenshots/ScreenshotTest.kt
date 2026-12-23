@@ -54,7 +54,8 @@ class ScreenshotTest {
         (0 until length).map { day(start).plusDays(it.toLong()) }
 
     private fun sampleState(): WillowUiState {
-        val periodDays = (run("2026-10-03", 5) + run("2026-10-31", 5) + run("2026-11-28", 5))
+        // Four steady period starts (3 complete cycles) so the honest forecast rule allows a date.
+        val periodDays = (run("2026-09-05", 5) + run("2026-10-03", 5) + run("2026-10-31", 5) + run("2026-11-28", 5))
             .filter { !it.isAfter(today) }
             .toSet()
         val logs = periodDays.associateWith { DayLog(date = it, flow = FlowLevel.MEDIUM) }.toMutableMap()

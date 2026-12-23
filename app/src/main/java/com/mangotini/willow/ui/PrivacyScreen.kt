@@ -42,7 +42,9 @@ import com.mangotini.willow.ui.theme.WillowColors
 @Composable
 fun PrivacyScreen(
     onBack: () -> Unit,
-    onOpenUpdates: () -> Unit = {}
+    onOpenUpdates: () -> Unit = {},
+    blockScreenshots: Boolean = true,
+    onBlockScreenshotsChange: (Boolean) -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
@@ -89,6 +91,33 @@ fun PrivacyScreen(
                     )
                 }
             }
+        }
+
+        item {
+            WillowCard {
+                SwitchRow(
+                    title = stringResource(R.string.privacy_block_screenshots),
+                    subtitle = stringResource(R.string.privacy_block_screenshots_sub),
+                    checked = blockScreenshots,
+                    onCheckedChange = onBlockScreenshotsChange
+                )
+                Text(
+                    text = stringResource(R.string.privacy_bullet, stringResource(R.string.privacy_block_screenshots_limit)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+
+        item {
+            PrivacyCard(
+                heading = stringResource(R.string.privacy_db_heading),
+                lines = listOf(
+                    stringResource(R.string.privacy_db_line),
+                    stringResource(R.string.privacy_db_limit)
+                )
+            )
         }
 
         item {
