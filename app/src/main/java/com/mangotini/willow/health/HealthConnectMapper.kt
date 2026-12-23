@@ -3,6 +3,7 @@ package com.mangotini.willow.health
 import androidx.health.connect.client.records.BasalBodyTemperatureRecord
 import androidx.health.connect.client.records.BodyTemperatureMeasurementLocation
 import androidx.health.connect.client.records.CervicalMucusRecord
+import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HydrationRecord
 import androidx.health.connect.client.records.IntermenstrualBleedingRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord
@@ -10,6 +11,7 @@ import androidx.health.connect.client.records.MenstruationPeriodRecord
 import androidx.health.connect.client.records.OvulationTestRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SexualActivityRecord
+import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.units.Mass
@@ -22,6 +24,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 import kotlin.reflect.KClass
 
 /**
@@ -39,6 +42,10 @@ object HealthConnectMapper {
     const val CLIENT_ID_PREFIX = "willow"
     const val CLIENT_RECORD_VERSION = 1L
     val WRITE_TIME: LocalTime = LocalTime.of(12, 0)
+    /** Evening temperature and exercise are written at a fixed evening time on the same date. */
+    val EVENING_TIME: LocalTime = LocalTime.of(20, 0)
+    /** Sleep is written from 23:00 the night before to 07:00 on the logged date. */
+    val SLEEP_END_TIME: LocalTime = LocalTime.of(7, 0)
 
     const val KIND_FLOW = "flow"
     const val KIND_SPOTTING = "spotting"
@@ -46,8 +53,11 @@ object HealthConnectMapper {
     const val KIND_OVULATION = "ovulation"
     const val KIND_SEX = "sex"
     const val KIND_TEMPERATURE = "temperature"
+    const val KIND_TEMPERATURE_EVENING = "temperature_evening"
     const val KIND_WEIGHT = "weight"
     const val KIND_WATER = "water"
+    const val KIND_SLEEP = "sleep"
+    const val KIND_EXERCISE = "exercise"
     const val KIND_PERIOD = "period"
 
     /** The record types Willow writes for one calendar day, with the client id used for each. */
@@ -58,8 +68,11 @@ object HealthConnectMapper {
         KIND_OVULATION to OvulationTestRecord::class,
         KIND_SEX to SexualActivityRecord::class,
         KIND_TEMPERATURE to BasalBodyTemperatureRecord::class,
+        KIND_TEMPERATURE_EVENING to BasalBodyTemperatureRecord::class,
         KIND_WEIGHT to WeightRecord::class,
-        KIND_WATER to HydrationRecord::class
+        KIND_WATER to HydrationRecord::class,
+        KIND_SLEEP to SleepSessionRecord::class,
+        KIND_EXERCISE to ExerciseSessionRecord::class
     )
 
     fun dayClientId(kind: String, date: LocalDate): String = "$CLIENT_ID_PREFIX-$kind-$date"
@@ -135,6 +148,45 @@ object HealthConnectMapper {
             )
         }
 
+        // The second reading of the day goes to Health Connect as its own basal temperature
+        // record with a different client id and a fixed evening time, so a re-sync replaces it
+        // instead of adding a duplicate.
+        log.temperatureEveningC?.let { celsius ->
+            val eveningTime = log.date.atTime(EVENING_TIME).atZone(zone).toInstant()
+            out += BasalBodyTemperatureRecord(
+                time = eveningTime,
+                zoneOffset = zone.rules.getOffset(eveningTime),
+                metadata = metadata(dayClientId(KIND_TEMPERATURE_EVENING, log.date)),
+                temperature = Temperature.celsius(celsius),
+                measurementLocation = BodyTemperatureMeasurementLocation.MEASUREMENT_LOCATION_UNKNOWN
+            )
+        }
+
+        log.sleepHours?.takeIf { it > 0 }?.let { hours ->
+            val end = log.date.atTime(SLEEP_END_TIME).atZone(zone).toInstant()
+            val start = end.minusSeconds((hours * 3600.0).roundToLong())
+            out += SleepSessionRecord(
+                startTime = start,
+                startZoneOffset = zone.rules.getOffset(start),
+                endTime = end,
+                endZoneOffset = zone.rules.getOffset(end),
+                metadata = metadata(dayClientId(KIND_SLEEP, log.date))
+            )
+        }
+
+        log.exerciseMinutes?.takeIf { it > 0 }?.let { minutes ->
+            val start = log.date.atTime(EVENING_TIME).atZone(zone).toInstant()
+            val end = start.plusSeconds(minutes * 60L)
+            out += ExerciseSessionRecord(
+                startTime = start,
+                startZoneOffset = zone.rules.getOffset(start),
+                endTime = end,
+                endZoneOffset = zone.rules.getOffset(end),
+                exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_OTHER_WORKOUT,
+                metadata = metadata(dayClientId(KIND_EXERCISE, log.date))
+            )
+        }
+
         log.weightKg?.let { kilograms ->
             out += WeightRecord(
                 time = time,
@@ -184,7 +236,9 @@ object HealthConnectMapper {
         val sex: List<SexualActivityRecord> = emptyList(),
         val temperature: List<BasalBodyTemperatureRecord> = emptyList(),
         val weight: List<WeightRecord> = emptyList(),
-        val water: List<HydrationRecord> = emptyList()
+        val water: List<HydrationRecord> = emptyList(),
+        val sleep: List<SleepSessionRecord> = emptyList(),
+        val exercise: List<ExerciseSessionRecord> = emptyList()
     )
 
     /**
@@ -193,6 +247,7 @@ object HealthConnectMapper {
      * - A flow record sets the flow. A period record fills days without a flow as Medium.
      * - A spotting (intermenstrual bleeding) record sets Spotting when no flow is known.
      * - Water records on the same day are added together.
+     * - Sleep and exercise records are de-duplicated by client id, then added per day.
      * - Unknown record values are ignored.
      */
     fun toDayLogs(bundle: RecordBundle, zone: ZoneId = ZoneId.systemDefault()): Map<LocalDate, DayLog> {
@@ -244,10 +299,29 @@ object HealthConnectMapper {
             update(date) { it.copy(sex = value) }
         }
 
+        // Temperature: records are de-duplicated by client id first (a re-sync can return the
+        // same record twice), then one per day becomes the waking reading and any second one
+        // becomes the evening reading. The earliest reading of the day is the waking one.
+        val seenTemperatureIds = HashSet<String>()
+        val temperaturesByDay = LinkedHashMap<LocalDate, MutableList<BasalBodyTemperatureRecord>>()
         for (record in bundle.temperature.sortedBy { it.time }) {
-            val date = record.time.atZone(zone).toLocalDate()
             val celsius = record.temperature.inCelsius
-            if (celsius.isFinite() && celsius > 0) update(date) { it.copy(temperatureC = celsius) }
+            if (!celsius.isFinite() || celsius <= 0) continue
+            val clientId = record.metadata.clientRecordId
+            if (clientId != null && !seenTemperatureIds.add(clientId)) continue
+            val date = record.time.atZone(zone).toLocalDate()
+            temperaturesByDay.getOrPut(date) { mutableListOf() }.add(record)
+        }
+        for ((date, readings) in temperaturesByDay) {
+            val distinct = readings.distinctBy { it.metadata.clientRecordId ?: "${it.time.toEpochMilli()}" }
+            val wake = distinct.firstOrNull() ?: continue
+            val evening = distinct.lastOrNull()?.takeIf { distinct.size >= 2 }
+            update(date) { current ->
+                current.copy(
+                    temperatureC = wake.temperature.inCelsius,
+                    temperatureEveningC = evening?.temperature?.inCelsius ?: current.temperatureEveningC
+                )
+            }
         }
 
         for (record in bundle.weight.sortedBy { it.time }) {
@@ -261,6 +335,32 @@ object HealthConnectMapper {
             val ml = record.volume.inMilliliters
             if (!ml.isFinite() || ml <= 0) continue
             update(date) { it.copy(waterMl = (it.waterMl ?: 0) + ml.roundToInt()) }
+        }
+
+        // Sleep sessions are matched to the date they end on. Sessions on the same date add up.
+        val seenSleepIds = HashSet<String>()
+        for (record in bundle.sleep.sortedBy { it.endTime }) {
+            val clientId = record.metadata.clientRecordId
+            if (clientId != null && !seenSleepIds.add(clientId)) continue
+            val seconds = (record.endTime.epochSecond - record.startTime.epochSecond).toDouble()
+            if (seconds <= 0) continue
+            val hours = (seconds / 3600.0 * 10.0).roundToInt() / 10.0
+            if (hours > 24.0) continue
+            val date = record.endTime.atZone(zone).toLocalDate()
+            update(date) { it.copy(sleepHours = ((it.sleepHours ?: 0.0) + hours).coerceAtMost(24.0)) }
+        }
+
+        // Exercise sessions add up per date they start on, in whole minutes.
+        val seenExerciseIds = HashSet<String>()
+        for (record in bundle.exercise.sortedBy { it.startTime }) {
+            val clientId = record.metadata.clientRecordId
+            if (clientId != null && !seenExerciseIds.add(clientId)) continue
+            val minutes = ((record.endTime.epochSecond - record.startTime.epochSecond) / 60.0).roundToInt()
+            if (minutes <= 0) continue
+            val date = record.startTime.atZone(zone).toLocalDate()
+            update(date) {
+                it.copy(exerciseMinutes = ((it.exerciseMinutes ?: 0) + minutes).coerceAtMost(1440))
+            }
         }
 
         return days.filterValues { it.hasAnything }
@@ -288,7 +388,10 @@ object HealthConnectMapper {
                 ovulationTest = mine.ovulationTest ?: theirs.ovulationTest,
                 waterMl = mine.waterMl?.takeIf { it > 0 } ?: theirs.waterMl,
                 temperatureC = mine.temperatureC ?: theirs.temperatureC,
+                temperatureEveningC = mine.temperatureEveningC ?: theirs.temperatureEveningC,
                 weightKg = mine.weightKg ?: theirs.weightKg,
+                sleepHours = mine.sleepHours ?: theirs.sleepHours,
+                exerciseMinutes = mine.exerciseMinutes ?: theirs.exerciseMinutes,
                 note = mine.note.ifBlank { theirs.note }
             )
             if (merged != mine) result[date] = merged

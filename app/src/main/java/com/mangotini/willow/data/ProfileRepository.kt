@@ -14,11 +14,15 @@ import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.NotificationStyle
+import com.mangotini.willow.domain.Pronouns
+import com.mangotini.willow.domain.ReminderPlan
+import com.mangotini.willow.domain.TrackingFor
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 private val Context.willowDataStore: DataStore<Preferences> by preferencesDataStore(name = "willow_profile")
@@ -48,8 +52,39 @@ data class ReminderSettings(
     val dailyLogEnabled: Boolean = false,
     val dailyLogMinutes: Int = 20 * 60,
     val periodEnabled: Boolean = false,
-    val periodDaysBefore: Int = 2
-)
+    val periodDaysBefore: Int = 2,
+    /** Morning check time for the period reminder. */
+    val periodMinutes: Int = 9 * 60,
+    /** Days of the week each reminder may ring. Empty means none. */
+    val dailyLogDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val periodDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val pillEnabled: Boolean = false,
+    val pillMinutes: Int = 20 * 60,
+    val pillDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val appointmentEnabled: Boolean = false,
+    val appointmentMinutes: Int = 9 * 60,
+    val appointmentDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val backupEnabled: Boolean = false,
+    val backupMinutes: Int = 10 * 60,
+    val backupDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    /** Quiet hours: reminders inside the window move to the end of it. */
+    val quietEnabled: Boolean = true,
+    val quietStartMinutes: Int = 22 * 60,
+    val quietEndMinutes: Int = 7 * 60,
+    /** Skip the daily log nudge when that day already has a log. */
+    val skipDailyWhenLogged: Boolean = true,
+    /** One-tap silence: no reminder rings until this is turned off. */
+    val silencedAll: Boolean = false
+) {
+    companion object {
+        fun daysFromText(text: String?): Set<DayOfWeek> =
+            if (text == null) ReminderPlan.ALL_DAYS else text.split(",").mapNotNull { name ->
+                DayOfWeek.entries.firstOrNull { it.name == name }
+            }.toSet()
+
+        fun daysToText(days: Set<DayOfWeek>): String = days.sortedBy { it.value }.joinToString(",") { it.name }
+    }
+}
 
 /**
  * Privacy and protection settings: optional app lock, notification detail and the scheduled
@@ -69,7 +104,16 @@ data class PrivacySettings(
     /** Which optional log groups show in the detailed log. Empty means none were chosen. */
     val logGroups: Set<LogGroup> = LogGroup.entries.toSet(),
     /** Log groups the user marked as favourites. These show first. */
-    val favouriteLogGroups: Set<LogGroup> = emptySet()
+    val favouriteLogGroups: Set<LogGroup> = emptySet(),
+    /** How Willow refers to the user in pronouns and gendered words. */
+    val pronouns: Pronouns = Pronouns.NEUTRAL,
+    val hideGenderedWords: Boolean = false,
+    /** Who is tracking, so wording on Today and in Learn can fit. */
+    val trackingFor: TrackingFor = TrackingFor.MYSELF,
+    /** Simple mode: bigger text, fewer cards, extra screens behind one button. */
+    val simpleMode: Boolean = false,
+    /** Days since the last Health Connect sync, 0 when never. Not a log; only a sync marker. */
+    val healthConnectLastSyncDay: Long? = null
 )
 
 /** Stores profile settings and reminder settings in DataStore. No account, no ads. */
@@ -99,7 +143,24 @@ class ProfileRepository(context: Context) {
             dailyLogEnabled = prefs[DAILY_ENABLED] ?: false,
             dailyLogMinutes = prefs[DAILY_MINUTES] ?: (20 * 60),
             periodEnabled = prefs[PERIOD_ENABLED] ?: false,
-            periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2
+            periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2,
+            periodMinutes = prefs[PERIOD_MINUTES] ?: (9 * 60),
+            dailyLogDays = ReminderSettings.daysFromText(prefs[DAILY_DAYS]),
+            periodDays = ReminderSettings.daysFromText(prefs[PERIOD_DAYS]),
+            pillEnabled = prefs[PILL_ENABLED] ?: false,
+            pillMinutes = prefs[PILL_MINUTES] ?: (20 * 60),
+            pillDays = ReminderSettings.daysFromText(prefs[PILL_DAYS]),
+            appointmentEnabled = prefs[APPOINTMENT_ENABLED] ?: false,
+            appointmentMinutes = prefs[APPOINTMENT_MINUTES] ?: (9 * 60),
+            appointmentDays = ReminderSettings.daysFromText(prefs[APPOINTMENT_DAYS]),
+            backupEnabled = prefs[BACKUP_ENABLED] ?: false,
+            backupMinutes = prefs[BACKUP_MINUTES] ?: (10 * 60),
+            backupDays = ReminderSettings.daysFromText(prefs[BACKUP_DAYS]),
+            quietEnabled = prefs[QUIET_ENABLED] ?: true,
+            quietStartMinutes = prefs[QUIET_START] ?: (22 * 60),
+            quietEndMinutes = prefs[QUIET_END] ?: (7 * 60),
+            skipDailyWhenLogged = prefs[SKIP_LOGGED] ?: true,
+            silencedAll = prefs[SILENCED_ALL] ?: false
         )
     }
 
@@ -115,7 +176,12 @@ class ProfileRepository(context: Context) {
             autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
             autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY],
             logGroups = prefs[LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: LogGroup.entries.toSet(),
-            favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet()
+            favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet(),
+            pronouns = Pronouns.fromName(prefs[PRONOUNS]),
+            hideGenderedWords = prefs[HIDE_GENDERED] ?: false,
+            trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
+            simpleMode = prefs[SIMPLE_MODE] ?: false,
+            healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
         )
     }
 
@@ -132,7 +198,12 @@ class ProfileRepository(context: Context) {
                 autoBackupIntervalDays = prefs[AUTO_BACKUP_INTERVAL_DAYS] ?: AutoBackup.DEFAULT_INTERVAL_DAYS,
                 autoBackupLastDay = prefs[AUTO_BACKUP_LAST_DAY],
                 logGroups = prefs[LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: LogGroup.entries.toSet(),
-                favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet()
+                favouriteLogGroups = prefs[FAVOURITE_LOG_GROUPS]?.let { LogGroup.fromNames(it.split(",")) } ?: emptySet(),
+                pronouns = Pronouns.fromName(prefs[PRONOUNS]),
+                hideGenderedWords = prefs[HIDE_GENDERED] ?: false,
+                trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
+                simpleMode = prefs[SIMPLE_MODE] ?: false,
+                healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
             )
             val next = transform(current)
             prefs[LOCK_ENABLED] = next.lockEnabled
@@ -146,6 +217,11 @@ class ProfileRepository(context: Context) {
             if (next.autoBackupLastDay == null) prefs.remove(AUTO_BACKUP_LAST_DAY) else prefs[AUTO_BACKUP_LAST_DAY] = next.autoBackupLastDay
             prefs[LOG_GROUPS] = next.logGroups.joinToString(",") { it.name }
             prefs[FAVOURITE_LOG_GROUPS] = next.favouriteLogGroups.joinToString(",") { it.name }
+            prefs[PRONOUNS] = next.pronouns.name
+            prefs[HIDE_GENDERED] = next.hideGenderedWords
+            prefs[TRACKING_FOR] = next.trackingFor.name
+            prefs[SIMPLE_MODE] = next.simpleMode
+            if (next.healthConnectLastSyncDay == null) prefs.remove(HC_LAST_SYNC) else prefs[HC_LAST_SYNC] = next.healthConnectLastSyncDay
         }
     }
 
@@ -194,13 +270,47 @@ class ProfileRepository(context: Context) {
                 dailyLogEnabled = prefs[DAILY_ENABLED] ?: false,
                 dailyLogMinutes = prefs[DAILY_MINUTES] ?: (20 * 60),
                 periodEnabled = prefs[PERIOD_ENABLED] ?: false,
-                periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2
+                periodDaysBefore = prefs[PERIOD_DAYS_BEFORE] ?: 2,
+                periodMinutes = prefs[PERIOD_MINUTES] ?: (9 * 60),
+                dailyLogDays = ReminderSettings.daysFromText(prefs[DAILY_DAYS]),
+                periodDays = ReminderSettings.daysFromText(prefs[PERIOD_DAYS]),
+                pillEnabled = prefs[PILL_ENABLED] ?: false,
+                pillMinutes = prefs[PILL_MINUTES] ?: (20 * 60),
+                pillDays = ReminderSettings.daysFromText(prefs[PILL_DAYS]),
+                appointmentEnabled = prefs[APPOINTMENT_ENABLED] ?: false,
+                appointmentMinutes = prefs[APPOINTMENT_MINUTES] ?: (9 * 60),
+                appointmentDays = ReminderSettings.daysFromText(prefs[APPOINTMENT_DAYS]),
+                backupEnabled = prefs[BACKUP_ENABLED] ?: false,
+                backupMinutes = prefs[BACKUP_MINUTES] ?: (10 * 60),
+                backupDays = ReminderSettings.daysFromText(prefs[BACKUP_DAYS]),
+                quietEnabled = prefs[QUIET_ENABLED] ?: true,
+                quietStartMinutes = prefs[QUIET_START] ?: (22 * 60),
+                quietEndMinutes = prefs[QUIET_END] ?: (7 * 60),
+                skipDailyWhenLogged = prefs[SKIP_LOGGED] ?: true,
+                silencedAll = prefs[SILENCED_ALL] ?: false
             )
             val next = transform(current)
             prefs[DAILY_ENABLED] = next.dailyLogEnabled
             prefs[DAILY_MINUTES] = next.dailyLogMinutes
             prefs[PERIOD_ENABLED] = next.periodEnabled
             prefs[PERIOD_DAYS_BEFORE] = next.periodDaysBefore
+            prefs[PERIOD_MINUTES] = next.periodMinutes
+            prefs[DAILY_DAYS] = ReminderSettings.daysToText(next.dailyLogDays)
+            prefs[PERIOD_DAYS] = ReminderSettings.daysToText(next.periodDays)
+            prefs[PILL_ENABLED] = next.pillEnabled
+            prefs[PILL_MINUTES] = next.pillMinutes
+            prefs[PILL_DAYS] = ReminderSettings.daysToText(next.pillDays)
+            prefs[APPOINTMENT_ENABLED] = next.appointmentEnabled
+            prefs[APPOINTMENT_MINUTES] = next.appointmentMinutes
+            prefs[APPOINTMENT_DAYS] = ReminderSettings.daysToText(next.appointmentDays)
+            prefs[BACKUP_ENABLED] = next.backupEnabled
+            prefs[BACKUP_MINUTES] = next.backupMinutes
+            prefs[BACKUP_DAYS] = ReminderSettings.daysToText(next.backupDays)
+            prefs[QUIET_ENABLED] = next.quietEnabled
+            prefs[QUIET_START] = next.quietStartMinutes
+            prefs[QUIET_END] = next.quietEndMinutes
+            prefs[SKIP_LOGGED] = next.skipDailyWhenLogged
+            prefs[SILENCED_ALL] = next.silencedAll
         }
     }
 
@@ -267,6 +377,7 @@ class ProfileRepository(context: Context) {
         val DAILY_MINUTES = intPreferencesKey("daily_log_minutes")
         val PERIOD_ENABLED = booleanPreferencesKey("period_reminder_enabled")
         val PERIOD_DAYS_BEFORE = intPreferencesKey("period_days_before")
+        val PERIOD_MINUTES = intPreferencesKey("period_minutes")
         val HEALTH_CONNECT_ENABLED = booleanPreferencesKey("health_connect_enabled")
         val LEARN_FROM_HISTORY = booleanPreferencesKey("learn_from_history")
         val UPDATE_LAST_CHECK_DAY = longPreferencesKey("update_last_check_day")
@@ -283,5 +394,26 @@ class ProfileRepository(context: Context) {
         val LOG_GROUPS = stringPreferencesKey("log_groups")
         val FAVOURITE_LOG_GROUPS = stringPreferencesKey("favourite_log_groups")
         val PREGNANCY_DUE_DATE = longPreferencesKey("pregnancy_due_date")
+        val DAILY_DAYS = stringPreferencesKey("daily_log_days")
+        val PERIOD_DAYS = stringPreferencesKey("period_days")
+        val PILL_ENABLED = booleanPreferencesKey("pill_enabled")
+        val PILL_MINUTES = intPreferencesKey("pill_minutes")
+        val PILL_DAYS = stringPreferencesKey("pill_days")
+        val APPOINTMENT_ENABLED = booleanPreferencesKey("appointment_enabled")
+        val APPOINTMENT_MINUTES = intPreferencesKey("appointment_minutes")
+        val APPOINTMENT_DAYS = stringPreferencesKey("appointment_days")
+        val BACKUP_ENABLED = booleanPreferencesKey("backup_reminder_enabled")
+        val BACKUP_MINUTES = intPreferencesKey("backup_reminder_minutes")
+        val BACKUP_DAYS = stringPreferencesKey("backup_reminder_days")
+        val QUIET_ENABLED = booleanPreferencesKey("quiet_enabled")
+        val QUIET_START = intPreferencesKey("quiet_start")
+        val QUIET_END = intPreferencesKey("quiet_end")
+        val SKIP_LOGGED = booleanPreferencesKey("skip_logged")
+        val SILENCED_ALL = booleanPreferencesKey("silenced_all")
+        val PRONOUNS = stringPreferencesKey("pronouns")
+        val HIDE_GENDERED = booleanPreferencesKey("hide_gendered")
+        val TRACKING_FOR = stringPreferencesKey("tracking_for")
+        val SIMPLE_MODE = booleanPreferencesKey("simple_mode")
+        val HC_LAST_SYNC = longPreferencesKey("health_connect_last_sync_day")
     }
 }
