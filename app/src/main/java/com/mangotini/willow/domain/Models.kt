@@ -2,10 +2,28 @@ package com.mangotini.willow.domain
 
 import java.time.LocalDate
 
-/** Why the person is using Willow. Changes the home screen focus, not the predictions. */
+/**
+ * Life-stage and goal mode. Changes what Today shows and which log fields are offered. It never
+ * changes or hides the data already logged: every mode reads the same logs.
+ */
 enum class Goal(val title: String, val description: String) {
     TRACK_CYCLE("Track my cycle", "See your phases, period and fertile days."),
-    TRYING_TO_CONCEIVE("Trying to conceive", "Focus on ovulation and your fertile window.");
+    TRYING_TO_CONCEIVE("Trying to conceive", "Focus on ovulation and your fertile window."),
+    CONTRACEPTION_ONLY(
+        "Contraception reminder only",
+        "Track your periods and get reminders. No fertile window and no chance-of-pregnancy estimate."
+    ),
+    PREGNANCY("Pregnancy", "See your week of pregnancy, your due date and appointments."),
+    PERIMENOPAUSE(
+        "Perimenopause & menopause",
+        "Track hot flushes, sleep, mood and changes to your cycle."
+    );
+
+    /** True when Today and the calendar show a fertile window and ovulation estimate. */
+    val showsFertility: Boolean get() = this == TRACK_CYCLE || this == TRYING_TO_CONCEIVE
+
+    /** True when the log offers discharge, ovulation test and sex. */
+    val showsFertilityLog: Boolean get() = this == TRYING_TO_CONCEIVE
 
     companion object {
         fun fromName(name: String?): Goal = entries.firstOrNull { it.name == name } ?: TRACK_CYCLE
@@ -58,7 +76,7 @@ enum class NotificationStyle(val label: String, val description: String) {
     }
 }
 
-/** Everything logged for one calendar day. */
+/** Everything logged for one calendar day. Every field is optional. */
 data class DayLog(
     val date: LocalDate,
     val flow: FlowLevel? = null,
@@ -70,6 +88,26 @@ data class DayLog(
     val waterMl: Int? = null,
     val temperatureC: Double? = null,
     val weightKg: Double? = null,
+    val sleepHours: Double? = null,
+    val exerciseMinutes: Int? = null,
+    val cravings: String? = null,
+    val appetite: String? = null,
+    /** Headache severity: 1 mild, 2 moderate, 3 severe. Null when not logged. */
+    val headache: Int? = null,
+    /** Back pain severity: 1 mild, 2 moderate, 3 severe. Null when not logged. */
+    val backPain: Int? = null,
+    /** Breast tenderness severity: 1 mild, 2 moderate, 3 severe. Null when not logged. */
+    val breastTenderness: Int? = null,
+    val skin: String? = null,
+    val digestion: String? = null,
+    val libido: String? = null,
+    val medication: String? = null,
+    /** A second temperature reading for the same day, for example in the evening. */
+    val temperatureEveningC: Double? = null,
+    /** Perimenopause signs logged for this day, such as hot flushes or night sweats. */
+    val menopauseSigns: Set<String> = emptySet(),
+    /** Antenatal appointment or other pregnancy note for this day. */
+    val appointment: String? = null,
     val note: String = ""
 ) {
     val isPeriodDay: Boolean get() = flow?.isPeriod == true
@@ -77,7 +115,11 @@ data class DayLog(
     val hasAnything: Boolean
         get() = flow != null || symptoms.isNotEmpty() || moods.isNotEmpty() || discharge != null ||
             sex != null || ovulationTest != null || (waterMl ?: 0) > 0 || temperatureC != null ||
-            weightKg != null || note.isNotBlank()
+            weightKg != null || sleepHours != null || exerciseMinutes != null || cravings != null ||
+            appetite != null || headache != null || backPain != null || breastTenderness != null ||
+            skin != null || digestion != null || libido != null || medication != null ||
+            temperatureEveningC != null || menopauseSigns.isNotEmpty() || appointment != null ||
+            note.isNotBlank()
 }
 
 /** User-entered cycle settings. */

@@ -18,7 +18,21 @@ data class DayLogEntity(
     val waterMl: Int?,
     val temperatureC: Double?,
     val weightKg: Double?,
-    val note: String
+    val note: String,
+    val sleepHours: Double? = null,
+    val exerciseMinutes: Int? = null,
+    val cravings: String? = null,
+    val appetite: String? = null,
+    val headache: Int? = null,
+    val backPain: Int? = null,
+    val breastTenderness: Int? = null,
+    val skin: String? = null,
+    val digestion: String? = null,
+    val libido: String? = null,
+    val medication: String? = null,
+    val temperatureEveningC: Double? = null,
+    val menopauseSigns: String = "",
+    val appointment: String? = null
 )
 
 private const val SEPARATOR = "\u001F"
@@ -34,7 +48,21 @@ fun DayLog.toEntity(): DayLogEntity = DayLogEntity(
     waterMl = waterMl,
     temperatureC = temperatureC,
     weightKg = weightKg,
-    note = note
+    note = note,
+    sleepHours = sleepHours,
+    exerciseMinutes = exerciseMinutes,
+    cravings = cravings,
+    appetite = appetite,
+    headache = headache,
+    backPain = backPain,
+    breastTenderness = breastTenderness,
+    skin = skin,
+    digestion = digestion,
+    libido = libido,
+    medication = medication,
+    temperatureEveningC = temperatureEveningC,
+    menopauseSigns = menopauseSigns.joinToString(SEPARATOR),
+    appointment = appointment
 )
 
 fun DayLogEntity.toDomain(): DayLog = DayLog(
@@ -48,7 +76,21 @@ fun DayLogEntity.toDomain(): DayLog = DayLog(
     waterMl = waterMl,
     temperatureC = temperatureC,
     weightKg = weightKg,
-    note = note
+    note = note,
+    sleepHours = sleepHours,
+    exerciseMinutes = exerciseMinutes,
+    cravings = cravings,
+    appetite = appetite,
+    headache = headache,
+    backPain = backPain,
+    breastTenderness = breastTenderness,
+    skin = skin,
+    digestion = digestion,
+    libido = libido,
+    medication = medication,
+    temperatureEveningC = temperatureEveningC,
+    menopauseSigns = splitList(menopauseSigns),
+    appointment = appointment
 )
 
 private fun splitList(value: String): Set<String> =
