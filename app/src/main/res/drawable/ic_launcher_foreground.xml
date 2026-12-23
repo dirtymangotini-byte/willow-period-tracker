@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A stylised willow leaf: the app's own mark. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,27 C74,39 78,62 54,81 C30,62 34,39 54,27 Z" />
+    <path
+        android:pathData="M54,36 L54,80"
+        android:strokeColor="#7B2D5E"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,48 L44,42 M54,48 L64,42 M54,60 L42,54 M54,60 L66,54 M54,71 L46,66 M54,71 L62,66"
+        android:strokeColor="#7B2D5E"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#F3A6C0"
+        android:pathData="M73,32 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>
