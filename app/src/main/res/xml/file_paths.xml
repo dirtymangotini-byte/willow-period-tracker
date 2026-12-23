@@ -5,4 +5,9 @@
     <cache-path
         name="updates"
         path="updates/" />
+    <!-- Encrypted automatic backups live in app-private files. Only files the user
+         chooses to share go through the share sheet. -->
+    <files-path
+        name="auto_backups"
+        path="auto-backups/" />
 </paths>

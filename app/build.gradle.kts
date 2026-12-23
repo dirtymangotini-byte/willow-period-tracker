@@ -17,8 +17,8 @@ android {
         applicationId = "com.mangotini.willow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
     }
 
@@ -97,6 +97,9 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     implementation("androidx.health.connect:connect-client:1.1.0")
+
+    // Fingerprint / face unlock for the optional app lock. No network, on-device only.
+    implementation("androidx.biometric:biometric:1.1.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

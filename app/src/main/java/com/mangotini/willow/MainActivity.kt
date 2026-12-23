@@ -2,15 +2,19 @@ package com.mangotini.willow
 
 import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.fragment.app.FragmentActivity
 import com.mangotini.willow.ui.WillowRoot
 import com.mangotini.willow.ui.theme.WillowTheme
 
-class MainActivity : ComponentActivity() {
+/**
+ * FragmentActivity (not plain ComponentActivity) so the optional app lock can show the
+ * Android biometric prompt. Everything else is the same single-activity Compose app.
+ */
+class MainActivity : FragmentActivity() {
 
     private val viewModel: MainViewModel by viewModels { MainViewModel.factory(application) }
 
@@ -25,6 +29,17 @@ class MainActivity : ComponentActivity() {
                 WillowRoot(viewModel = viewModel)
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Locks again if the app was in the background for longer than the idle time.
+        viewModel.onAppForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.onAppBackground()
     }
 
     override fun onResume() {
