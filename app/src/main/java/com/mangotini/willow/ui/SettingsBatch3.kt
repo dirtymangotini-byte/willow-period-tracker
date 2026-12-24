@@ -69,6 +69,7 @@ fun LazyListScope.settingsBatch3Items(
     state: WillowUiState,
     viewModel: MainViewModel,
     onOpenHelp: () -> Unit,
+    onOpenWhatsNew: () -> Unit = {},
     onOpenDiagnostics: () -> Unit,
     onOpenLearn: () -> Unit = {}
 ) {
@@ -228,6 +229,11 @@ fun LazyListScope.settingsBatch3Items(
             WillowRow(
                 title = stringResource(R.string.action_open_diagnostics),
                 onClick = onOpenDiagnostics
+            )
+            WillowRow(
+                title = stringResource(R.string.whats_new_title),
+                subtitle = stringResource(R.string.whats_new_subtitle),
+                onClick = onOpenWhatsNew
             )
         }
     }

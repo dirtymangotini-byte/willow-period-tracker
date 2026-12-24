@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Nouveautés</string>
+    <string name="whats_new_subtitle">Ce qui a changé dans chaque version</string>
+    <string name="whats_new_current">Version actuelle</string>
+    <string name="whats_new_offline">Inclus dans l’application. Fonctionne hors ligne.</string>
+    <string name="whats_new_version">Version %1$s</string>
+</resources>

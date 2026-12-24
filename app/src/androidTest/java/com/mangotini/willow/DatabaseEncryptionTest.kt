@@ -169,6 +169,13 @@ class DatabaseEncryptionTest {
 
         // Opening through the encrypted builder runs 3→4→5.
         val db = WillowDatabase.buildEncrypted(context, passphrase)
+        val rawDb = db.openHelper.readableDatabase
+        assertEquals("Migrated database must report schema version 5", 5, rawDb.version)
+        val rawCount = rawDb.query("SELECT COUNT(*) FROM day_logs").use { cursor ->
+            cursor.moveToFirst()
+            cursor.getInt(0)
+        }
+        assertEquals("Rows must still exist in day_logs right after Room opens", 2, rawCount)
         val rows = db.logDao().getAll().sortedBy { it.epochDay }
         assertEquals("Every 1.5.4 row must be kept after migration", 2, rows.size)
         assertEquals(dayOne.toEpochDay(), rows[0].epochDay)

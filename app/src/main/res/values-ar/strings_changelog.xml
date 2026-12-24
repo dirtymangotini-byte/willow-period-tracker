@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">ما الجديد</string>
+    <string name="whats_new_subtitle">ما تغيّر في كل إصدار</string>
+    <string name="whats_new_current">الإصدار الحالي</string>
+    <string name="whats_new_offline">مضمّن مع التطبيق. يعمل دون اتصال.</string>
+    <string name="whats_new_version">الإصدار %1$s</string>
+</resources>

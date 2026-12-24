@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">What\'s new</string>
+    <string name="whats_new_subtitle">What changed in each version</string>
+    <string name="whats_new_current">Current version</string>
+    <string name="whats_new_offline">Bundled with the app. Works offline.</string>
+    <string name="whats_new_version">Version %1$s</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Что нового</string>
+    <string name="whats_new_subtitle">Что изменилось в каждой версии</string>
+    <string name="whats_new_current">Текущая версия</string>
+    <string name="whats_new_offline">Входит в приложение. Работает без интернета.</string>
+    <string name="whats_new_version">Версия %1$s</string>
+</resources>

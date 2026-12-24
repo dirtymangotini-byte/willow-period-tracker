@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">新着情報</string>
+    <string name="whats_new_subtitle">各バージョンの変更点</string>
+    <string name="whats_new_current">現在のバージョン</string>
+    <string name="whats_new_offline">アプリに同梱。オフラインで使えます。</string>
+    <string name="whats_new_version">バージョン %1$s</string>
+</resources>

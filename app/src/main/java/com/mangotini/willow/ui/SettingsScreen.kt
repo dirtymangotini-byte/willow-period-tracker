@@ -150,6 +150,7 @@ fun SettingsScreen(
     onOpenLearn: () -> Unit = {},
     onOpenPatterns: () -> Unit = {},
     onOpenHelp: () -> Unit = {},
+    onOpenWhatsNew: () -> Unit = {},
     onOpenDiagnostics: () -> Unit = {},
     onOpenClinician: () -> Unit = {},
     onOpenCustomSymptoms: () -> Unit = {},
@@ -745,6 +746,7 @@ fun SettingsScreen(
                 state = state,
                 viewModel = viewModel,
                 onOpenHelp = onOpenHelp,
+                onOpenWhatsNew = onOpenWhatsNew,
                 onOpenDiagnostics = onOpenDiagnostics,
                 onOpenLearn = onOpenLearn
             )

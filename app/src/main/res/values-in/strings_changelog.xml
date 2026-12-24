@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Yang baru</string>
+    <string name="whats_new_subtitle">Apa yang berubah di setiap versi</string>
+    <string name="whats_new_current">Versi saat ini</string>
+    <string name="whats_new_offline">Disertakan dalam aplikasi. Berfungsi offline.</string>
+    <string name="whats_new_version">Versi %1$s</string>
+</resources>

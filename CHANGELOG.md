@@ -1,0 +1,53 @@
+# Changelog
+
+Willow Period Tracker changes, newest first.
+
+## 1.8.0
+
+- Pill pack: set a start date and pack size, mark Took it or Skipped once a day, and see an honest pack summary and streak.
+- Contraception renewals: add an implant, IUD or coil, injection, patch or ring with the date it needs renewing, and get a reminder 7 days before. Willow never guesses how long a method lasts.
+- Hygiene reminders for a cup, pad, tampon or disc with your own interval. Tampon reminders always show the toxic shock safety line and a source link.
+- A sex note you can add to the detailed log beside Protected, Unprotected and Solo.
+- A home screen calendar widget with recorded days and estimated period and fertile days. It shows no estimates when a forecast is refused, and no period or fertile words in discreet mode.
+- Discreet notifications: switches for neutral wording and hiding content on the lock screen now apply to every notification.
+- A What's new screen in Settings and a CHANGELOG.md file, both built from the same bundled text. Works offline.
+
+## 1.7.0
+
+- One continuous calendar you can scroll through months, with sticky month headers, a Month/Year switch and a Today jump.
+- Earlier months without a logged period show the estimated period, fertile window and ovulation days. Recorded days always win, and no estimates appear when the forecast is refused.
+- Year view shows recorded and estimated day counts for each month and opens that month when tapped.
+- New calendar text in all 12 languages.
+
+## 1.6.0
+
+- The database on the phone is now encrypted, with a random key sealed by the Android keystore. Installs from 1.5.4 or earlier are converted in place and keep every row.
+- Screenshot and app-switcher blocking switch, on by default.
+- Predictions lead with a date range and label days as Recorded or Estimated. When there is not enough history, Willow says so plainly instead of showing a date.
+- Custom symptoms and moods you can add, rename, reorder, hide or delete.
+
+## 1.5.4
+
+- New cycle insight cards on Patterns and a clinician summary you can share as text or as a one-page PDF.
+- A new Privacy and lock settings group with an optional app lock and a plain privacy page.
+- Language, identity and accessibility settings, including a language picker for the app.
+- Better contrast, larger touch targets and cleaner header spacing.
+
+## 1.5.3
+
+- A calmer Today screen with one main log button and a shorter header.
+- A Reminders card with one switch per reminder and quiet hours.
+- The Charts tab with Your cycles inside it.
+- A quick log with one-tap flow buttons and Undo.
+- Settings organised into short groups.
+
+## 1.5.2
+
+- Every month in the calendar now shows all logged history for its own dates, including months before the latest period.
+- Past months show flow levels, spotting, symptoms, moods and other logs.
+
+## 1.5.1
+
+- A cleaner Settings top level.
+- The update check now compares the build number, so a newer build of the same version is offered too.
+- Each version gets its own release and APK name, and android-latest keeps pointing at the newest APK.

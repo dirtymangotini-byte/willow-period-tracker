@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Novedades</string>
+    <string name="whats_new_subtitle">Qué cambió en cada versión</string>
+    <string name="whats_new_current">Versión actual</string>
+    <string name="whats_new_offline">Incluido en la app. Funciona sin conexión.</string>
+    <string name="whats_new_version">Versión %1$s</string>
+</resources>

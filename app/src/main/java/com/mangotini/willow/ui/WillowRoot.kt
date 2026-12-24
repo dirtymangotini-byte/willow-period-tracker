@@ -255,6 +255,9 @@ fun WillowRoot(
                 composable("help") {
                     HelpScreen(onBack = { navController.popBackStack() })
                 }
+                composable("whatsnew") {
+                    WhatsNewScreen(onBack = { navController.popBackStack() })
+                }
                 composable("diagnostics") {
                     DiagnosticsScreen(
                         state = state,
@@ -281,6 +284,7 @@ fun WillowRoot(
                         onOpenLearn = { navController.navigate("learn") },
                         onOpenPatterns = { navController.navigate("patterns") },
                         onOpenHelp = { navController.navigate("help") },
+                        onOpenWhatsNew = { navController.navigate("whatsnew") },
                         onOpenDiagnostics = { navController.navigate("diagnostics") },
                         onOpenClinician = { navController.navigate("clinician") },
                         onOpenCustomSymptoms = { navController.navigate("custom/${CustomKind.SYMPTOM.name}") },

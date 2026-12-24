@@ -106,7 +106,6 @@ abstract class WillowDatabase : RoomDatabase() {
             return Room.databaseBuilder(app, WillowDatabase::class.java, DatabaseEncryption.DB_NAME)
                 .openHelperFactory(SupportOpenHelperFactory(passphrase.toByteArray(Charsets.UTF_8)))
                 .addMigrations(*MIGRATIONS)
-                .fallbackToDestructiveMigration()
                 .build()
         }
 
