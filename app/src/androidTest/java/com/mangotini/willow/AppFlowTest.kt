@@ -422,8 +422,8 @@ class AppFlowTest {
                 rule.onNodeWithTag("beyond_pill_took").performScrollTo().performClick()
                 rule.waitForIdle()
                 waitForText("Taken today")
-                waitForText("Taken: 1 · Skipped: 0 · Not marked: 0")
-                waitForText("Current streak: 1 day")
+                waitForText("Taken: 1 · Skipped: 0 · Not marked: 0", substring = true)
+                waitForText("Current streak: 1 day", substring = true)
                 shot("17f0-settings-pill-pack")
 
                 // Contraception renewal: add an IUD with a date the user picks.

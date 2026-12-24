@@ -70,10 +70,14 @@ object DatabaseEncryption {
             // Base64 passphrases have no quotes; still escape defensively for the SQL literal.
             val key = passphrase.replace("'", "''")
             val target = encrypted.path.replace("'", "''")
+            // Keep the schema version so Room runs the real migrations after encryption.
+            val schemaVersion = plain.version
             plain.rawExecSQL("ATTACH DATABASE '$target' AS encrypted KEY '$key';")
             plain.rawQuery("SELECT sqlcipher_export('encrypted');", null).use { cursor ->
                 cursor.moveToFirst()
             }
+            // sqlcipher_export copies tables and rows but not the user_version pragma.
+            plain.rawExecSQL("PRAGMA encrypted.user_version = $schemaVersion;")
             plain.rawExecSQL("DETACH DATABASE encrypted;")
         } catch (error: Throwable) {
             deleteWithSuffixes(encrypted)

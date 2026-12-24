@@ -153,6 +153,8 @@ class DatabaseEncryptionTest {
         assertEquals("second row", rows[1].note)
         val first = rows[0].toDomain()
         assertEquals(setOf("Cramps", "Pelvic ache"), first.symptoms)
+        assertEquals("", first.sexNote)
+        assertEquals("", rows[0].sexNote)
 
         // The new custom_entries table exists and accepts a row.
         val entry = com.mangotini.willow.data.CustomEntryEntity(
@@ -169,7 +171,7 @@ class DatabaseEncryptionTest {
             String(raw, Charsets.ISO_8859_1).contains("kept from 1.5.4")
         )
 
-        // Reopening with the sealed key still reads every row; version is 4.
+        // Reopening with the sealed key still reads every row; version is 5.
         val reopened = WillowDatabase.buildEncrypted(context, DatabaseKeyVault.getOrCreatePassphrase(context))
         assertEquals(2, reopened.logDao().getAll().size)
         assertEquals(1, reopened.customDao().getAll().size)
