@@ -504,7 +504,24 @@ class AppFlowTest {
         scrollToText("Pelvic ache")
         waitForText("Pelvic ache")
         shot("17c1-quick-log-custom-symptom")
-        // Sex log: protected / unprotected are already there; add the free note.
+        // Sex log: protected / unprotected exist under the fertility log fields. Switch the
+        // goal to Trying to conceive so those fields are shown, add the free note, then
+        // switch back to Track my cycle.
+        tapText("Save changes")
+        waitForText("How this is predicted")
+        tapTab("Settings")
+        waitForText("Private by design.", substring = true)
+        tapText("Logging")
+        tapText("Trying to conceive")
+        pressBack()
+        waitForText("Private by design.", substring = true)
+        tapTab("Today")
+        waitForText("How this is predicted")
+        tapText("Edit today's log")
+        rule.waitForIdle()
+        if (rule.onAllNodesWithText("Add more details", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) {
+            tapText("Add more details")
+        }
         scrollToText("Sex")
         tapText("Protected")
         waitForText("Sex note (optional)")
@@ -513,6 +530,10 @@ class AppFlowTest {
         tapText("Save changes")
         waitForText("How this is predicted")
         tapTab("Settings")
+        waitForText("Private by design.", substring = true)
+        tapText("Logging")
+        tapText("Track my cycle")
+        pressBack()
         waitForText("Private by design.", substring = true)
 
         // ------------------------------------------------------------ Data and backup: one erase entry

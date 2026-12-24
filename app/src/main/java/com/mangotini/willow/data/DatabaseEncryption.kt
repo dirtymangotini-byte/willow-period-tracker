@@ -66,18 +66,15 @@ object DatabaseEncryption {
             SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.CREATE_IF_NECESSARY,
             null
         )
+        val schemaVersion = plain.version
         try {
             // Base64 passphrases have no quotes; still escape defensively for the SQL literal.
             val key = passphrase.replace("'", "''")
             val target = encrypted.path.replace("'", "''")
-            // Keep the schema version so Room runs the real migrations after encryption.
-            val schemaVersion = plain.version
             plain.rawExecSQL("ATTACH DATABASE '$target' AS encrypted KEY '$key';")
             plain.rawQuery("SELECT sqlcipher_export('encrypted');", null).use { cursor ->
                 cursor.moveToFirst()
             }
-            // sqlcipher_export copies tables and rows but not the user_version pragma.
-            plain.rawExecSQL("PRAGMA encrypted.user_version = $schemaVersion;")
             plain.rawExecSQL("DETACH DATABASE encrypted;")
         } catch (error: Throwable) {
             deleteWithSuffixes(encrypted)
@@ -88,6 +85,23 @@ object DatabaseEncryption {
         if (!encrypted.exists() || encrypted.length() == 0L || hasPlainHeader(encrypted)) {
             deleteWithSuffixes(encrypted)
             error("Could not encrypt the database")
+        }
+        // sqlcipher_export copies tables and rows but not the user_version pragma. Set it on
+        // the encrypted file so Room runs the real migrations instead of creating tables.
+        val keyed = SQLiteDatabase.openDatabase(
+            encrypted.path,
+            passphrase,
+            null,
+            SQLiteDatabase.OPEN_READWRITE,
+            null
+        )
+        try {
+            keyed.version = schemaVersion
+        } catch (error: Throwable) {
+            deleteWithSuffixes(encrypted)
+            throw error
+        } finally {
+            runCatching { keyed.close() }
         }
         deleteWithSuffixes(file)
         if (!encrypted.renameTo(file)) {
