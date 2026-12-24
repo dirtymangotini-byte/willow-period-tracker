@@ -104,7 +104,11 @@ abstract class WillowDatabase : RoomDatabase() {
             DatabaseEncryption.loadLibrary()
             DatabaseEncryption.encryptPlainIfNeeded(app.getDatabasePath(DatabaseEncryption.DB_NAME), passphrase)
             return Room.databaseBuilder(app, WillowDatabase::class.java, DatabaseEncryption.DB_NAME)
-                .openHelperFactory(SupportOpenHelperFactory(passphrase.toByteArray(Charsets.UTF_8)))
+                // The 4-argument factory treats callback.version as the minimum supported version
+                // and deletes any older database. Pass 0 so existing rows are migrated, not wiped.
+                .openHelperFactory(
+                    SupportOpenHelperFactory(passphrase.toByteArray(Charsets.UTF_8), null, false, 0)
+                )
                 .addMigrations(*MIGRATIONS)
                 .build()
         }
