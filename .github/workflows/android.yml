@@ -1,8 +1,5 @@
 name: Android APK
 
-# Each green push to main publishes a release tagged v<version> for that version,
-# plus updates the android-latest release for older installed builds.
-
 on:
   push:
     branches: [main]
@@ -32,6 +29,32 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
+
+      # Robolectric downloads the Android 14 runtime jar at test time. Fetch it here with
+      # retries and a fallback mirror so a busy Maven Central does not fail the unit tests.
+      - name: Prefetch Robolectric Android runtime
+        run: |
+          set -euo pipefail
+          ver="14-robolectric-10818077-i7"
+          dir="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$ver"
+          mkdir -p "$dir"
+          base="org/robolectric/android-all-instrumented/$ver/android-all-instrumented-$ver"
+          if [ ! -s "$dir/android-all-instrumented-$ver.jar" ]; then
+            ok=0
+            for mirror in "https://maven-central.storage-download.googleapis.com/maven2" "https://repo1.maven.org/maven2" "https://repo.maven.apache.org/maven2"; do
+              echo "Trying $mirror"
+              if curl -fsSL --retry 5 --retry-delay 5 --connect-timeout 20 "$mirror/$base.jar" -o "$dir/android-all-instrumented-$ver.jar"; then
+                curl -fsSL --retry 5 --retry-delay 5 "$mirror/$base.pom" -o "$dir/android-all-instrumented-$ver.pom"
+                sha512sum "$dir/android-all-instrumented-$ver.jar" | cut -d' ' -f1 | tr -d '\\n' > "$dir/android-all-instrumented-$ver.jar.sha512"
+                sha512sum "$dir/android-all-instrumented-$ver.pom" | cut -d' ' -f1 | tr -d '\\n' > "$dir/android-all-instrumented-$ver.pom.sha512"
+                ok=1
+                break
+              fi
+              rm -f "$dir/android-all-instrumented-$ver.jar"
+            done
+            test "$ok" = "1"
+          fi
+          ls -l "$dir"
 
       - name: Unit tests
         run: gradle testDebugUnitTest --no-daemon --console=plain
@@ -64,8 +87,8 @@ jobs:
       - name: Read app version
         id: version
         run: |
-          version_name=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
-          version_code=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)
+          version_name=$(sed -n 's/.*versionName = "\\(.*\\)".*/\\1/p' app/build.gradle.kts | head -1)
+          version_code=$(sed -n 's/.*versionCode = \\([0-9]*\\).*/\\1/p' app/build.gradle.kts | head -1)
           echo "name=$version_name" >> "$GITHUB_OUTPUT"
           echo "code=$version_code" >> "$GITHUB_OUTPUT"
 
