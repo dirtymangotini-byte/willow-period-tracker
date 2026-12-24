@@ -45,8 +45,8 @@ jobs:
               echo "Trying $mirror"
               if curl -fsSL --retry 5 --retry-delay 5 --connect-timeout 20 "$mirror/$base.jar" -o "$dir/android-all-instrumented-$ver.jar"; then
                 curl -fsSL --retry 5 --retry-delay 5 "$mirror/$base.pom" -o "$dir/android-all-instrumented-$ver.pom"
-                sha512sum "$dir/android-all-instrumented-$ver.jar" | cut -d' ' -f1 | tr -d '\\n' > "$dir/android-all-instrumented-$ver.jar.sha512"
-                sha512sum "$dir/android-all-instrumented-$ver.pom" | cut -d' ' -f1 | tr -d '\\n' > "$dir/android-all-instrumented-$ver.pom.sha512"
+                sha512sum "$dir/android-all-instrumented-$ver.jar" | cut -d' ' -f1 | tr -d '\n' > "$dir/android-all-instrumented-$ver.jar.sha512"
+                sha512sum "$dir/android-all-instrumented-$ver.pom" | cut -d' ' -f1 | tr -d '\n' > "$dir/android-all-instrumented-$ver.pom.sha512"
                 ok=1
                 break
               fi
@@ -87,8 +87,8 @@ jobs:
       - name: Read app version
         id: version
         run: |
-          version_name=$(sed -n 's/.*versionName = "\\(.*\\)".*/\\1/p' app/build.gradle.kts | head -1)
-          version_code=$(sed -n 's/.*versionCode = \\([0-9]*\\).*/\\1/p' app/build.gradle.kts | head -1)
+          version_name=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
+          version_code=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)
           echo "name=$version_name" >> "$GITHUB_OUTPUT"
           echo "code=$version_code" >> "$GITHUB_OUTPUT"
 
