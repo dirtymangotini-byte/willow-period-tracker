@@ -137,11 +137,37 @@ class DatabaseEncryptionTest {
             }
         )
         plain.version = 3
+        assertEquals(
+            "The seeded plain database must hold both rows before encryption",
+            2,
+            plain.rawQuery("SELECT COUNT(*) FROM day_logs", null).use { cursor ->
+                cursor.moveToFirst()
+                cursor.getInt(0)
+            }
+        )
         plain.close()
         assertTrue("Pre-seeded database must be plain SQLite", DatabaseEncryption.hasPlainHeader(dbFile))
 
         val passphrase = DatabaseKeyVault.getOrCreatePassphrase(context)
-        // Opening through the encrypted builder encrypts the plain file in place and runs 3→4.
+        // Encrypting the plain file keeps the rows and the schema version (3).
+        DatabaseEncryption.encryptPlainIfNeeded(dbFile, passphrase)
+        assertFalse("Database must be encrypted after export", DatabaseEncryption.hasPlainHeader(dbFile))
+        net.zetetic.database.sqlcipher.SQLiteDatabase.openDatabase(
+            dbFile.path,
+            passphrase,
+            null,
+            net.zetetic.database.sqlcipher.SQLiteDatabase.OPEN_READONLY,
+            null
+        ).use { keyed ->
+            assertEquals("Encrypted copy must keep schema version 3", 3, keyed.version)
+            val count = keyed.rawQuery("SELECT COUNT(*) FROM day_logs", null).use { cursor ->
+                cursor.moveToFirst()
+                cursor.getInt(0)
+            }
+            assertEquals("Encrypted copy must keep both rows", 2, count)
+        }
+
+        // Opening through the encrypted builder runs 3→4→5.
         val db = WillowDatabase.buildEncrypted(context, passphrase)
         val rows = db.logDao().getAll().sortedBy { it.epochDay }
         assertEquals("Every 1.5.4 row must be kept after migration", 2, rows.size)
