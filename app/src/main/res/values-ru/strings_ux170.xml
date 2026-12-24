@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Месяц</string>
+    <string name="calendar_view_year">Год</string>
+    <string name="calendar_edit_period_dates">Изменить даты месячных</string>
+    <string name="calendar_legend_show">Показать легенду</string>
+    <string name="calendar_legend_hide">Скрыть легенду</string>
+    <string name="calendar_year_summary">Записанные дни месячных: %1$d · Прогнозируемые дни месячных: %2$d · Прогнозируемые фертильные дни: %3$d</string>
+    <string name="calendar_year_no_marks">Нет дней месячных или фертильных дней</string>
+</resources>

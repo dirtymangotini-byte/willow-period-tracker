@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Mois</string>
+    <string name="calendar_view_year">Année</string>
+    <string name="calendar_edit_period_dates">Modifier les dates de règles</string>
+    <string name="calendar_legend_show">Afficher la légende</string>
+    <string name="calendar_legend_hide">Masquer la légende</string>
+    <string name="calendar_year_summary">Jours de règles enregistrés : %1$d · Jours de règles estimés : %2$d · Jours fertiles estimés : %3$d</string>
+    <string name="calendar_year_no_marks">Aucun jour de règles ou fertile</string>
+</resources>

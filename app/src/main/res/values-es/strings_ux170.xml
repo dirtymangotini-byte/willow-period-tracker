@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Mes</string>
+    <string name="calendar_view_year">Año</string>
+    <string name="calendar_edit_period_dates">Editar fechas del periodo</string>
+    <string name="calendar_legend_show">Mostrar leyenda</string>
+    <string name="calendar_legend_hide">Ocultar leyenda</string>
+    <string name="calendar_year_summary">Días de periodo registrados: %1$d · Días de periodo estimados: %2$d · Días fértiles estimados: %3$d</string>
+    <string name="calendar_year_no_marks">Sin días de periodo ni fértiles</string>
+</resources>

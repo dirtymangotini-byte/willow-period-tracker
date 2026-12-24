@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Monat</string>
+    <string name="calendar_view_year">Jahr</string>
+    <string name="calendar_edit_period_dates">Periodendaten bearbeiten</string>
+    <string name="calendar_legend_show">Legende anzeigen</string>
+    <string name="calendar_legend_hide">Legende ausblenden</string>
+    <string name="calendar_year_summary">Erfasste Periodentage: %1$d · Geschätzte Periodentage: %2$d · Geschätzte fruchtbare Tage: %3$d</string>
+    <string name="calendar_year_no_marks">Keine Perioden- oder fruchtbaren Tage</string>
+</resources>

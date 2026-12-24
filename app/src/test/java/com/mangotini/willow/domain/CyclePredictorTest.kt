@@ -330,7 +330,12 @@ class CyclePredictorTest {
     fun statusFor_currentCycleMarksPeriodFertileAndOvulation() {
         val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-04"))
 
-        assertEquals(DayStatus(), CyclePredictor.statusFor(prediction, date("2026-02-28")))
+        // Before the first logged cycle start there are no marks at all. Feb 28 belongs to the
+        // earlier logged cycle and now sits in the estimate range around the Mar 1 start (1.7.0).
+        assertEquals(DayStatus(), CyclePredictor.statusFor(prediction, date("2025-12-06")))
+        val feb28 = CyclePredictor.statusFor(prediction, date("2026-02-28"))
+        assertTrue(feb28.isPeriodRange)
+        assertFalse(feb28.isPredictedPeriod)
 
         val day4 = CyclePredictor.statusFor(prediction, date("2026-03-04"))
         assertTrue(day4.isPredictedPeriod)

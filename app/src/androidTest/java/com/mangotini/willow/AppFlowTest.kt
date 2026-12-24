@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
@@ -27,7 +28,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
@@ -277,18 +277,29 @@ class AppFlowTest {
         tapText("Log period")
         rule.waitForIdle()
 
+        // The continuous calendar opens on the current month. Switch to the year view, open
+        // the past month, then come back to today.
         tapTab("Calendar")
-        val monthsBack = ChronoUnit.MONTHS.between(YearMonth.from(pastStart), YearMonth.from(today)).toInt()
-        repeat(monthsBack) {
-            rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
-            rule.waitForIdle()
-        }
+        waitForText("Edit period dates")
+        waitForText("Mark pregnant dates")
+        val todayMonthLabel = YearMonth.from(today).format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US))
+        val pastMonthLabel = YearMonth.from(pastStart).format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US))
+        waitForText(todayMonthLabel)
+        shot("12a-calendar-current-month")
+        rule.onNodeWithTag("calendar_view_year").performClick()
+        rule.waitForIdle()
+        waitForText(pastMonthLabel)
+        shot("12b-calendar-year-view")
+        rule.onNodeWithTag("calendar_year_month_${YearMonth.from(pastStart)}")
+            .performScrollTo()
+            .performClick()
+        rule.waitForIdle()
+        waitForText(pastMonthLabel)
         waitForContentDescription("10 $pastMonthName, Recorded: period day")
         shot("15c-calendar-earlier-month")
-        repeat(monthsBack) {
-            rule.onAllNodesWithContentDescription("Next month").onFirst().performClick()
-            rule.waitForIdle()
-        }
+        rule.onNodeWithTag("calendar_today_button").performClick()
+        rule.waitForIdle()
+        waitForText(todayMonthLabel)
         waitForText("Mark pregnant dates")
 
         // ------------------------------------------------------------ Calendar: pregnant range (current month)
@@ -316,7 +327,7 @@ class AppFlowTest {
         waitForText(" · 28 days", substring = true)
         waitForText("App lock off · Health Connect off")
         waitForText("Automatic backup off")
-        waitForText("Willow version 1.6.0 (build ", substring = true)
+        waitForText("Willow version 1.7.0 (build ", substring = true)
         assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
@@ -461,7 +472,7 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
-        waitForText("Willow version 1.6.0 (build ", substring = true)
+        waitForText("Willow version 1.7.0 (build ", substring = true)
         assertTextAbsent("Patterns")
         assertTextAbsent("Clinician summary")
         scrollToText("Open Help")

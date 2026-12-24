@@ -367,6 +367,13 @@ object CyclePredictor {
      * Predicted state for any date. Dates up to today stay in the current cycle (so a late
      * period does not roll the calendar forward). Future dates roll forward through up to
      * [FORECAST_CYCLES] predicted cycles.
+     *
+     * Past dates before the current cycle are shown against the logged history: each earlier
+     * cycle gets its estimated fertile window and ovulation day, and a predicted period where
+     * the next period was expected from the learned cycle length (for example in a month with
+     * no recorded period). Recorded days still win in the UI. Dates before the first logged
+     * period get no marks, and a refused forecast ([CyclePrediction.forecastable] is false)
+     * shows nothing anywhere.
      */
     fun statusFor(prediction: CyclePrediction, date: LocalDate): DayStatus {
         // Pregnant days have no period, fertile window or ovulation prediction, even when a
@@ -377,7 +384,9 @@ object CyclePredictor {
         val cycleStart = prediction.cycleStart
         // Refused forecast: no predicted period, fertile, ovulation or range marks anywhere.
         if (!prediction.forecastable) return DayStatus()
-        if (date.isBefore(cycleStart)) return DayStatus()
+        if (date.isBefore(cycleStart)) {
+            return pastStatusFor(prediction, date)
+        }
 
         val cycleLength = prediction.effectiveCycleLength
         val cycleLengthLong = cycleLength.toLong()
@@ -419,6 +428,49 @@ object CyclePredictor {
             start = start.plusDays(cycleLengthLong)
         }
         return DayStatus()
+    }
+
+    /**
+     * Estimated marks for a date in an earlier cycle (before [CyclePrediction.cycleStart]).
+     * Each logged cycle start anchors its own fertile window and ovulation day using the
+     * learned cycle length. The predicted period sits where the next period was expected: the
+     * cycle start plus the learned cycle length, for the learned period length, and never on or
+     * after the next actual logged period start. A date before the first logged cycle start has
+     * no marks. Cycle day and phase stay null so the log screen does not show estimates as facts.
+     */
+    private fun pastStatusFor(prediction: CyclePrediction, date: LocalDate): DayStatus {
+        val cycleStart = prediction.cycleStart
+        val starts = (prediction.cycles.map { it.start } + cycleStart).distinct().sorted()
+        val start = starts.lastOrNull { !it.isAfter(date) } ?: return DayStatus()
+        val cycleLength = prediction.effectiveCycleLength.toLong()
+        val periodLength = prediction.effectivePeriodLength.toLong()
+        val luteal = prediction.lutealPhase().toLong()
+        val earliest = prediction.cycleLengthEarliest.toLong()
+        val latest = prediction.cycleLengthLatest.toLong()
+
+        val ovulation = start.plusDays(cycleLength - luteal)
+        val fertileStart = ovulation.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())
+        val expectedStart = start.plusDays(cycleLength)
+        val expectedEnd = expectedStart.plusDays(periodLength - 1)
+        val inExpectedPeriod = !date.isBefore(expectedStart) && !date.isAfter(expectedEnd)
+        val isFertile = !date.isBefore(fertileStart) && !date.isAfter(ovulation)
+        val ovulationDay = date == ovulation
+
+        val periodEarliest = start.plusDays(earliest)
+        val periodLatest = start.plusDays(latest + periodLength - 1)
+        val periodRange = !date.isBefore(periodEarliest) && !date.isAfter(periodLatest)
+        val ovEarliest = start.plusDays(earliest - luteal)
+        val ovLatest = start.plusDays(latest - luteal)
+        val fertileRange = !date.isBefore(ovEarliest.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())) &&
+            !date.isAfter(ovLatest)
+
+        return DayStatus(
+            isPredictedPeriod = inExpectedPeriod,
+            isFertile = isFertile,
+            isPredictedOvulation = ovulationDay,
+            isPeriodRange = periodRange,
+            isFertileRange = fertileRange
+        )
     }
 
     /**

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Mês</string>
+    <string name="calendar_view_year">Ano</string>
+    <string name="calendar_edit_period_dates">Editar datas da menstruação</string>
+    <string name="calendar_legend_show">Mostrar legenda</string>
+    <string name="calendar_legend_hide">Ocultar legenda</string>
+    <string name="calendar_year_summary">Dias de menstruação registrados: %1$d · Dias de menstruação estimados: %2$d · Dias férteis estimados: %3$d</string>
+    <string name="calendar_year_no_marks">Nenhum dia de menstruação ou fértil</string>
+</resources>

@@ -1,10 +1,10 @@
 package com.mangotini.willow.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,18 +17,27 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,9 +49,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,7 +56,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.CalendarDayMarks
@@ -64,13 +69,49 @@ import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.ForecastWording
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.PregnantRange
-import com.mangotini.willow.ui.components.MonthHeader
-import com.mangotini.willow.ui.components.WillowCard
+import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
+import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.temporal.ChronoUnit
 
+/** The calendar scrolls without a practical limit: from January 1900 to December 2200. */
+private val FIRST_MONTH: YearMonth = YearMonth.of(1900, 1)
+private val LAST_MONTH: YearMonth = YearMonth.of(2200, 12)
+private val FIRST_YEAR = 1900
+private val LAST_YEAR = 2200
+private val MONTH_COUNT = ChronoUnit.MONTHS.between(FIRST_MONTH, LAST_MONTH).toInt() + 1
+private val YEAR_COUNT = LAST_YEAR - FIRST_YEAR + 1
+
+private enum class CalendarView { MONTH, YEAR }
+
+private fun monthIndexOf(month: YearMonth): Int =
+    ChronoUnit.MONTHS.between(FIRST_MONTH, month).toInt().coerceIn(0, MONTH_COUNT - 1)
+
+/**
+ * Index of a month's sticky header in the month list. Each month has a header and a grid item;
+ * the current month also has the extra cards item below its grid, which shifts later months by 1.
+ */
+private fun headerIndexFor(month: YearMonth, currentMonth: YearMonth): Int {
+    val base = monthIndexOf(month) * 2
+    return if (month.isAfter(currentMonth)) base + 1 else base
+}
+
+/** The month whose header or grid is nearest the top of the month list. */
+private fun visibleMonthOf(state: LazyListState, currentMonth: YearMonth): YearMonth {
+    val currentHeader = monthIndexOf(currentMonth) * 2
+    val index = state.firstVisibleItemIndex
+    val monthIndex = when {
+        index <= currentHeader + 1 -> index / 2
+        index == currentHeader + 2 -> monthIndexOf(currentMonth)
+        else -> (index - 1) / 2
+    }
+    return FIRST_MONTH.plusMonths(monthIndex.coerceIn(0, MONTH_COUNT - 1).toLong())
+}
+
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun CalendarScreen(
     logs: Map<LocalDate, DayLog>,
@@ -82,149 +123,235 @@ fun CalendarScreen(
     onRemovePregnantRange: (PregnantRange) -> Unit = {}
 ) {
     val today = prediction.today
-    var monthText by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
-    val month = remember(monthText) { YearMonth.parse(monthText) }
+    val currentMonth = remember(today) { YearMonth.from(today) }
+    val currentYear = currentMonth.year
+    var viewText by rememberSaveable { mutableStateOf(CalendarView.MONTH.name) }
+    val view = remember(viewText) { CalendarView.valueOf(viewText) }
+    var showLegend by rememberSaveable { mutableStateOf(true) }
     var showPregnantDialog by rememberSaveable { mutableStateOf(false) }
     var editingStartDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
     var editingRangeKey by rememberSaveable { mutableStateOf<String?>(null) }
     val editingRange = editingRangeKey?.let { key -> pregnantRanges.firstOrNull { it.key == key } }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val swipeThreshold = with(LocalDensity.current) { SWIPE_THRESHOLD_DP.dp.toPx() }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.calendar_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = WillowColors.Ink,
-                        modifier = Modifier.semantics { heading() }
-                    )
-                    Text(
-                        text = stringResource(R.string.calendar_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WillowColors.Muted
-                    )
-                }
-                TextButton(
-                    onClick = { monthText = YearMonth.from(today).toString() },
-                    modifier = Modifier.height(48.dp)
-                ) {
-                    Text(stringResource(R.string.action_today), color = WillowColors.Plum)
-                }
+    // Opening the calendar lands on the current month.
+    val monthListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = headerIndexFor(currentMonth, currentMonth)
+    )
+    val yearListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = ((currentYear - FIRST_YEAR).coerceIn(0, YEAR_COUNT - 1)) * 2
+    )
+
+    // Scroll requests are held until the matching list is on screen, so switching from the year
+    // view (or restoring state) always lands on the requested month or year.
+    var scrollTarget by remember { mutableStateOf<YearMonth?>(null) }
+    var scrollTick by remember { mutableIntStateOf(0) }
+    var yearTarget by remember { mutableStateOf<Int?>(null) }
+    var yearTick by remember { mutableIntStateOf(0) }
+
+    fun openMonth(month: YearMonth) {
+        viewText = CalendarView.MONTH.name
+        scrollTarget = month
+        scrollTick++
+    }
+
+    LaunchedEffect(scrollTick, viewText) {
+        if (viewText == CalendarView.MONTH.name) {
+            scrollTarget?.let { target ->
+                monthListState.scrollToItem(headerIndexFor(target, currentMonth))
+                scrollTarget = null
             }
         }
-        item {
-            OutlinedButton(
-                onClick = {
-                    editingStartDay = today.toEpochDay()
-                    editingRangeKey = null
-                    showPregnantDialog = true
-                },
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().height(46.dp)
-            ) {
-                Text(stringResource(R.string.pregnant_button), color = WillowColors.Pregnancy)
+    }
+    LaunchedEffect(yearTick, viewText) {
+        if (viewText == CalendarView.YEAR.name) {
+            yearTarget?.let { year ->
+                val index = (year - FIRST_YEAR).coerceIn(0, YEAR_COUNT - 1)
+                yearListState.scrollToItem(index * 2)
+                yearTarget = null
             }
         }
-        item {
-            WillowCard(
+    }
+
+    Column(modifier = Modifier.fillMaxSize().background(WillowColors.Cream)) {
+            // Fixed top area: title, Today, the Month/Year switch, Mark pregnant dates, legend.
+            Column(
                 modifier = Modifier
-                    .testTag("calendar_month")
-                    // Swipe right for the previous month and left for the next month (mirrored in RTL).
-                    .pointerInput(month, rtl) {
-                        var total = 0f
-                        detectHorizontalDragGestures(
-                            onDragStart = { total = 0f },
-                            onDragCancel = { total = 0f },
-                            onDragEnd = {
-                                if (total > swipeThreshold) {
-                                    monthText = (if (rtl) month.plusMonths(1) else month.minusMonths(1)).toString()
-                                } else if (total < -swipeThreshold) {
-                                    monthText = (if (rtl) month.minusMonths(1) else month.plusMonths(1)).toString()
-                                }
-                                total = 0f
-                            }
-                        ) { change, dragAmount ->
-                            total += dragAmount
-                            change.consume()
-                        }
-                    },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 14.dp)
             ) {
-                MonthHeader(
-                    month = month,
-                    onMonthChange = { monthText = it.toString() },
-                    modifier = Modifier.padding(start = 6.dp)
-                )
-                Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp)) {
-                    DateMath.weekdayInitials.forEach { label ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = WillowColors.Muted,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(1f)
+                            text = stringResource(R.string.calendar_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                        Text(
+                            text = stringResource(R.string.calendar_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
+                    TextButton(
+                        onClick = { openMonth(currentMonth) },
+                        modifier = Modifier.height(48.dp).testTag("calendar_today_button")
+                    ) {
+                        Text(stringResource(R.string.action_today), color = WillowColors.Plum)
+                    }
+                }
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    ChoiceChip(
+                        label = stringResource(R.string.calendar_view_month),
+                        selected = view == CalendarView.MONTH,
+                        onClick = { viewText = CalendarView.MONTH.name },
+                        modifier = Modifier.testTag("calendar_view_month")
+                    )
+                    ChoiceChip(
+                        label = stringResource(R.string.calendar_view_year),
+                        selected = view == CalendarView.YEAR,
+                        onClick = {
+                            val visible = visibleMonthOf(monthListState, currentMonth)
+                            viewText = CalendarView.YEAR.name
+                            yearTarget = visible.year
+                            yearTick++
+                        },
+                        modifier = Modifier.testTag("calendar_view_year")
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            editingStartDay = today.toEpochDay()
+                            editingRangeKey = null
+                            showPregnantDialog = true
+                        },
+                        shape = CircleShape,
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.pregnant_button), color = WillowColors.Pregnancy)
+                    }
+                    TextButton(
+                        onClick = { showLegend = !showLegend },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("calendar_legend_toggle")
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (showLegend) R.string.calendar_legend_hide else R.string.calendar_legend_show
+                            ),
+                            color = WillowColors.Plum
                         )
                     }
                 }
-                val cells = DateMath.monthGrid(month)
-                cells.chunked(7).forEach { week ->
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        week.forEach { date ->
-                            if (date == null) {
-                                Box(modifier = Modifier.weight(1f).aspectRatio(1f))
-                            } else {
-                                val log = logs[date]
-                                val rawStatus = CyclePredictor.statusFor(prediction, date)
-                                val status = if (showFertility) rawStatus else rawStatus.copy(
-                                    isFertile = false,
-                                    isFertileRange = false,
-                                    isPredictedOvulation = false
-                                )
-                                val marks = CalendarMonthMarks.forDay(date, log, status)
-                                DayCell(
-                                    date = date,
-                                    today = today,
-                                    log = log,
-                                    marks = marks,
-                                    status = status,
-                                    onClick = { onOpenLog(date) },
-                                    modifier = Modifier.weight(1f)
-                                )
+                if (showLegend) {
+                    CalendarLegend(
+                        modifier = Modifier.padding(top = 6.dp, bottom = 4.dp),
+                        showFertility = showFertility
+                    )
+                }
+            }
+
+            if (view == CalendarView.MONTH) {
+                LazyColumn(
+                    state = monthListState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .testTag("calendar_list"),
+                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)
+                ) {
+                    for (index in 0 until MONTH_COUNT) {
+                        val month = FIRST_MONTH.plusMonths(index.toLong())
+                        stickyHeader(key = "month-header-$month") {
+                            MonthStickyHeader(month = month, isCurrent = month == currentMonth)
+                        }
+                        item(key = "month-grid-$month") {
+                            MonthGridCard(
+                                month = month,
+                                logs = logs,
+                                prediction = prediction,
+                                today = today,
+                                showFertility = showFertility,
+                                onOpenLog = onOpenLog
+                            )
+                        }
+                        if (month == currentMonth) {
+                            item(key = "month-cards-$month") {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                                ) {
+                                    if (pregnantRanges.isNotEmpty()) {
+                                        PregnantRangesCard(
+                                            ranges = pregnantRanges,
+                                            onEdit = { range ->
+                                                editingStartDay = range.start.toEpochDay()
+                                                editingRangeKey = range.key
+                                                showPregnantDialog = true
+                                            },
+                                            onRemove = { range -> onRemovePregnantRange(range) }
+                                        )
+                                    }
+                                    MonthNoteCard(
+                                        month = month,
+                                        logs = logs,
+                                        prediction = prediction,
+                                        showFertility = showFertility
+                                    )
+                                    ComingUpCard(prediction, showFertility = showFertility)
+                                }
                             }
                         }
                     }
                 }
-                CalendarLegend(
-                    modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp),
-                    showFertility = showFertility
-                )
+            } else {
+                LazyColumn(
+                    state = yearListState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .testTag("calendar_year_list"),
+                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)
+                ) {
+                    for (index in 0 until YEAR_COUNT) {
+                        val year = FIRST_YEAR + index
+                        stickyHeader(key = "year-header-$year") {
+                            YearStickyHeader(year = year)
+                        }
+                        item(key = "year-months-$year") {
+                            YearMonthsCard(
+                                year = year,
+                                currentMonth = currentMonth,
+                                logs = logs,
+                                prediction = prediction,
+                                showFertility = showFertility,
+                                onOpenMonth = ::openMonth
+                            )
+                        }
+                    }
+                }
             }
+
+        // Primary action pinned at the bottom of the scroll view, below the list so it never
+        // covers a day or month row that can be tapped.
+        Button(
+            onClick = { onOpenLog(today) },
+            shape = CircleShape,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 10.dp)
+                .heightIn(min = 52.dp)
+                .testTag("calendar_edit_period_dates")
+        ) {
+            Text(stringResource(R.string.calendar_edit_period_dates))
         }
-        if (pregnantRanges.isNotEmpty()) {
-            item {
-                PregnantRangesCard(
-                    ranges = pregnantRanges,
-                    onEdit = { range ->
-                        editingStartDay = range.start.toEpochDay()
-                        editingRangeKey = range.key
-                        showPregnantDialog = true
-                    },
-                    onRemove = { range -> onRemovePregnantRange(range) }
-                )
-            }
-        }
-        item { MonthNoteCard(month = month, logs = logs, prediction = prediction, showFertility = showFertility) }
-        item { ComingUpCard(prediction, showFertility = showFertility) }
     }
 
     if (showPregnantDialog) {
@@ -247,6 +374,167 @@ fun CalendarScreen(
 
 /** Stable key for a pregnant range, used to find it again while editing. */
 private val PregnantRange.key: String get() = "$start|$end"
+
+@Composable
+private fun MonthStickyHeader(month: YearMonth, isCurrent: Boolean) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(WillowColors.Cream)
+            .padding(top = 10.dp, bottom = 6.dp)
+            .testTag("calendar_month_header_$month"),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = DateMath.formatMonthYear(month),
+            style = MaterialTheme.typography.titleLarge,
+            color = WillowColors.Ink,
+            modifier = Modifier.weight(1f).semantics { heading() }
+        )
+        if (isCurrent) {
+            SectionLabel(
+                text = stringResource(R.string.calendar_this_month),
+                color = WillowColors.Plum
+            )
+        }
+    }
+}
+
+@Composable
+private fun MonthGridCard(
+    month: YearMonth,
+    logs: Map<LocalDate, DayLog>,
+    prediction: CyclePrediction,
+    today: LocalDate,
+    showFertility: Boolean,
+    onOpenLog: (LocalDate) -> Unit
+) {
+    WillowCard(
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
+    ) {
+        Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+            DateMath.weekdayInitials.forEach { label ->
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = WillowColors.Muted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+        val cells = DateMath.monthGrid(month)
+        cells.chunked(7).forEach { week ->
+            Row(modifier = Modifier.fillMaxWidth()) {
+                week.forEach { date ->
+                    if (date == null) {
+                        Box(modifier = Modifier.weight(1f).aspectRatio(1f))
+                    } else {
+                        val log = logs[date]
+                        val rawStatus = CyclePredictor.statusFor(prediction, date)
+                        val status = if (showFertility) rawStatus else rawStatus.copy(
+                            isFertile = false,
+                            isFertileRange = false,
+                            isPredictedOvulation = false
+                        )
+                        val marks = CalendarMonthMarks.forDay(date, log, status)
+                        DayCell(
+                            date = date,
+                            today = today,
+                            log = log,
+                            marks = marks,
+                            status = status,
+                            onClick = { onOpenLog(date) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun YearStickyHeader(year: Int) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(WillowColors.Cream)
+            .padding(top = 10.dp, bottom = 6.dp)
+            .testTag("calendar_year_header_$year"),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = year.toString(),
+            style = MaterialTheme.typography.titleLarge,
+            color = WillowColors.Ink,
+            modifier = Modifier.weight(1f).semantics { heading() }
+        )
+    }
+}
+
+@Composable
+private fun YearMonthsCard(
+    year: Int,
+    currentMonth: YearMonth,
+    logs: Map<LocalDate, DayLog>,
+    prediction: CyclePrediction,
+    showFertility: Boolean,
+    onOpenMonth: (YearMonth) -> Unit
+) {
+    WillowCard(contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
+        for (monthNumber in 1..12) {
+            val month = YearMonth.of(year, monthNumber)
+            val recorded = remember(month, logs) {
+                DateMath.monthGrid(month).filterNotNull().count { logs[it]?.isPeriodDay == true }
+            }
+            val estimatedPeriod = remember(month, logs, prediction) {
+                DateMath.monthGrid(month).filterNotNull().count { date ->
+                    logs[date]?.isPeriodDay != true && CyclePredictor.statusFor(prediction, date).isPredictedPeriod
+                }
+            }
+            val fertile = remember(month, prediction, showFertility) {
+                if (!showFertility) 0 else DateMath.monthGrid(month).filterNotNull().count { date ->
+                    CyclePredictor.statusFor(prediction, date).isFertile
+                }
+            }
+            val isCurrent = month == currentMonth
+            val summary = if (recorded + estimatedPeriod + fertile > 0) {
+                stringResource(R.string.calendar_year_summary, recorded, estimatedPeriod, fertile)
+            } else {
+                stringResource(R.string.calendar_year_no_marks)
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable { onOpenMonth(month) }
+                    .testTag("calendar_year_month_$month")
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = DateMath.formatMonthYear(month),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (isCurrent) WillowColors.Plum else WillowColors.Ink
+                    )
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+                Icon(
+                    Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = WillowColors.Muted
+                )
+            }
+        }
+    }
+}
 
 @Composable
 private fun DayCell(
@@ -316,6 +604,7 @@ private fun DayCell(
             .aspectRatio(1f)
             .padding(3.dp)
             .clip(CircleShape)
+            .testTag(if (isToday) "calendar_today" else "calendar_day_${date.toEpochDay()}")
             .semantics { contentDescription = dayDescription }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -343,6 +632,16 @@ private fun DayCell(
                 )
             }
 
+            // Today marker: a clear plum ring on today's day when nothing else fills the cell.
+            if (isToday && !pregnant && !loggedPeriod && !status.isPredictedPeriod && !status.isFertile) {
+                drawCircle(
+                    color = WillowColors.Plum,
+                    radius = radius,
+                    center = center,
+                    style = Stroke(width = 1.6.dp.toPx())
+                )
+            }
+
             if (spotting && !loggedPeriod && !pregnant) {
                 drawCircle(
                     color = WillowColors.Rose,
@@ -355,6 +654,7 @@ private fun DayCell(
                 )
             }
 
+            // Predicted period days are always marked as estimated: a dotted rose outline.
             if (status.isPredictedPeriod && !loggedPeriod) {
                 drawCircle(
                     color = WillowColors.Rose,
@@ -415,7 +715,6 @@ private fun DayCell(
     }
 }
 
-private const val SWIPE_THRESHOLD_DP = 56f
 private val LightPeriodFill = Color(0xFFF6B8C8)
 private val HeavyPeriodFill = Color(0xFFA83258)
 
@@ -570,7 +869,7 @@ private fun ComingUpCard(prediction: CyclePrediction, showFertility: Boolean = t
         }
         val cycleLength = prediction.effectiveCycleLength.toLong()
         val periodLength = prediction.effectivePeriodLength.toLong()
-        val luteal = java.time.temporal.ChronoUnit.DAYS.between(prediction.ovulation, prediction.nextPeriodStart)
+        val luteal = ChronoUnit.DAYS.between(prediction.ovulation, prediction.nextPeriodStart)
         val start = prediction.cycleStart
         var shown = 0
         for (k in 1..6) {

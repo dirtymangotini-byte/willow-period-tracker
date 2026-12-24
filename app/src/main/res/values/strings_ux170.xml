@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.7.0 strings: continuous calendar, Month/Year switch, predictions on past months. -->
+<resources>
+    <string name="calendar_view_month">Month</string>
+    <string name="calendar_view_year">Year</string>
+    <string name="calendar_edit_period_dates">Edit period dates</string>
+    <string name="calendar_legend_show">Show legend</string>
+    <string name="calendar_legend_hide">Hide legend</string>
+    <string name="calendar_year_summary">Recorded period days: %1$d · Estimated period days: %2$d · Estimated fertile days: %3$d</string>
+    <string name="calendar_year_no_marks">No period or fertile days</string>
+</resources>

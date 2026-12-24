@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">月</string>
+    <string name="calendar_view_year">年</string>
+    <string name="calendar_edit_period_dates">生理日の編集</string>
+    <string name="calendar_legend_show">凡例を表示</string>
+    <string name="calendar_legend_hide">凡例を隠す</string>
+    <string name="calendar_year_summary">記録した生理日：%1$d日 · 予測した生理日：%2$d日 · 予測した妊娠しやすい日：%3$d日</string>
+    <string name="calendar_year_no_marks">生理日や妊娠しやすい日はありません</string>
+</resources>

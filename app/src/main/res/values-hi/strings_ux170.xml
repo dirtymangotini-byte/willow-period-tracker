@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">माह</string>
+    <string name="calendar_view_year">वर्ष</string>
+    <string name="calendar_edit_period_dates">पीरियड की तारीखें बदलें</string>
+    <string name="calendar_legend_show">लेजेंड दिखाएँ</string>
+    <string name="calendar_legend_hide">लेजेंड छिपाएँ</string>
+    <string name="calendar_year_summary">दर्ज पीरियड दिन: %1$d · अनुमानित पीरियड दिन: %2$d · अनुमानित उपजाऊ दिन: %3$d</string>
+    <string name="calendar_year_no_marks">कोई पीरियड या उपजाऊ दिन नहीं</string>
+</resources>

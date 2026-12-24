@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Mese</string>
+    <string name="calendar_view_year">Anno</string>
+    <string name="calendar_edit_period_dates">Modifica date del ciclo</string>
+    <string name="calendar_legend_show">Mostra legenda</string>
+    <string name="calendar_legend_hide">Nascondi legenda</string>
+    <string name="calendar_year_summary">Giorni di ciclo registrati: %1$d · Giorni di ciclo stimati: %2$d · Giorni fertili stimati: %3$d</string>
+    <string name="calendar_year_no_marks">Nessun giorno di ciclo o fertile</string>
+</resources>

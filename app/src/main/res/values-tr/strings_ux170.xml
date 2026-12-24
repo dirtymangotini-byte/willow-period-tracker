@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_view_month">Ay</string>
+    <string name="calendar_view_year">Yıl</string>
+    <string name="calendar_edit_period_dates">Adet tarihlerini düzenle</string>
+    <string name="calendar_legend_show">Lejandı göster</string>
+    <string name="calendar_legend_hide">Lejandı gizle</string>
+    <string name="calendar_year_summary">Kayıtlı adet günleri: %1$d · Tahmini adet günleri: %2$d · Tahmini doğurgan günler: %3$d</string>
+    <string name="calendar_year_no_marks">Adet veya doğurgan gün yok</string>
+</resources>
