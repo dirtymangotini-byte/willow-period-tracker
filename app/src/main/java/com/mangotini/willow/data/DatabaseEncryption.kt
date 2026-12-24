@@ -97,6 +97,15 @@ object DatabaseEncryption {
         )
         try {
             keyed.version = schemaVersion
+            // Export and key setup can leave pages in a -wal side file beside the temporary
+            // name. Copying them into the main file before the rename keeps every row when
+            // the file becomes willow.db.
+            keyed.rawQuery("PRAGMA wal_checkpoint(TRUNCATE)", null).use { cursor ->
+                cursor.moveToFirst()
+            }
+            keyed.rawQuery("PRAGMA journal_mode=DELETE", null).use { cursor ->
+                cursor.moveToFirst()
+            }
         } catch (error: Throwable) {
             deleteWithSuffixes(encrypted)
             throw error
@@ -107,6 +116,10 @@ object DatabaseEncryption {
         if (!encrypted.renameTo(file)) {
             encrypted.copyTo(file, overwrite = true)
             deleteWithSuffixes(encrypted)
+        }
+        // Drop any side files left beside the temporary encrypted name.
+        for (suffix in listOf("-wal", "-shm", "-journal")) {
+            runCatching { File(encrypted.path + suffix).delete() }
         }
     }
 
