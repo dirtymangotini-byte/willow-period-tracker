@@ -351,9 +351,7 @@ class CalendarHistoryTest {
         compose.waitForIdle()
 
         // The existing pregnant dates card is kept below the current month.
-        compose.onNodeWithTag("calendar_list")
-            .performScrollToNode(hasText("Pregnant dates", ignoreCase = true))
-        compose.waitForIdle()
+        scrollToCurrentMonthCards()
         assertText("1 April 2026 to 10 April 2026", "Pregnant range summary missing")
 
         // The Mark pregnant dates control is fixed at the top and opens the dialog.

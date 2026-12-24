@@ -22,6 +22,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -303,11 +305,23 @@ class AppFlowTest {
         waitForText("Mark pregnant dates")
 
         // ------------------------------------------------------------ Calendar: pregnant range (current month)
-        tapText("Mark pregnant dates")
+        // The calendar is an infinite month list, so its fixed controls are tapped directly
+        // (not through the scroll-to-text helper, which searches scrollable lists).
+        rule.onAllNodesWithText("Mark pregnant dates").onFirst().performClick()
+        rule.waitForIdle()
         waitForText("Pregnant dates")
         shot("11-pregnant-dialog")
-        tapText("Save")
-        waitForText("Pregnant dates")
+        rule.onAllNodesWithText("Save", ignoreCase = true).onFirst().performScrollTo().performClick()
+        rule.waitForIdle()
+        // The pregnant dates card sits below the current month grid: swipe up to see it.
+        repeat(2) {
+            rule.onNodeWithTag("calendar_list").performTouchInput { swipeUp() }
+            rule.waitForIdle()
+        }
+        val card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
+        if (card.isEmpty()) {
+            throw AssertionError("Pregnant dates card missing below the current month grid")
+        }
         shot("12-calendar-pregnant-range")
 
         // ------------------------------------------------------------ Settings groups
