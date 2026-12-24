@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.8.0 strings: pill pack, contraception renewals, hygiene reminders, calendar widget, discreet notifications, sex note. -->
+<resources>
+    <string name="beyond_group_title">Beyond periods</string>
+    <string name="beyond_group_summary">Pill pack, renewals, hygiene, widget</string>
+
+    <string name="beyond_pill_label">Pill pack</string>
+    <string name="beyond_pill_setup_title">Set up a pill pack</string>
+    <string name="beyond_pill_explainer">Track one pill pack at a time. Tap once a day to mark a pill as taken or skipped.</string>
+    <string name="beyond_pill_open">Open pill pack</string>
+    <string name="beyond_pill_start">Pack start date</string>
+    <string name="beyond_pill_size">Pills in a pack</string>
+    <string name="beyond_pill_save">Save pill pack</string>
+    <string name="beyond_pill_remove">Remove pill pack</string>
+    <string name="beyond_pill_day">Day %1$d of pack %2$d</string>
+    <string name="beyond_pill_today_taken">Taken today</string>
+    <string name="beyond_pill_today_skipped">Skipped today</string>
+    <string name="beyond_pill_today_none">Not marked yet today</string>
+    <string name="beyond_pill_taken_button">Took it</string>
+    <string name="beyond_pill_skipped_button">Skipped</string>
+    <string name="beyond_pill_summary">Taken: %1$d · Skipped: %2$d · Not marked: %3$d</string>
+    <string name="beyond_pill_streak_one">Current streak: 1 day</string>
+    <string name="beyond_pill_streak">Current streak: %1$d days in a row</string>
+    <string name="beyond_pill_no_data">No data yet for this pack.</string>
+    <string name="beyond_pill_note">Willow is a reminder only. Follow the instructions from your clinician or the product leaflet.</string>
+
+    <string name="beyond_contra_label">Contraception and renewals</string>
+    <string name="beyond_contra_title">Contraception renewals</string>
+    <string name="beyond_contra_explainer">Add a method and the date it needs renewing. Willow reminds you 7 days before. Willow does not guess how long a method lasts: enter the date from your card or clinician.</string>
+    <string name="beyond_contra_empty">No methods saved yet. Add one to get a renewal reminder.</string>
+    <string name="beyond_contra_add">Add a method</string>
+    <string name="beyond_contra_kind">Method</string>
+    <string name="beyond_contra_since">In use since</string>
+    <string name="beyond_contra_due">Renewal or replacement date</string>
+    <string name="beyond_contra_save">Save method</string>
+    <string name="beyond_contra_remove">Remove</string>
+    <string name="beyond_contra_line">%1$s · in use since %2$s · renewal due %3$s</string>
+    <string name="beyond_contra_due_soon">Renewal due in %1$d days</string>
+    <string name="beyond_contra_due_today">Renewal due today</string>
+    <string name="beyond_contra_overdue">Renewal was due %1$d days ago</string>
+    <string name="beyond_contra_ok">Next renewal in %1$d days</string>
+    <string name="beyond_contra_quick6">In 6 months</string>
+    <string name="beyond_contra_quick12">In 1 year</string>
+
+    <string name="beyond_hygiene_label">Hygiene reminders</string>
+    <string name="beyond_hygiene_title">Hygiene reminders</string>
+    <string name="beyond_hygiene_explainer">Set how often you want a reminder to change a product. A reminder is not medical advice.</string>
+    <string name="beyond_hygiene_interval">Every %1$d hours</string>
+    <string name="beyond_hygiene_change">Mark changed now</string>
+    <string name="beyond_hygiene_next">Next reminder: %1$s</string>
+    <string name="beyond_hygiene_due_now">Reminder is due now</string>
+    <string name="beyond_hygiene_off">Reminder off</string>
+    <string name="beyond_hygiene_last">Last changed: %1$s</string>
+    <string name="beyond_hygiene_less">Fewer hours</string>
+    <string name="beyond_hygiene_more">More hours</string>
+    <string name="beyond_hygiene_tampon_safety">Tampons can rarely cause toxic shock syndrome (TSS). Follow the instructions that come with your tampons, and change them as often as the product says.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Toxic shock syndrome</string>
+
+    <string name="beyond_widget_label">Calendar widget</string>
+    <string name="beyond_widget_title">Calendar widget</string>
+    <string name="beyond_widget_body">Add the Willow calendar to your home screen: touch and hold an empty spot on the home screen, open Widgets, then choose Willow. The widget shows this month and opens Willow with one tap.</string>
+    <string name="widget_title">Willow calendar</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Recorded · Estimated period · Fertile (estimate)</string>
+    <string name="widget_description">Willow calendar widget</string>
+
+    <string name="kind_implant">Implant</string>
+    <string name="kind_iud">IUD or coil</string>
+    <string name="kind_injection">Injection</string>
+    <string name="kind_patch">Patch</string>
+    <string name="kind_ring">Ring</string>
+    <string name="product_cup">Cup</string>
+    <string name="product_pad">Pad</string>
+    <string name="product_tampon">Tampon</string>
+    <string name="product_disc">Disc</string>
+
+    <string name="set_neutral_title">Neutral notification wording</string>
+    <string name="set_neutral_sub">Hides period, fertile and health words from every notification.</string>
+    <string name="set_hide_lock_title">Hide notification content on the lock screen</string>
+    <string name="set_hide_lock_sub">The lock screen shows only a neutral reminder for every notification.</string>
+    <string name="notif_renewal_title">Renewal reminder: %1$s</string>
+    <string name="notif_renewal_text">Your entered renewal date is %2$s (%1$s). Willow does not guess how long a method lasts.</string>
+    <string name="notif_renewal_overdue">was due %1$d days ago</string>
+    <string name="notif_hygiene_title">Time to change your %1$s</string>
+    <string name="notif_hygiene_text">A reminder from Willow. Change it when it suits you.</string>
+    <string name="chan_renewal_name">Renewal reminders</string>
+    <string name="chan_renewal_desc">A reminder before a contraception renewal date you entered.</string>
+    <string name="chan_hygiene_name">Hygiene reminders</string>
+    <string name="chan_hygiene_desc">A reminder to change a cup, pad, tampon or disc.</string>
+    <string name="log_sex_note">Sex note (optional)</string>
+</resources>

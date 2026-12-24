@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Не только цикл</string>
+    <string name="beyond_group_summary">Упаковка таблеток, продление, гигиена, виджет</string>
+
+    <string name="beyond_pill_label">Упаковка таблеток</string>
+    <string name="beyond_pill_setup_title">Настроить упаковку таблеток</string>
+    <string name="beyond_pill_explainer">Следите за одной упаковкой за раз. Нажимайте раз в день, чтобы отметить таблетку как принятую или пропущенную.</string>
+    <string name="beyond_pill_open">Открыть упаковку</string>
+    <string name="beyond_pill_start">Дата начала упаковки</string>
+    <string name="beyond_pill_size">Таблеток в упаковке</string>
+    <string name="beyond_pill_save">Сохранить упаковку</string>
+    <string name="beyond_pill_remove">Удалить упаковку</string>
+    <string name="beyond_pill_day">День %1$d, упаковка %2$d</string>
+    <string name="beyond_pill_today_taken">Принята сегодня</string>
+    <string name="beyond_pill_today_skipped">Пропущена сегодня</string>
+    <string name="beyond_pill_today_none">Сегодня ещё не отмечено</string>
+    <string name="beyond_pill_taken_button">Приняла</string>
+    <string name="beyond_pill_skipped_button">Пропустила</string>
+    <string name="beyond_pill_summary">Принято: %1$d · Пропущено: %2$d · Без отметки: %3$d</string>
+    <string name="beyond_pill_streak_one">Текущая серия: 1 день</string>
+    <string name="beyond_pill_streak">Текущая серия: %1$d дней подряд</string>
+    <string name="beyond_pill_no_data">Для этой упаковки пока нет данных.</string>
+    <string name="beyond_pill_note">Willow только напоминает. Следуйте указаниям врача или инструкции к препарату.</string>
+
+    <string name="beyond_contra_label">Контрацепция и продление</string>
+    <string name="beyond_contra_title">Продление контрацепции</string>
+    <string name="beyond_contra_explainer">Добавьте метод и дату, когда его нужно обновить. Willow напомнит за 7 дней. Willow не угадывает, сколько действует метод: введите дату из карточки или от врача.</string>
+    <string name="beyond_contra_empty">Методы пока не сохранены. Добавьте один, чтобы получать напоминание о продлении.</string>
+    <string name="beyond_contra_add">Добавить метод</string>
+    <string name="beyond_contra_kind">Метод</string>
+    <string name="beyond_contra_since">Используется с</string>
+    <string name="beyond_contra_due">Дата продления или замены</string>
+    <string name="beyond_contra_save">Сохранить метод</string>
+    <string name="beyond_contra_remove">Удалить</string>
+    <string name="beyond_contra_line">%1$s · используется с %2$s · продление %3$s</string>
+    <string name="beyond_contra_due_soon">Продление через %1$d дней</string>
+    <string name="beyond_contra_due_today">Продление сегодня</string>
+    <string name="beyond_contra_overdue">Продление было нужно %1$d дней назад</string>
+    <string name="beyond_contra_ok">Следующее продление через %1$d дней</string>
+    <string name="beyond_contra_quick6">Через 6 месяцев</string>
+    <string name="beyond_contra_quick12">Через 1 год</string>
+
+    <string name="beyond_hygiene_label">Гигиенические напоминания</string>
+    <string name="beyond_hygiene_title">Гигиенические напоминания</string>
+    <string name="beyond_hygiene_explainer">Выберите, как часто напоминать о замене средства. Напоминание не является медицинским советом.</string>
+    <string name="beyond_hygiene_interval">Каждые %1$d часов</string>
+    <string name="beyond_hygiene_change">Отметить замену сейчас</string>
+    <string name="beyond_hygiene_next">Следующее напоминание: %1$s</string>
+    <string name="beyond_hygiene_due_now">Пора напомнить</string>
+    <string name="beyond_hygiene_off">Напоминание выключено</string>
+    <string name="beyond_hygiene_last">Последняя замена: %1$s</string>
+    <string name="beyond_hygiene_less">Меньше часов</string>
+    <string name="beyond_hygiene_more">Больше часов</string>
+    <string name="beyond_hygiene_tampon_safety">Тампоны редко могут вызывать синдром токсического шока (TSS). Следуйте инструкции, приложенной к тампонам, и меняйте их так часто, как указано для средства.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Синдром токсического шока</string>
+
+    <string name="beyond_widget_label">Виджет календаря</string>
+    <string name="beyond_widget_title">Виджет календаря</string>
+    <string name="beyond_widget_body">Добавьте календарь Willow на главный экран: удерживайте пустое место, откройте виджеты и выберите Willow. Виджет показывает этот месяц и открывает Willow одним касанием.</string>
+    <string name="widget_title">Календарь Willow</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Записано · Прогноз цикла · Фертильные дни (оценка)</string>
+    <string name="widget_description">Виджет календаря Willow</string>
+
+    <string name="kind_implant">Имплант</string>
+    <string name="kind_iud">Спираль</string>
+    <string name="kind_injection">Инъекция</string>
+    <string name="kind_patch">Пластырь</string>
+    <string name="kind_ring">Кольцо</string>
+    <string name="product_cup">Менструальная чаша</string>
+    <string name="product_pad">Прокладка</string>
+    <string name="product_tampon">Тампон</string>
+    <string name="product_disc">Диск</string>
+
+    <string name="set_neutral_title">Нейтральный текст уведомлений</string>
+    <string name="set_neutral_sub">Скрывает слова о цикле, фертильности и здоровье во всех уведомлениях.</string>
+    <string name="set_hide_lock_title">Скрывать текст уведомлений на экране блокировки</string>
+    <string name="set_hide_lock_sub">На экране блокировки во всех уведомлениях показывается только нейтральное напоминание.</string>
+    <string name="notif_renewal_title">Напоминание о продлении: %1$s</string>
+    <string name="notif_renewal_text">Введённая вами дата продления: %2$s (%1$s). Willow не угадывает, сколько действует метод.</string>
+    <string name="notif_renewal_overdue">было нужно %1$d дней назад</string>
+    <string name="notif_hygiene_title">Пора заменить %1$s</string>
+    <string name="notif_hygiene_text">Напоминание от Willow. Замените, когда вам удобно.</string>
+    <string name="chan_renewal_name">Напоминания о продлении</string>
+    <string name="chan_renewal_desc">Напоминание перед введённой вами датой продления контрацепции.</string>
+    <string name="chan_hygiene_name">Гигиенические напоминания</string>
+    <string name="chan_hygiene_desc">Напоминание заменить чашу, прокладку, тампон или диск.</string>
+    <string name="log_sex_note">Заметка о сексе (необязательно)</string>
+</resources>

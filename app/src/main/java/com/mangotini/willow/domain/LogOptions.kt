@@ -66,6 +66,7 @@ object LogOptions {
     const val WATER_STEP_ML = 250
     const val WATER_MAX_ML = 5000
     const val EXERCISE_MAX_MINUTES = 300
+    const val SEX_NOTE_MAX = 200
 
     private val symptomLabels = mapOf(
         "Cramps" to R.string.opt_symptom_cramps,

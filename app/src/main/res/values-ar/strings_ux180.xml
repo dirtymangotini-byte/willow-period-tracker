@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">أبعد من الدورة الشهرية</string>
+    <string name="beyond_group_summary">عبوة الحبوب، التجديد، النظافة، الودجت</string>
+
+    <string name="beyond_pill_label">عبوة الحبوب</string>
+    <string name="beyond_pill_setup_title">إعداد عبوة حبوب</string>
+    <string name="beyond_pill_explainer">تابعي عبوة واحدة في كل مرة. اضغطي مرة واحدة يوميا لتسجيل الحبة كمتناولة أو متخطاة.</string>
+    <string name="beyond_pill_open">فتح عبوة الحبوب</string>
+    <string name="beyond_pill_start">تاريخ بداية العبوة</string>
+    <string name="beyond_pill_size">عدد الحبوب في العبوة</string>
+    <string name="beyond_pill_save">حفظ العبوة</string>
+    <string name="beyond_pill_remove">إزالة العبوة</string>
+    <string name="beyond_pill_day">اليوم %1$d من العبوة %2$d</string>
+    <string name="beyond_pill_today_taken">تم تناولها اليوم</string>
+    <string name="beyond_pill_today_skipped">تم تخطيها اليوم</string>
+    <string name="beyond_pill_today_none">لم يتم التسجيل اليوم بعد</string>
+    <string name="beyond_pill_taken_button">تناولتها</string>
+    <string name="beyond_pill_skipped_button">تخطيتها</string>
+    <string name="beyond_pill_summary">تم تناولها: %1$d · تم تخطيها: %2$d · بدون تسجيل: %3$d</string>
+    <string name="beyond_pill_streak_one">التتابع الحالي: يوم واحد</string>
+    <string name="beyond_pill_streak">التتابع الحالي: %1$d أيام متتالية</string>
+    <string name="beyond_pill_no_data">لا توجد بيانات بعد لهذه العبوة.</string>
+    <string name="beyond_pill_note">Willow مجرد تذكير. اتبعي التعليمات من طبيبك أو من نشرة المنتج.</string>
+
+    <string name="beyond_contra_label">وسائل منع الحمل والتجديد</string>
+    <string name="beyond_contra_title">تجديد وسائل منع الحمل</string>
+    <string name="beyond_contra_explainer">أضيفي وسيلة والتاريخ الذي تحتاج فيه إلى التجديد. يذكرك Willow قبل 7 أيام. لا يخمن Willow مدة صلاحية أي وسيلة: أدخلي التاريخ من بطاقتك أو من طبيبك.</string>
+    <string name="beyond_contra_empty">لا توجد وسائل محفوظة بعد. أضيفي واحدة لتحصلي على تذكير بالتجديد.</string>
+    <string name="beyond_contra_add">إضافة وسيلة</string>
+    <string name="beyond_contra_kind">الوسيلة</string>
+    <string name="beyond_contra_since">مستخدمة منذ</string>
+    <string name="beyond_contra_due">تاريخ التجديد أو الاستبدال</string>
+    <string name="beyond_contra_save">حفظ الوسيلة</string>
+    <string name="beyond_contra_remove">إزالة</string>
+    <string name="beyond_contra_line">%1$s · مستخدمة منذ %2$s · التجديد %3$s</string>
+    <string name="beyond_contra_due_soon">التجديد خلال %1$d أيام</string>
+    <string name="beyond_contra_due_today">التجديد اليوم</string>
+    <string name="beyond_contra_overdue">كان التجديد مستحقا قبل %1$d أيام</string>
+    <string name="beyond_contra_ok">التجديد التالي خلال %1$d أيام</string>
+    <string name="beyond_contra_quick6">بعد 6 أشهر</string>
+    <string name="beyond_contra_quick12">بعد سنة واحدة</string>
+
+    <string name="beyond_hygiene_label">تذكيرات النظافة</string>
+    <string name="beyond_hygiene_title">تذكيرات النظافة</string>
+    <string name="beyond_hygiene_explainer">حددي كم مرة تريدين تذكيرا لتغيير منتج. التذكير ليس نصيحة طبية.</string>
+    <string name="beyond_hygiene_interval">كل %1$d ساعات</string>
+    <string name="beyond_hygiene_change">تسجيل التغيير الآن</string>
+    <string name="beyond_hygiene_next">التذكير التالي: %1$s</string>
+    <string name="beyond_hygiene_due_now">التذكير مستحق الآن</string>
+    <string name="beyond_hygiene_off">التذكير متوقف</string>
+    <string name="beyond_hygiene_last">آخر تغيير: %1$s</string>
+    <string name="beyond_hygiene_less">ساعات أقل</string>
+    <string name="beyond_hygiene_more">ساعات أكثر</string>
+    <string name="beyond_hygiene_tampon_safety">نادرا ما تسبب السدادات القطنية متلازمة الصدمة السامة (TSS). اتبعي التعليمات المرفقة مع السدادات، وغيريها بالوتيرة التي يذكرها المنتج.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: متلازمة الصدمة السامة</string>
+
+    <string name="beyond_widget_label">ودجت التقويم</string>
+    <string name="beyond_widget_title">ودجت التقويم</string>
+    <string name="beyond_widget_body">أضيفي تقويم Willow إلى شاشتك الرئيسية: المسي مطولا مكانا فارغا، افتحي الودجت، ثم اختاري Willow. يعرض الودجت هذا الشهر ويفتح Willow بلمسة واحدة.</string>
+    <string name="widget_title">تقويم Willow</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">مسجل · دورة متوقعة · خصوبة (تقدير)</string>
+    <string name="widget_description">ودجت تقويم Willow</string>
+
+    <string name="kind_implant">الغرسة</string>
+    <string name="kind_iud">اللولب</string>
+    <string name="kind_injection">الحقنة</string>
+    <string name="kind_patch">اللاصقة</string>
+    <string name="kind_ring">الحلقة</string>
+    <string name="product_cup">الكوب</string>
+    <string name="product_pad">الفوطة</string>
+    <string name="product_tampon">السدادة القطنية</string>
+    <string name="product_disc">القرص</string>
+
+    <string name="set_neutral_title">صياغة محايدة للإشعارات</string>
+    <string name="set_neutral_sub">تخفي كلمات الدورة والخصوبة والصحة من كل الإشعارات.</string>
+    <string name="set_hide_lock_title">إخفاء محتوى الإشعار على شاشة القفل</string>
+    <string name="set_hide_lock_sub">تعرض شاشة القفل تذكيرا محايدا فقط لكل الإشعارات.</string>
+    <string name="notif_renewal_title">تذكير بالتجديد: %1$s</string>
+    <string name="notif_renewal_text">تاريخ التجديد الذي أدخلته هو %2$s (%1$s). لا يخمن Willow مدة صلاحية أي وسيلة.</string>
+    <string name="notif_renewal_overdue">كان مستحقا قبل %1$d أيام</string>
+    <string name="notif_hygiene_title">حان وقت تغيير %1$s</string>
+    <string name="notif_hygiene_text">تذكير من Willow. غيريه عندما يناسبك.</string>
+    <string name="chan_renewal_name">تذكيرات التجديد</string>
+    <string name="chan_renewal_desc">تذكير قبل تاريخ تجديد وسيلة منع الحمل الذي أدخلته.</string>
+    <string name="chan_hygiene_name">تذكيرات النظافة</string>
+    <string name="chan_hygiene_desc">تذكير لتغيير كوب أو فوطة أو سدادة قطنية أو قرص.</string>
+    <string name="log_sex_note">ملاحظة عن الجنس (اختياري)</string>
+</resources>

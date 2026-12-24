@@ -94,6 +94,8 @@ data class DayLog(
     val moods: Set<String> = emptySet(),
     val discharge: String? = null,
     val sex: String? = null,
+    /** Free note about sex for this day. Empty when not written. */
+    val sexNote: String = "",
     val ovulationTest: String? = null,
     val waterMl: Int? = null,
     val temperatureC: Double? = null,
@@ -124,7 +126,7 @@ data class DayLog(
 
     val hasAnything: Boolean
         get() = flow != null || symptoms.isNotEmpty() || moods.isNotEmpty() || discharge != null ||
-            sex != null || ovulationTest != null || (waterMl ?: 0) > 0 || temperatureC != null ||
+            sex != null || sexNote.isNotBlank() || ovulationTest != null || (waterMl ?: 0) > 0 || temperatureC != null ||
             weightKg != null || sleepHours != null || exerciseMinutes != null || cravings != null ||
             appetite != null || headache != null || backPain != null || breastTenderness != null ||
             skin != null || digestion != null || libido != null || medication != null ||

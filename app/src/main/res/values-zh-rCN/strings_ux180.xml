@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">经期之外的记录</string>
+    <string name="beyond_group_summary">药片包装、续换、卫生提醒、小部件</string>
+
+    <string name="beyond_pill_label">药片包装</string>
+    <string name="beyond_pill_setup_title">设置药片包装</string>
+    <string name="beyond_pill_explainer">一次跟踪一盒药片。每天轻点一次，标记已服或漏服。</string>
+    <string name="beyond_pill_open">打开药片包装</string>
+    <string name="beyond_pill_start">包装开始日期</string>
+    <string name="beyond_pill_size">每盒药片数</string>
+    <string name="beyond_pill_save">保存包装</string>
+    <string name="beyond_pill_remove">移除包装</string>
+    <string name="beyond_pill_day">第 %2$d 盒第 %1$d 天</string>
+    <string name="beyond_pill_today_taken">今天已服</string>
+    <string name="beyond_pill_today_skipped">今天漏服</string>
+    <string name="beyond_pill_today_none">今天尚未标记</string>
+    <string name="beyond_pill_taken_button">已服用</string>
+    <string name="beyond_pill_skipped_button">已跳过</string>
+    <string name="beyond_pill_summary">已服：%1$d · 漏服：%2$d · 未标记：%3$d</string>
+    <string name="beyond_pill_streak_one">当前连续：1 天</string>
+    <string name="beyond_pill_streak">当前连续：%1$d 天</string>
+    <string name="beyond_pill_no_data">这盒还没有数据。</string>
+    <string name="beyond_pill_note">Willow 只提供提醒。请遵循医生或产品说明书的指导。</string>
+
+    <string name="beyond_contra_label">避孕与到期更换</string>
+    <string name="beyond_contra_title">避孕到期更换</string>
+    <string name="beyond_contra_explainer">添加一种方法和需要更换的日期。Willow 会提前 7 天提醒。Willow 不会猜测方法能用多久：请输入卡片或医生提供的日期。</string>
+    <string name="beyond_contra_empty">还没有保存方法。添加一种即可收到更换提醒。</string>
+    <string name="beyond_contra_add">添加方法</string>
+    <string name="beyond_contra_kind">方法</string>
+    <string name="beyond_contra_since">开始使用日期</string>
+    <string name="beyond_contra_due">更换或替换日期</string>
+    <string name="beyond_contra_save">保存方法</string>
+    <string name="beyond_contra_remove">移除</string>
+    <string name="beyond_contra_line">%1$s · 自 %2$s 使用 · 更换日期 %3$s</string>
+    <string name="beyond_contra_due_soon">%1$d 天后需要更换</string>
+    <string name="beyond_contra_due_today">今天需要更换</string>
+    <string name="beyond_contra_overdue">应在 %1$d 天前更换</string>
+    <string name="beyond_contra_ok">下次更换在 %1$d 天后</string>
+    <string name="beyond_contra_quick6">6 个月后</string>
+    <string name="beyond_contra_quick12">1 年后</string>
+
+    <string name="beyond_hygiene_label">卫生提醒</string>
+    <string name="beyond_hygiene_title">卫生提醒</string>
+    <string name="beyond_hygiene_explainer">设置希望多久提醒一次更换产品。提醒不是医疗建议。</string>
+    <string name="beyond_hygiene_interval">每 %1$d 小时</string>
+    <string name="beyond_hygiene_change">标记为现在已更换</string>
+    <string name="beyond_hygiene_next">下次提醒：%1$s</string>
+    <string name="beyond_hygiene_due_now">提醒已到时间</string>
+    <string name="beyond_hygiene_off">提醒已关闭</string>
+    <string name="beyond_hygiene_last">上次更换：%1$s</string>
+    <string name="beyond_hygiene_less">减少小时</string>
+    <string name="beyond_hygiene_more">增加小时</string>
+    <string name="beyond_hygiene_tampon_safety">卫生棉条极少数情况下可导致中毒性休克综合征（TSS）。请遵循棉条随附的说明，并按照产品建议的频率更换。</string>
+    <string name="beyond_hygiene_tampon_link">NHS：中毒性休克综合征</string>
+
+    <string name="beyond_widget_label">日历小部件</string>
+    <string name="beyond_widget_title">日历小部件</string>
+    <string name="beyond_widget_body">将 Willow 日历添加到主屏幕：长按主屏幕空白处，打开小部件列表，然后选择 Willow。小部件显示本月，轻点一次即可打开 Willow。</string>
+    <string name="widget_title">Willow 日历</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">已记录 · 预计经期 · 易孕期（估计）</string>
+    <string name="widget_description">Willow 日历小部件</string>
+
+    <string name="kind_implant">皮下埋植</string>
+    <string name="kind_iud">宫内节育器</string>
+    <string name="kind_injection">注射</string>
+    <string name="kind_patch">贴片</string>
+    <string name="kind_ring">阴道环</string>
+    <string name="product_cup">月经杯</string>
+    <string name="product_pad">卫生巾</string>
+    <string name="product_tampon">卫生棉条</string>
+    <string name="product_disc">月经盘</string>
+
+    <string name="set_neutral_title">通知使用中性措辞</string>
+    <string name="set_neutral_sub">在所有通知中隐藏经期、生育和健康相关词语。</string>
+    <string name="set_hide_lock_title">在锁屏上隐藏通知内容</string>
+    <string name="set_hide_lock_sub">锁屏上所有通知只显示中性提醒。</string>
+    <string name="notif_renewal_title">更换提醒：%1$s</string>
+    <string name="notif_renewal_text">你输入的更换日期是 %2$s（%1$s）。Willow 不会猜测方法能用多久。</string>
+    <string name="notif_renewal_overdue">应在 %1$d 天前更换</string>
+    <string name="notif_hygiene_title">该更换你的%1$s了</string>
+    <string name="notif_hygiene_text">来自 Willow 的提醒。方便时更换即可。</string>
+    <string name="chan_renewal_name">更换提醒</string>
+    <string name="chan_renewal_desc">在你输入的避孕更换日期之前提醒。</string>
+    <string name="chan_hygiene_name">卫生提醒</string>
+    <string name="chan_hygiene_desc">提醒更换月经杯、卫生巾、卫生棉条或月经盘。</string>
+    <string name="log_sex_note">性生活备注（可选）</string>
+</resources>

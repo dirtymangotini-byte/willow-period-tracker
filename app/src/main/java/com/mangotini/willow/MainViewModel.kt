@@ -27,6 +27,12 @@ import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.data.toEntity
 import com.mangotini.willow.domain.ClinicReport
 import com.mangotini.willow.domain.ClinicSummary
+import com.mangotini.willow.domain.ContraceptionKind
+import com.mangotini.willow.domain.ContraceptionMethod
+import com.mangotini.willow.domain.HygieneProduct
+import com.mangotini.willow.domain.HygieneReminder
+import com.mangotini.willow.domain.PillMark
+import com.mangotini.willow.domain.PillPack
 import com.mangotini.willow.domain.ClinicianSummary
 import com.mangotini.willow.domain.ClinicianSummaryData
 import com.mangotini.willow.domain.CyclePrediction
@@ -51,6 +57,7 @@ import com.mangotini.willow.health.HealthConnectAvailability
 import com.mangotini.willow.health.HealthConnectManager
 import com.mangotini.willow.health.HealthConnectMapper
 import com.mangotini.willow.notifications.Reminders
+import com.mangotini.willow.widget.CalendarWidgetProvider
 import com.mangotini.willow.security.PassphraseVault
 import com.mangotini.willow.security.PinLock
 import com.mangotini.willow.text.AppStrings
@@ -110,6 +117,10 @@ data class WillowUiState(
     val lock: LockUiState = LockUiState(),
     /** Pregnant date ranges. Predictions stay off inside them. */
     val pregnantRanges: List<PregnantRange> = emptyList(),
+    val pillPack: PillPack? = null,
+    val pillMarks: Map<LocalDate, PillMark> = emptyMap(),
+    val contraception: List<ContraceptionMethod> = emptyList(),
+    val hygiene: List<HygieneReminder> = HygieneReminder.defaults(),
     /** User-defined symptoms and moods, oldest position first. */
     val customEntries: List<CustomEntry> = emptyList(),
     /** Last backup save error, shown in Settings until the next try. */
@@ -162,6 +173,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
 
+    private data class BeyondData(
+        val pillPack: PillPack?,
+        val pillMarks: Map<LocalDate, PillMark>,
+        val contraception: List<ContraceptionMethod>,
+        val hygiene: List<HygieneReminder>
+    )
+
+    private val beyondFlow: Flow<BeyondData> = combine(
+        repo.pillPackFlow,
+        repo.pillMarksFlow,
+        repo.contraceptionFlow,
+        repo.hygieneFlow
+    ) { pack, marks, contraception, hygiene -> BeyondData(pack, marks, contraception, hygiene) }
+
     private val baseState =
         combine(
             combine(repo.profileFlow, repo.remindersFlow, logsFlow) { profile, reminders, entities ->
@@ -187,6 +212,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }.let { base ->
             combine(base, combine(healthFlow, privacyFlow) { hc, privacy -> hc to privacy }) { ui, (hc, privacy) ->
                 ui.copy(healthConnect = hc, privacy = privacy)
+            }
+        }.let { base ->
+            combine(base, beyondFlow) { ui, beyond ->
+                ui.copy(
+                    pillPack = beyond.pillPack,
+                    pillMarks = beyond.pillMarks,
+                    contraception = beyond.contraception,
+                    hygiene = beyond.hygiene
+                )
             }
         }
 
@@ -306,6 +340,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             if (healthFlow.value.connected) {
                 health.pushAll(allLogs.values)
             }
+            CalendarWidgetProvider.updateAll(app)
             runAutoBackupIfDue()
         }
     }
@@ -334,6 +369,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val allLogs = current.logs + updated.associateBy { it.date }
             syncLastPeriodStart(current.profile, allLogs)
             if (healthFlow.value.connected) health.pushAll(allLogs.values)
+            CalendarWidgetProvider.updateAll(app)
             runAutoBackupIfDue()
         }
     }
@@ -574,7 +610,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun backupJson(): String {
         val current = state.value
         return runCatching {
-            BackupCodec.encode(current.profile, current.reminders, current.logs.values.toList(), current.pregnantRanges)
+            BackupCodec.encode(
+                profile = current.profile,
+                reminders = current.reminders,
+                logs = current.logs.values.toList(),
+                pregnantRanges = current.pregnantRanges,
+                pillPack = current.pillPack,
+                pillMarks = current.pillMarks,
+                contraception = current.contraception,
+                hygiene = current.hygiene
+            )
         }.getOrElse { error ->
             ErrorLog.record(app, "Backup encode failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
             throw error
@@ -592,9 +637,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             runCatching {
                 dao.clear()
                 dao.upsertAll(data.logs.map { it.toEntity() })
-                repo.restore(data.profile, data.reminders)
+                repo.restore(
+                    data.profile,
+                    data.reminders,
+                    pillPack = data.pillPack,
+                    pillMarks = data.pillMarks,
+                    contraception = data.contraception,
+                    hygiene = data.hygiene
+                )
                 repo.setPregnantRanges(data.pregnantRanges)
                 Reminders.schedule(app, data.reminders)
+                Reminders.syncBeyond(app)
+                CalendarWidgetProvider.updateAll(app)
             }.onFailure { error ->
                 ErrorLog.record(app, "Restore failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
             }
@@ -703,13 +757,102 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val current = state.value.pregnantRanges
             val next = current.filterNot { it == original } + range
             repo.setPregnantRanges(next)
+            CalendarWidgetProvider.updateAll(app)
         }
     }
 
     fun removePregnantRange(range: PregnantRange) {
         viewModelScope.launch {
             repo.setPregnantRanges(state.value.pregnantRanges.filterNot { it == range })
+            CalendarWidgetProvider.updateAll(app)
         }
+    }
+
+    // ---------------------------------------------------------------- Beyond periods
+
+    fun setPillPack(start: LocalDate, packSize: Int) {
+        val size = packSize.coerceIn(PillPack.MIN_SIZE, PillPack.MAX_SIZE)
+        viewModelScope.launch { repo.setPillPack(PillPack(start, size)) }
+    }
+
+    fun removePillPack() {
+        viewModelScope.launch {
+            repo.setPillPack(null)
+            repo.clearPillMarks()
+        }
+    }
+
+    /** Marks today's pill as taken or skipped. Tapping the same mark again clears it. */
+    fun markPill(date: LocalDate, mark: PillMark) {
+        val current = state.value.pillMarks[date]
+        viewModelScope.launch { repo.setPillMark(date, if (current == mark) null else mark) }
+    }
+
+    fun addContraception(kind: ContraceptionKind, inUseSince: LocalDate, renewalDue: LocalDate) {
+        if (renewalDue.isBefore(inUseSince)) return
+        viewModelScope.launch {
+            val current = state.value.contraception
+            val id = (current.maxOfOrNull { it.id } ?: 0L) + 1L
+            repo.setContraception(current + ContraceptionMethod(id, kind, inUseSince, renewalDue))
+            Reminders.syncBeyond(app)
+        }
+    }
+
+    fun removeContraception(method: ContraceptionMethod) {
+        viewModelScope.launch {
+            repo.setContraception(state.value.contraception.filterNot { it.id == method.id })
+            Reminders.syncBeyond(app)
+        }
+    }
+
+    fun setHygieneEnabled(product: HygieneProduct, enabled: Boolean) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val next = state.value.hygiene.map { reminder ->
+                if (reminder.product != product) reminder
+                else reminder.copy(
+                    enabled = enabled,
+                    lastChangedMillis = if (enabled && reminder.lastChangedMillis == null) now else reminder.lastChangedMillis
+                )
+            }
+            repo.setHygiene(next)
+            Reminders.syncBeyond(app)
+        }
+    }
+
+    fun setHygieneInterval(product: HygieneProduct, hours: Int) {
+        val clean = hours.coerceIn(HygieneReminder.MIN_HOURS, HygieneReminder.MAX_HOURS)
+        viewModelScope.launch {
+            val next = state.value.hygiene.map { reminder ->
+                if (reminder.product != product) reminder else reminder.copy(intervalHours = clean)
+            }
+            repo.setHygiene(next)
+            Reminders.syncBeyond(app)
+        }
+    }
+
+    fun markHygieneChanged(product: HygieneProduct) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val next = state.value.hygiene.map { reminder ->
+                if (reminder.product != product) reminder else reminder.copy(lastChangedMillis = now)
+            }
+            repo.setHygiene(next)
+            Reminders.syncBeyond(app)
+        }
+    }
+
+    fun setNeutralNotifications(enabled: Boolean) {
+        privacyFlow.update { it.copy(neutralNotifications = enabled) }
+        viewModelScope.launch {
+            repo.updatePrivacy { it.copy(neutralNotifications = enabled) }
+            CalendarWidgetProvider.updateAll(app)
+        }
+    }
+
+    fun setHideNotificationContentOnLockScreen(hide: Boolean) {
+        privacyFlow.update { it.copy(hideNotificationContentOnLockScreen = hide) }
+        viewModelScope.launch { repo.updatePrivacy { it.copy(hideNotificationContentOnLockScreen = hide) } }
     }
 
     /**
@@ -828,7 +971,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Chooses what reminders show in the notification shade and on the lock screen. */
     fun setNotificationStyle(style: NotificationStyle) {
         privacyFlow.update { it.copy(notificationStyle = style) }
-        viewModelScope.launch { repo.updatePrivacy { it.copy(notificationStyle = style) } }
+        viewModelScope.launch {
+            repo.updatePrivacy { it.copy(notificationStyle = style) }
+            CalendarWidgetProvider.updateAll(app)
+        }
     }
 
     // ---------------------------------------------------------------- Privacy: encrypted local backup

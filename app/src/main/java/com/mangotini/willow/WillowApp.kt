@@ -72,5 +72,6 @@ class WillowApp : Application() {
         container = AppContainer(this)
         Reminders.ensureChannels(this)
         Reminders.scheduleFromStore(this)
+        Reminders.syncBeyond(this)
     }
 }

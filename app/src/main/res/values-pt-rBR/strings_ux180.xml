@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Além da menstruação</string>
+    <string name="beyond_group_summary">Pílulas, renovações, higiene, widget</string>
+
+    <string name="beyond_pill_label">Cartela de pílulas</string>
+    <string name="beyond_pill_setup_title">Configurar uma cartela</string>
+    <string name="beyond_pill_explainer">Acompanhe uma cartela por vez. Toque uma vez ao dia para marcar a pílula como tomada ou pulada.</string>
+    <string name="beyond_pill_open">Abrir cartela</string>
+    <string name="beyond_pill_start">Data de início da cartela</string>
+    <string name="beyond_pill_size">Pílulas por cartela</string>
+    <string name="beyond_pill_save">Salvar cartela</string>
+    <string name="beyond_pill_remove">Remover cartela</string>
+    <string name="beyond_pill_day">Dia %1$d da cartela %2$d</string>
+    <string name="beyond_pill_today_taken">Tomada hoje</string>
+    <string name="beyond_pill_today_skipped">Pulada hoje</string>
+    <string name="beyond_pill_today_none">Ainda não marcada hoje</string>
+    <string name="beyond_pill_taken_button">Tomei</string>
+    <string name="beyond_pill_skipped_button">Pulei</string>
+    <string name="beyond_pill_summary">Tomadas: %1$d · Puladas: %2$d · Sem marcação: %3$d</string>
+    <string name="beyond_pill_streak_one">Sequência atual: 1 dia</string>
+    <string name="beyond_pill_streak">Sequência atual: %1$d dias seguidos</string>
+    <string name="beyond_pill_no_data">Ainda não há dados para esta cartela.</string>
+    <string name="beyond_pill_note">O Willow é só um lembrete. Siga as orientações do seu profissional de saúde ou da bula do produto.</string>
+
+    <string name="beyond_contra_label">Contracepção e renovações</string>
+    <string name="beyond_contra_title">Renovações de contracepção</string>
+    <string name="beyond_contra_explainer">Adicione um método e a data de renovação. O Willow avisa 7 dias antes. O Willow não adivinha quanto tempo um método dura: informe a data do seu cartão ou do seu profissional de saúde.</string>
+    <string name="beyond_contra_empty">Nenhum método salvo ainda. Adicione um para receber um lembrete de renovação.</string>
+    <string name="beyond_contra_add">Adicionar um método</string>
+    <string name="beyond_contra_kind">Método</string>
+    <string name="beyond_contra_since">Em uso desde</string>
+    <string name="beyond_contra_due">Data de renovação ou troca</string>
+    <string name="beyond_contra_save">Salvar método</string>
+    <string name="beyond_contra_remove">Remover</string>
+    <string name="beyond_contra_line">%1$s · em uso desde %2$s · renovação em %3$s</string>
+    <string name="beyond_contra_due_soon">Renovação em %1$d dias</string>
+    <string name="beyond_contra_due_today">Renovação hoje</string>
+    <string name="beyond_contra_overdue">A renovação venceu há %1$d dias</string>
+    <string name="beyond_contra_ok">Próxima renovação em %1$d dias</string>
+    <string name="beyond_contra_quick6">Em 6 meses</string>
+    <string name="beyond_contra_quick12">Em 1 ano</string>
+
+    <string name="beyond_hygiene_label">Lembretes de higiene</string>
+    <string name="beyond_hygiene_title">Lembretes de higiene</string>
+    <string name="beyond_hygiene_explainer">Defina com que frequência quer um lembrete para trocar um produto. Um lembrete não é orientação médica.</string>
+    <string name="beyond_hygiene_interval">A cada %1$d horas</string>
+    <string name="beyond_hygiene_change">Marcar troca agora</string>
+    <string name="beyond_hygiene_next">Próximo lembrete: %1$s</string>
+    <string name="beyond_hygiene_due_now">Lembrete devido agora</string>
+    <string name="beyond_hygiene_off">Lembrete desligado</string>
+    <string name="beyond_hygiene_last">Última troca: %1$s</string>
+    <string name="beyond_hygiene_less">Menos horas</string>
+    <string name="beyond_hygiene_more">Mais horas</string>
+    <string name="beyond_hygiene_tampon_safety">Absorventes internos raramente podem causar síndrome do choque tóxico (SCT). Siga as instruções que vêm com o seu absorvente interno e troque-o com a frequência que o produto indica.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Síndrome do choque tóxico</string>
+
+    <string name="beyond_widget_label">Widget de calendário</string>
+    <string name="beyond_widget_title">Widget de calendário</string>
+    <string name="beyond_widget_body">Adicione o calendário do Willow à sua tela inicial: toque e segure um espaço vazio, abra Widgets e escolha Willow. O widget mostra este mês e abre o Willow com um toque.</string>
+    <string name="widget_title">Calendário Willow</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Registrado · Menstruação estimada · Fértil (estimado)</string>
+    <string name="widget_description">Widget de calendário do Willow</string>
+
+    <string name="kind_implant">Implante</string>
+    <string name="kind_iud">DIU</string>
+    <string name="kind_injection">Injeção</string>
+    <string name="kind_patch">Adesivo</string>
+    <string name="kind_ring">Anel</string>
+    <string name="product_cup">Coletor</string>
+    <string name="product_pad">Absorvente</string>
+    <string name="product_tampon">Absorvente interno</string>
+    <string name="product_disc">Disco</string>
+
+    <string name="set_neutral_title">Texto neutro nas notificações</string>
+    <string name="set_neutral_sub">Oculta palavras de menstruação, fertilidade e saúde em todas as notificações.</string>
+    <string name="set_hide_lock_title">Ocultar o conteúdo na tela de bloqueio</string>
+    <string name="set_hide_lock_sub">A tela de bloqueio mostra apenas um lembrete neutro em todas as notificações.</string>
+    <string name="notif_renewal_title">Lembrete de renovação: %1$s</string>
+    <string name="notif_renewal_text">A data de renovação informada é %2$s (%1$s). O Willow não adivinha quanto tempo um método dura.</string>
+    <string name="notif_renewal_overdue">venceu há %1$d dias</string>
+    <string name="notif_hygiene_title">Hora de trocar seu %1$s</string>
+    <string name="notif_hygiene_text">Um lembrete do Willow. Faça a troca quando for melhor para você.</string>
+    <string name="chan_renewal_name">Lembretes de renovação</string>
+    <string name="chan_renewal_desc">Um lembrete antes da data de renovação de contracepção que você informou.</string>
+    <string name="chan_hygiene_name">Lembretes de higiene</string>
+    <string name="chan_hygiene_desc">Um lembrete para trocar coletor, absorvente, absorvente interno ou disco.</string>
+    <string name="log_sex_note">Nota sobre sexo (opcional)</string>
+</resources>

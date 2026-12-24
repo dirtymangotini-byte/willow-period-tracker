@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Mehr als die Periode</string>
+    <string name="beyond_group_summary">Pille, Erneuerungen, Hygiene, Widget</string>
+
+    <string name="beyond_pill_label">Pillenpackung</string>
+    <string name="beyond_pill_setup_title">Pillenpackung einrichten</string>
+    <string name="beyond_pill_explainer">Verfolge eine Packung nach der anderen. Tippe einmal täglich, um eine Pille als genommen oder ausgelassen zu markieren.</string>
+    <string name="beyond_pill_open">Pillenpackung öffnen</string>
+    <string name="beyond_pill_start">Startdatum der Packung</string>
+    <string name="beyond_pill_size">Pillen pro Packung</string>
+    <string name="beyond_pill_save">Packung speichern</string>
+    <string name="beyond_pill_remove">Packung entfernen</string>
+    <string name="beyond_pill_day">Tag %1$d von Packung %2$d</string>
+    <string name="beyond_pill_today_taken">Heute genommen</string>
+    <string name="beyond_pill_today_skipped">Heute ausgelassen</string>
+    <string name="beyond_pill_today_none">Heute noch nicht markiert</string>
+    <string name="beyond_pill_taken_button">Genommen</string>
+    <string name="beyond_pill_skipped_button">Ausgelassen</string>
+    <string name="beyond_pill_summary">Genommen: %1$d · Ausgelassen: %2$d · Nicht markiert: %3$d</string>
+    <string name="beyond_pill_streak_one">Aktuelle Serie: 1 Tag</string>
+    <string name="beyond_pill_streak">Aktuelle Serie: %1$d Tage in Folge</string>
+    <string name="beyond_pill_no_data">Noch keine Daten für diese Packung.</string>
+    <string name="beyond_pill_note">Willow ist nur eine Erinnerung. Folge den Anweisungen deiner Ärztin oder deines Arztes oder dem Beipackzettel.</string>
+
+    <string name="beyond_contra_label">Verhütung und Erneuerungen</string>
+    <string name="beyond_contra_title">Verhütungs-Erneuerungen</string>
+    <string name="beyond_contra_explainer">Füge eine Methode und das Erneuerungsdatum hinzu. Willow erinnert dich 7 Tage vorher. Willow rät nicht, wie lange eine Methode hält: Gib das Datum von deiner Karte oder deiner Ärztin ein.</string>
+    <string name="beyond_contra_empty">Noch keine Methoden gespeichert. Füge eine hinzu, um eine Erinnerung zu erhalten.</string>
+    <string name="beyond_contra_add">Methode hinzufügen</string>
+    <string name="beyond_contra_kind">Methode</string>
+    <string name="beyond_contra_since">In Benutzung seit</string>
+    <string name="beyond_contra_due">Erneuerungs- oder Wechseldatum</string>
+    <string name="beyond_contra_save">Methode speichern</string>
+    <string name="beyond_contra_remove">Entfernen</string>
+    <string name="beyond_contra_line">%1$s · seit %2$s in Benutzung · Erneuerung %3$s</string>
+    <string name="beyond_contra_due_soon">Erneuerung in %1$d Tagen</string>
+    <string name="beyond_contra_due_today">Erneuerung heute</string>
+    <string name="beyond_contra_overdue">Erneuerung war vor %1$d Tagen fällig</string>
+    <string name="beyond_contra_ok">Nächste Erneuerung in %1$d Tagen</string>
+    <string name="beyond_contra_quick6">In 6 Monaten</string>
+    <string name="beyond_contra_quick12">In 1 Jahr</string>
+
+    <string name="beyond_hygiene_label">Hygiene-Erinnerungen</string>
+    <string name="beyond_hygiene_title">Hygiene-Erinnerungen</string>
+    <string name="beyond_hygiene_explainer">Lege fest, wie oft du an einen Produktwechsel erinnert werden möchtest. Eine Erinnerung ist kein medizinischer Rat.</string>
+    <string name="beyond_hygiene_interval">Alle %1$d Stunden</string>
+    <string name="beyond_hygiene_change">Wechsel jetzt markieren</string>
+    <string name="beyond_hygiene_next">Nächste Erinnerung: %1$s</string>
+    <string name="beyond_hygiene_due_now">Erinnerung jetzt fällig</string>
+    <string name="beyond_hygiene_off">Erinnerung aus</string>
+    <string name="beyond_hygiene_last">Zuletzt gewechselt: %1$s</string>
+    <string name="beyond_hygiene_less">Weniger Stunden</string>
+    <string name="beyond_hygiene_more">Mehr Stunden</string>
+    <string name="beyond_hygiene_tampon_safety">Tampons können selten ein toxisches Schocksyndrom (TSS) verursachen. Folge den Anweisungen, die deinen Tampons beiliegen, und wechsle sie so oft, wie das Produkt es angibt.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Toxisches Schocksyndrom</string>
+
+    <string name="beyond_widget_label">Kalender-Widget</string>
+    <string name="beyond_widget_title">Kalender-Widget</string>
+    <string name="beyond_widget_body">Füge den Willow-Kalender zu deinem Startbildschirm hinzu: halte eine freie Stelle gedrückt, öffne Widgets und wähle Willow. Das Widget zeigt diesen Monat und öffnet Willow mit einem Tippen.</string>
+    <string name="widget_title">Willow-Kalender</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Erfasst · Geschätzte Periode · Fruchtbar (geschätzt)</string>
+    <string name="widget_description">Willow-Kalender-Widget</string>
+
+    <string name="kind_implant">Implantat</string>
+    <string name="kind_iud">Spirale</string>
+    <string name="kind_injection">Spritze</string>
+    <string name="kind_patch">Pflaster</string>
+    <string name="kind_ring">Ring</string>
+    <string name="product_cup">Menstruationstasse</string>
+    <string name="product_pad">Binde</string>
+    <string name="product_tampon">Tampon</string>
+    <string name="product_disc">Disc</string>
+
+    <string name="set_neutral_title">Neutrale Benachrichtigungen</string>
+    <string name="set_neutral_sub">Blendet Wörter zu Periode, Fruchtbarkeit und Gesundheit in allen Benachrichtigungen aus.</string>
+    <string name="set_hide_lock_title">Inhalt auf dem Sperrbildschirm ausblenden</string>
+    <string name="set_hide_lock_sub">Der Sperrbildschirm zeigt bei allen Benachrichtigungen nur eine neutrale Erinnerung.</string>
+    <string name="notif_renewal_title">Erinnerung an Erneuerung: %1$s</string>
+    <string name="notif_renewal_text">Dein eingegebenes Erneuerungsdatum ist %2$s (%1$s). Willow rät nicht, wie lange eine Methode hält.</string>
+    <string name="notif_renewal_overdue">war vor %1$d Tagen fällig</string>
+    <string name="notif_hygiene_title">Zeit, deinen %1$s zu wechseln</string>
+    <string name="notif_hygiene_text">Eine Erinnerung von Willow. Wechsle ihn, wann es dir passt.</string>
+    <string name="chan_renewal_name">Erneuerungs-Erinnerungen</string>
+    <string name="chan_renewal_desc">Eine Erinnerung vor dem von dir eingegebenen Erneuerungsdatum.</string>
+    <string name="chan_hygiene_name">Hygiene-Erinnerungen</string>
+    <string name="chan_hygiene_desc">Eine Erinnerung, Tasse, Binde, Tampon oder Disc zu wechseln.</string>
+    <string name="log_sex_note">Notiz zu Sex (optional)</string>
+</resources>

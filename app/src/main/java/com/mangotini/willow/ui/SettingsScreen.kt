@@ -134,6 +134,7 @@ enum class SettingsGroup(val titleRes: Int) {
     LOGGING(R.string.settings_group_logging),
     REMINDERS(R.string.settings_group_reminders),
     PRIVACY_LOCK(R.string.settings_group_privacy_lock),
+    BEYOND_PERIODS(R.string.beyond_group_title),
     DATA_BACKUP(R.string.settings_group_data_backup),
     LANGUAGE_IDENTITY(R.string.settings_group_language_identity),
     ABOUT_DIAG(R.string.settings_group_about_diag)
@@ -411,6 +412,8 @@ fun SettingsScreen(
                             stringResource(if (state.privacy.lockEnabled) R.string.settings_summary_lock_on else R.string.settings_summary_lock_off) +
                                 " · " +
                                 stringResource(if (hc.enabled) R.string.settings_summary_hc_on else R.string.settings_summary_hc_off)
+                        SettingsGroup.BEYOND_PERIODS ->
+                            stringResource(R.string.beyond_group_summary)
                         SettingsGroup.DATA_BACKUP ->
                             stringResource(if (state.privacy.autoBackupEnabled) R.string.settings_summary_backup_on else R.string.settings_summary_backup_off)
                         SettingsGroup.LANGUAGE_IDENTITY ->
@@ -732,6 +735,11 @@ fun SettingsScreen(
         )
 
         if (!showLogGroups) {
+            beyondPeriodsSettingsItems(
+                section = openGroup,
+                state = state,
+                viewModel = viewModel
+            )
             settingsBatch3Items(
                 section = openGroup,
                 state = state,

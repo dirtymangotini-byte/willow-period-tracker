@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">मासिक धर्म से आगे</string>
+    <string name="beyond_group_summary">गोली पैक, नवीनीकरण, स्वच्छता, विजेट</string>
+
+    <string name="beyond_pill_label">गोली का पैक</string>
+    <string name="beyond_pill_setup_title">गोली का पैक सेट करें</string>
+    <string name="beyond_pill_explainer">एक बार में एक पैक ट्रैक करें। हर दिन एक बार टैप करके गोली को ली या छोड़ी हुई मार्क करें।</string>
+    <string name="beyond_pill_open">गोली का पैक खोलें</string>
+    <string name="beyond_pill_start">पैक की शुरुआत की तारीख</string>
+    <string name="beyond_pill_size">एक पैक में गोलियाँ</string>
+    <string name="beyond_pill_save">पैक सेव करें</string>
+    <string name="beyond_pill_remove">पैक हटाएँ</string>
+    <string name="beyond_pill_day">दिन %1$d, पैक %2$d</string>
+    <string name="beyond_pill_today_taken">आज ली गई</string>
+    <string name="beyond_pill_today_skipped">आज छोड़ी गई</string>
+    <string name="beyond_pill_today_none">आज अभी मार्क नहीं किया</string>
+    <string name="beyond_pill_taken_button">ले ली</string>
+    <string name="beyond_pill_skipped_button">छोड़ दी</string>
+    <string name="beyond_pill_summary">ली: %1$d · छोड़ी: %2$d · बिना मार्क: %3$d</string>
+    <string name="beyond_pill_streak_one">मौजूदा लगातार: 1 दिन</string>
+    <string name="beyond_pill_streak">मौजूदा लगातार: %1$d दिन</string>
+    <string name="beyond_pill_no_data">इस पैक के लिए अभी कोई डेटा नहीं।</string>
+    <string name="beyond_pill_note">Willow केवल एक रिमाइंडर है। अपने डॉक्टर या उत्पाद के पर्चे के निर्देशों का पालन करें।</string>
+
+    <string name="beyond_contra_label">गर्भनिरोधक और नवीनीकरण</string>
+    <string name="beyond_contra_title">गर्भनिरोधक नवीनीकरण</string>
+    <string name="beyond_contra_explainer">एक तरीका और उसकी नवीनीकरण तारीख जोड़ें। Willow 7 दिन पहले याद दिलाता है। Willow यह अनुमान नहीं लगाता कि कोई तरीका कितने दिन चलता है: अपने कार्ड या डॉक्टर से मिली तारीख लिखें।</string>
+    <string name="beyond_contra_empty">अभी कोई तरीका सेव नहीं है। नवीनीकरण रिमाइंडर पाने के लिए एक जोड़ें।</string>
+    <string name="beyond_contra_add">तरीका जोड़ें</string>
+    <string name="beyond_contra_kind">तरीका</string>
+    <string name="beyond_contra_since">इस्तेमाल की शुरुआत</string>
+    <string name="beyond_contra_due">नवीनीकरण या बदलने की तारीख</string>
+    <string name="beyond_contra_save">तरीका सेव करें</string>
+    <string name="beyond_contra_remove">हटाएँ</string>
+    <string name="beyond_contra_line">%1$s · %2$s से इस्तेमाल में · नवीनीकरण %3$s</string>
+    <string name="beyond_contra_due_soon">नवीनीकरण %1$d दिनों में</string>
+    <string name="beyond_contra_due_today">नवीनीकरण आज है</string>
+    <string name="beyond_contra_overdue">नवीनीकरण %1$d दिन पहले देय था</string>
+    <string name="beyond_contra_ok">अगला नवीनीकरण %1$d दिनों में</string>
+    <string name="beyond_contra_quick6">6 महीने में</string>
+    <string name="beyond_contra_quick12">1 साल में</string>
+
+    <string name="beyond_hygiene_label">स्वच्छता रिमाइंडर</string>
+    <string name="beyond_hygiene_title">स्वच्छता रिमाइंडर</string>
+    <string name="beyond_hygiene_explainer">तय करें कि किसी उत्पाद को बदलने का रिमाइंडर कितनी बार चाहिए। रिमाइंडर चिकित्सा सलाह नहीं है।</string>
+    <string name="beyond_hygiene_interval">हर %1$d घंटे में</string>
+    <string name="beyond_hygiene_change">अभी बदला मार्क करें</string>
+    <string name="beyond_hygiene_next">अगला रिमाइंडर: %1$s</string>
+    <string name="beyond_hygiene_due_now">रिमाइंडर अभी देय है</string>
+    <string name="beyond_hygiene_off">रिमाइंडर बंद</string>
+    <string name="beyond_hygiene_last">पिछली बार बदला: %1$s</string>
+    <string name="beyond_hygiene_less">कम घंटे</string>
+    <string name="beyond_hygiene_more">ज़्यादा घंटे</string>
+    <string name="beyond_hygiene_tampon_safety">टैम्पोन से बहुत कम मामलों में टॉक्सिक शॉक सिंड्रोम (TSS) हो सकता है। अपने टैम्पोन के साथ आए निर्देशों का पालन करें, और उत्पाद में लिखे अनुसार ही उन्हें बदलें।</string>
+    <string name="beyond_hygiene_tampon_link">NHS: टॉक्सिक शॉक सिंड्रोम</string>
+
+    <string name="beyond_widget_label">कैलेंडर विजेट</string>
+    <string name="beyond_widget_title">कैलेंडर विजेट</string>
+    <string name="beyond_widget_body">Willow कैलेंडर को होम स्क्रीन पर जोड़ें: होम स्क्रीन की खाली जगह को दबाकर रखें, Widgets खोलें, फिर Willow चुनें। विजेट इस महीने को दिखाता है और एक टैप में Willow खोलता है।</string>
+    <string name="widget_title">Willow कैलेंडर</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">दर्ज · अनुमानित माहवारी · उर्वर (अनुमान)</string>
+    <string name="widget_description">Willow कैलेंडर विजेट</string>
+
+    <string name="kind_implant">इम्प्लांट</string>
+    <string name="kind_iud">IUD या कॉइल</string>
+    <string name="kind_injection">इंजेक्शन</string>
+    <string name="kind_patch">पैच</string>
+    <string name="kind_ring">रिंग</string>
+    <string name="product_cup">मेंस्ट्रुअल कप</string>
+    <string name="product_pad">पैड</string>
+    <string name="product_tampon">टैम्पोन</string>
+    <string name="product_disc">डिस्क</string>
+
+    <string name="set_neutral_title">नोटिफिकेशन में तटस्थ शब्द</string>
+    <string name="set_neutral_sub">हर नोटिफिकेशन से माहवारी, उर्वरता और स्वास्थ्य से जुड़े शब्द छिपाता है।</string>
+    <string name="set_hide_lock_title">लॉक स्क्रीन पर नोटिफिकेशन की सामग्री छिपाएँ</string>
+    <string name="set_hide_lock_sub">लॉक स्क्रीन पर हर नोटिफिकेशन के लिए केवल तटस्थ रिमाइंडर दिखता है।</string>
+    <string name="notif_renewal_title">नवीनीकरण रिमाइंडर: %1$s</string>
+    <string name="notif_renewal_text">आपने दर्ज की नवीनीकरण तारीख %2$s (%1$s) है। Willow यह अनुमान नहीं लगाता कि कोई तरीका कितने दिन चलता है।</string>
+    <string name="notif_renewal_overdue">%1$d दिन पहले देय था</string>
+    <string name="notif_hygiene_title">अपना %1$s बदलने का समय</string>
+    <string name="notif_hygiene_text">Willow की ओर से रिमाइंडर। जब सुविधा हो तब बदलें।</string>
+    <string name="chan_renewal_name">नवीनीकरण रिमाइंडर</string>
+    <string name="chan_renewal_desc">आपकी दर्ज की गई गर्भनिरोधक नवीनीकरण तारीख से पहले एक रिमाइंडर।</string>
+    <string name="chan_hygiene_name">स्वच्छता रिमाइंडर</string>
+    <string name="chan_hygiene_desc">कप, पैड, टैम्पोन या डिस्क बदलने का रिमाइंडर।</string>
+    <string name="log_sex_note">सेक्स के बारे में नोट (वैकल्पिक)</string>
+</resources>

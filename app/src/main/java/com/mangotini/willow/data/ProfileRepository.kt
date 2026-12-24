@@ -10,9 +10,16 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.mangotini.willow.domain.ContraceptionKind
+import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.HygienePlan
+import com.mangotini.willow.domain.HygieneProduct
+import com.mangotini.willow.domain.HygieneReminder
 import com.mangotini.willow.domain.LogGroup
+import com.mangotini.willow.domain.PillMark
+import com.mangotini.willow.domain.PillPack
 import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.domain.Pronouns
@@ -116,7 +123,11 @@ data class PrivacySettings(
     /** Hides Willow in the app switcher and blocks screenshots on sensitive screens. On by default. */
     val blockScreenshots: Boolean = true,
     /** Days since the last Health Connect sync, 0 when never. Not a log; only a sync marker. */
-    val healthConnectLastSyncDay: Long? = null
+    val healthConnectLastSyncDay: Long? = null,
+    /** Neutral wording for every notification: no period, fertile or health words. */
+    val neutralNotifications: Boolean = false,
+    /** Hide notification content on the lock screen for every notification. */
+    val hideNotificationContentOnLockScreen: Boolean = true
 )
 
 /** Stores profile settings and reminder settings in DataStore. No account, no ads. */
@@ -185,13 +196,71 @@ class ProfileRepository(context: Context) {
             trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
             simpleMode = prefs[SIMPLE_MODE] ?: false,
             blockScreenshots = prefs[BLOCK_SCREENSHOTS] ?: true,
-            healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
+            healthConnectLastSyncDay = prefs[HC_LAST_SYNC],
+            neutralNotifications = prefs[NEUTRAL_NOTIFICATIONS] ?: false,
+            hideNotificationContentOnLockScreen = prefs[HIDE_LOCK_SCREEN] ?: true
         )
     }
 
     /** Pregnant date ranges, oldest first. They stay in the data and switch predictions off. */
     val pregnantRangesFlow: Flow<List<PregnantRange>> = safeData.map { prefs ->
         decodePregnantRanges(prefs[PREGNANT_RANGES])
+    }
+
+    /** The pill pack the user set up, or null when they have not set one. */
+    val pillPackFlow: Flow<PillPack?> = safeData.map { prefs ->
+        val start = prefs[PILL_START]?.let { LocalDate.ofEpochDay(it) }
+        if (start == null) null else PillPack(start, (prefs[PILL_SIZE] ?: 28).coerceIn(PillPack.MIN_SIZE, PillPack.MAX_SIZE))
+    }
+
+    /** One taken or skipped mark per day for the pill. */
+    val pillMarksFlow: Flow<Map<LocalDate, PillMark>> = safeData.map { prefs ->
+        decodePillMarks(prefs[PILL_MARKS])
+    }
+
+    val contraceptionFlow: Flow<List<ContraceptionMethod>> = safeData.map { prefs ->
+        decodeContraception(prefs[CONTRACEPTION])
+    }
+
+    val hygieneFlow: Flow<List<HygieneReminder>> = safeData.map { prefs ->
+        decodeHygiene(prefs[HYGIENE])
+    }
+
+    suspend fun setPillPack(pack: PillPack?) {
+        dataStore.edit { prefs ->
+            if (pack == null) {
+                prefs.remove(PILL_START)
+                prefs.remove(PILL_SIZE)
+            } else {
+                prefs[PILL_START] = pack.startDate.toEpochDay()
+                prefs[PILL_SIZE] = pack.packSize.coerceIn(PillPack.MIN_SIZE, PillPack.MAX_SIZE)
+            }
+        }
+    }
+
+    suspend fun setPillMark(date: LocalDate, mark: PillMark?) {
+        dataStore.edit { prefs ->
+            val marks = decodePillMarks(prefs[PILL_MARKS]).toMutableMap()
+            if (mark == null) marks.remove(date) else marks[date] = mark
+            prefs[PILL_MARKS] = encodePillMarks(marks)
+        }
+    }
+
+    suspend fun clearPillMarks() {
+        dataStore.edit { prefs -> prefs.remove(PILL_MARKS) }
+    }
+
+    suspend fun setContraception(methods: List<ContraceptionMethod>) {
+        dataStore.edit { prefs ->
+            val clean = methods.filter { it.isValid }.sortedBy { it.renewalDue }
+            if (clean.isEmpty()) prefs.remove(CONTRACEPTION) else prefs[CONTRACEPTION] = encodeContraception(clean)
+        }
+    }
+
+    suspend fun setHygiene(reminders: List<HygieneReminder>) {
+        dataStore.edit { prefs ->
+            prefs[HYGIENE] = encodeHygiene(reminders)
+        }
     }
 
     suspend fun setPregnantRanges(ranges: List<PregnantRange>) {
@@ -220,7 +289,9 @@ class ProfileRepository(context: Context) {
                 trackingFor = TrackingFor.fromName(prefs[TRACKING_FOR]),
                 simpleMode = prefs[SIMPLE_MODE] ?: false,
                 blockScreenshots = prefs[BLOCK_SCREENSHOTS] ?: true,
-                healthConnectLastSyncDay = prefs[HC_LAST_SYNC]
+                healthConnectLastSyncDay = prefs[HC_LAST_SYNC],
+                neutralNotifications = prefs[NEUTRAL_NOTIFICATIONS] ?: false,
+                hideNotificationContentOnLockScreen = prefs[HIDE_LOCK_SCREEN] ?: true
             )
             val next = transform(current)
             prefs[LOCK_ENABLED] = next.lockEnabled
@@ -240,6 +311,8 @@ class ProfileRepository(context: Context) {
             prefs[SIMPLE_MODE] = next.simpleMode
             prefs[BLOCK_SCREENSHOTS] = next.blockScreenshots
             if (next.healthConnectLastSyncDay == null) prefs.remove(HC_LAST_SYNC) else prefs[HC_LAST_SYNC] = next.healthConnectLastSyncDay
+            prefs[NEUTRAL_NOTIFICATIONS] = next.neutralNotifications
+            prefs[HIDE_LOCK_SCREEN] = next.hideNotificationContentOnLockScreen
         }
     }
 
@@ -342,8 +415,25 @@ class ProfileRepository(context: Context) {
     }
 
     /** Replaces the profile and reminder settings with the contents of a backup file. */
-    suspend fun restore(profile: UserProfile, reminders: ReminderSettings) {
+    suspend fun restore(
+        profile: UserProfile,
+        reminders: ReminderSettings,
+        pillPack: PillPack? = null,
+        pillMarks: Map<LocalDate, PillMark> = emptyMap(),
+        contraception: List<ContraceptionMethod> = emptyList(),
+        hygiene: List<HygieneReminder> = HygieneReminder.defaults()
+    ) {
         dataStore.edit { prefs ->
+            if (pillPack == null) {
+                prefs.remove(PILL_START)
+                prefs.remove(PILL_SIZE)
+            } else {
+                prefs[PILL_START] = pillPack.startDate.toEpochDay()
+                prefs[PILL_SIZE] = pillPack.packSize
+            }
+            prefs[PILL_MARKS] = encodePillMarks(pillMarks)
+            prefs[CONTRACEPTION] = encodeContraception(contraception)
+            prefs[HYGIENE] = encodeHygiene(hygiene)
             prefs[ONBOARDED] = true
             prefs[GOAL] = profile.goal.name
             prefs[LAST_PERIOD_START] = profile.lastPeriodStart.toEpochDay()
@@ -435,6 +525,72 @@ class ProfileRepository(context: Context) {
         val BLOCK_SCREENSHOTS = booleanPreferencesKey("block_screenshots")
         val HC_LAST_SYNC = longPreferencesKey("health_connect_last_sync_day")
         val PREGNANT_RANGES = stringPreferencesKey("pregnant_ranges")
+        val PILL_START = longPreferencesKey("pill_pack_start")
+        val PILL_SIZE = intPreferencesKey("pill_pack_size")
+        val PILL_MARKS = stringPreferencesKey("pill_marks")
+        val CONTRACEPTION = stringPreferencesKey("contraception_methods")
+        val HYGIENE = stringPreferencesKey("hygiene_reminders")
+        val NEUTRAL_NOTIFICATIONS = booleanPreferencesKey("neutral_notifications")
+        val HIDE_LOCK_SCREEN = booleanPreferencesKey("hide_notification_content_lock_screen")
+
+        /** Encodes pill marks as "epochDay:T" or "epochDay:S", comma separated. */
+        fun encodePillMarks(marks: Map<LocalDate, PillMark>): String =
+            marks.entries.sortedBy { it.key }.joinToString(",") { (date, mark) ->
+                "${date.toEpochDay()}:${if (mark == PillMark.TAKEN) "T" else "S"}"
+            }
+
+        fun decodePillMarks(text: String?): Map<LocalDate, PillMark> {
+            if (text.isNullOrBlank()) return emptyMap()
+            return text.split(",").mapNotNull { part ->
+                val bits = part.split(":")
+                val epoch = bits.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
+                val mark = when (bits.getOrNull(1)) {
+                    "T" -> PillMark.TAKEN
+                    "S" -> PillMark.SKIPPED
+                    else -> return@mapNotNull null
+                }
+                LocalDate.ofEpochDay(epoch) to mark
+            }.toMap()
+        }
+
+        /** Encodes contraception methods as "id|KIND|sinceEpoch|dueEpoch", semicolon separated. */
+        fun encodeContraception(methods: List<ContraceptionMethod>): String =
+            methods.joinToString(";") { method ->
+                "${method.id}|${method.kind.name}|${method.inUseSince.toEpochDay()}|${method.renewalDue.toEpochDay()}"
+            }
+
+        fun decodeContraception(text: String?): List<ContraceptionMethod> {
+            if (text.isNullOrBlank()) return emptyList()
+            return text.split(";").mapNotNull { part ->
+                val bits = part.split("|")
+                val id = bits.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
+                val kind = ContraceptionKind.fromName(bits.getOrNull(1)) ?: return@mapNotNull null
+                val since = bits.getOrNull(2)?.toLongOrNull() ?: return@mapNotNull null
+                val due = bits.getOrNull(3)?.toLongOrNull() ?: return@mapNotNull null
+                ContraceptionMethod(id, kind, LocalDate.ofEpochDay(since), LocalDate.ofEpochDay(due))
+                    .takeIf { it.isValid }
+            }.sortedBy { it.renewalDue }
+        }
+
+        /** Encodes hygiene reminders as "PRODUCT|enabled|hours|lastChangedMillis", semicolon separated. */
+        fun encodeHygiene(reminders: List<HygieneReminder>): String =
+            reminders.joinToString(";") { reminder ->
+                "${reminder.product.name}|${if (reminder.enabled) 1 else 0}|${reminder.intervalHours}|${reminder.lastChangedMillis ?: ""}"
+            }
+
+        fun decodeHygiene(text: String?): List<HygieneReminder> {
+            if (text.isNullOrBlank()) return HygieneReminder.defaults()
+            val saved = text.split(";").mapNotNull { part ->
+                val bits = part.split("|")
+                val product = HygieneProduct.fromName(bits.getOrNull(0)) ?: return@mapNotNull null
+                val enabled = bits.getOrNull(1) == "1"
+                val hours = (bits.getOrNull(2)?.toIntOrNull() ?: HygieneReminder.DEFAULT_HOURS)
+                    .coerceIn(HygieneReminder.MIN_HOURS, HygieneReminder.MAX_HOURS)
+                val last = bits.getOrNull(3)?.toLongOrNull()
+                HygieneReminder(product, enabled, hours, last)
+            }.associateBy { it.product }
+            return HygieneProduct.entries.map { product -> saved[product] ?: HygieneReminder(product) }
+        }
 
         /** Encodes ranges as "start|end" pairs, comma separated. An empty end means ongoing. */
         fun encodePregnantRanges(ranges: List<PregnantRange>): String =

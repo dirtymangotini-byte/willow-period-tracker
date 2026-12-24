@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -18,8 +19,13 @@ import com.mangotini.willow.data.AutoBackup
 import com.mangotini.willow.data.ReminderSettings
 import com.mangotini.willow.data.toDomain
 import com.mangotini.willow.domain.CyclePredictor
+import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.DateMath
+import com.mangotini.willow.domain.HygienePlan
+import com.mangotini.willow.domain.HygieneProduct
+import com.mangotini.willow.domain.HygieneReminder
 import com.mangotini.willow.domain.ReminderPlan
+import com.mangotini.willow.domain.needsTamponSafety
 import com.mangotini.willow.text.AppStrings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,23 +50,34 @@ object Reminders {
     const val ACTION_PILL = "com.mangotini.willow.action.PILL_REMINDER"
     const val ACTION_APPOINTMENT = "com.mangotini.willow.action.APPOINTMENT_REMINDER"
     const val ACTION_BACKUP = "com.mangotini.willow.action.BACKUP_REMINDER"
+    const val ACTION_RENEWAL = "com.mangotini.willow.action.RENEWAL_REMINDER"
+    const val ACTION_HYGIENE = "com.mangotini.willow.action.HYGIENE_REMINDER"
 
     const val CHANNEL_DAILY = "daily_log"
     const val CHANNEL_PERIOD = "period_reminder"
     const val CHANNEL_PILL = "pill_reminder"
     const val CHANNEL_APPOINTMENT = "appointment_reminder"
     const val CHANNEL_BACKUP = "backup_reminder"
+    const val CHANNEL_RENEWAL = "renewal_reminder"
+    const val CHANNEL_HYGIENE = "hygiene_reminder"
 
     private const val REQUEST_DAILY = 4101
     private const val REQUEST_PERIOD = 4102
     private const val REQUEST_PILL = 4103
     private const val REQUEST_APPOINTMENT = 4104
     private const val REQUEST_BACKUP = 4105
+    private const val REQUEST_RENEWAL = 4106
+    private const val REQUEST_HYGIENE = 4107
     private const val NOTIFICATION_DAILY = 4201
     private const val NOTIFICATION_PERIOD = 4202
     private const val NOTIFICATION_PILL = 4203
     private const val NOTIFICATION_APPOINTMENT = 4204
     private const val NOTIFICATION_BACKUP = 4205
+    private const val NOTIFICATION_RENEWAL = 4206
+    private const val NOTIFICATION_HYGIENE = 4207
+
+    /** Reminder time for the daily renewal check. */
+    private const val RENEWAL_CHECK_MINUTES = 9 * 60
 
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -92,6 +109,16 @@ object Reminders {
                     CHANNEL_BACKUP,
                     AppStrings.get(R.string.chan_backup_name),
                     AppStrings.get(R.string.chan_backup_desc)
+                ),
+                channel(
+                    CHANNEL_RENEWAL,
+                    AppStrings.get(R.string.chan_renewal_name),
+                    AppStrings.get(R.string.chan_renewal_desc)
+                ),
+                channel(
+                    CHANNEL_HYGIENE,
+                    AppStrings.get(R.string.chan_hygiene_name),
+                    AppStrings.get(R.string.chan_hygiene_desc)
                 )
             )
         )
@@ -196,7 +223,7 @@ object Reminders {
         } else {
             NotificationCompat.VISIBILITY_SECRET
         }
-        val notification = NotificationCompat.Builder(context, channelId)
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_willow)
             .setContentTitle(content.title)
             .setContentText(content.text)
@@ -204,7 +231,20 @@ object Reminders {
             .setVisibility(visibility)
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
-            .build()
+        val linkUrl = content.linkUrl
+        if (linkUrl != null) {
+            val view = Intent(Intent.ACTION_VIEW, Uri.parse(linkUrl)).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            val linkIntent = PendingIntent.getActivity(
+                context,
+                1,
+                view,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            builder.addAction(0, content.linkLabel.orEmpty(), linkIntent)
+        }
+        val notification = builder.build()
         try {
             NotificationManagerCompat.from(context).notify(notificationId, notification)
         } catch (_: SecurityException) {
@@ -223,11 +263,72 @@ object Reminders {
 
     private val ALL_ACTIONS = setOf(ACTION_DAILY, ACTION_PERIOD, ACTION_PILL, ACTION_APPOINTMENT, ACTION_BACKUP)
 
+    private const val HYGIENE_PREFIX = "$ACTION_HYGIENE."
+
+    private fun hygieneAction(product: HygieneProduct): String = HYGIENE_PREFIX + product.name
+
+    private fun hygieneProduct(action: String): HygieneProduct? =
+        if (action.startsWith(HYGIENE_PREFIX)) HygieneProduct.fromName(action.removePrefix(HYGIENE_PREFIX)) else null
+
+    private fun isKnownAction(action: String): Boolean = action in ALL_ACTIONS || hygieneProduct(action) != null || action == ACTION_RENEWAL
+
+    /**
+     * Reschedules the renewal and hygiene reminders from saved data. Called at app start, after
+     * boot, and after the user changes a method, an interval or a mark.
+     */
+    fun syncBeyond(context: Context) {
+        val appContext = context.applicationContext
+        val alarmManager = appContext.getSystemService(AlarmManager::class.java) ?: return
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching {
+                val app = appContext as? WillowApp ?: return@launch
+                val repo = app.container.repository
+                val settings = repo.remindersFlow.first()
+                val methods = repo.contraceptionFlow.first()
+                val hygiene = repo.hygieneFlow.first()
+                val now = LocalDateTime.now()
+                val nowMillis = System.currentTimeMillis()
+
+                // Renewal check: one alarm a day at 09:00 while any method is saved.
+                val renewalIntent = pendingIntent(appContext, ACTION_RENEWAL, REQUEST_RENEWAL)
+                alarmManager.cancel(renewalIntent)
+                if (!settings.silencedAll && methods.isNotEmpty()) {
+                    val next = ReminderPlan.nextTrigger(
+                        after = now,
+                        minutesOfDay = RENEWAL_CHECK_MINUTES,
+                        days = ReminderPlan.ALL_DAYS,
+                        quietStart = settings.quietStartMinutes,
+                        quietEnd = settings.quietEndMinutes,
+                        quietEnabled = settings.quietEnabled
+                    )
+                    if (next != null) {
+                        alarmManager.setAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP,
+                            next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
+                            renewalIntent
+                        )
+                    }
+                }
+
+                // Hygiene: one alarm for each product that is on.
+                for (product in HygieneProduct.entries) {
+                    val reminder = hygiene.firstOrNull { it.product == product } ?: continue
+                    val intent = pendingIntent(appContext, hygieneAction(product), REQUEST_HYGIENE + product.ordinal)
+                    alarmManager.cancel(intent)
+                    if (settings.silencedAll || !reminder.enabled) continue
+                    val due = HygienePlan.nextDueMillis(reminder, nowMillis) ?: continue
+                    val trigger = maxOf(due, nowMillis + 1000L)
+                    alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, intent)
+                }
+            }
+        }
+    }
+
     /** Handles all reminder alarms and sets the next one for the kind that fired. */
     class ReminderReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action ?: return
-            if (action !in ALL_ACTIONS) return
+            if (!isKnownAction(action)) return
             val pending = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
@@ -237,16 +338,96 @@ object Reminders {
                     val settings = repo.remindersFlow.first()
                     val privacy = repo.privacyFlow.first()
                     val style = privacy.notificationStyle
+                    val neutral = privacy.neutralNotifications
+                    val hideLock = privacy.hideNotificationContentOnLockScreen
                     val today = LocalDate.now()
-                    val slot = slots(settings).firstOrNull { it.action == action } ?: return@launch
+                    val slot = slots(settings).firstOrNull { it.action == action }
+                    val hygieneProduct = hygieneProduct(action)
 
+                    if (hygieneProduct != null) {
+                        // Hygiene reminder: notify when the product is still on, then set the next one.
+                        val reminder = repo.hygieneFlow.first().firstOrNull { it.product == hygieneProduct }
+                        if (!settings.silencedAll && reminder != null && reminder.enabled) {
+                            notify(
+                                context,
+                                CHANNEL_HYGIENE,
+                                NOTIFICATION_HYGIENE + hygieneProduct.ordinal,
+                                NotificationText.hygiene(
+                                    style = style,
+                                    productLabel = hygieneProduct.label,
+                                    tampon = hygieneProduct.needsTamponSafety(),
+                                    neutral = neutral,
+                                    hideOnLockScreen = hideLock
+                                )
+                            )
+                        }
+                        val latest = repo.hygieneFlow.first().firstOrNull { it.product == hygieneProduct }
+                        val alarmManager = app.getSystemService(AlarmManager::class.java)
+                        if (latest != null && latest.enabled && alarmManager != null) {
+                            val nowMillis = System.currentTimeMillis()
+                            alarmManager.setAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP,
+                                HygienePlan.nextAfterFire(latest, nowMillis),
+                                pendingIntent(app, hygieneAction(hygieneProduct), REQUEST_HYGIENE + hygieneProduct.ordinal)
+                            )
+                        }
+                        return@launch
+                    }
+
+                    if (action == ACTION_RENEWAL) {
+                        val methods = repo.contraceptionFlow.first()
+                        if (!settings.silencedAll) {
+                            val next = methods
+                                .filter { it.isDueSoon(today) }
+                                .minByOrNull { it.renewalDue }
+                            if (next != null) {
+                                val days = next.daysUntilDue(today)
+                                val whenText = when {
+                                    days < 0L -> AppStrings.get(R.string.notif_renewal_overdue, (-days).toInt())
+                                    days == 0L -> AppStrings.get(R.string.rplan_when_today)
+                                    days == 1L -> AppStrings.get(R.string.rplan_when_tomorrow)
+                                    else -> AppStrings.plural(R.plurals.rplan_when_in_days, days.toInt(), days.toInt())
+                                }
+                                notify(
+                                    context,
+                                    CHANNEL_RENEWAL,
+                                    NOTIFICATION_RENEWAL,
+                                    NotificationText.contraceptionRenewal(
+                                        style = style,
+                                        kindLabel = next.kind.label,
+                                        whenText = whenText,
+                                        dateText = DateMath.formatShortWithYear(next.renewalDue),
+                                        neutral = neutral,
+                                        hideOnLockScreen = hideLock
+                                    )
+                                )
+                            }
+                        }
+                        val alarmManager = app.getSystemService(AlarmManager::class.java)
+                        if (alarmManager != null) {
+                            setNext(
+                                app, alarmManager, ACTION_RENEWAL, REQUEST_RENEWAL,
+                                enabled = !settings.silencedAll,
+                                minutesOfDay = RENEWAL_CHECK_MINUTES,
+                                days = ReminderPlan.ALL_DAYS,
+                                settings = settings,
+                                now = LocalDateTime.now().plusSeconds(5)
+                            )
+                        }
+                        return@launch
+                    }
+
+                    if (slot == null) return@launch
                     if (!settings.silencedAll && slot.enabled) {
                         when (action) {
                             ACTION_DAILY -> {
                                 val loggedToday = dao.getAll().any { it.epochDay == today.toEpochDay() }
                                 if (ReminderPlan.shouldShowDaily(settings, loggedToday)) {
-                                    NotificationText.daily(style, logged = false, pronouns = privacy.pronouns, hideGendered = privacy.hideGenderedWords)
-                                        ?.let { notify(context, CHANNEL_DAILY, NOTIFICATION_DAILY, it) }
+                                    NotificationText.daily(
+                                        style, logged = false, pronouns = privacy.pronouns,
+                                        hideGendered = privacy.hideGenderedWords,
+                                        neutral = neutral, hideOnLockScreen = hideLock
+                                    )?.let { notify(context, CHANNEL_DAILY, NOTIFICATION_DAILY, it) }
                                 }
                             }
                             ACTION_PERIOD -> {
@@ -266,14 +447,19 @@ object Reminders {
                                             style, whenText, DateMath.formatShortWithYear(prediction.nextPeriodStart),
                                             pronouns = privacy.pronouns,
                                             hideGendered = privacy.hideGenderedWords,
-                                            trackingFor = privacy.trackingFor
+                                            trackingFor = privacy.trackingFor,
+                                            neutral = neutral,
+                                            hideOnLockScreen = hideLock
                                         )
                                     )
                                 }
                             }
                             ACTION_PILL -> {
                                 if (ReminderPlan.shouldShowPill(settings)) {
-                                    notify(context, CHANNEL_PILL, NOTIFICATION_PILL, NotificationText.pill(style))
+                                    notify(
+                                        context, CHANNEL_PILL, NOTIFICATION_PILL,
+                                        NotificationText.pill(style, neutral = neutral, hideOnLockScreen = hideLock)
+                                    )
                                 }
                             }
                             ACTION_APPOINTMENT -> {
@@ -292,7 +478,9 @@ object Reminders {
                                         context, CHANNEL_APPOINTMENT, NOTIFICATION_APPOINTMENT,
                                         NotificationText.appointment(
                                             style,
-                                            AppStrings.get(if (appointmentToday) R.string.rplan_when_today else R.string.rplan_when_tomorrow)
+                                            AppStrings.get(if (appointmentToday) R.string.rplan_when_today else R.string.rplan_when_tomorrow),
+                                            neutral = neutral,
+                                            hideOnLockScreen = hideLock
                                         )
                                     )
                                 }
@@ -301,7 +489,10 @@ object Reminders {
                                 val last = privacy.autoBackupLastDay
                                 val due = last == null || AutoBackup.isDue(last, today.toEpochDay(), privacy.autoBackupIntervalDays)
                                 if (ReminderPlan.shouldShowBackup(settings, privacy.autoBackupEnabled, due)) {
-                                    notify(context, CHANNEL_BACKUP, NOTIFICATION_BACKUP, NotificationText.backup(style))
+                                    notify(
+                                        context, CHANNEL_BACKUP, NOTIFICATION_BACKUP,
+                                        NotificationText.backup(style, neutral = neutral, hideOnLockScreen = hideLock)
+                                    )
                                 }
                             }
                         }
@@ -339,6 +530,7 @@ object Reminders {
                 intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
             ) {
                 scheduleFromStore(context)
+                syncBeyond(context)
             }
         }
     }

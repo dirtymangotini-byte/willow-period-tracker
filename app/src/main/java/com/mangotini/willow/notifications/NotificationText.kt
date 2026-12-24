@@ -11,7 +11,10 @@ import com.mangotini.willow.text.AppStrings
 data class NotificationContent(
     val title: String,
     val text: String,
-    val showOnLockScreen: Boolean
+    val showOnLockScreen: Boolean,
+    /** Optional button that opens a source link, used by the tampon safety line. */
+    val linkUrl: String? = null,
+    val linkLabel: String? = null
 )
 
 /**
@@ -19,6 +22,10 @@ data class NotificationContent(
  * the notification shade or on the lock screen. Pure Kotlin, so it can be unit tested.
  * [pronouns], [trackingFor] and [hideGendered] only change the "show details" wording where
  * it matters; discreet styles stay the same for everyone.
+ *
+ * [neutral] and [hideOnLockScreen] are the discreet notification settings from 1.8.0 and
+ * apply to every notification the app sends: neutral wording never shows period, fertile or
+ * health words, and hiding content keeps every notification off the lock screen.
  */
 object NotificationText {
 
@@ -34,14 +41,24 @@ object NotificationText {
         showOnLockScreen = false
     )
 
+    /** Applies the two discreet settings to any notification text. */
+    private fun discreet(content: NotificationContent, neutral: Boolean, hideOnLockScreen: Boolean): NotificationContent =
+        when {
+            neutral -> generic()
+            hideOnLockScreen -> content.copy(showOnLockScreen = false)
+            else -> content
+        }
+
     fun daily(
         style: NotificationStyle,
         logged: Boolean,
         pronouns: Pronouns = Pronouns.NEUTRAL,
-        hideGendered: Boolean = false
+        hideGendered: Boolean = false,
+        neutral: Boolean = false,
+        hideOnLockScreen: Boolean = false
     ): NotificationContent? {
         if (logged) return null
-        return when (style) {
+        val content = when (style) {
             NotificationStyle.HIDDEN -> hidden()
             NotificationStyle.GENERIC -> generic()
             NotificationStyle.FULL -> NotificationContent(
@@ -50,6 +67,7 @@ object NotificationText {
                 showOnLockScreen = true
             )
         }
+        return discreet(content, neutral, hideOnLockScreen)
     }
 
     fun period(
@@ -58,9 +76,11 @@ object NotificationText {
         dateText: String,
         pronouns: Pronouns = Pronouns.NEUTRAL,
         hideGendered: Boolean = false,
-        trackingFor: TrackingFor = TrackingFor.MYSELF
-    ): NotificationContent =
-        when (style) {
+        trackingFor: TrackingFor = TrackingFor.MYSELF,
+        neutral: Boolean = false,
+        hideOnLockScreen: Boolean = false
+    ): NotificationContent {
+        val content = when (style) {
             NotificationStyle.HIDDEN -> hidden()
             NotificationStyle.GENERIC -> generic()
             NotificationStyle.FULL -> {
@@ -77,37 +97,132 @@ object NotificationText {
                 )
             }
         }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
 
     /** Pill or contraception reminder. Discreet styles reveal nothing. */
-    fun pill(style: NotificationStyle): NotificationContent = when (style) {
-        NotificationStyle.HIDDEN -> hidden()
-        NotificationStyle.GENERIC -> generic()
-        NotificationStyle.FULL -> NotificationContent(
-            title = AppStrings.get(R.string.notif_pill_title),
-            text = AppStrings.get(R.string.notif_pill_text),
-            showOnLockScreen = true
-        )
+    fun pill(style: NotificationStyle, neutral: Boolean = false, hideOnLockScreen: Boolean = false): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_pill_title),
+                text = AppStrings.get(R.string.notif_pill_text),
+                showOnLockScreen = true
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
     }
 
     /** Appointment reminder. The appointment text itself never shows in discreet styles. */
-    fun appointment(style: NotificationStyle, timing: String): NotificationContent = when (style) {
-        NotificationStyle.HIDDEN -> hidden()
-        NotificationStyle.GENERIC -> generic()
-        NotificationStyle.FULL -> NotificationContent(
-            title = AppStrings.get(R.string.notif_appointment_title, timing),
-            text = AppStrings.get(R.string.notif_appointment_text),
-            showOnLockScreen = true
-        )
+    fun appointment(
+        style: NotificationStyle,
+        timing: String,
+        neutral: Boolean = false,
+        hideOnLockScreen: Boolean = false
+    ): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_appointment_title, timing),
+                text = AppStrings.get(R.string.notif_appointment_text),
+                showOnLockScreen = true
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
     }
 
     /** Backup reminder. Shown only when the automatic encrypted backup is due. */
-    fun backup(style: NotificationStyle): NotificationContent = when (style) {
-        NotificationStyle.HIDDEN -> hidden()
-        NotificationStyle.GENERIC -> generic()
-        NotificationStyle.FULL -> NotificationContent(
-            title = AppStrings.get(R.string.notif_backup_title),
-            text = AppStrings.get(R.string.notif_backup_text),
-            showOnLockScreen = true
-        )
+    fun backup(style: NotificationStyle, neutral: Boolean = false, hideOnLockScreen: Boolean = false): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_backup_title),
+                text = AppStrings.get(R.string.notif_backup_text),
+                showOnLockScreen = true
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
+
+    /** Contraception renewal reminder. The date comes from the user; Willow never guesses it. */
+    fun contraceptionRenewal(
+        style: NotificationStyle,
+        kindLabel: String,
+        whenText: String,
+        dateText: String,
+        neutral: Boolean = false,
+        hideOnLockScreen: Boolean = false
+    ): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_renewal_title, kindLabel),
+                text = AppStrings.get(R.string.notif_renewal_text, whenText, dateText),
+                showOnLockScreen = true
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
+
+    /**
+     * Hygiene change reminder. For tampons the text always carries the plain toxic shock
+     * safety line and a button with the source link, even when the user picks a discreet style
+     * that hides the product name: the safety line then stays generic and keeps the link.
+     */
+    fun hygiene(
+        style: NotificationStyle,
+        productLabel: String,
+        tampon: Boolean,
+        dueText: String = "",
+        neutral: Boolean = false,
+        hideOnLockScreen: Boolean = false
+    ): NotificationContent {
+        val safety = AppStrings.get(R.string.beyond_hygiene_tampon_safety)
+        val linkLabel = AppStrings.get(R.string.beyond_hygiene_tampon_link)
+        val linkUrl = if (tampon) com.mangotini.willow.domain.HygienePlan.TAMPON_SOURCE_URL else null
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> {
+                val title = AppStrings.get(R.string.notif_hygiene_title, productLabel)
+                val base = AppStrings.get(R.string.notif_hygiene_text)
+                val text = buildString {
+                    append(base)
+                    if (dueText.isNotBlank()) append(" ").append(dueText)
+                    if (tampon) append("\n").append(safety)
+                }
+                NotificationContent(
+                    title = title,
+                    text = text,
+                    showOnLockScreen = true,
+                    linkUrl = linkUrl,
+                    linkLabel = if (tampon) linkLabel else null
+                )
+            }
+        }
+        if (!tampon) return discreet(content, neutral, hideOnLockScreen)
+        // Tampon reminders keep the safety line and source link under every style. Neutral
+        // wording still removes the product name and any health words about Willow's data.
+        return when {
+            neutral -> NotificationContent(
+                title = AppStrings.get(R.string.notif_generic_title),
+                text = AppStrings.get(R.string.notif_generic_text) + "\n" + safety,
+                showOnLockScreen = false,
+                linkUrl = linkUrl,
+                linkLabel = linkLabel
+            )
+            style == NotificationStyle.FULL && !hideOnLockScreen -> content
+            else -> NotificationContent(
+                title = AppStrings.get(R.string.notif_generic_title),
+                text = AppStrings.get(R.string.notif_generic_text) + "\n" + safety,
+                showOnLockScreen = false,
+                linkUrl = linkUrl,
+                linkLabel = linkLabel
+            )
+        }
     }
 }

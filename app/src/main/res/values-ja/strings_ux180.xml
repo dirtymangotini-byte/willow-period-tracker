@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">生理以外の記録</string>
+    <string name="beyond_group_summary">ピルシート、更新、衛生リマインダー、ウィジェット</string>
+
+    <string name="beyond_pill_label">ピルシート</string>
+    <string name="beyond_pill_setup_title">ピルシートを設定</string>
+    <string name="beyond_pill_explainer">1シートずつ記録します。1日1回タップして、服用または飲み忘れを記録します。</string>
+    <string name="beyond_pill_open">ピルシートを開く</string>
+    <string name="beyond_pill_start">シートの開始日</string>
+    <string name="beyond_pill_size">1シートのピル数</string>
+    <string name="beyond_pill_save">シートを保存</string>
+    <string name="beyond_pill_remove">シートを削除</string>
+    <string name="beyond_pill_day">シート%2$dの%1$d日目</string>
+    <string name="beyond_pill_today_taken">今日は服用済み</string>
+    <string name="beyond_pill_today_skipped">今日は飲み忘れ</string>
+    <string name="beyond_pill_today_none">今日はまだ記録なし</string>
+    <string name="beyond_pill_taken_button">服用した</string>
+    <string name="beyond_pill_skipped_button">飲み忘れ</string>
+    <string name="beyond_pill_summary">服用: %1$d · 飲み忘れ: %2$d · 未記録: %3$d</string>
+    <string name="beyond_pill_streak_one">現在の連続記録: 1日</string>
+    <string name="beyond_pill_streak">現在の連続記録: %1$d日</string>
+    <string name="beyond_pill_no_data">このシートのデータはまだありません。</string>
+    <string name="beyond_pill_note">Willowはリマインダーだけです。医師の指示や製品の説明書に従ってください。</string>
+
+    <string name="beyond_contra_label">避妊と更新</string>
+    <string name="beyond_contra_title">避妊方法の更新</string>
+    <string name="beyond_contra_explainer">方法と更新が必要な日を追加します。Willowは7日前にお知らせします。Willowは方法がどれだけもつかを推測しません。カードや医師から聞いた日を入力してください。</string>
+    <string name="beyond_contra_empty">保存された方法はまだありません。追加すると更新リマインダーが届きます。</string>
+    <string name="beyond_contra_add">方法を追加</string>
+    <string name="beyond_contra_kind">方法</string>
+    <string name="beyond_contra_since">使い始めた日</string>
+    <string name="beyond_contra_due">更新または交換の日</string>
+    <string name="beyond_contra_save">方法を保存</string>
+    <string name="beyond_contra_remove">削除</string>
+    <string name="beyond_contra_line">%1$s · %2$sから使用 · 更新日 %3$s</string>
+    <string name="beyond_contra_due_soon">更新まであと%1$d日</string>
+    <string name="beyond_contra_due_today">今日が更新日です</string>
+    <string name="beyond_contra_overdue">更新日から%1$d日過ぎています</string>
+    <string name="beyond_contra_ok">次の更新まであと%1$d日</string>
+    <string name="beyond_contra_quick6">6か月後</string>
+    <string name="beyond_contra_quick12">1年後</string>
+
+    <string name="beyond_hygiene_label">衛生リマインダー</string>
+    <string name="beyond_hygiene_title">衛生リマインダー</string>
+    <string name="beyond_hygiene_explainer">製品を交換するリマインダーの間隔を選びます。リマインダーは医療アドバイスではありません。</string>
+    <string name="beyond_hygiene_interval">%1$d時間ごと</string>
+    <string name="beyond_hygiene_change">今交換したと記録</string>
+    <string name="beyond_hygiene_next">次のリマインダー: %1$s</string>
+    <string name="beyond_hygiene_due_now">リマインダーの時間です</string>
+    <string name="beyond_hygiene_off">リマインダーはオフ</string>
+    <string name="beyond_hygiene_last">前回の交換: %1$s</string>
+    <string name="beyond_hygiene_less">時間を減らす</string>
+    <string name="beyond_hygiene_more">時間を増やす</string>
+    <string name="beyond_hygiene_tampon_safety">タンポンはまれにトキシックショック症候群（TSS）を引き起こすことがあります。タンポンに付属の説明書に従い、製品の表示どおりの頻度で交換してください。</string>
+    <string name="beyond_hygiene_tampon_link">NHS: トキシックショック症候群</string>
+
+    <string name="beyond_widget_label">カレンダーウィジェット</string>
+    <string name="beyond_widget_title">カレンダーウィジェット</string>
+    <string name="beyond_widget_body">Willowカレンダーをホーム画面に追加します。ホーム画面の空き場所を長押しし、ウィジェットを開いてWillowを選びます。今月を表示し、1回のタップでWillowが開きます。</string>
+    <string name="widget_title">Willowカレンダー</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">記録済み · 予測生理 · 妊娠しやすい時期（推定）</string>
+    <string name="widget_description">Willowカレンダーウィジェット</string>
+
+    <string name="kind_implant">インプラント</string>
+    <string name="kind_iud">IUD・リング</string>
+    <string name="kind_injection">注射</string>
+    <string name="kind_patch">パッチ</string>
+    <string name="kind_ring">膣リング</string>
+    <string name="product_cup">カップ</string>
+    <string name="product_pad">ナプキン</string>
+    <string name="product_tampon">タンポン</string>
+    <string name="product_disc">ディスク</string>
+
+    <string name="set_neutral_title">通知の言葉を中立的に</string>
+    <string name="set_neutral_sub">すべての通知から生理・妊孕性・健康に関する言葉を隠します。</string>
+    <string name="set_hide_lock_title">ロック画面で通知の内容を隠す</string>
+    <string name="set_hide_lock_sub">ロック画面にはすべての通知で中立的なリマインダーだけを表示します。</string>
+    <string name="notif_renewal_title">更新リマインダー: %1$s</string>
+    <string name="notif_renewal_text">入力した更新日は%2$s（%1$s）です。Willowは方法がどれだけもつかを推測しません。</string>
+    <string name="notif_renewal_overdue">更新日から%1$d日過ぎています</string>
+    <string name="notif_hygiene_title">%1$sを交換する時間です</string>
+    <string name="notif_hygiene_text">Willowからのリマインダーです。都合のよいときに交換してください。</string>
+    <string name="chan_renewal_name">更新リマインダー</string>
+    <string name="chan_renewal_desc">入力した避妊方法の更新日の前に知らせます。</string>
+    <string name="chan_hygiene_name">衛生リマインダー</string>
+    <string name="chan_hygiene_desc">カップ、ナプキン、タンポン、ディスクの交換を知らせます。</string>
+    <string name="log_sex_note">性行為のメモ（任意）</string>
+</resources>

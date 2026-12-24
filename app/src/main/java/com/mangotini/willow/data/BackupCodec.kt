@@ -1,11 +1,15 @@
 package com.mangotini.willow.data
 
 import com.mangotini.willow.R
+import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.HygieneReminder
 import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.domain.PillMark
+import com.mangotini.willow.domain.PillPack
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.text.AppStrings
 import org.json.JSONArray
@@ -18,7 +22,12 @@ data class BackupData(
     val reminders: ReminderSettings,
     val logs: List<DayLog>,
     /** Pregnant date ranges. Empty for older backup files that do not hold them. */
-    val pregnantRanges: List<PregnantRange> = emptyList()
+    val pregnantRanges: List<PregnantRange> = emptyList(),
+    /** Pill pack, pill marks, contraception methods and hygiene reminders (1.8.0). */
+    val pillPack: PillPack? = null,
+    val pillMarks: Map<LocalDate, PillMark> = emptyMap(),
+    val contraception: List<ContraceptionMethod> = emptyList(),
+    val hygiene: List<HygieneReminder> = HygieneReminder.defaults()
 )
 
 sealed interface BackupParseResult {
@@ -49,7 +58,11 @@ object BackupCodec {
         profile: UserProfile,
         reminders: ReminderSettings,
         logs: List<DayLog>,
-        pregnantRanges: List<PregnantRange> = emptyList()
+        pregnantRanges: List<PregnantRange> = emptyList(),
+        pillPack: PillPack? = null,
+        pillMarks: Map<LocalDate, PillMark> = emptyMap(),
+        contraception: List<ContraceptionMethod> = emptyList(),
+        hygiene: List<HygieneReminder> = HygieneReminder.defaults()
     ): String {
         val root = JSONObject()
         root.put("format", FORMAT)
@@ -88,6 +101,7 @@ object BackupCodec {
                     put("moods", JSONArray(log.moods.sorted().toList()))
                     put("discharge", log.discharge ?: JSONObject.NULL)
                     put("sex", log.sex ?: JSONObject.NULL)
+                    put("sexNote", log.sexNote)
                     put("ovulationTest", log.ovulationTest ?: JSONObject.NULL)
                     put("waterMl", log.waterMl ?: JSONObject.NULL)
                     put("temperatureC", log.temperatureC?.takeIf { it.isFinite() } ?: JSONObject.NULL)
@@ -122,6 +136,15 @@ object BackupCodec {
             )
         }
         root.put("pregnantRanges", rangeArray)
+        root.put("pillPack", pillPack?.let { pack ->
+            JSONObject().apply {
+                put("start", pack.startDate.toString())
+                put("size", pack.packSize)
+            }
+        } ?: JSONObject.NULL)
+        root.put("pillMarks", ProfileRepository.encodePillMarks(pillMarks))
+        root.put("contraception", ProfileRepository.encodeContraception(contraception))
+        root.put("hygiene", ProfileRepository.encodeHygiene(hygiene))
         return root.toString(2)
     }
 
@@ -199,6 +222,7 @@ object BackupCodec {
                     moods = obj.stringSet("moods"),
                     discharge = obj.stringOrNull("discharge"),
                     sex = obj.stringOrNull("sex"),
+                    sexNote = (obj.stringOrNull("sexNote") ?: "").take(LogOptions.SEX_NOTE_MAX),
                     ovulationTest = obj.stringOrNull("ovulationTest"),
                     waterMl = obj.intOrNull("waterMl")?.coerceIn(0, LogOptions.WATER_MAX_ML),
                     temperatureC = obj.doubleOrNull("temperatureC")?.takeIf { it.isFinite() && it > 0 },
@@ -237,12 +261,22 @@ object BackupCodec {
             }
         }
 
+        val pillPack = root.optJSONObject("pillPack")?.let { obj ->
+            val start = obj.stringOrNull("start")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            val size = obj.optInt("size", 28).coerceIn(PillPack.MIN_SIZE, PillPack.MAX_SIZE)
+            if (start == null) null else PillPack(start, size)
+        }
+
         return BackupParseResult.Success(
             BackupData(
                 profile = profile,
                 reminders = reminders,
                 logs = byDate.values.sortedBy { it.date },
-                pregnantRanges = pregnantRanges.sortedBy { it.start }
+                pregnantRanges = pregnantRanges.sortedBy { it.start },
+                pillPack = pillPack,
+                pillMarks = ProfileRepository.decodePillMarks(root.optString("pillMarks")),
+                contraception = ProfileRepository.decodeContraception(root.optString("contraception")),
+                hygiene = ProfileRepository.decodeHygiene(root.optString("hygiene"))
             )
         )
     }

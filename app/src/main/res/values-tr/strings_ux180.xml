@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Adetten fazlası</string>
+    <string name="beyond_group_summary">Hap kutusu, yenilemeler, hijyen, widget</string>
+
+    <string name="beyond_pill_label">Hap kutusu</string>
+    <string name="beyond_pill_setup_title">Hap kutusu ayarla</string>
+    <string name="beyond_pill_explainer">Her seferinde bir kutu takip edin. Günde bir kez dokunarak hapı alındı veya atlandı olarak işaretleyin.</string>
+    <string name="beyond_pill_open">Hap kutusunu aç</string>
+    <string name="beyond_pill_start">Kutunun başlangıç tarihi</string>
+    <string name="beyond_pill_size">Kutudaki hap sayısı</string>
+    <string name="beyond_pill_save">Kutuyu kaydet</string>
+    <string name="beyond_pill_remove">Kutuyu kaldır</string>
+    <string name="beyond_pill_day">Kutu %2$d, gün %1$d</string>
+    <string name="beyond_pill_today_taken">Bugün alındı</string>
+    <string name="beyond_pill_today_skipped">Bugün atlandı</string>
+    <string name="beyond_pill_today_none">Bugün henüz işaretlenmedi</string>
+    <string name="beyond_pill_taken_button">Aldım</string>
+    <string name="beyond_pill_skipped_button">Atladım</string>
+    <string name="beyond_pill_summary">Alındı: %1$d · Atlandı: %2$d · İşaretsiz: %3$d</string>
+    <string name="beyond_pill_streak_one">Güncel seri: 1 gün</string>
+    <string name="beyond_pill_streak">Güncel seri: %1$d gün üst üste</string>
+    <string name="beyond_pill_no_data">Bu kutu için henüz veri yok.</string>
+    <string name="beyond_pill_note">Willow yalnızca bir hatırlatıcıdır. Klinisyeninizin talimatlarına veya ürün prospektüsüne uyun.</string>
+
+    <string name="beyond_contra_label">Doğum kontrolü ve yenileme</string>
+    <string name="beyond_contra_title">Doğum kontrolü yenilemeleri</string>
+    <string name="beyond_contra_explainer">Bir yöntem ve yenilenme tarihini ekleyin. Willow 7 gün önce hatırlatır. Willow bir yöntemin ne kadar dayandığını tahmin etmez: kartınızdaki veya klinisyeninizin verdiği tarihi girin.</string>
+    <string name="beyond_contra_empty">Henüz kayıtlı yöntem yok. Yenileme hatırlatıcısı için bir tane ekleyin.</string>
+    <string name="beyond_contra_add">Yöntem ekle</string>
+    <string name="beyond_contra_kind">Yöntem</string>
+    <string name="beyond_contra_since">Kullanım başlangıcı</string>
+    <string name="beyond_contra_due">Yenileme veya değiştirme tarihi</string>
+    <string name="beyond_contra_save">Yöntemi kaydet</string>
+    <string name="beyond_contra_remove">Kaldır</string>
+    <string name="beyond_contra_line">%1$s · %2$s tarihinden beri kullanımda · yenileme %3$s</string>
+    <string name="beyond_contra_due_soon">Yenilemeye %1$d gün kaldı</string>
+    <string name="beyond_contra_due_today">Yenileme bugün</string>
+    <string name="beyond_contra_overdue">Yenileme %1$d gün önce gerekiyordu</string>
+    <string name="beyond_contra_ok">Sonraki yenilemeye %1$d gün</string>
+    <string name="beyond_contra_quick6">6 ay sonra</string>
+    <string name="beyond_contra_quick12">1 yıl sonra</string>
+
+    <string name="beyond_hygiene_label">Hijyen hatırlatıcıları</string>
+    <string name="beyond_hygiene_title">Hijyen hatırlatıcıları</string>
+    <string name="beyond_hygiene_explainer">Bir ürünü değiştirme hatırlatıcısının ne sıklıkta gelmesini istediğinizi seçin. Hatırlatıcı tıbbi tavsiye değildir.</string>
+    <string name="beyond_hygiene_interval">Her %1$d saatte</string>
+    <string name="beyond_hygiene_change">Şimdi değiştirdim</string>
+    <string name="beyond_hygiene_next">Sonraki hatırlatıcı: %1$s</string>
+    <string name="beyond_hygiene_due_now">Hatırlatıcı zamanı geldi</string>
+    <string name="beyond_hygiene_off">Hatırlatıcı kapalı</string>
+    <string name="beyond_hygiene_last">Son değişim: %1$s</string>
+    <string name="beyond_hygiene_less">Daha az saat</string>
+    <string name="beyond_hygiene_more">Daha çok saat</string>
+    <string name="beyond_hygiene_tampon_safety">Tamponlar nadiren toksik şok sendromuna (TSS) yol açabilir. Tamponlarınızla gelen talimatlara uyun ve ürünün belirttiği sıklıkta değiştirin.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Toksik şok sendromu</string>
+
+    <string name="beyond_widget_label">Takvim widget</string>
+    <string name="beyond_widget_title">Takvim widget</string>
+    <string name="beyond_widget_body">Willow takvimini ana ekranınıza ekleyin: boş bir yere dokunup basılı tutun, Widget seçeneğini açın ve Willow seçin. Widget bu ayı gösterir ve tek dokunuşla Willow uygulamasını açar.</string>
+    <string name="widget_title">Willow takvimi</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Kayıtlı · Tahmini adet · Doğurgan (tahmin)</string>
+    <string name="widget_description">Willow takvim widget</string>
+
+    <string name="kind_implant">İmplant</string>
+    <string name="kind_iud">RİA veya spiral</string>
+    <string name="kind_injection">Enjeksiyon</string>
+    <string name="kind_patch">Bant</string>
+    <string name="kind_ring">Halka</string>
+    <string name="product_cup">Adet kabı</string>
+    <string name="product_pad">Ped</string>
+    <string name="product_tampon">Tampon</string>
+    <string name="product_disc">Disk</string>
+
+    <string name="set_neutral_title">Bildirimlerde nötr dil</string>
+    <string name="set_neutral_sub">Tüm bildirimlerden adet, doğurganlık ve sağlık kelimelerini gizler.</string>
+    <string name="set_hide_lock_title">Kilit ekranında bildirim içeriğini gizle</string>
+    <string name="set_hide_lock_sub">Kilit ekranı tüm bildirimler için yalnızca nötr bir hatırlatıcı gösterir.</string>
+    <string name="notif_renewal_title">Yenileme hatırlatıcısı: %1$s</string>
+    <string name="notif_renewal_text">Girdiğiniz yenileme tarihi %2$s (%1$s). Willow bir yöntemin ne kadar dayandığını tahmin etmez.</string>
+    <string name="notif_renewal_overdue">%1$d gün önce gerekiyordu</string>
+    <string name="notif_hygiene_title">%1$s ürününüzü değiştirme zamanı</string>
+    <string name="notif_hygiene_text">Willow hatırlatıcısı. Size uygun olduğunda değiştirin.</string>
+    <string name="chan_renewal_name">Yenileme hatırlatıcıları</string>
+    <string name="chan_renewal_desc">Girdiğiniz doğum kontrolü yenileme tarihinden önce bir hatırlatıcı.</string>
+    <string name="chan_hygiene_name">Hijyen hatırlatıcıları</string>
+    <string name="chan_hygiene_desc">Adet kabı, ped, tampon veya diski değiştirme hatırlatıcısı.</string>
+    <string name="log_sex_note">Seks notu (isteğe bağlı)</string>
+</resources>

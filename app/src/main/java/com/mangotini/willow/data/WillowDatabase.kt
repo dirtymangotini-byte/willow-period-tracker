@@ -35,7 +35,7 @@ interface DayLogDao {
 
 @Database(
     entities = [DayLogEntity::class, CustomEntryEntity::class],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class WillowDatabase : RoomDatabase() {
@@ -86,7 +86,14 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
-        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+        /** Version 5 (1.8.0) adds the optional sex note to the daily log. Existing logs stay. */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN sexNote TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
 
         /**
          * Opens the encrypted database with [passphrase]. A plain 1.5.4 database is encrypted in

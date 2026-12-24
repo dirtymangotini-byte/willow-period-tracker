@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Oltre le mestruazioni</string>
+    <string name="beyond_group_summary">Blister di pillole, rinnovi, igiene, widget</string>
+
+    <string name="beyond_pill_label">Blister di pillole</string>
+    <string name="beyond_pill_setup_title">Configura un blister</string>
+    <string name="beyond_pill_explainer">Segui un blister alla volta. Tocca una volta al giorno per segnare una pillola come presa o saltata.</string>
+    <string name="beyond_pill_open">Apri blister</string>
+    <string name="beyond_pill_start">Data di inizio del blister</string>
+    <string name="beyond_pill_size">Pillole per blister</string>
+    <string name="beyond_pill_save">Salva blister</string>
+    <string name="beyond_pill_remove">Rimuovi blister</string>
+    <string name="beyond_pill_day">Giorno %1$d del blister %2$d</string>
+    <string name="beyond_pill_today_taken">Presa oggi</string>
+    <string name="beyond_pill_today_skipped">Saltata oggi</string>
+    <string name="beyond_pill_today_none">Non ancora segnata oggi</string>
+    <string name="beyond_pill_taken_button">Presa</string>
+    <string name="beyond_pill_skipped_button">Saltata</string>
+    <string name="beyond_pill_summary">Prese: %1$d · Saltate: %2$d · Non segnate: %3$d</string>
+    <string name="beyond_pill_streak_one">Serie attuale: 1 giorno</string>
+    <string name="beyond_pill_streak">Serie attuale: %1$d giorni di fila</string>
+    <string name="beyond_pill_no_data">Ancora nessun dato per questo blister.</string>
+    <string name="beyond_pill_note">Willow è solo un promemoria. Segui le indicazioni del personale sanitario o del foglietto illustrativo.</string>
+
+    <string name="beyond_contra_label">Contraccezione e rinnovi</string>
+    <string name="beyond_contra_title">Rinnovi della contraccezione</string>
+    <string name="beyond_contra_explainer">Aggiungi un metodo e la data in cui va rinnovato. Willow ti avvisa 7 giorni prima. Willow non indovina quanto dura un metodo: inserisci la data dalla tua scheda o dal personale sanitario.</string>
+    <string name="beyond_contra_empty">Nessun metodo salvato. Aggiungine uno per ricevere un promemoria di rinnovo.</string>
+    <string name="beyond_contra_add">Aggiungi un metodo</string>
+    <string name="beyond_contra_kind">Metodo</string>
+    <string name="beyond_contra_since">In uso dal</string>
+    <string name="beyond_contra_due">Data di rinnovo o sostituzione</string>
+    <string name="beyond_contra_save">Salva metodo</string>
+    <string name="beyond_contra_remove">Rimuovi</string>
+    <string name="beyond_contra_line">%1$s · in uso dal %2$s · rinnovo %3$s</string>
+    <string name="beyond_contra_due_soon">Rinnovo tra %1$d giorni</string>
+    <string name="beyond_contra_due_today">Rinnovo oggi</string>
+    <string name="beyond_contra_overdue">Il rinnovo era dovuto %1$d giorni fa</string>
+    <string name="beyond_contra_ok">Prossimo rinnovo tra %1$d giorni</string>
+    <string name="beyond_contra_quick6">Tra 6 mesi</string>
+    <string name="beyond_contra_quick12">Tra 1 anno</string>
+
+    <string name="beyond_hygiene_label">Promemoria di igiene</string>
+    <string name="beyond_hygiene_title">Promemoria di igiene</string>
+    <string name="beyond_hygiene_explainer">Imposta ogni quanto vuoi un promemoria per cambiare un prodotto. Un promemoria non è un consiglio medico.</string>
+    <string name="beyond_hygiene_interval">Ogni %1$d ore</string>
+    <string name="beyond_hygiene_change">Segna come cambiato ora</string>
+    <string name="beyond_hygiene_next">Prossimo promemoria: %1$s</string>
+    <string name="beyond_hygiene_due_now">Promemoria in scadenza ora</string>
+    <string name="beyond_hygiene_off">Promemoria disattivato</string>
+    <string name="beyond_hygiene_last">Ultimo cambio: %1$s</string>
+    <string name="beyond_hygiene_less">Meno ore</string>
+    <string name="beyond_hygiene_more">Più ore</string>
+    <string name="beyond_hygiene_tampon_safety">Gli assorbenti interni possono raramente causare la sindrome da shock tossico (TSS). Segui le istruzioni fornite con gli assorbenti interni e cambiali con la frequenza indicata dal prodotto.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Sindrome da shock tossico</string>
+
+    <string name="beyond_widget_label">Widget calendario</string>
+    <string name="beyond_widget_title">Widget calendario</string>
+    <string name="beyond_widget_body">Aggiungi il calendario Willow alla schermata iniziale: tieni premuto uno spazio vuoto, apri i widget e scegli Willow. Il widget mostra questo mese e apre Willow con un tocco.</string>
+    <string name="widget_title">Calendario Willow</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Registrato · Mestruazioni stimate · Fertile (stima)</string>
+    <string name="widget_description">Widget calendario Willow</string>
+
+    <string name="kind_implant">Impianto</string>
+    <string name="kind_iud">IUD o spirale</string>
+    <string name="kind_injection">Iniezione</string>
+    <string name="kind_patch">Cerotto</string>
+    <string name="kind_ring">Anello</string>
+    <string name="product_cup">Coppetta</string>
+    <string name="product_pad">Assorbente</string>
+    <string name="product_tampon">Assorbente interno</string>
+    <string name="product_disc">Disco</string>
+
+    <string name="set_neutral_title">Testo neutro nelle notifiche</string>
+    <string name="set_neutral_sub">Nasconde le parole su mestruazioni, fertilità e salute in tutte le notifiche.</string>
+    <string name="set_hide_lock_title">Nascondi il contenuto delle notifiche nella schermata di blocco</string>
+    <string name="set_hide_lock_sub">La schermata di blocco mostra solo un promemoria neutro per tutte le notifiche.</string>
+    <string name="notif_renewal_title">Promemoria di rinnovo: %1$s</string>
+    <string name="notif_renewal_text">La data di rinnovo inserita è %2$s (%1$s). Willow non indovina quanto dura un metodo.</string>
+    <string name="notif_renewal_overdue">era dovuto %1$d giorni fa</string>
+    <string name="notif_hygiene_title">È ora di cambiare il tuo %1$s</string>
+    <string name="notif_hygiene_text">Un promemoria da Willow. Cambialo quando ti è comodo.</string>
+    <string name="chan_renewal_name">Promemoria di rinnovo</string>
+    <string name="chan_renewal_desc">Un promemoria prima della data di rinnovo della contraccezione che hai inserito.</string>
+    <string name="chan_hygiene_name">Promemoria di igiene</string>
+    <string name="chan_hygiene_desc">Un promemoria per cambiare coppetta, assorbente, assorbente interno o disco.</string>
+    <string name="log_sex_note">Nota sui rapporti (facoltativa)</string>
+</resources>

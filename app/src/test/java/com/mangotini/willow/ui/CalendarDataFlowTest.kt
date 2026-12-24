@@ -50,6 +50,47 @@ class CalendarDataFlowTest {
         assertEquals(FlowLevel.SPOTTING, logs[today.minusMonths(4).withDayOfMonth(3)]?.flow)
         assertTrue(logs[today.minusMonths(4).withDayOfMonth(3)]?.symptoms?.contains("Cramps") == true)
         println("LOGS=" + logs.keys.sorted())
+
+        // Beyond periods (1.8.0): pill pack, renewal date, hygiene reminder and discreet settings
+        // travel through the same view model, data store and codecs.
+        vm.setPillPack(today.minusDays(2), 21)
+        waitFor("pill pack saved") { vm.state.value.pillPack == com.mangotini.willow.domain.PillPack(today.minusDays(2), 21) }
+        vm.markPill(today, com.mangotini.willow.domain.PillMark.TAKEN)
+        waitFor("pill taken") { vm.state.value.pillMarks[today] == com.mangotini.willow.domain.PillMark.TAKEN }
+        vm.markPill(today, com.mangotini.willow.domain.PillMark.SKIPPED)
+        waitFor("pill skipped") { vm.state.value.pillMarks[today] == com.mangotini.willow.domain.PillMark.SKIPPED }
+        vm.markPill(today, com.mangotini.willow.domain.PillMark.SKIPPED)
+        waitFor("pill mark cleared by a second tap") { vm.state.value.pillMarks[today] == null }
+        vm.removePillPack()
+        waitFor("pill pack removed") { vm.state.value.pillPack == null && vm.state.value.pillMarks.isEmpty() }
+
+        vm.addContraception(com.mangotini.willow.domain.ContraceptionKind.IUD, today.minusDays(30), today.plusDays(4))
+        waitFor("contraception added") { vm.state.value.contraception.size == 1 }
+        val method = vm.state.value.contraception.single()
+        assertEquals(com.mangotini.willow.domain.ContraceptionKind.IUD, method.kind)
+        assertEquals(today.plusDays(4), method.renewalDue)
+        assertTrue(method.isDueSoon(today))
+        vm.addContraception(com.mangotini.willow.domain.ContraceptionKind.PATCH, today, today.minusDays(1))
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        Thread.sleep(150)
+        assertEquals(1, vm.state.value.contraception.size)
+        vm.removeContraception(method)
+        waitFor("contraception removed") { vm.state.value.contraception.isEmpty() }
+
+        vm.setHygieneEnabled(com.mangotini.willow.domain.HygieneProduct.PAD, true)
+        waitFor("pad hygiene on") { vm.state.value.hygiene.first { it.product == com.mangotini.willow.domain.HygieneProduct.PAD }.enabled }
+        vm.setHygieneInterval(com.mangotini.willow.domain.HygieneProduct.PAD, 5)
+        waitFor("pad interval 5") { vm.state.value.hygiene.first { it.product == com.mangotini.willow.domain.HygieneProduct.PAD }.intervalHours == 5 }
+        vm.markHygieneChanged(com.mangotini.willow.domain.HygieneProduct.PAD)
+        waitFor("pad changed") { vm.state.value.hygiene.first { it.product == com.mangotini.willow.domain.HygieneProduct.PAD }.lastChangedMillis != null }
+        assertTrue(vm.state.value.hygiene.first { it.product == com.mangotini.willow.domain.HygieneProduct.TAMPON }.lastChangedMillis == null)
+
+        assertEquals(com.mangotini.willow.domain.NotificationStyle.HIDDEN, vm.state.value.privacy.notificationStyle)
+        assertTrue(vm.state.value.privacy.hideNotificationContentOnLockScreen)
+        vm.setNeutralNotifications(true)
+        waitFor("neutral wording on") { vm.state.value.privacy.neutralNotifications }
+        vm.setHideNotificationContentOnLockScreen(false)
+        waitFor("lock screen hiding off") { !vm.state.value.privacy.hideNotificationContentOnLockScreen }
     }
 
     private fun waitFor(what: String, timeoutMs: Long = 10_000, condition: () -> Boolean) {

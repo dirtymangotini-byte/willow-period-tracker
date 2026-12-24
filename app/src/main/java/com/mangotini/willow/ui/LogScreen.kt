@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -122,6 +123,7 @@ fun LogScreen(
     var moods by remember(date) { mutableStateOf(existing?.moods ?: emptySet()) }
     var discharge by remember(date) { mutableStateOf(existing?.discharge) }
     var sex by remember(date) { mutableStateOf(existing?.sex) }
+    var sexNote by remember(date) { mutableStateOf(existing?.sexNote ?: "") }
     var ovulationTest by remember(date) { mutableStateOf(existing?.ovulationTest) }
     var waterMl by remember(date) { mutableStateOf(existing?.waterMl ?: 0) }
     var tempText by remember(date) { mutableStateOf(existing?.temperatureC?.let { formatNumber(it) } ?: "") }
@@ -197,6 +199,7 @@ fun LogScreen(
         moods = moods,
         discharge = discharge,
         sex = sex,
+        sexNote = sexNote.trim().take(LogOptions.SEX_NOTE_MAX),
         ovulationTest = ovulationTest,
         waterMl = waterMl.takeIf { it > 0 },
         temperatureC = tempText.toDoubleOrNull()?.takeIf { it in 30.0..45.0 },
@@ -643,6 +646,14 @@ fun LogScreen(
                                     onClick = { sex = if (sex == option) null else option }
                                 )
                             }
+                        }
+                        if (sex != null || sexNote.isNotBlank()) {
+                            OutlinedTextField(
+                                value = sexNote,
+                                onValueChange = { input -> sexNote = input.take(LogOptions.SEX_NOTE_MAX) },
+                                label = { Text(stringResource(R.string.log_sex_note)) },
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("log_sex_note")
+                            )
                         }
                     }
                 }

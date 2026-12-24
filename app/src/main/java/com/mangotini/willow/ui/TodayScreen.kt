@@ -78,7 +78,9 @@ fun TodayScreen(
     onDismissUpdate: () -> Unit,
     onOpenPatterns: () -> Unit,
     simpleMode: Boolean = false,
-    onOpenMore: () -> Unit = {}
+    onOpenMore: () -> Unit = {},
+    onOpenBeyond: () -> Unit = {},
+    viewModel: com.mangotini.willow.MainViewModel? = null
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -155,6 +157,11 @@ fun TodayScreen(
                     todayLog = todayLog,
                     onOpenLog = { onOpenLog(today) }
                 )
+            }
+            if (viewModel != null && !simpleMode) {
+                item {
+                    TodayPillCard(state = state, viewModel = viewModel, onOpenBeyond = onOpenBeyond)
+                }
             }
             if (!prediction.forecastable) {
                 // Honest forecast: no date is invented. Say why and what will help instead.

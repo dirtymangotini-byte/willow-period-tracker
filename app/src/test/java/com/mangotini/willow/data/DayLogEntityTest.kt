@@ -17,6 +17,7 @@ class DayLogEntityTest {
             moods = setOf("Calm", "Low energy"),
             discharge = "Egg white",
             sex = "Protected",
+            sexNote = "Felt relaxed",
             ovulationTest = "Positive",
             waterMl = 1500,
             temperatureC = 36.6,

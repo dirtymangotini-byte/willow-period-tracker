@@ -185,7 +185,9 @@ fun WillowRoot(
                         onDismissUpdate = { viewModel.dismissUpdate() },
                         onOpenPatterns = { navController.navigate("patterns") },
                         simpleMode = simpleMode,
-                        onOpenMore = { navController.navigate("more") }
+                        onOpenMore = { navController.navigate("more") },
+                        onOpenBeyond = { navController.navigate("settings?group=BEYOND_PERIODS") },
+                        viewModel = viewModel
                     )
                 }
                 composable("more") {

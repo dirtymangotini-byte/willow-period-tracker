@@ -50,6 +50,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
@@ -205,6 +206,53 @@ internal fun LazyListScope.settingsTailItems(
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)
                 )
+                SettingDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 56.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.set_neutral_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = stringResource(R.string.set_neutral_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    WillowSwitch(
+                        checked = state.privacy.neutralNotifications,
+                        onCheckedChange = { enabled -> viewModel.setNeutralNotifications(enabled) },
+                        modifier = Modifier.testTag("settings_neutral_notifications")
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 56.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.set_hide_lock_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WillowColors.Ink
+                        )
+                        Text(
+                            text = stringResource(R.string.set_hide_lock_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    WillowSwitch(
+                        checked = state.privacy.hideNotificationContentOnLockScreen,
+                        onCheckedChange = { hide -> viewModel.setHideNotificationContentOnLockScreen(hide) },
+                        modifier = Modifier.testTag("settings_hide_lock_screen")
+                    )
+                }
                 Text(
                     text = stringResource(R.string.settail_reminders_local_note),
                     style = MaterialTheme.typography.bodySmall,

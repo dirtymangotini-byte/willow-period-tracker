@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beyond_group_title">Lebih dari menstruasi</string>
+    <string name="beyond_group_summary">Bungkus pil, pembaruan, kebersihan, widget</string>
+
+    <string name="beyond_pill_label">Bungkus pil</string>
+    <string name="beyond_pill_setup_title">Siapkan bungkus pil</string>
+    <string name="beyond_pill_explainer">Lacak satu bungkus setiap kali. Ketuk sekali sehari untuk menandai pil sudah diminum atau dilewati.</string>
+    <string name="beyond_pill_open">Buka bungkus pil</string>
+    <string name="beyond_pill_start">Tanggal mulai bungkus</string>
+    <string name="beyond_pill_size">Jumlah pil dalam bungkus</string>
+    <string name="beyond_pill_save">Simpan bungkus</string>
+    <string name="beyond_pill_remove">Hapus bungkus</string>
+    <string name="beyond_pill_day">Hari %1$d dari bungkus %2$d</string>
+    <string name="beyond_pill_today_taken">Sudah diminum hari ini</string>
+    <string name="beyond_pill_today_skipped">Dilewati hari ini</string>
+    <string name="beyond_pill_today_none">Belum ditandai hari ini</string>
+    <string name="beyond_pill_taken_button">Sudah diminum</string>
+    <string name="beyond_pill_skipped_button">Dilewati</string>
+    <string name="beyond_pill_summary">Diminum: %1$d · Dilewati: %2$d · Belum ditandai: %3$d</string>
+    <string name="beyond_pill_streak_one">Rentetan saat ini: 1 hari</string>
+    <string name="beyond_pill_streak">Rentetan saat ini: %1$d hari berturut-turut</string>
+    <string name="beyond_pill_no_data">Belum ada data untuk bungkus ini.</string>
+    <string name="beyond_pill_note">Willow hanya pengingat. Ikuti petunjuk dari tenaga kesehatan atau leaflet produk.</string>
+
+    <string name="beyond_contra_label">Kontrasepsi dan pembaruan</string>
+    <string name="beyond_contra_title">Pembaruan kontrasepsi</string>
+    <string name="beyond_contra_explainer">Tambahkan metode dan tanggal pembaruannya. Willow mengingatkan 7 hari sebelumnya. Willow tidak menebak berapa lama suatu metode bertahan: masukkan tanggal dari kartu Anda atau tenaga kesehatan.</string>
+    <string name="beyond_contra_empty">Belum ada metode tersimpan. Tambahkan satu untuk mendapat pengingat pembaruan.</string>
+    <string name="beyond_contra_add">Tambah metode</string>
+    <string name="beyond_contra_kind">Metode</string>
+    <string name="beyond_contra_since">Dipakai sejak</string>
+    <string name="beyond_contra_due">Tanggal pembaruan atau penggantian</string>
+    <string name="beyond_contra_save">Simpan metode</string>
+    <string name="beyond_contra_remove">Hapus</string>
+    <string name="beyond_contra_line">%1$s · dipakai sejak %2$s · pembaruan %3$s</string>
+    <string name="beyond_contra_due_soon">Pembaruan dalam %1$d hari</string>
+    <string name="beyond_contra_due_today">Pembaruan hari ini</string>
+    <string name="beyond_contra_overdue">Pembaruan jatuh tempo %1$d hari lalu</string>
+    <string name="beyond_contra_ok">Pembaruan berikutnya dalam %1$d hari</string>
+    <string name="beyond_contra_quick6">Dalam 6 bulan</string>
+    <string name="beyond_contra_quick12">Dalam 1 tahun</string>
+
+    <string name="beyond_hygiene_label">Pengingat kebersihan</string>
+    <string name="beyond_hygiene_title">Pengingat kebersihan</string>
+    <string name="beyond_hygiene_explainer">Atur seberapa sering Anda ingin diingatkan untuk mengganti produk. Pengingat bukan nasihat medis.</string>
+    <string name="beyond_hygiene_interval">Setiap %1$d jam</string>
+    <string name="beyond_hygiene_change">Tandai sudah ganti sekarang</string>
+    <string name="beyond_hygiene_next">Pengingat berikutnya: %1$s</string>
+    <string name="beyond_hygiene_due_now">Pengingat jatuh tempo sekarang</string>
+    <string name="beyond_hygiene_off">Pengingat mati</string>
+    <string name="beyond_hygiene_last">Terakhir ganti: %1$s</string>
+    <string name="beyond_hygiene_less">Lebih sedikit jam</string>
+    <string name="beyond_hygiene_more">Lebih banyak jam</string>
+    <string name="beyond_hygiene_tampon_safety">Tampon jarang dapat menyebabkan sindrom syok toksik (TSS). Ikuti petunjuk yang disertakan dengan tampon Anda, dan gantilah sesering yang dianjurkan produk.</string>
+    <string name="beyond_hygiene_tampon_link">NHS: Sindrom syok toksik</string>
+
+    <string name="beyond_widget_label">Widget kalender</string>
+    <string name="beyond_widget_title">Widget kalender</string>
+    <string name="beyond_widget_body">Tambahkan kalender Willow ke layar utama: tekan dan tahan area kosong, buka Widget, lalu pilih Willow. Widget menampilkan bulan ini dan membuka Willow dengan satu ketukan.</string>
+    <string name="widget_title">Kalender Willow</string>
+    <string name="widget_title_discreet">Willow</string>
+    <string name="widget_legend">Tercatat · Perkiraan menstruasi · Subur (perkiraan)</string>
+    <string name="widget_description">Widget kalender Willow</string>
+
+    <string name="kind_implant">Implan</string>
+    <string name="kind_iud">IUD atau spiral</string>
+    <string name="kind_injection">Suntik</string>
+    <string name="kind_patch">Tambalan</string>
+    <string name="kind_ring">Cincin</string>
+    <string name="product_cup">Cangkir</string>
+    <string name="product_pad">Pembalut</string>
+    <string name="product_tampon">Tampon</string>
+    <string name="product_disc">Disk</string>
+
+    <string name="set_neutral_title">Kata netral di notifikasi</string>
+    <string name="set_neutral_sub">Menyembunyikan kata menstruasi, kesuburan, dan kesehatan dari semua notifikasi.</string>
+    <string name="set_hide_lock_title">Sembunyikan isi notifikasi di layar kunci</string>
+    <string name="set_hide_lock_sub">Layar kunci hanya menampilkan pengingat netral untuk semua notifikasi.</string>
+    <string name="notif_renewal_title">Pengingat pembaruan: %1$s</string>
+    <string name="notif_renewal_text">Tanggal pembaruan yang Anda masukkan adalah %2$s (%1$s). Willow tidak menebak berapa lama suatu metode bertahan.</string>
+    <string name="notif_renewal_overdue">jatuh tempo %1$d hari lalu</string>
+    <string name="notif_hygiene_title">Saatnya mengganti %1$s Anda</string>
+    <string name="notif_hygiene_text">Pengingat dari Willow. Ganti saat nyaman bagi Anda.</string>
+    <string name="chan_renewal_name">Pengingat pembaruan</string>
+    <string name="chan_renewal_desc">Pengingat sebelum tanggal pembaruan kontrasepsi yang Anda masukkan.</string>
+    <string name="chan_hygiene_name">Pengingat kebersihan</string>
+    <string name="chan_hygiene_desc">Pengingat untuk mengganti cangkir, pembalut, tampon, atau disk.</string>
+    <string name="log_sex_note">Catatan tentang seks (opsional)</string>
+</resources>

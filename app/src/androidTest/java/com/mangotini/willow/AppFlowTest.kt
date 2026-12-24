@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import android.view.KeyEvent
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -337,6 +338,7 @@ class AppFlowTest {
             "Logging",
             "Reminders",
             "Privacy and lock",
+            "Beyond periods",
             "Data and backup",
             "Language and identity",
             "About and diagnostics"
@@ -345,7 +347,8 @@ class AppFlowTest {
         waitForText(" · 28 days", substring = true)
         waitForText("App lock off · Health Connect off")
         waitForText("Automatic backup off")
-        waitForText("Willow version 1.7.0 (build ", substring = true)
+        waitForText("Pill pack, renewals, hygiene, widget")
+        waitForText("Willow version 1.8.0 (build ", substring = true)
         assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
@@ -360,6 +363,7 @@ class AppFlowTest {
             "Logging" to "Your goal",
             "Reminders" to "No reminders on",
             "Privacy and lock" to "Open privacy screen",
+            "Beyond periods" to "Set up a pill pack",
             "Data and backup" to "Your data",
             "Language and identity" to "App language",
             "About and diagnostics" to "Check for updates"
@@ -400,6 +404,50 @@ class AppFlowTest {
                 pressBack()
                 scrollToText("Notification detail")
                 waitForText("Notification detail")
+                // Discreet notifications: neutral wording and hide on the lock screen.
+                scrollToText("Neutral notification wording")
+                waitForText("Neutral notification wording")
+                rule.onNodeWithTag("settings_hide_lock_screen").performScrollTo().assertIsOn()
+                rule.onNodeWithTag("settings_neutral_notifications").performScrollTo().performClick()
+                rule.waitForIdle()
+                rule.onNodeWithTag("settings_neutral_notifications").performScrollTo().assertIsOn()
+                shot("17b2-settings-discreet-notifications")
+            }
+            if (group == "Beyond periods") {
+                // Pill pack: set up with today's date, mark today as taken, check the honest summary.
+                waitForText("Set up a pill pack")
+                rule.onNodeWithTag("beyond_pill_save").performScrollTo().performClick()
+                rule.waitForIdle()
+                waitForText("Day 1 of pack 1")
+                rule.onNodeWithTag("beyond_pill_took").performScrollTo().performClick()
+                rule.waitForIdle()
+                waitForText("Taken today")
+                waitForText("Taken: 1 · Skipped: 0 · Not marked: 0")
+                waitForText("Current streak: 1 day")
+                shot("17f0-settings-pill-pack")
+
+                // Contraception renewal: add an IUD with a date the user picks.
+                scrollToText("Add a method")
+                tapText("Add a method")
+                waitForText("Renewal or replacement date")
+                tapText("In 6 months")
+                rule.onNodeWithTag("beyond_contra_save").performScrollTo().performClick()
+                rule.waitForIdle()
+                waitForText("IUD or coil", substring = true)
+                waitForText("Next renewal in", substring = true)
+                shot("17f1-settings-renewal")
+
+                // Hygiene reminders: turn on the pad reminder, check the tampon safety line and source link.
+                scrollToText("Tampon")
+                waitForText("NHS: Toxic shock syndrome")
+                waitForText("Toxic shock syndrome", substring = true)
+                rule.onNodeWithTag("beyond_hygiene_PAD_switch").performScrollTo().performClick()
+                rule.waitForIdle()
+                waitForText("Next reminder", substring = true)
+                rule.onNodeWithTag("beyond_hygiene_PAD_changed").performScrollTo().performClick()
+                rule.waitForIdle()
+                waitForText("Last changed", substring = true)
+                shot("17f2-settings-hygiene")
             }
             if (group == "Language and identity") {
                 if (countText("How Willow refers to you") != 1) {
@@ -456,7 +504,13 @@ class AppFlowTest {
         scrollToText("Pelvic ache")
         waitForText("Pelvic ache")
         shot("17c1-quick-log-custom-symptom")
-        pressBack()
+        // Sex log: protected / unprotected are already there; add the free note.
+        scrollToText("Sex")
+        tapText("Protected")
+        waitForText("Sex note (optional)")
+        rule.onNodeWithTag("log_sex_note").performScrollTo().performTextInput("Felt relaxed")
+        shot("17c2-quick-log-sex-note")
+        tapText("Save changes")
         waitForText("How this is predicted")
         tapTab("Settings")
         waitForText("Private by design.", substring = true)
@@ -490,7 +544,7 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
-        waitForText("Willow version 1.7.0 (build ", substring = true)
+        waitForText("Willow version 1.8.0 (build ", substring = true)
         assertTextAbsent("Patterns")
         assertTextAbsent("Clinician summary")
         scrollToText("Open Help")

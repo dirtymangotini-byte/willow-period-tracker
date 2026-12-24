@@ -32,7 +32,8 @@ data class DayLogEntity(
     val medication: String? = null,
     val temperatureEveningC: Double? = null,
     val menopauseSigns: String = "",
-    val appointment: String? = null
+    val appointment: String? = null,
+    val sexNote: String = ""
 )
 
 private const val SEPARATOR = "\u001F"
@@ -62,7 +63,8 @@ fun DayLog.toEntity(): DayLogEntity = DayLogEntity(
     medication = medication,
     temperatureEveningC = temperatureEveningC,
     menopauseSigns = menopauseSigns.joinToString(SEPARATOR),
-    appointment = appointment
+    appointment = appointment,
+    sexNote = sexNote
 )
 
 fun DayLogEntity.toDomain(): DayLog = DayLog(
@@ -90,7 +92,8 @@ fun DayLogEntity.toDomain(): DayLog = DayLog(
     medication = medication,
     temperatureEveningC = temperatureEveningC,
     menopauseSigns = splitList(menopauseSigns),
-    appointment = appointment
+    appointment = appointment,
+    sexNote = sexNote
 )
 
 private fun splitList(value: String): Set<String> =
