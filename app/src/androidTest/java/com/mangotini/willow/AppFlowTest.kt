@@ -313,12 +313,16 @@ class AppFlowTest {
         shot("11-pregnant-dialog")
         rule.onAllNodesWithText("Save", ignoreCase = true).onFirst().performScrollTo().performClick()
         rule.waitForIdle()
-        // The pregnant dates card sits below the current month grid: swipe up to see it.
-        repeat(2) {
+        // The pregnant dates card sits below the current month grid: swipe up until it shows,
+        // and stop as soon as it is found so the list is not scrolled past it.
+        var card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
+        var attempts = 0
+        while (card.isEmpty() && attempts < 4) {
             rule.onNodeWithTag("calendar_list").performTouchInput { swipeUp() }
             rule.waitForIdle()
+            card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
+            attempts++
         }
-        val card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
         if (card.isEmpty()) {
             throw AssertionError("Pregnant dates card missing below the current month grid")
         }
