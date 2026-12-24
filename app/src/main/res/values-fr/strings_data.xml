@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">Cette sauvegarde a été créée par une version plus récente de Willow. Mettez l’application à jour, puis réessayez.</string>
     <string name="backup_enc_damaged">Ce fichier de sauvegarde est endommagé et ne peut pas être ouvert.</string>
     <string name="backup_enc_wrong_passphrase">Cette phrase secrète n’a pas ouvert la sauvegarde, ou le fichier a été modifié. Vérifiez la phrase secrète et réessayez.</string>
+    <string name="backup_enc_save_button">Enregistrer une sauvegarde chiffrée</string>
+    <string name="backup_enc_save_note">Enregistrer une sauvegarde chiffrée crée un fichier .willowbackup verrouillé à l\'endroit que vous choisissez, par exemple un espace cloud ou une carte mémoire. Tout son contenu est chiffré : journaux, réglages du cycle, rappels, dates de grossesse, pilule, contraception et rappels d\'hygiène. Le nom et la date du fichier ne sont pas masqués. Si vous perdez la phrase secrète, la sauvegarde ne peut pas être ouverte et Willow ne peut pas la récupérer.</string>
+    <string name="backup_enc_dialog_title">Choisissez une phrase secrète pour ce fichier</string>
+    <string name="backup_enc_dialog_text">Tout le fichier de sauvegarde est verrouillé avec cette phrase secrète. Il contient vos journaux, réglages du cycle, rappels, dates de grossesse, pilule, contraception et rappels d\'hygiène. Seule cette phrase secrète l\'ouvre. Si vous perdez la phrase secrète, la sauvegarde ne peut pas être ouverte et Willow ne peut pas la récupérer. Notez-la dans un endroit sûr.</string>
+    <string name="backup_enc_save_confirm">Choisir l\'emplacement</string>
+    <string name="backup_enc_saved">Sauvegarde chiffrée enregistrée</string>
+    <string name="update_signature_refused">Willow n\'a pas proposé cette mise à jour car l\'APK téléchargé n\'est pas signé avec la même clé que l\'application sur ce téléphone. Désinstallez l\'ancienne version de Willow une fois, puis installez l\'APK à nouveau. La désinstallation supprime les journaux et réglages locaux. Enregistrez d\'abord une sauvegarde.</string>
+    <string name="update_cannot_verify">Willow n\'a pas pu vérifier la signature de la mise à jour téléchargée, l\'installateur n\'a donc pas été ouvert. Réessayez ou téléchargez l\'APK depuis la page des versions GitHub.</string>
 </resources>

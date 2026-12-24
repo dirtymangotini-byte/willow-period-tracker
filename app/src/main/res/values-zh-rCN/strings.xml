@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">这将删除这部手机上的所有记录、周期记录、提醒和设置。无法撤销。请输入 %1$s 确认。</string>
     <string name="start_fresh_confirm">全部清除</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">就诊摘要</string>
-    <string name="clinician_subtitle">选择日期范围，然后以文本或 PDF 分享。</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">就诊摘要</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">提醒</string>
     <string name="settings_reminders_title">安静、灵活的提醒</string>

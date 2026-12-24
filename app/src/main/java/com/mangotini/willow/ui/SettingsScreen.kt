@@ -152,7 +152,6 @@ fun SettingsScreen(
     onOpenHelp: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onOpenDiagnostics: () -> Unit = {},
-    onOpenClinician: () -> Unit = {},
     onOpenCustomSymptoms: () -> Unit = {},
     onOpenCustomMoods: () -> Unit = {},
     initialGroup: String? = null
@@ -215,6 +214,11 @@ fun SettingsScreen(
     var backupPass2 by remember { mutableStateOf("") }
     var backupInterval by remember { mutableStateOf(AutoBackup.DEFAULT_INTERVAL_DAYS) }
     var backupError by remember { mutableStateOf<String?>(null) }
+    var showEncryptedBackupDialog by remember { mutableStateOf(false) }
+    var encPass1 by remember { mutableStateOf("") }
+    var encPass2 by remember { mutableStateOf("") }
+    var encError by remember { mutableStateOf<String?>(null) }
+    var encPassToSave by remember { mutableStateOf("") }
     var showDueDialog by remember { mutableStateOf(false) }
     var dueDraft by remember { mutableStateOf(LocalDate.now()) }
     var dueMonthText by remember { mutableStateOf(YearMonth.now().toString()) }
@@ -249,6 +253,39 @@ fun SettingsScreen(
                 }
                 val text = when (result) {
                     is BackupSaveResult.Ok -> context.getString(R.string.set_backup_saved)
+                    is BackupSaveResult.Error -> result.message
+                }
+                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    // Save encrypted backup: the user sets a passphrase, then chooses where the
+    // .willowbackup file goes through the system file picker (a cloud drive, card or
+    // folder outside the app). Encryption and the write run off the main thread.
+    val encryptedExportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/octet-stream")
+    ) { uri ->
+        val pass = encPassToSave
+        encPassToSave = ""
+        if (uri != null && pass.isNotEmpty()) {
+            scope.launch {
+                val appContext = context.applicationContext
+                val result = withContext(Dispatchers.Default) {
+                    val json = runCatching { viewModel.backupJson() }.getOrNull()
+                    if (json == null) {
+                        BackupSaveResult.Error(
+                            AppStrings.get(
+                                R.string.backup_save_failed_reason,
+                                AppStrings.get(R.string.backup_error_unknown)
+                            )
+                        )
+                    } else {
+                        BackupService.saveEncryptedBackup(appContext, json, pass, uri)
+                    }
+                }
+                val text = when (result) {
+                    is BackupSaveResult.Ok -> context.getString(R.string.backup_enc_saved)
                     is BackupSaveResult.Error -> result.message
                 }
                 Toast.makeText(context, text, Toast.LENGTH_LONG).show()
@@ -697,6 +734,12 @@ fun SettingsScreen(
             doShareCsv = { fileName, content -> shareCsv(fileName, content) },
             doShareClinicPdf = { shareClinicPdf() },
             doShareLatestAutoBackup = { shareLatestAutoBackup() },
+            doSaveEncryptedBackup = {
+                encPass1 = ""
+                encPass2 = ""
+                encError = null
+                showEncryptedBackupDialog = true
+            },
             doAskNotificationPermission = { askNotificationPermissionIfNeeded() },
             onOpenImport = onOpenImport,
             onOpenLearn = onOpenLearn,
@@ -997,6 +1040,71 @@ fun SettingsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showHealthDialog = false }) { Text(stringResource(R.string.action_close)) }
+            }
+        )
+    }
+
+    if (showEncryptedBackupDialog) {
+        AlertDialog(
+            onDismissRequest = { showEncryptedBackupDialog = false },
+            title = { Text(stringResource(R.string.backup_enc_dialog_title)) },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text(stringResource(R.string.backup_enc_dialog_text))
+                    OutlinedTextField(
+                        value = encPass1,
+                        onValueChange = {
+                            encPass1 = it
+                            encError = null
+                        },
+                        label = { Text(stringResource(R.string.set_passphrase_min_label, EncryptedBackup.MIN_PASSPHRASE_LENGTH)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = encError != null,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                    )
+                    OutlinedTextField(
+                        value = encPass2,
+                        onValueChange = {
+                            encPass2 = it
+                            encError = null
+                        },
+                        label = { Text(stringResource(R.string.set_repeat_passphrase)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = encError != null,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                    )
+                    encError?.let { message ->
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    when {
+                        encPass1.length < EncryptedBackup.MIN_PASSPHRASE_LENGTH ->
+                            encError = context.getString(R.string.set_passphrase_error_short, EncryptedBackup.MIN_PASSPHRASE_LENGTH)
+                        encPass1 != encPass2 ->
+                            encError = context.getString(R.string.set_passphrase_error_mismatch)
+                        else -> {
+                            encPassToSave = encPass1
+                            encPass1 = ""
+                            encPass2 = ""
+                            encError = null
+                            showEncryptedBackupDialog = false
+                            encryptedExportLauncher.launch(EncryptedBackup.backupFileName(today))
+                        }
+                    }
+                }) { Text(stringResource(R.string.backup_enc_save_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEncryptedBackupDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }

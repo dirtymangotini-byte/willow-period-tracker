@@ -192,65 +192,6 @@
     <string name="dsum_footer_2">and must not be used as contraception.</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">Summary</string>
-    <string name="clin_section_timeline">Timeline (P = period day, . = other day)</string>
-    <string name="clin_section_symptoms">Symptom patterns</string>
-    <string name="clin_section_insights">Cycle insights</string>
-    <string name="clin_section_notes">Notes chosen by the user</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · cycle length %1$d days</string>
-    <string name="clin_timeline_next_not_in_range"> · next period not in range</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="one">Period %1$s · %2$d day%3$s</item>
-        <item quantity="other">Period %1$s · %2$d days%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">No periods logged in this date range.</string>
-    <plurals name="clin_date_range">
-        <item quantity="one">Date range: %1$s to %2$s (%3$d day)</item>
-        <item quantity="other">Date range: %1$s to %2$s (%3$d days)</item>
-    </plurals>
-    <string name="clin_goal_in_app">Goal in the app: %1$s</string>
-    <string name="clin_cycles_complete">Cycles complete in range: %1$d</string>
-    <string name="clin_average_cycle_range">Average cycle in range: %1$s days (shortest %2$d, longest %3$d, variation %4$d days)</string>
-    <string name="clin_period_length_range">Period length in range: %1$s days</string>
-    <string name="clin_not_enough_cycles">Not enough completed cycles in this range to average. Log at least 2 periods.</string>
-    <string name="clin_avg_cycle_used">Average cycle used for predictions: %1$d days (%2$s)</string>
-    <string name="clin_learned_from_logged">learned from logged cycles</string>
-    <string name="clin_app_setting">app setting</string>
-    <string name="clin_avg_period_used">Average period used for predictions: %1$d days</string>
-    <string name="clin_symptoms_days_logged">Symptoms (days logged): %1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="one">Headache on %1$d days</item>
-        <item quantity="other">Headache on %1$d days</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="one">Back pain on %1$d days</item>
-        <item quantity="other">Back pain on %1$d days</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="one">Breast tenderness on %1$d days</item>
-        <item quantity="other">Breast tenderness on %1$d days</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="one">Sleep average %1$s hours on %2$d days</item>
-        <item quantity="other">Sleep average %1$s hours on %2$d days</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="one">Exercise average %1$d minutes on %2$d days</item>
-        <item quantity="other">Exercise average %1$d minutes on %2$d days</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">Perimenopause signs: %1$s</string>
-    <string name="clin_no_symptoms_in_range">No symptoms or rich log fields in this range.</string>
-    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
-    <string name="clin_note_line">%1$s: %2$s</string>
-    <string name="clin_no_notes_in_range">No notes in this range.</string>
-    <string name="clin_older_periods_not_shown">(older periods not shown)</string>
-    <string name="clin_title">Willow clinician summary</string>
-    <string name="clin_subtitle">For a GP or gynaecologist appointment · %1$s to %2$s</string>
-    <string name="clin_footer_1">Predictions in Willow are estimates based on logged dates. They are not medical advice and must not be used as contraception.</string>
-    <string name="clin_footer_2">This summary was generated on the phone by Willow. No data was sent anywhere.</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">As of: %1$s</string>
     <string name="clinic_goal_in_app">Goal in the app: %1$s</string>

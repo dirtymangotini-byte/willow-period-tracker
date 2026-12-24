@@ -192,65 +192,6 @@
     <string name="dsum_footer_2">और इसे गर्भनिरोधक के रूप में इस्तेमाल नहीं किया जाना चाहिए।</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">सारांश</string>
-    <string name="clin_section_timeline">समयरेखा (P = पीरियड दिन, . = अन्य दिन)</string>
-    <string name="clin_section_symptoms">लक्षण पैटर्न</string>
-    <string name="clin_section_insights">साइकिल की जानकारी</string>
-    <string name="clin_section_notes">उपयोगकर्ता द्वारा चुने नोट्स</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · साइकिल की लंबाई %1$d दिन</string>
-    <string name="clin_timeline_next_not_in_range"> · अगला पीरियड सीमा में नहीं</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="one">पीरियड %1$s · %2$d दिन%3$s</item>
-        <item quantity="other">पीरियड %1$s · %2$d दिन%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">इस तारीख़ सीमा में कोई पीरियड लॉग नहीं हुआ।</string>
-    <plurals name="clin_date_range">
-        <item quantity="one">तारीख़ सीमा: %1$s से %2$s (%3$d दिन)</item>
-        <item quantity="other">तारीख़ सीमा: %1$s से %2$s (%3$d दिन)</item>
-    </plurals>
-    <string name="clin_goal_in_app">ऐप में लक्ष्य: %1$s</string>
-    <string name="clin_cycles_complete">सीमा में पूरी साइकिलें: %1$d</string>
-    <string name="clin_average_cycle_range">सीमा में औसत साइकिल: %1$s दिन (सबसे छोटी %2$d, सबसे लंबी %3$d, बदलाव %4$d दिन)</string>
-    <string name="clin_period_length_range">सीमा में पीरियड की लंबाई: %1$s दिन</string>
-    <string name="clin_not_enough_cycles">औसत निकालने के लिए इस सीमा में पर्याप्त पूरी साइकिलें नहीं हैं। कम से कम 2 पीरियड लॉग करें।</string>
-    <string name="clin_avg_cycle_used">अनुमान के लिए औसत साइकिल: %1$d दिन (%2$s)</string>
-    <string name="clin_learned_from_logged">लॉग की गई साइकिलों से सीखा गया</string>
-    <string name="clin_app_setting">ऐप सेटिंग</string>
-    <string name="clin_avg_period_used">अनुमान के लिए औसत पीरियड: %1$d दिन</string>
-    <string name="clin_symptoms_days_logged">लक्षण (लॉग किए दिन): %1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="one">सिरदर्द %1$d दिन</item>
-        <item quantity="other">सिरदर्द %1$d दिन</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="one">कमर दर्द %1$d दिन</item>
-        <item quantity="other">कमर दर्द %1$d दिन</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="one">स्तनों में कोमलता %1$d दिन</item>
-        <item quantity="other">स्तनों में कोमलता %1$d दिन</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="one">नींद का औसत %1$s घंटे, %2$d दिन</item>
-        <item quantity="other">नींद का औसत %1$s घंटे, %2$d दिन</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="one">व्यायाम का औसत %1$d मिनट, %2$d दिन</item>
-        <item quantity="other">व्यायाम का औसत %1$d मिनट, %2$d दिन</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">पेरिमेनोपॉज़ के संकेत: %1$s</string>
-    <string name="clin_no_symptoms_in_range">इस सीमा में कोई लक्षण या विस्तृत लॉग फ़ील्ड नहीं।</string>
-    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
-    <string name="clin_note_line">%1$s: %2$s</string>
-    <string name="clin_no_notes_in_range">इस सीमा में कोई नोट नहीं।</string>
-    <string name="clin_older_periods_not_shown">(पुराने पीरियड नहीं दिखाए गए)</string>
-    <string name="clin_title">Willow क्लिनिशियन सारांश</string>
-    <string name="clin_subtitle">डॉक्टर या स्त्रीरोग विशेषज्ञ के अपॉइंटमेंट के लिए · %1$s से %2$s</string>
-    <string name="clin_footer_1">Willow में अनुमान लॉग की गई तारीख़ों पर आधारित अंदाज़े हैं। ये चिकित्सीय सलाह नहीं हैं और इन्हें गर्भनिरोधक के रूप में इस्तेमाल नहीं किया जाना चाहिए।</string>
-    <string name="clin_footer_2">यह सारांश फ़ोन पर Willow द्वारा बनाया गया। कहीं कोई डेटा नहीं भेजा गया।</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">तारीख़ तक: %1$s</string>
     <string name="clinic_goal_in_app">ऐप में लक्ष्य: %1$s</string>

@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health ConnectはAndroid 14以降では標準搭載です。Android 8〜13ではPlay ストアからHealth Connectをインストールしてから、もう一度スイッチをオンにしてください。WillowはHealth Connectなしでも使えます。</string>
     <string name="set_hc_open_store">Play ストアを開く</string>
     <string name="set_enter_passphrase_title">バックアップのパスフレーズを入力</string>
-    <string name="set_enter_passphrase_text">これは暗号化されたWillowのバックアップです。暗号化バックアップをオンにしたときのパスフレーズを入力してください。</string>
+    <string name="set_enter_passphrase_text">これは暗号化された Willow のバックアップです。このバックアップに設定したパスフレーズを入力してください。パスフレーズを失うと、バックアップを開くことはできません。</string>
     <string name="set_passphrase_label">パスフレーズ</string>
     <string name="set_open_backup">バックアップを開く</string>
     <string name="set_change_pin_title">アプリロックのPINを変更</string>
@@ -198,7 +198,6 @@
     <string name="more_cycles_sub">周期履歴、平均、過去の生理。</string>
     <string name="more_patterns_title">傾向</string>
     <string name="more_patterns_sub">推移グラフと周期の気づき。</string>
-    <string name="more_clinician_sub">医師向けのタイムライン。テキストまたはPDFで共有します。</string>
     <string name="more_learn_title">学ぶ</string>
     <string name="more_learn_sub">オフラインの健康記事とガイド。</string>
     <string name="more_help_sub">よくある質問への回答。</string>

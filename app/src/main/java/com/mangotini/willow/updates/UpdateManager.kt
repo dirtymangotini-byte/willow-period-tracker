@@ -156,13 +156,14 @@ class UpdateManager(context: Context) {
                     appContext.packageManager.getPackageInfo(appContext.packageName, signingFlags())
                 }.getOrNull()
                 when {
-                    installed == null -> UpdateResult.Ok(Unit)
+                    installed == null -> {
+                        runCatching { ErrorLog.record(appContext, "Update blocked: cannot read installed signature") }
+                        UpdateResult.Error(AppStrings.get(R.string.update_cannot_verify))
+                    }
                     versionCodeOf(archive) < versionCodeOf(installed) -> conflict("lower version code")
                     else -> {
-                        val archiveCerts = signerDigests(archive)
-                        val installedCerts = signerDigests(installed)
-                        if (archiveCerts.isEmpty() || installedCerts.isEmpty() || archiveCerts != installedCerts) {
-                            conflict("signing certificate differs")
+                        if (!UpdateCheck.signersMatch(signerDigests(archive), signerDigests(installed))) {
+                            signatureConflict()
                         } else {
                             UpdateResult.Ok(Unit)
                         }
@@ -173,6 +174,12 @@ class UpdateManager(context: Context) {
     } catch (t: Throwable) {
         ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
         UpdateResult.Error(AppStrings.get(R.string.update_unreadable_details))
+    }
+
+    /** Clear refusal when the downloaded APK is signed with a different key than the app. */
+    private fun signatureConflict(): UpdateResult.Error {
+        runCatching { ErrorLog.record(appContext, "Update blocked: signing certificate differs") }
+        return UpdateResult.Error(AppStrings.get(R.string.update_signature_refused))
     }
 
     private fun conflict(detail: String): UpdateResult.Error {

@@ -205,7 +205,7 @@
     <string name="help_identity_answer">設定の「呼び方」を開いてください。彼女、彼、二人称・中立、または「あなた」だけの言い方を選び、性別を表す言葉を隠し、誰の記録か（自分の周期、パートナー、ホルモン治療後、手術後・閉鎖後など）を設定できます。この選択で、今日、学ぶ、診察用サマリー、通知の表現が変わります。</string>
     <string name="help_identity_keywords">代名詞 性別 呼び方 表現 インクルーシブ 彼女 彼 パートナー ホルモン 手術 閉経</string>
     <string name="help_clinic_question">医師向けのサマリーはどう作りますか？</string>
-    <string name="help_clinic_answer">「周期」から「傾向」、そして「診察用サマリー」を開きます。期間を選び、メモを含めるか選び、テキストまたは1ページのPDFとして共有します。ファイルは端末上で作られ、共有したときにだけ端末の外に出ます。</string>
+    <string name="help_clinic_answer">設定、データとバックアップ、共有とエクスポート、診察用 PDF の順に開きます。Willow はスマートフォン上で、周期の記録、平均、症状、メモを含む1ページの PDF を作成します。共有するまで何も送信されません。</string>
     <string name="help_clinic_keywords">診察 医師 予約 pdf サマリー レポート 共有 タイムライン</string>
     <string name="help_simple_question">シンプルモードとは？</string>
     <string name="help_simple_answer">シンプルモードは文字を大きくし、今日画面のカードを減らし、かんたん記録を経血量だけにします。追加の画面は1つの「その他」ボタンの下にまとまります。設定でオン・オフを切り替えます。どちらのモードでもデータは同じです。</string>

@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">Esta copia de seguridad se hizo con una versión más nueva de Willow. Actualiza la app e inténtalo de nuevo.</string>
     <string name="backup_enc_damaged">Esta copia de seguridad está dañada y no se puede abrir.</string>
     <string name="backup_enc_wrong_passphrase">Esa contraseña no abrió la copia de seguridad, o el archivo cambió. Revisa la contraseña e inténtalo de nuevo.</string>
+    <string name="backup_enc_save_button">Guardar copia cifrada</string>
+    <string name="backup_enc_save_note">Guardar copia cifrada crea un archivo .willowbackup bloqueado en el lugar que elijas, como una nube o una tarjeta de memoria. Todo su contenido está cifrado: registros, ajustes del ciclo, recordatorios, fechas de embarazo, pastillas, anticoncepción y recordatorios de higiene. El nombre y la fecha del archivo no se ocultan. Si pierdes la frase de contraseña, la copia no se puede abrir y Willow no puede recuperarla.</string>
+    <string name="backup_enc_dialog_title">Elige una frase de contraseña para este archivo</string>
+    <string name="backup_enc_dialog_text">Todo el archivo de copia está bloqueado con esta frase de contraseña. Contiene tus registros, ajustes del ciclo, recordatorios, fechas de embarazo, pastillas, anticoncepción y recordatorios de higiene. Solo esta frase lo abre. Si pierdes la frase de contraseña, la copia no se puede abrir y Willow no puede recuperarla. Anótala en un lugar seguro.</string>
+    <string name="backup_enc_save_confirm">Elige dónde guardar</string>
+    <string name="backup_enc_saved">Copia cifrada guardada</string>
+    <string name="update_signature_refused">Willow no ha ofrecido esta actualización porque el APK descargado no está firmado con la misma clave que la aplicación de este teléfono. Desinstala la versión antigua de Willow una vez y vuelve a instalar el APK. Al desinstalar se borran los registros y ajustes locales. Haz antes una copia de seguridad.</string>
+    <string name="update_cannot_verify">Willow no ha podido comprobar la firma de la actualización descargada, así que no se ha abierto el instalador. Inténtalo de nuevo o descarga el APK desde la página de versiones de GitHub.</string>
 </resources>

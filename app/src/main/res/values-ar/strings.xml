@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">هذا يحذف كل سجل وسجل دورة وتذكير وإعداد على هذا الهاتف. لا يمكن التراجع عن ذلك. اكتب %1$s للتأكيد.</string>
     <string name="start_fresh_confirm">مسح كل شيء</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">ملخص للطبيب</string>
-    <string name="clinician_subtitle">اختر نطاق تاريخ، ثم شاركه كنص أو ملف PDF.</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">ملخص للطبيب</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">التذكيرات</string>
     <string name="settings_reminders_title">تذكيرات هادئة ومرنة</string>

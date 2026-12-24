@@ -38,7 +38,6 @@ fun MoreScreen(
     onOpenCycles: () -> Unit,
     onOpenPatterns: () -> Unit,
     onOpenLearn: () -> Unit,
-    onOpenClinician: () -> Unit,
     onOpenHelp: () -> Unit,
     onOpenDiagnostics: () -> Unit
 ) {
@@ -74,7 +73,6 @@ fun MoreScreen(
         item { MoreButton(stringResource(R.string.more_calendar_title), stringResource(R.string.more_calendar_sub), onOpenCalendar) }
         item { MoreButton(stringResource(R.string.more_cycles_title), stringResource(R.string.more_cycles_sub), onOpenCycles) }
         item { MoreButton(stringResource(R.string.more_patterns_title), stringResource(R.string.more_patterns_sub), onOpenPatterns) }
-        item { MoreButton(stringResource(R.string.patterns_clinician_button), stringResource(R.string.more_clinician_sub), onOpenClinician) }
         item { MoreButton(stringResource(R.string.more_learn_title), stringResource(R.string.more_learn_sub), onOpenLearn) }
         item { MoreButton(stringResource(R.string.help_title), stringResource(R.string.more_help_sub), onOpenHelp) }
         item { MoreButton(stringResource(R.string.diagnostics_title), stringResource(R.string.more_diagnostics_sub), onOpenDiagnostics) }

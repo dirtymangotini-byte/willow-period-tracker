@@ -11,27 +11,4 @@
     <string name="healthrat_title">Mengapa Willow memakai Health Connect</string>
     <string name="healthrat_intro">Willow meminta akses Health Connect hanya saat Anda menyalakan sakelarnya di Pengaturan. Ini adalah jenis data yang dibaca dan ditulisnya, serta kegunaan masing-masing.</string>
     <!-- Clinician summary screen -->
-    <string name="clinscreen_date_range">Rentang tanggal</string>
-    <string name="clinscreen_from">Dari</string>
-    <string name="clinscreen_to">Sampai</string>
-    <string name="clinscreen_3_months">3 bulan</string>
-    <string name="clinscreen_6_months">6 bulan</string>
-    <string name="clinscreen_12_months">12 bulan</string>
-    <string name="clinscreen_include_notes">Sertakan catatan saya</string>
-    <string name="clinscreen_include_notes_sub">Catatan hanya ditambahkan saat Anda menyalakan ini.</string>
-    <string name="clinscreen_not_enough_title">Data belum cukup</string>
-    <string name="clinscreen_not_enough_body">Catat beberapa hari dulu, lalu kembali untuk membuat ringkasan bagi dokter Anda.</string>
-    <string name="clinscreen_share">Bagikan</string>
-    <string name="clinscreen_share_text_title">Bagikan sebagai teks</string>
-    <string name="clinscreen_share_text_sub">Mengirim ringkasan sebagai teks biasa melalui lembar berbagi.</string>
-    <string name="clinscreen_share_subject">Ringkasan dokter Willow</string>
-    <string name="clinscreen_share_chooser">Bagikan ringkasan dokter</string>
-    <string name="clinscreen_share_sheet_failed">Tidak dapat membuka lembar berbagi</string>
-    <string name="clinscreen_share_text_button">Bagikan teks</string>
-    <string name="clinscreen_pdf_failed">Tidak dapat membuat PDF</string>
-    <string name="clinscreen_share_pdf_button">Bagikan PDF</string>
-    <string name="clinscreen_preview">Pratinjau</string>
-    <string name="clinscreen_picker_from">Ringkasan dimulai pada</string>
-    <string name="clinscreen_picker_to">Ringkasan berakhir pada</string>
-    <string name="clinscreen_change_date">Ubah tanggal %1$s</string>
-</resources>
+    </resources>

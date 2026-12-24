@@ -205,7 +205,7 @@
     <string name="help_identity_answer">Ayarlar, Kimlik ve ifade bölümüne gidin. O/onu (kadın), O/onu (erkek), O/onları (cinsiyetsiz) veya sade siz üslubunu seçebilir, cinsiyetli kelimeleri gizleyebilir ve kimin takip ettiğini belirtebilirsiniz (kendi döngünüz, bir partner, hormonlardan sonra veya ameliyat ya da menopozdan sonra). Seçim, Bugün, Öğren, klinik özeti ve bildirimlerdeki ifadeleri değiştirir.</string>
     <string name="help_identity_keywords">zamir cinsiyet kimlik ifade kapsayıcı o partner hormon ameliyat menopoz</string>
     <string name="help_clinic_question">Hekimim için nasıl özet oluştururum?</string>
-    <string name="help_clinic_answer">Döngüler, Örüntüler, ardından Klinisyen özeti bölümünü açın. Bir tarih aralığı seçin, notlarınızı ekleyip eklemeyeceğinize karar verin, sonra metin veya tek sayfalık PDF olarak paylaşın. Dosya telefonda oluşturulur ve yalnızca siz paylaştığınızda telefondan çıkar.</string>
+    <string name="help_clinic_answer">Ayarlar, Veri ve yedekleme, ardından Paylaş ve dışa aktar, sonra Klinik PDF bölümünü açın. Willow telefonda döngü geçmişinizi, ortalamalarınızı, belirtilerinizi ve notlarınızı içeren tek sayfalık bir PDF oluşturur. Paylaşana kadar hiçbir şey gönderilmez.</string>
     <string name="help_clinic_keywords">klinik hekim doktor randevu pdf özet rapor paylaş zaman çizelgesi</string>
     <string name="help_simple_question">Basit mod nedir?</string>
     <string name="help_simple_answer">Basit mod yazıyı büyütür, Bugün ekranında daha az kart gösterir ve hızlı kaydı yalnızca akışla sınırlar. Ekstra ekranlar tek bir Diğer düğmesinin arkasındadır. Ayarlar\'dan açıp kapatabilirsiniz. Verileriniz her iki modda da aynıdır.</string>

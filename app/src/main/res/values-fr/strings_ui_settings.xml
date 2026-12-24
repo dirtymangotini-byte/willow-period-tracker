@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect est intégré à Android 14 et plus récent. Sous Android 8 à 13, installez Health Connect depuis le Play Store, puis réactivez l’interrupteur. Willow continue de fonctionner sans elle.</string>
     <string name="set_hc_open_store">Ouvrir le Play Store</string>
     <string name="set_enter_passphrase_title">Saisir la phrase secrète de sauvegarde</string>
-    <string name="set_enter_passphrase_text">Ceci est une sauvegarde Willow chiffrée. Saisissez la phrase secrète choisie lors de l’activation de la sauvegarde chiffrée.</string>
+    <string name="set_enter_passphrase_text">Ceci est une sauvegarde Willow chiffrée. Saisissez la phrase secrète définie pour cette sauvegarde. Si la phrase secrète est perdue, la sauvegarde ne peut pas être ouverte.</string>
     <string name="set_passphrase_label">Phrase secrète</string>
     <string name="set_open_backup">Ouvrir la sauvegarde</string>
     <string name="set_change_pin_title">Modifier le code PIN de l’application</string>
@@ -88,7 +88,7 @@
         <item quantity="other">%1$d min d’absence</item>
     </plurals>
     <plurals name="set_every_days">
-        <item quantity="one">Chaque jour</item>
+        <item quantity="one">Chaque %1$d jour</item>
         <item quantity="many">Tous les %1$d jours</item>
         <item quantity="other">Tous les %1$d jours</item>
     </plurals>
@@ -208,7 +208,6 @@
     <string name="more_cycles_sub">Historique des cycles, moyennes et règles passées.</string>
     <string name="more_patterns_title">Tendances</string>
     <string name="more_patterns_sub">Graphiques de tendances et analyses du cycle.</string>
-    <string name="more_clinician_sub">Une chronologie pour votre médecin. À partager en texte ou en PDF.</string>
     <string name="more_learn_title">Apprendre</string>
     <string name="more_learn_sub">Articles santé hors ligne et guide.</string>
     <string name="more_help_sub">Réponses aux questions courantes.</string>

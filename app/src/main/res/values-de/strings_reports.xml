@@ -192,65 +192,6 @@
     <string name="dsum_footer_2">und darf nicht als Verhütung verwendet werden.</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">Zusammenfassung</string>
-    <string name="clin_section_timeline">Zeitleiste (P = Periodentag, . = anderer Tag)</string>
-    <string name="clin_section_symptoms">Symptommuster</string>
-    <string name="clin_section_insights">Zyklus-Erkenntnisse</string>
-    <string name="clin_section_notes">Von dir gewählte Notizen</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · Zykluslänge %1$d Tage</string>
-    <string name="clin_timeline_next_not_in_range"> · nächste Periode nicht im Zeitraum</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="one">Periode %1$s · %2$d Tag%3$s</item>
-        <item quantity="other">Periode %1$s · %2$d Tage%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">Keine Perioden in diesem Zeitraum eingetragen.</string>
-    <plurals name="clin_date_range">
-        <item quantity="one">Zeitraum: %1$s bis %2$s (%3$d Tag)</item>
-        <item quantity="other">Zeitraum: %1$s bis %2$s (%3$d Tage)</item>
-    </plurals>
-    <string name="clin_goal_in_app">Ziel in der App: %1$s</string>
-    <string name="clin_cycles_complete">Abgeschlossene Zyklen im Zeitraum: %1$d</string>
-    <string name="clin_average_cycle_range">Durchschnittlicher Zyklus im Zeitraum: %1$s Tage (kürzester %2$d, längster %3$d, Schwankung %4$d Tage)</string>
-    <string name="clin_period_length_range">Periodendauer im Zeitraum: %1$s Tage</string>
-    <string name="clin_not_enough_cycles">Nicht genug abgeschlossene Zyklen in diesem Zeitraum für einen Durchschnitt. Trage mindestens 2 Perioden ein.</string>
-    <string name="clin_avg_cycle_used">Für Vorhersagen genutzter durchschnittlicher Zyklus: %1$d Tage (%2$s)</string>
-    <string name="clin_learned_from_logged">aus eingetragenen Zyklen gelernt</string>
-    <string name="clin_app_setting">App-Einstellung</string>
-    <string name="clin_avg_period_used">Für Vorhersagen genutzte durchschnittliche Periode: %1$d Tage</string>
-    <string name="clin_symptoms_days_logged">Symptome (eingetragene Tage): %1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="one">Kopfschmerzen an %1$d Tag</item>
-        <item quantity="other">Kopfschmerzen an %1$d Tagen</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="one">Rückenschmerzen an %1$d Tag</item>
-        <item quantity="other">Rückenschmerzen an %1$d Tagen</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="one">Brustspannen an %1$d Tag</item>
-        <item quantity="other">Brustspannen an %1$d Tagen</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="one">Schlafdurchschnitt %1$s Stunden an %2$d Tag</item>
-        <item quantity="other">Schlafdurchschnitt %1$s Stunden an %2$d Tagen</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="one">Bewegungsdurchschnitt %1$d Minuten an %2$d Tag</item>
-        <item quantity="other">Bewegungsdurchschnitt %1$d Minuten an %2$d Tagen</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">Wechseljahreszeichen: %1$s</string>
-    <string name="clin_no_symptoms_in_range">Keine Symptome oder ausführlichen Eintragsfelder in diesem Zeitraum.</string>
-    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
-    <string name="clin_note_line">%1$s: %2$s</string>
-    <string name="clin_no_notes_in_range">Keine Notizen in diesem Zeitraum.</string>
-    <string name="clin_older_periods_not_shown">(ältere Perioden nicht angezeigt)</string>
-    <string name="clin_title">Willow-Zusammenfassung für die Ärztin oder den Arzt</string>
-    <string name="clin_subtitle">Für einen Termin bei Hausarzt oder Gynäkologin · %1$s bis %2$s</string>
-    <string name="clin_footer_1">Vorhersagen in Willow sind Schätzungen auf Basis eingetragener Daten. Sie sind keine medizinische Beratung und dürfen nicht als Verhütung verwendet werden.</string>
-    <string name="clin_footer_2">Diese Zusammenfassung wurde auf dem Telefon von Willow erstellt. Es wurden keine Daten irgendwohin gesendet.</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">Stand: %1$s</string>
     <string name="clinic_goal_in_app">Ziel in der App: %1$s</string>

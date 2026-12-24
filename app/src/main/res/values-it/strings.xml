@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">Questo cancella ogni registro, ogni dato del ciclo, ogni promemoria e ogni impostazione su questo telefono. Non può essere annullato. Digita %1$s per confermare.</string>
     <string name="start_fresh_confirm">Cancella tutto</string>
     <!-- Riepilogo per il medico -->
-    <string name="clinician_title">Riepilogo per il medico</string>
-    <string name="clinician_subtitle">Scegli un intervallo di date, poi condividi come testo o PDF.</string>
     <!-- Collegamenti schemi / medico -->
-    <string name="patterns_clinician_button">Riepilogo per il medico</string>
     <!-- Impostazioni (batch 3) -->
     <string name="settings_reminders_label">Promemoria</string>
     <string name="settings_reminders_title">Promemoria discreti e flessibili</string>

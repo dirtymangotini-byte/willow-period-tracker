@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">この端末のすべての記録、周期の記録、リマインダー、設定を削除します。元に戻せません。確認のため「%1$s」と入力してください。</string>
     <string name="start_fresh_confirm">すべて消去</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">診察用サマリー</string>
-    <string name="clinician_subtitle">期間を選んで、テキストまたはPDFで共有します。</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">診察用サマリー</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">リマインダー</string>
     <string name="settings_reminders_title">静かで柔軟なリマインダー</string>

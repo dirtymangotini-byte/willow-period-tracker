@@ -8,30 +8,6 @@
     <string name="diagui_subject">Willow-Diagnose</string>
     <string name="healthrat_title">Warum Willow Health Connect nutzt</string>
     <string name="healthrat_intro">Willow fragt Health Connect nur dann nach Zugriff, wenn du den Schalter in den Einstellungen einschaltest. Dies sind die Datentypen, die es liest und schreibt, und wofür jeder einzelne genutzt wird.</string>
-    <string name="clinscreen_date_range">Zeitraum</string>
-    <string name="clinscreen_from">Von</string>
-    <string name="clinscreen_to">Bis</string>
-    <string name="clinscreen_3_months">3 Monate</string>
-    <string name="clinscreen_6_months">6 Monate</string>
-    <string name="clinscreen_12_months">12 Monate</string>
-    <string name="clinscreen_include_notes">Meine Notizen einschließen</string>
-    <string name="clinscreen_include_notes_sub">Notizen werden nur hinzugefügt, wenn du dies einschaltest.</string>
-    <string name="clinscreen_not_enough_title">Noch nicht genug Daten</string>
-    <string name="clinscreen_not_enough_body">Trage zuerst ein paar Tage ein und komm dann zurück, um eine Zusammenfassung für deinen Hausarzt zu erstellen.</string>
-    <string name="clinscreen_share">Teilen</string>
-    <string name="clinscreen_share_text_title">Als Text teilen</string>
-    <string name="clinscreen_share_text_sub">Sendet die Zusammenfassung als reinen Text über das Teilen-Menü.</string>
-    <string name="clinscreen_share_subject">Willow-Zusammenfassung für die Ärztin oder den Arzt</string>
-    <string name="clinscreen_share_chooser">Zusammenfassung teilen</string>
-    <string name="clinscreen_share_sheet_failed">Das Teilen-Menü konnte nicht geöffnet werden</string>
-    <string name="clinscreen_share_text_button">Text teilen</string>
-    <string name="clinscreen_pdf_failed">Das PDF konnte nicht erstellt werden</string>
-    <string name="clinscreen_share_pdf_button">PDF teilen</string>
-    <string name="clinscreen_preview">Vorschau</string>
-    <string name="clinscreen_picker_from">Zusammenfassung beginnt am</string>
-    <string name="clinscreen_picker_to">Zusammenfassung endet am</string>
-    <string name="clinscreen_change_date">Datum „%1$s“ ändern</string>
-
     <!-- Today -->
     <string name="today_next_period">Nächste Periode</string>
     <string name="today_days_late">%1$s überfällig</string>

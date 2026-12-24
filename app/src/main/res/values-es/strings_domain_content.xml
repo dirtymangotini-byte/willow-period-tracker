@@ -205,7 +205,7 @@
     <string name="help_identity_answer">Ve a Ajustes, Identidad y redacción. Puedes elegir ella, él, elle (neutro) o un estilo con \"tú\", ocultar palabras con género y decir quién lleva el seguimiento (tu propio ciclo, una pareja, después de hormonas o después de una cirugía o la menopausia). La elección cambia el texto en Hoy, en Aprender, en el resumen para el médico y en las notificaciones.</string>
     <string name="help_identity_keywords">pronombres género identidad redacción inclusivo ella él elle pareja hormonas cirugía menopausia</string>
     <string name="help_clinic_question">¿Cómo hago un resumen para mi médico?</string>
-    <string name="help_clinic_answer">Abre Ciclos, Patrones y luego Resumen para el médico. Elige un rango de fechas, decide si incluir tus notas y compártelo como texto o como un PDF de una página. El archivo se crea en el teléfono y solo sale de él cuando lo compartes.</string>
+    <string name="help_clinic_answer">Abre Ajustes, Datos y copia de seguridad, luego Compartir y exportar, y por último PDF de clínica. Willow crea en el teléfono un PDF de una página con tu historial de ciclos, medias, síntomas y notas. No se envía nada hasta que lo compartes.</string>
     <string name="help_clinic_keywords">clínica médico cabecera doctor cita pdf resumen informe compartir cronología</string>
     <string name="help_simple_question">¿Qué es el modo sencillo?</string>
     <string name="help_simple_answer">El modo sencillo hace el texto más grande, muestra menos tarjetas en Hoy y deja el registro rápido solo con el flujo. Las pantallas extra están detrás de un botón Más. Actívalo o desactívalo en Ajustes. Tus datos son los mismos en ambos modos.</string>

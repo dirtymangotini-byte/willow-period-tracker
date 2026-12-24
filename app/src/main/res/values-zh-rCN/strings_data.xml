@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">此备份来自更新版本的 Willow。请更新应用后重试。</string>
     <string name="backup_enc_damaged">此备份文件已损坏，无法打开。</string>
     <string name="backup_enc_wrong_passphrase">密码短语无法打开此备份，或文件已被更改。请检查密码短语后重试。</string>
+    <string name="backup_enc_save_button">保存加密备份</string>
+    <string name="backup_enc_save_note">保存加密备份会在你选择的位置（例如云盘或存储卡）生成一个锁定的 .willowbackup 文件。其中的全部内容都会加密：记录、周期设置、提醒、怀孕日期、药盒、避孕和卫生提醒。文件名和日期不会隐藏。如果丢失密码短语，备份将无法打开，Willow 也无法恢复它。</string>
+    <string name="backup_enc_dialog_title">为此文件设置密码短语</string>
+    <string name="backup_enc_dialog_text">整个备份文件都由此密码短语锁定。其中包含你的记录、周期设置、提醒、怀孕日期、药盒、避孕和卫生提醒。只有此密码短语可以打开它。如果丢失密码短语，备份将无法打开，Willow 也无法恢复它。请把它写在安全的地方。</string>
+    <string name="backup_enc_save_confirm">选择保存位置</string>
+    <string name="backup_enc_saved">加密备份已保存</string>
+    <string name="update_signature_refused">Willow 没有提供此更新，因为下载的 APK 的签名密钥与这台手机上的应用不同。请先卸载一次旧版 Willow，然后重新安装 APK。卸载会删除本地记录和设置。请先保存备份。</string>
+    <string name="update_cannot_verify">Willow 无法校验已下载更新的签名，因此没有打开安装程序。请重试，或从 GitHub 发布页面下载 APK。</string>
 </resources>

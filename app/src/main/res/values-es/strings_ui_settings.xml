@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect viene integrado en Android 14 y versiones posteriores. En Android 8 a 13, instala Health Connect desde Play Store y vuelve a activar el interruptor. Willow sigue funcionando sin ella.</string>
     <string name="set_hc_open_store">Abrir Play Store</string>
     <string name="set_enter_passphrase_title">Introduce la contraseña de la copia de seguridad</string>
-    <string name="set_enter_passphrase_text">Esta es una copia de seguridad cifrada de Willow. Introduce la contraseña que pusiste al activar la copia de seguridad cifrada.</string>
+    <string name="set_enter_passphrase_text">Esta es una copia de seguridad cifrada de Willow. Escribe la frase de contraseña de esta copia. Si se pierde la frase de contraseña, la copia no se puede abrir.</string>
     <string name="set_passphrase_label">Contraseña</string>
     <string name="set_open_backup">Abrir copia de seguridad</string>
     <string name="set_change_pin_title">Cambiar el PIN de bloqueo</string>
@@ -208,7 +208,6 @@
     <string name="more_cycles_sub">Historial de ciclos, promedios y periodos pasados.</string>
     <string name="more_patterns_title">Patrones</string>
     <string name="more_patterns_sub">Gráficos de tendencias y claves del ciclo.</string>
-    <string name="more_clinician_sub">Una línea de tiempo para tu médico. Compártela como texto o PDF.</string>
     <string name="more_learn_title">Aprender</string>
     <string name="more_learn_sub">Artículos de salud sin conexión y la guía.</string>
     <string name="more_help_sub">Respuestas a preguntas frecuentes.</string>

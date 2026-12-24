@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">このバックアップは新しいバージョンのWillowで作成されました。アプリを更新してからもう一度お試しください。</string>
     <string name="backup_enc_damaged">このバックアップファイルは破損しているため開けません。</string>
     <string name="backup_enc_wrong_passphrase">パスフレーズが正しくないか、ファイルが変更されています。パスフレーズを確認してもう一度お試しください。</string>
+    <string name="backup_enc_save_button">暗号化バックアップを保存</string>
+    <string name="backup_enc_save_note">暗号化バックアップを保存すると、クラウドドライブやメモリーカードなど、選んだ場所にロックされた .willowbackup ファイルを作成します。ログ、周期の設定、リマインダー、妊娠日、ピルパック、避妊、衛生リマインダーなど、内容はすべて暗号化されます。ファイル名と日付は隠されません。パスフレーズを失うと、バックアップを開くことができず、Willow も復元できません。</string>
+    <string name="backup_enc_dialog_title">このファイルのパスフレーズを設定</string>
+    <string name="backup_enc_dialog_text">バックアップファイル全体がこのパスフレーズでロックされます。ログ、周期の設定、リマインダー、妊娠日、ピルパック、避妊、衛生リマインダーが含まれます。開けるのはこのパスフレーズだけです。パスフレーズを失うと、バックアップを開くことができず、Willow も復元できません。安全な場所に書き留めてください。</string>
+    <string name="backup_enc_save_confirm">保存先を選ぶ</string>
+    <string name="backup_enc_saved">暗号化バックアップを保存しました</string>
+    <string name="update_signature_refused">ダウンロードした APK がこのスマートフォンのアプリと同じキーで署名されていないため、Willow はこの更新を表示しませんでした。古い Willow を一度アンインストールしてから、APK を再度インストールしてください。アンインストールすると端末内のログと設定が削除されます。先にバックアップを保存してください。</string>
+    <string name="update_cannot_verify">ダウンロードした更新の署名を確認できなかったため、インストーラーを開きませんでした。もう一度試すか、GitHub のリリースページから APK をダウンロードしてください。</string>
 </resources>

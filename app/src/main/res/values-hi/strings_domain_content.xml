@@ -205,7 +205,7 @@
     <string name="help_identity_answer">सेटिंग्स, पहचान और शब्दावली पर जाएँ। आप she/her, he/him, they/them या सादा आप शैली चुन सकती हैं, लिंगी शब्द छिपा सकती हैं, और बता सकती हैं कि ट्रैक कौन कर रहा है (अपनी साइकिल, साथी, हार्मोन के बाद, या सर्जरी या मेनोपॉज़ के बाद)। इससे आज स्क्रीन, जानें, क्लिनिक सारांश और नोटिफ़िकेशन में शब्द बदल जाते हैं।</string>
     <string name="help_identity_keywords">pronouns gender identity wording inclusive she he they partner hormones surgery menopause सर्वनाम पहचान</string>
     <string name="help_clinic_question">अपने डॉक्टर के लिए सारांश कैसे बनाएँ?</string>
-    <string name="help_clinic_answer">साइकिल, पैटर्न, फिर क्लिनिशियन सारांश खोलें। तारीख़ की सीमा चुनें, चुनें कि नोट्स शामिल करने हैं या नहीं, फिर उसे टेक्स्ट या एक पेज की PDF के रूप में शेयर करें। फ़ाइल फ़ोन पर बनती है और आपके शेयर करने पर ही उससे बाहर जाती है।</string>
+    <string name="help_clinic_answer">सेटिंग्स, डेटा और बैकअप खोलें, फिर शेयर और एक्सपोर्ट, फिर क्लिनिक PDF। Willow फ़ोन पर आपकी साइकिल हिस्ट्री, औसत, लक्षण और नोट्स के साथ एक पेज का PDF बनाता है। जब तक आप शेयर नहीं करते, कुछ भी नहीं भेजा जाता।</string>
     <string name="help_clinic_keywords">clinic gp doctor appointment pdf summary report share timeline क्लिनिक डॉक्टर सारांश</string>
     <string name="help_simple_question">सरल मोड क्या है?</string>
     <string name="help_simple_answer">सरल मोड टेक्स्ट बड़ा करता है, आज स्क्रीन पर कम कार्ड दिखाता है, और तेज़ लॉग को सिर्फ़ फ़्लो तक रखता है। अतिरिक्त स्क्रीन एक ही और बटन के पीछे होती हैं। इसे सेटिंग्स में चालू या बंद करें। आपका डेटा दोनों मोड में वही रहता है।</string>

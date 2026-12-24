@@ -205,7 +205,7 @@
     <string name="help_identity_answer">Go to Settings, Identity and wording. You can pick she/her, he/him, they/them or a plain you style, hide gendered words, and say who is tracking (your own cycle, a partner, after hormones, or after surgery or menopause). The choice changes wording on Today, in Learn, in the clinic summary and in notifications.</string>
     <string name="help_identity_keywords">pronouns gender identity wording inclusive she he they partner hormones surgery menopause</string>
     <string name="help_clinic_question">How do I make a summary for my GP?</string>
-    <string name="help_clinic_answer">Open Cycles, Patterns, then Clinician summary. Pick a date range, choose whether to include your notes, then share it as text or as a one-page PDF. The file is made on the phone and only leaves it when you share it.</string>
+    <string name="help_clinic_answer">Open Settings, Data and backup, then Share and export, then Clinic PDF. Willow makes a one-page PDF on the phone with your cycle history, averages, symptoms and notes. Nothing is sent anywhere until you share it.</string>
     <string name="help_clinic_keywords">clinic gp doctor appointment pdf summary report share timeline</string>
     <string name="help_simple_question">What is simple mode?</string>
     <string name="help_simple_answer">Simple mode makes text bigger, shows fewer cards on Today, and keeps the quick log to flow only. Extra screens sit behind one More button. Turn it on or off in Settings. Your data is the same in both modes.</string>

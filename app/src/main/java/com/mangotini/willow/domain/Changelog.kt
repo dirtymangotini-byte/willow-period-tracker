@@ -17,6 +17,14 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "1.9.0",
+            changes = listOf(
+                "One clinician summary: it stays in Data and backup under Share and export as Clinic PDF. The Patterns link and the simple-mode More button that led to a second summary are gone, and Help points to the one place.",
+                "Save encrypted backup to a file you choose, such as a cloud drive or memory card, locked with a passphrase you set. Restore asks for that passphrase. The screen says plainly what is encrypted and that a lost passphrase cannot be recovered. Automatic backup on the phone still works.",
+                "The in-app updater checks the downloaded APK signature against the installed app before it offers Install update. A different signing key is refused with a clear message and the installer is not opened."
+            )
+        ),
+        ChangelogRelease(
             version = "1.8.0",
             changes = listOf(
                 "Pill pack: set a start date and pack size, mark Took it or Skipped once a day, and see an honest pack summary and streak.",

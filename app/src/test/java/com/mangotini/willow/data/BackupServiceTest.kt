@@ -95,6 +95,39 @@ class BackupServiceTest {
     }
 
     @Test
+    fun encryptedBackupThroughUri_writesALockedFileThatOpensWithThePassphrase() = runBlocking {
+        val target = File(context.cacheDir, "picked-backup.willowbackup")
+        val uri = Uri.parse("content://com.mangotini.willow.test/backup.willowbackup")
+        val out = FileOutputStream(target)
+        Shadows.shadowOf(context.contentResolver).registerOutputStream(uri, out)
+
+        val result = BackupService.saveEncryptedBackup(context, json, "willow-tree-2026", uri)
+
+        assertTrue("Expected Ok, got $result", result is BackupSaveResult.Ok)
+        val envelope = target.readText(Charsets.UTF_8)
+        assertTrue(EncryptedBackup.isEncrypted(envelope))
+        assertFalse("The encrypted file must not hold readable notes", envelope.contains("First logged day"))
+        val opened = EncryptedBackup.decrypt(envelope, "willow-tree-2026")
+        assertTrue(opened is EncryptedBackup.OpenResult.Success)
+        val decoded = BackupCodec.decode((opened as EncryptedBackup.OpenResult.Success).plainJson)
+        assertTrue(decoded is BackupParseResult.Success)
+        assertEquals(250, (decoded as BackupParseResult.Success).data.logs.size)
+        assertTrue(EncryptedBackup.decrypt(envelope, "wrong-passphrase") is EncryptedBackup.OpenResult.Error)
+        assertTrue(ErrorLog.recent(context).isEmpty())
+    }
+
+    @Test
+    fun encryptedBackupWithShortPassphrase_returnsErrorAndNeverThrows() = runBlocking {
+        val uri = Uri.parse("content://com.mangotini.willow.test/short.willowbackup")
+        val result = BackupService.saveEncryptedBackup(context, json, "short", uri)
+        assertTrue("Expected Error, got $result", result is BackupSaveResult.Error)
+        val message = (result as BackupSaveResult.Error).message
+        assertTrue(message.contains("not saved"))
+        assertTrue(message.contains("passphrase"))
+        assertTrue(ErrorLog.recent(context).isNotEmpty())
+    }
+
+    @Test
     fun plainBackupToMissingUri_returnsErrorAndRecordsOneLineWithoutThrowing() = runBlocking {
         val uri = Uri.parse("content://com.mangotini.willow.test/missing.json")
         // A stream that fails on write, like a full disk or a revoked document.

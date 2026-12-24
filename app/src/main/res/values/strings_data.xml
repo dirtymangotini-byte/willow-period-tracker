@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">This backup was made by a newer version of Willow. Update the app, then try again.</string>
     <string name="backup_enc_damaged">This backup file is damaged and cannot be opened.</string>
     <string name="backup_enc_wrong_passphrase">That passphrase did not open the backup, or the file was changed. Check the passphrase and try again.</string>
+    <string name="backup_enc_save_button">Save encrypted backup</string>
+    <string name="backup_enc_save_note">Save encrypted backup makes a locked .willowbackup file in a place you choose, such as a cloud drive or memory card. Everything in it is encrypted: logs, cycle settings, reminders, pregnant dates, pill pack, contraception and hygiene reminders. The file name and date are not hidden. If you lose the passphrase, the backup cannot be opened and Willow cannot recover it.</string>
+    <string name="backup_enc_dialog_title">Set a passphrase for this file</string>
+    <string name="backup_enc_dialog_text">The whole backup file is locked with this passphrase. It holds your logs, cycle settings, reminders, pregnant dates, pill pack, contraception and hygiene reminders. Only this passphrase opens it. If you lose the passphrase, the backup cannot be opened and Willow cannot recover it. Write it down somewhere safe.</string>
+    <string name="backup_enc_save_confirm">Choose where to save</string>
+    <string name="backup_enc_saved">Encrypted backup saved</string>
+    <string name="update_signature_refused">Willow did not offer this update because the downloaded APK is not signed with the same key as the app on this phone. Uninstall the old Willow once, then install the APK again. Uninstalling deletes the local logs and settings. Save a backup first.</string>
+    <string name="update_cannot_verify">Willow could not check the signature of the downloaded update, so the installer was not opened. Try again, or download the APK from the GitHub release page.</string>
 </resources>

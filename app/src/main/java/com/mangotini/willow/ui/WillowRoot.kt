@@ -60,7 +60,7 @@ private val simpleTabs = allTabs.filter { it.route == "today" || it.route == "se
  * Privacy setting is on. "backup" and "restore" cover the backup/restore screens inside Settings.
  */
 private val secureRoutes = setOf(
-    "today", "log/{day}", "cycles", "patterns", "clinician", "import", "privacy",
+    "today", "log/{day}", "cycles", "patterns", "import", "privacy",
     "backup", "restore", "settings", "diagnostics"
 )
 
@@ -197,7 +197,6 @@ fun WillowRoot(
                         onOpenCycles = { navigateTab("cycles") },
                         onOpenPatterns = { navController.navigate("patterns") },
                         onOpenLearn = { navController.navigate("learn") },
-                        onOpenClinician = { navController.navigate("clinician") },
                         onOpenHelp = { navController.navigate("help") },
                         onOpenDiagnostics = { navController.navigate("diagnostics") }
                     )
@@ -237,17 +236,9 @@ fun WillowRoot(
                             logs = state.logs.values.toList(),
                             prediction = prediction,
                             onBack = { navController.popBackStack() },
-                            onOpenClinicianSummary = { navController.navigate("clinician") },
                             customEntries = state.customEntries
                         )
                     }
-                }
-                composable("clinician") {
-                    ClinicianSummaryScreen(
-                        state = state,
-                        viewModel = viewModel,
-                        onBack = { navController.popBackStack() }
-                    )
                 }
                 composable("learn") {
                     LearnScreen(onBack = { navController.popBackStack() }, phase = state.prediction?.phase)
@@ -286,7 +277,6 @@ fun WillowRoot(
                         onOpenHelp = { navController.navigate("help") },
                         onOpenWhatsNew = { navController.navigate("whatsnew") },
                         onOpenDiagnostics = { navController.navigate("diagnostics") },
-                        onOpenClinician = { navController.navigate("clinician") },
                         onOpenCustomSymptoms = { navController.navigate("custom/${CustomKind.SYMPTOM.name}") },
                         onOpenCustomMoods = { navController.navigate("custom/${CustomKind.MOOD.name}") }
                     )

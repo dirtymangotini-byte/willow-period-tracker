@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect встроен в Android 14 и новее. В Android с 8 по 13 установите Health Connect из Play Маркета и снова включите переключатель. Willow продолжит работать и без него.</string>
     <string name="set_hc_open_store">Открыть Play Маркет</string>
     <string name="set_enter_passphrase_title">Введите парольную фразу резервной копии</string>
-    <string name="set_enter_passphrase_text">Это зашифрованная резервная копия Willow. Введите парольную фразу, которую вы задали при включении зашифрованной резервной копии.</string>
+    <string name="set_enter_passphrase_text">Это зашифрованная резервная копия Willow. Введите парольную фразу, заданную для этой копии. Если парольная фраза утеряна, копию открыть нельзя.</string>
     <string name="set_passphrase_label">Парольная фраза</string>
     <string name="set_open_backup">Открыть копию</string>
     <string name="set_change_pin_title">Изменить PIN-код блокировки</string>
@@ -90,7 +90,7 @@
         <item quantity="other">%1$d мин в фоне</item>
     </plurals>
     <plurals name="set_every_days">
-        <item quantity="one">Каждый день</item>
+        <item quantity="one">Каждый %1$d день</item>
         <item quantity="few">Каждые %1$d дня</item>
         <item quantity="many">Каждые %1$d дней</item>
         <item quantity="other">Каждые %1$d дня</item>
@@ -213,7 +213,6 @@
     <string name="more_cycles_sub">История циклов, средние значения и прошедшие месячные.</string>
     <string name="more_patterns_title">Закономерности</string>
     <string name="more_patterns_sub">Графики тенденций и наблюдения о циклах.</string>
-    <string name="more_clinician_sub">Хронология для врача. Отправьте текстом или в PDF.</string>
     <string name="more_learn_title">Обучение</string>
     <string name="more_learn_sub">Офлайн-статьи о здоровье и справочник.</string>
     <string name="more_help_sub">Ответы на частые вопросы.</string>

@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Android 14 及更高版本内置 Health Connect。在 Android 8 到 13 上，请从 Play 商店安装 Health Connect，然后重新打开开关。没有它 Willow 仍可正常使用。</string>
     <string name="set_hc_open_store">打开 Play 商店</string>
     <string name="set_enter_passphrase_title">输入备份密码短语</string>
-    <string name="set_enter_passphrase_text">这是加密的 Willow 备份。请输入你打开加密备份时设置的密码短语。</string>
+    <string name="set_enter_passphrase_text">这是加密的 Willow 备份。请输入为此备份设置的密码短语。如果丢失密码短语，备份将无法打开。</string>
     <string name="set_passphrase_label">密码短语</string>
     <string name="set_open_backup">打开备份</string>
     <string name="set_change_pin_title">更改应用锁 PIN</string>
@@ -198,7 +198,6 @@
     <string name="more_cycles_sub">周期历史、平均值和过去的经期。</string>
     <string name="more_patterns_title">规律</string>
     <string name="more_patterns_sub">趋势图表和周期洞察。</string>
-    <string name="more_clinician_sub">给全科医生的时间线。以文本或 PDF 分享。</string>
     <string name="more_learn_title">学习</string>
     <string name="more_learn_sub">离线健康文章和指南。</string>
     <string name="more_help_sub">常见问题的答案。</string>

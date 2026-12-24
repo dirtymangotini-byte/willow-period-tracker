@@ -205,7 +205,7 @@
     <string name="help_identity_answer">Buka Pengaturan, Identitas dan kata-kata. Anda dapat memilih dia perempuan, dia laki-laki, mereka, atau gaya Anda yang biasa, menyembunyikan kata bermuatan gender, dan menentukan siapa yang dicatat (siklus sendiri, pasangan, setelah hormon, atau setelah operasi atau menopause). Pilihan ini mengubah kata-kata di Hari ini, di Belajar, di ringkasan klinik, dan di notifikasi.</string>
     <string name="help_identity_keywords">kata ganti gender identitas kata-kata inklusif dia mereka pasangan hormon operasi menopause</string>
     <string name="help_clinic_question">Bagaimana cara membuat ringkasan untuk dokter saya?</string>
-    <string name="help_clinic_answer">Buka Siklus, Pola, lalu Ringkasan untuk dokter. Pilih rentang tanggal, pilih apakah catatan Anda disertakan, lalu bagikan sebagai teks atau PDF satu halaman. Berkas dibuat di ponsel dan hanya keluar saat Anda membagikannya.</string>
+    <string name="help_clinic_answer">Buka Setelan, Data dan cadangan, lalu Bagikan dan ekspor, lalu PDF klinik. Willow membuat PDF satu halaman di ponsel berisi riwayat siklus, rata-rata, gejala, dan catatan Anda. Tidak ada yang dikirim sampai Anda membagikannya.</string>
     <string name="help_clinic_keywords">klinik dokter umum dokter janji temu pdf ringkasan laporan bagikan linimasa</string>
     <string name="help_simple_question">Apa itu mode sederhana?</string>
     <string name="help_simple_answer">Mode sederhana membuat teks lebih besar, menampilkan lebih sedikit kartu di Hari ini, dan membatasi catatan cepat pada aliran saja. Layar tambahan ada di balik satu tombol Lainnya. Nyalakan atau matikan di Pengaturan. Data Anda tetap sama di kedua mode.</string>

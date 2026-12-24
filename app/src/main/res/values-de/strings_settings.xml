@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect ist ab Android 14 integriert. Unter Android 8 bis 13 installierst du Health Connect im Play Store und schaltest den Schalter dann wieder ein. Willow funktioniert auch ohne es weiter.</string>
     <string name="set_hc_open_store">Play Store öffnen</string>
     <string name="set_enter_passphrase_title">Sicherungspassphrase eingeben</string>
-    <string name="set_enter_passphrase_text">Dies ist eine verschlüsselte Willow-Sicherung. Gib die Passphrase ein, die du beim Einschalten der verschlüsselten Sicherung festgelegt hast.</string>
+    <string name="set_enter_passphrase_text">Dies ist eine verschlüsselte Willow-Sicherung. Gib die Passphrase für diese Sicherung ein. Wenn die Passphrase verloren geht, kann die Sicherung nicht geöffnet werden.</string>
     <string name="set_passphrase_label">Passphrase</string>
     <string name="set_open_backup">Sicherung öffnen</string>
     <string name="set_change_pin_title">PIN der App-Sperre ändern</string>
@@ -201,7 +201,6 @@
     <string name="more_cycles_sub">Zyklusverlauf, Durchschnittswerte und vergangene Perioden.</string>
     <string name="more_patterns_title">Muster</string>
     <string name="more_patterns_sub">Trenddiagramme und Zyklus-Erkenntnisse.</string>
-    <string name="more_clinician_sub">Eine Zeitleiste für deine Ärztin oder deinen Arzt. Als Text oder PDF teilen.</string>
     <string name="more_learn_title">Lernen</string>
     <string name="more_learn_sub">Offline-Gesundheitsartikel und der Leitfaden.</string>
     <string name="more_help_sub">Antworten auf häufige Fragen.</string>
@@ -215,4 +214,12 @@
     <string name="backup_enc_newer_version">Diese Sicherung wurde mit einer neueren Version von Willow erstellt. Aktualisiere die App und versuche es dann noch einmal.</string>
     <string name="backup_enc_damaged">Diese Sicherungsdatei ist beschädigt und kann nicht geöffnet werden.</string>
     <string name="backup_enc_wrong_passphrase">Diese Passphrase hat die Sicherung nicht geöffnet, oder die Datei wurde geändert. Prüfe die Passphrase und versuche es noch einmal.</string>
+    <string name="backup_enc_save_button">Verschlüsselte Sicherung speichern</string>
+    <string name="backup_enc_save_note">Verschlüsselte Sicherung speichern legt eine gesperrte .willowbackup-Datei an einem Ort deiner Wahl ab, etwa in einer Cloud oder auf einer Speicherkarte. Alles darin ist verschlüsselt: Einträge, Zykluseinstellungen, Erinnerungen, Schwangerschaftsdaten, Pille, Verhütung und Hygiene-Erinnerungen. Dateiname und Datum sind nicht verborgen. Wenn du die Passphrase verlierst, kann die Sicherung nicht geöffnet und von Willow nicht wiederhergestellt werden.</string>
+    <string name="backup_enc_dialog_title">Passphrase für diese Datei festlegen</string>
+    <string name="backup_enc_dialog_text">Die ganze Sicherungsdatei ist mit dieser Passphrase gesperrt. Sie enthält deine Einträge, Zykluseinstellungen, Erinnerungen, Schwangerschaftsdaten, Pille, Verhütung und Hygiene-Erinnerungen. Nur diese Passphrase öffnet sie. Wenn du die Passphrase verlierst, kann die Sicherung nicht geöffnet und von Willow nicht wiederhergestellt werden. Schreib sie an einem sicheren Ort auf.</string>
+    <string name="backup_enc_save_confirm">Speicherort wählen</string>
+    <string name="backup_enc_saved">Verschlüsselte Sicherung gespeichert</string>
+    <string name="update_signature_refused">Willow hat dieses Update nicht angeboten, weil die heruntergeladene APK nicht mit demselben Schlüssel signiert ist wie die App auf diesem Telefon. Deinstalliere das alte Willow einmal und installiere die APK dann erneut. Beim Deinstallieren werden lokale Einträge und Einstellungen gelöscht. Speichere vorher eine Sicherung.</string>
+    <string name="update_cannot_verify">Willow konnte die Signatur des heruntergeladenen Updates nicht prüfen, deshalb wurde der Installer nicht geöffnet. Versuche es erneut oder lade die APK von der GitHub-Release-Seite herunter.</string>
 </resources>

@@ -11,27 +11,4 @@
     <string name="healthrat_title">Perché Willow usa Health Connect</string>
     <string name="healthrat_intro">Willow chiede l\'accesso a Health Connect solo quando attivi l\'interruttore nelle Impostazioni. Questi sono i tipi di dati che legge e scrive e a cosa serve ciascuno.</string>
     <!-- Schermata Riepilogo per il medico -->
-    <string name="clinscreen_date_range">Intervallo di date</string>
-    <string name="clinscreen_from">Dal</string>
-    <string name="clinscreen_to">Al</string>
-    <string name="clinscreen_3_months">3 mesi</string>
-    <string name="clinscreen_6_months">6 mesi</string>
-    <string name="clinscreen_12_months">12 mesi</string>
-    <string name="clinscreen_include_notes">Includi le mie note</string>
-    <string name="clinscreen_include_notes_sub">Le note vengono aggiunte solo se attivi questa opzione.</string>
-    <string name="clinscreen_not_enough_title">Dati ancora insufficienti</string>
-    <string name="clinscreen_not_enough_body">Registra prima qualche giorno, poi torna per creare un riepilogo per il tuo medico.</string>
-    <string name="clinscreen_share">Condividi</string>
-    <string name="clinscreen_share_text_title">Condividi come testo</string>
-    <string name="clinscreen_share_text_sub">Invia il riepilogo come testo semplice tramite il pannello di condivisione.</string>
-    <string name="clinscreen_share_subject">Riepilogo per il medico – Willow</string>
-    <string name="clinscreen_share_chooser">Condividi riepilogo per il medico</string>
-    <string name="clinscreen_share_sheet_failed">Impossibile aprire il pannello di condivisione</string>
-    <string name="clinscreen_share_text_button">Condividi testo</string>
-    <string name="clinscreen_pdf_failed">Impossibile creare il PDF</string>
-    <string name="clinscreen_share_pdf_button">Condividi PDF</string>
-    <string name="clinscreen_preview">Anteprima</string>
-    <string name="clinscreen_picker_from">Il riepilogo inizia il</string>
-    <string name="clinscreen_picker_to">Il riepilogo termina il</string>
-    <string name="clinscreen_change_date">Cambia data di %1$s</string>
-</resources>
+    </resources>

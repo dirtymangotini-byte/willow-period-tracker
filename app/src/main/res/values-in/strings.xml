@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">Tindakan ini menghapus semua catatan, riwayat siklus, pengingat, dan pengaturan di ponsel ini. Tidak dapat dibatalkan. Ketik %1$s untuk konfirmasi.</string>
     <string name="start_fresh_confirm">Hapus semuanya</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">Ringkasan untuk dokter</string>
-    <string name="clinician_subtitle">Pilih rentang tanggal, lalu bagikan sebagai teks atau PDF.</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">Ringkasan untuk dokter</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">Pengingat</string>
     <string name="settings_reminders_title">Pengingat yang tenang dan fleksibel</string>

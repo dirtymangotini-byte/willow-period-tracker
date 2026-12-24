@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect sudah tertanam di Android 14 dan lebih baru. Di Android 8 sampai 13, pasang Health Connect dari Play Store, lalu nyalakan sakelarnya lagi. Willow tetap berfungsi tanpanya.</string>
     <string name="set_hc_open_store">Buka Play Store</string>
     <string name="set_enter_passphrase_title">Masukkan frasa sandi cadangan</string>
-    <string name="set_enter_passphrase_text">Ini adalah cadangan Willow yang terenkripsi. Masukkan frasa sandi yang Anda atur saat menyalakan cadangan terenkripsi.</string>
+    <string name="set_enter_passphrase_text">Ini adalah cadangan Willow yang terenkripsi. Masukkan frasa sandi yang ditetapkan untuk cadangan ini. Jika frasa sandi hilang, cadangan tidak dapat dibuka.</string>
     <string name="set_passphrase_label">Frasa sandi</string>
     <string name="set_open_backup">Buka cadangan</string>
     <string name="set_change_pin_title">Ubah PIN kunci aplikasi</string>
@@ -198,7 +198,6 @@
     <string name="more_cycles_sub">Riwayat siklus, rata-rata, dan haid yang lalu.</string>
     <string name="more_patterns_title">Pola</string>
     <string name="more_patterns_sub">Grafik tren dan wawasan siklus.</string>
-    <string name="more_clinician_sub">Linimasa untuk dokter Anda. Bagikan sebagai teks atau PDF.</string>
     <string name="more_learn_title">Belajar</string>
     <string name="more_learn_sub">Artikel kesehatan offline dan panduan.</string>
     <string name="more_help_sub">Jawaban untuk pertanyaan umum.</string>

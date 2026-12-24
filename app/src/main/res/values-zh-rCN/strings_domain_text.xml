@@ -183,58 +183,6 @@
     <string name="dsum_footer_2">也不能用作避孕方法。</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">摘要</string>
-    <string name="clin_section_timeline">时间线（P = 经期日，. = 其他日）</string>
-    <string name="clin_section_symptoms">症状模式</string>
-    <string name="clin_section_insights">周期洞察</string>
-    <string name="clin_section_notes">用户选择的备注</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · 周期长度 %1$d 天</string>
-    <string name="clin_timeline_next_not_in_range"> · 下次经期不在范围内</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="other">经期 %1$s · %2$d 天%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">此日期范围内没有记录的经期。</string>
-    <plurals name="clin_date_range">
-        <item quantity="other">日期范围：%1$s 至 %2$s（%3$d 天）</item>
-    </plurals>
-    <string name="clin_goal_in_app">应用中的目标：%1$s</string>
-    <string name="clin_cycles_complete">范围内完整周期：%1$d</string>
-    <string name="clin_average_cycle_range">范围内平均周期：%1$s 天（最短 %2$d，最长 %3$d，变化 %4$d 天）</string>
-    <string name="clin_period_length_range">范围内经期长度：%1$s 天</string>
-    <string name="clin_not_enough_cycles">此范围内没有足够的完整周期来计算平均值。请至少记录 2 次经期。</string>
-    <string name="clin_avg_cycle_used">用于预测的平均周期：%1$d 天（%2$s）</string>
-    <string name="clin_learned_from_logged">来自已记录周期</string>
-    <string name="clin_app_setting">应用设置</string>
-    <string name="clin_avg_period_used">用于预测的平均经期：%1$d 天</string>
-    <string name="clin_symptoms_days_logged">症状（记录天数）：%1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="other">头痛 %1$d 天</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="other">背痛 %1$d 天</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="other">乳房胀痛 %1$d 天</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="other">睡眠平均 %1$s 小时，共 %2$d 天</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="other">运动平均 %1$d 分钟，共 %2$d 天</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">围绝经期症状：%1$s</string>
-    <string name="clin_no_symptoms_in_range">此范围内没有症状或详细记录字段。</string>
-    <string name="clin_insight_line">%1$s。%2$s（%3$s）</string>
-    <string name="clin_note_line">%1$s：%2$s</string>
-    <string name="clin_no_notes_in_range">此范围内没有备注。</string>
-    <string name="clin_older_periods_not_shown">（未显示更早的经期）</string>
-    <string name="clin_title">Willow 就诊摘要</string>
-    <string name="clin_subtitle">用于全科医生或妇科医生就诊 · %1$s 至 %2$s</string>
-    <string name="clin_footer_1">Willow 中的预测是根据已记录日期做出的估计。它们不是医疗建议，不能用作避孕方法。</string>
-    <string name="clin_footer_2">此摘要由 Willow 在这部手机上生成。没有向任何地方发送数据。</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">截至：%1$s</string>
     <string name="clinic_goal_in_app">应用中的目标：%1$s</string>

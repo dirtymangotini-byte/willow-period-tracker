@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect Android 14 और नए वर्शन में पहले से मौजूद है। Android 8 से 13 पर Health Connect को Play Store से इंस्टॉल करें, फिर स्विच दोबारा चालू करें। Willow इसके बिना भी काम करता रहता है।</string>
     <string name="set_hc_open_store">Play Store खोलें</string>
     <string name="set_enter_passphrase_title">बैकअप पासफ़्रेज़ डालें</string>
-    <string name="set_enter_passphrase_text">यह एक एन्क्रिप्टेड Willow बैकअप है। एन्क्रिप्टेड बैकअप चालू करते समय आपने जो पासफ़्रेज़ सेट किया था, वह डालें।</string>
+    <string name="set_enter_passphrase_text">यह एक एन्क्रिप्टेड Willow बैकअप है। इस बैकअप के लिए सेट किया गया पासफ़्रेज़ डालें। पासफ़्रेज़ खो जाने पर बैकअप नहीं खुल सकता।</string>
     <string name="set_passphrase_label">पासफ़्रेज़</string>
     <string name="set_open_backup">बैकअप खोलें</string>
     <string name="set_change_pin_title">ऐप-लॉक PIN बदलें</string>
@@ -86,7 +86,7 @@
         <item quantity="other">%1$d मिनट दूर</item>
     </plurals>
     <plurals name="set_every_days">
-        <item quantity="one">हर दिन</item>
+        <item quantity="one">हर %1$d दिन</item>
         <item quantity="other">हर %1$d दिन</item>
     </plurals>
     <plurals name="set_daily_logs_count">
@@ -203,7 +203,6 @@
     <string name="more_cycles_sub">साइकिल इतिहास, औसत और पिछले पीरियड।</string>
     <string name="more_patterns_title">पैटर्न</string>
     <string name="more_patterns_sub">रुझान चार्ट और साइकिल की जानकारी।</string>
-    <string name="more_clinician_sub">आपके डॉक्टर के लिए समयरेखा। टेक्स्ट या PDF में शेयर करें।</string>
     <string name="more_learn_title">जानें</string>
     <string name="more_learn_sub">ऑफ़लाइन स्वास्थ्य लेख और गाइड।</string>
     <string name="more_help_sub">आम सवालों के जवाब।</string>

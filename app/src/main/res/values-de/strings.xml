@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">Das löscht jeden Eintrag, jeden Zyklusdatensatz, jede Erinnerung und jede Einstellung auf diesem Telefon. Es kann nicht rückgängig gemacht werden. Gib zur Bestätigung %1$s ein.</string>
     <string name="start_fresh_confirm">Alles löschen</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">Zusammenfassung für die Ärztin oder den Arzt</string>
-    <string name="clinician_subtitle">Wähle einen Zeitraum und teile die Zusammenfassung dann als Text oder PDF.</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">Zusammenfassung für die Ärztin oder den Arzt</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">Erinnerungen</string>
     <string name="settings_reminders_title">Ruhige, flexible Erinnerungen</string>

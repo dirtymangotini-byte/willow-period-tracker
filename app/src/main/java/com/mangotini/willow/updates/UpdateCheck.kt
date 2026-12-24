@@ -146,6 +146,13 @@ object UpdateCheck {
     }
 
     /**
+     * True when the APK is signed by exactly the same set of certificates as the installed app.
+     * An empty set on either side never matches, so a missing signature always fails.
+     */
+    fun signersMatch(apkCertDigests: Set<String>, installedCertDigests: Set<String>): Boolean =
+        apkCertDigests.isNotEmpty() && apkCertDigests == installedCertDigests
+
+    /**
      * True when the release is newer than the installed app. A newer version name is always an
      * update. For the same version name the build number decides: a higher remote build is an
      * update, and the same or a lower remote build is up to date.

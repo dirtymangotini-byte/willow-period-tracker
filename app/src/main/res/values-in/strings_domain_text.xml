@@ -183,58 +183,6 @@
     <string name="dsum_footer_2">dan tidak boleh dipakai sebagai alat kontrasepsi.</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">Ringkasan</string>
-    <string name="clin_section_timeline">Linimasa (P = hari haid, . = hari lain)</string>
-    <string name="clin_section_symptoms">Pola gejala</string>
-    <string name="clin_section_insights">Wawasan siklus</string>
-    <string name="clin_section_notes">Catatan pilihan pengguna</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · panjang siklus %1$d hari</string>
-    <string name="clin_timeline_next_not_in_range"> · haid berikutnya di luar rentang</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="other">Haid %1$s · %2$d hari%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">Tidak ada haid yang dicatat dalam rentang tanggal ini.</string>
-    <plurals name="clin_date_range">
-        <item quantity="other">Rentang tanggal: %1$s sampai %2$s (%3$d hari)</item>
-    </plurals>
-    <string name="clin_goal_in_app">Tujuan di aplikasi: %1$s</string>
-    <string name="clin_cycles_complete">Siklus lengkap dalam rentang: %1$d</string>
-    <string name="clin_average_cycle_range">Rata-rata siklus dalam rentang: %1$s hari (terpendek %2$d, terpanjang %3$d, variasi %4$d hari)</string>
-    <string name="clin_period_length_range">Panjang haid dalam rentang: %1$s hari</string>
-    <string name="clin_not_enough_cycles">Siklus lengkap dalam rentang ini belum cukup untuk dirata-rata. Catat minimal 2 haid.</string>
-    <string name="clin_avg_cycle_used">Rata-rata siklus untuk perkiraan: %1$d hari (%2$s)</string>
-    <string name="clin_learned_from_logged">dipelajari dari siklus yang dicatat</string>
-    <string name="clin_app_setting">pengaturan aplikasi</string>
-    <string name="clin_avg_period_used">Rata-rata haid untuk perkiraan: %1$d hari</string>
-    <string name="clin_symptoms_days_logged">Gejala (hari dicatat): %1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="other">Sakit kepala pada %1$d hari</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="other">Sakit punggung pada %1$d hari</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="other">Payudara sensitif pada %1$d hari</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="other">Rata-rata tidur %1$s jam pada %2$d hari</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="other">Rata-rata olahraga %1$d menit pada %2$d hari</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">Tanda perimenopause: %1$s</string>
-    <string name="clin_no_symptoms_in_range">Tidak ada gejala atau kolom catatan tambahan dalam rentang ini.</string>
-    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
-    <string name="clin_note_line">%1$s: %2$s</string>
-    <string name="clin_no_notes_in_range">Tidak ada catatan dalam rentang ini.</string>
-    <string name="clin_older_periods_not_shown">(haid lama tidak ditampilkan)</string>
-    <string name="clin_title">Ringkasan dokter Willow</string>
-    <string name="clin_subtitle">Untuk janji temu dokter umum atau dokter kandungan · %1$s sampai %2$s</string>
-    <string name="clin_footer_1">Perkiraan di Willow berdasarkan tanggal yang dicatat. Bukan saran medis dan tidak boleh dipakai sebagai alat kontrasepsi.</string>
-    <string name="clin_footer_2">Ringkasan ini dibuat di ponsel oleh Willow. Tidak ada data yang dikirim ke mana pun.</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">Per: %1$s</string>
     <string name="clinic_goal_in_app">Tujuan di aplikasi: %1$s</string>

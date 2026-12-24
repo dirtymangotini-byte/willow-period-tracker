@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">Cela supprime toutes les notes, tous les cycles, tous les rappels et tous les réglages de ce téléphone. C’est irréversible. Tapez %1$s pour confirmer.</string>
     <string name="start_fresh_confirm">Tout effacer</string>
     <!-- Clinician summary -->
-    <string name="clinician_title">Résumé pour le médecin</string>
-    <string name="clinician_subtitle">Choisissez une période, puis partagez-la en texte ou en PDF.</string>
     <!-- Patterns / clinician links -->
-    <string name="patterns_clinician_button">Résumé pour le médecin</string>
     <!-- Settings cards (batch 3) -->
     <string name="settings_reminders_label">Rappels</string>
     <string name="settings_reminders_title">Des rappels discrets et souples</string>

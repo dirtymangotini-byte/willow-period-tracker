@@ -33,8 +33,6 @@ import com.mangotini.willow.domain.HygieneProduct
 import com.mangotini.willow.domain.HygieneReminder
 import com.mangotini.willow.domain.PillMark
 import com.mangotini.willow.domain.PillPack
-import com.mangotini.willow.domain.ClinicianSummary
-import com.mangotini.willow.domain.ClinicianSummaryData
 import com.mangotini.willow.domain.CyclePrediction
 import com.mangotini.willow.domain.CustomEntry
 import com.mangotini.willow.domain.CustomKind
@@ -556,21 +554,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // ---------------------------------------------------------------- Clinician summary and diagnostics
-
-    fun clinicianSummary(from: LocalDate, to: LocalDate, includeNotes: Boolean): ClinicianSummaryData? {
-        val current = state.value
-        val prediction = current.prediction ?: return null
-        return ClinicianSummary.build(
-            goal = current.profile.goal,
-            prediction = prediction,
-            logs = current.logs.values.toList(),
-            from = from,
-            to = to,
-            includeNotes = includeNotes,
-            hideGendered = current.privacy.hideGenderedWords
-        )
-    }
+    // ---------------------------------------------------------------- Clinic summary and diagnostics
 
     /** Plain diagnostics text for the Diagnostics screen. It contains no cycle details. */
     fun diagnosticsText(): String {
@@ -1169,12 +1153,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(downloading = true, message = AppStrings.get(R.string.vm_update_downloading))
             }
             when (val result = updates.downloadApk(info.apkUrl)) {
-                is UpdateResult.Ok -> updateFlow.update {
-                    it.copy(
-                        downloading = false,
-                        downloadedPath = result.value.absolutePath,
-                        message = AppStrings.get(R.string.vm_update_downloaded)
-                    )
+                is UpdateResult.Ok -> {
+                    // Check the signature and version before the Install button is offered.
+                    when (val check = updates.installCheck(result.value)) {
+                        is UpdateResult.Ok -> updateFlow.update {
+                            it.copy(
+                                downloading = false,
+                                downloadedPath = result.value.absolutePath,
+                                message = AppStrings.get(R.string.vm_update_downloaded)
+                            )
+                        }
+                        is UpdateResult.Error -> {
+                            runCatching { result.value.delete() }
+                            updateFlow.update {
+                                it.copy(downloading = false, downloadedPath = null, message = check.message)
+                            }
+                        }
+                    }
                 }
                 is UpdateResult.Error -> updateFlow.update {
                     it.copy(downloading = false, message = result.message)

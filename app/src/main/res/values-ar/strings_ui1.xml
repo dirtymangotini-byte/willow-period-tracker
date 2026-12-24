@@ -181,27 +181,4 @@
     <string name="healthrat_title">لماذا تستخدم Willow Health Connect</string>
     <string name="healthrat_intro">تطلب Willow الوصول إلى Health Connect فقط عندما تشغّل المفتاح في الإعدادات. هذه أنواع البيانات التي تقرأها وتكتبها، وما يُستخدم فيه كل نوع.</string>
     <!-- Clinician summary screen -->
-    <string name="clinscreen_date_range">نطاق التاريخ</string>
-    <string name="clinscreen_from">من</string>
-    <string name="clinscreen_to">إلى</string>
-    <string name="clinscreen_3_months">3 أشهر</string>
-    <string name="clinscreen_6_months">6 أشهر</string>
-    <string name="clinscreen_12_months">12 شهرًا</string>
-    <string name="clinscreen_include_notes">تضمين ملاحظاتي</string>
-    <string name="clinscreen_include_notes_sub">تُضاف الملاحظات فقط عندما تشغّل هذا.</string>
-    <string name="clinscreen_not_enough_title">لا توجد بيانات كافية بعد</string>
-    <string name="clinscreen_not_enough_body">سجّل بضعة أيام أولًا، ثم عُد لإنشاء ملخص لطبيبك.</string>
-    <string name="clinscreen_share">مشاركة</string>
-    <string name="clinscreen_share_text_title">مشاركة كنص</string>
-    <string name="clinscreen_share_text_sub">يرسل الملخص نصًا بسيطًا عبر قائمة المشاركة.</string>
-    <string name="clinscreen_share_subject">ملخص Willow للطبيب</string>
-    <string name="clinscreen_share_chooser">مشاركة الملخص الطبي</string>
-    <string name="clinscreen_share_sheet_failed">تعذر فتح قائمة المشاركة</string>
-    <string name="clinscreen_share_text_button">مشاركة النص</string>
-    <string name="clinscreen_pdf_failed">تعذر إنشاء PDF</string>
-    <string name="clinscreen_share_pdf_button">مشاركة PDF</string>
-    <string name="clinscreen_preview">معاينة</string>
-    <string name="clinscreen_picker_from">يبدأ الملخص في</string>
-    <string name="clinscreen_picker_to">ينتهي الملخص في</string>
-    <string name="clinscreen_change_date">تغيير تاريخ %1$s</string>
-</resources>
+    </resources>

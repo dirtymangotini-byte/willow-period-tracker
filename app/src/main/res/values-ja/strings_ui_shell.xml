@@ -11,27 +11,4 @@
     <string name="healthrat_title">WillowがHealth Connectを使う理由</string>
     <string name="healthrat_intro">Willowは設定でスイッチをオンにしたときだけHealth Connectへのアクセスを求めます。読み書きするデータの種類と、それぞれの用途は次のとおりです。</string>
     <!-- Clinician summary screen -->
-    <string name="clinscreen_date_range">期間</string>
-    <string name="clinscreen_from">開始</string>
-    <string name="clinscreen_to">終了</string>
-    <string name="clinscreen_3_months">3か月</string>
-    <string name="clinscreen_6_months">6か月</string>
-    <string name="clinscreen_12_months">12か月</string>
-    <string name="clinscreen_include_notes">メモを含める</string>
-    <string name="clinscreen_include_notes_sub">メモはオンにしたときだけ追加されます。</string>
-    <string name="clinscreen_not_enough_title">データがまだ足りません</string>
-    <string name="clinscreen_not_enough_body">まず数日分を記録してから、医師向けのサマリーを作りに戻ってきてください。</string>
-    <string name="clinscreen_share">共有</string>
-    <string name="clinscreen_share_text_title">テキストとして共有</string>
-    <string name="clinscreen_share_text_sub">共有シートからプレーンテキストとしてサマリーを送ります。</string>
-    <string name="clinscreen_share_subject">Willow 診察用サマリー</string>
-    <string name="clinscreen_share_chooser">診察用サマリーを共有</string>
-    <string name="clinscreen_share_sheet_failed">共有シートを開けませんでした</string>
-    <string name="clinscreen_share_text_button">テキストを共有</string>
-    <string name="clinscreen_pdf_failed">PDFを作成できませんでした</string>
-    <string name="clinscreen_share_pdf_button">PDFを共有</string>
-    <string name="clinscreen_preview">プレビュー</string>
-    <string name="clinscreen_picker_from">サマリーの開始日</string>
-    <string name="clinscreen_picker_to">サマリーの終了日</string>
-    <string name="clinscreen_change_date">%1$sを変更</string>
-</resources>
+    </resources>

@@ -174,6 +174,16 @@ class UpdateCheckTest {
     }
 
     @Test
+    fun signersMatch_requiresTheSameNonEmptyCertificateSet() {
+        val installed = setOf("certA")
+        assertTrue(UpdateCheck.signersMatch(setOf("certA"), installed))
+        assertFalse("A different signing key must be refused", UpdateCheck.signersMatch(setOf("certB"), installed))
+        assertFalse("An unsigned APK must be refused", UpdateCheck.signersMatch(emptySet(), installed))
+        assertFalse("A missing installed signature must be refused", UpdateCheck.signersMatch(setOf("certA"), emptySet()))
+        assertFalse(UpdateCheck.signersMatch(setOf("certA", "certB"), installed))
+    }
+
+    @Test
     fun compareVersions_handlesDifferentLengthsAndLeadingV() {
         assertTrue(UpdateCheck.compareVersions("1.10.0", "1.9.0") > 0)
         assertTrue(UpdateCheck.compareVersions("v1.2", "1.2.0") == 0)

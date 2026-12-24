@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">Bu yedek Willow\'un daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar deneyin.</string>
     <string name="backup_enc_damaged">Bu yedek dosyası hasarlı ve açılamıyor.</string>
     <string name="backup_enc_wrong_passphrase">Bu parola yedeği açmadı veya dosya değiştirildi. Parolayı kontrol edip tekrar deneyin.</string>
+    <string name="backup_enc_save_button">Şifreli yedek kaydet</string>
+    <string name="backup_enc_save_note">Şifreli yedek kaydet, seçtiğiniz bir yerde (örneğin bulut sürücüsü veya hafıza kartı) kilitli bir .willowbackup dosyası oluşturur. İçindeki her şey şifrelenir: kayıtlar, döngü ayarları, hatırlatıcılar, hamilelik tarihleri, hap paketi, doğum kontrolü ve hijyen hatırlatıcıları. Dosya adı ve tarih gizlenmez. Parolayı kaybederseniz yedek açılamaz ve Willow onu kurtaramaz.</string>
+    <string name="backup_enc_dialog_title">Bu dosya için bir parola belirleyin</string>
+    <string name="backup_enc_dialog_text">Yedek dosyasının tamamı bu parolayla kilitlenir. İçinde kayıtlarınız, döngü ayarlarınız, hatırlatıcılarınız, hamilelik tarihleriniz, hap paketiniz, doğum kontrolü ve hijyen hatırlatıcılarınız bulunur. Onu yalnızca bu parola açar. Parolayı kaybederseniz yedek açılamaz ve Willow onu kurtaramaz. Güvenli bir yere yazın.</string>
+    <string name="backup_enc_save_confirm">Kaydedilecek yeri seçin</string>
+    <string name="backup_enc_saved">Şifreli yedek kaydedildi</string>
+    <string name="update_signature_refused">Willow bu güncellemeyi sunmadı çünkü indirilen APK bu telefondaki uygulamayla aynı anahtarla imzalanmamış. Eski Willow uygulamasını bir kez kaldırın, ardından APK uygulamasını yeniden yükleyin. Kaldırma işlemi yerel kayıtları ve ayarları siler. Önce bir yedek kaydedin.</string>
+    <string name="update_cannot_verify">Willow indirilen güncellemenin imzasını doğrulayamadı, bu yüzden yükleyici açılmadı. Tekrar deneyin veya APK uygulamasını GitHub sürümler sayfasından indirin.</string>
 </resources>

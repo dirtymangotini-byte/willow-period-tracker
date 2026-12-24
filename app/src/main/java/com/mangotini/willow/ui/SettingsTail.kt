@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Star
@@ -104,6 +105,7 @@ internal fun LazyListScope.settingsTailItems(
     doShareCsv: (String, String) -> Unit,
     doShareClinicPdf: () -> Unit,
     doShareLatestAutoBackup: () -> Unit,
+    doSaveEncryptedBackup: () -> Unit,
     doAskNotificationPermission: () -> Unit,
     onOpenImport: () -> Unit,
     onOpenLearn: () -> Unit,
@@ -430,6 +432,15 @@ internal fun LazyListScope.settingsTailItems(
                     Text(stringResource(R.string.settail_save_backup))
                 }
                 OutlinedButton(
+                    onClick = { doSaveEncryptedBackup() },
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
+                ) {
+                    Icon(Icons.Rounded.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.backup_enc_save_button))
+                }
+                OutlinedButton(
                     onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) },
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp)
@@ -440,6 +451,12 @@ internal fun LazyListScope.settingsTailItems(
                 }
                 Text(
                     text = stringResource(R.string.settail_backup_short),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Text(
+                    text = stringResource(R.string.backup_enc_save_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 8.dp)

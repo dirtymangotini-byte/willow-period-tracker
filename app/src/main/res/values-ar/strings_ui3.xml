@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect مدمج في Android 14 والأحدث. في Android 8 إلى 13، ثبّت Health Connect من متجر Play ثم شغّل المفتاح مجددًا. تستمر Willow في العمل بدونه.</string>
     <string name="set_hc_open_store">فتح متجر Play</string>
     <string name="set_enter_passphrase_title">أدخل عبارة مرور النسخة الاحتياطية</string>
-    <string name="set_enter_passphrase_text">هذه نسخة احتياطية مشفرة من Willow. أدخل عبارة المرور التي ضبطتها عند تشغيل النسخ الاحتياطي المشفر.</string>
+    <string name="set_enter_passphrase_text">هذه نسخة احتياطية مشفرة من Willow. أدخل عبارة المرور المحددة لهذه النسخة. إذا فُقدت عبارة المرور، لا يمكن فتح النسخة الاحتياطية.</string>
     <string name="set_passphrase_label">عبارة المرور</string>
     <string name="set_open_backup">فتح النسخة الاحتياطية</string>
     <string name="set_change_pin_title">تغيير رمز PIN لقفل التطبيق</string>
@@ -223,7 +223,6 @@
     <string name="more_cycles_sub">تاريخ الدورات والمتوسطات والدورات السابقة.</string>
     <string name="more_patterns_title">الأنماط</string>
     <string name="more_patterns_sub">رسوم الاتجاهات ورؤى الدورات.</string>
-    <string name="more_clinician_sub">خط زمني لطبيبك. شاركه كنص أو PDF.</string>
     <string name="more_learn_title">تعلّم</string>
     <string name="more_learn_sub">مقالات صحية دون اتصال والدليل.</string>
     <string name="more_help_sub">إجابات للأسئلة الشائعة.</string>
@@ -295,4 +294,12 @@
     <string name="update_download_connection">تعذر تنزيل التحديث. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
     <string name="update_installer_failed">تعذر على Android فتح المثبّت. حاول مرة أخرى.</string>
     <string name="update_new_version_ready">إصدار جديد من Willow جاهز.</string>
+    <string name="backup_enc_save_button">حفظ نسخة احتياطية مشفرة</string>
+    <string name="backup_enc_save_note">يُنشئ حفظ النسخة الاحتياطية المشفرة ملف .willowbackup مقفلاً في المكان الذي تختاره، مثل مساحة سحابية أو بطاقة ذاكرة. كل ما فيه مشفر: السجلات وإعدادات الدورة والتذكيرات وتواريخ الحمل وعبوة الحبوب ومنع الحمل وتذكيرات النظافة. اسم الملف وتاريخه غير مخفيين. إذا فقدت عبارة المرور، لا يمكن فتح النسخة الاحتياطية ولا يمكن لـ Willow استعادتها.</string>
+    <string name="backup_enc_dialog_title">اختر عبارة مرور لهذا الملف</string>
+    <string name="backup_enc_dialog_text">ملف النسخة الاحتياطية كله مقفل بعبارة المرور هذه. يحتوي على سجلاتك وإعدادات دورتك وتذكيراتك وتواريخ حملك وعبوة الحبوب ومنع الحمل وتذكيرات النظافة. لا يفتحه إلا عبارة المرور هذه. إذا فقدت عبارة المرور، لا يمكن فتح النسخة الاحتياطية ولا يمكن لـ Willow استعادتها. اكتبها في مكان آمن.</string>
+    <string name="backup_enc_save_confirm">اختر مكان الحفظ</string>
+    <string name="backup_enc_saved">تم حفظ النسخة الاحتياطية المشفرة</string>
+    <string name="update_signature_refused">لم يعرض Willow هذا التحديث لأن ملف APK الذي تم تنزيله غير موقّع بالمفتاح نفسه المستخدم في التطبيق على هذا الهاتف. أزل تثبيت Willow القديم مرة واحدة ثم ثبّت ملف APK مرة أخرى. إزالة التثبيت تحذف السجلات والإعدادات المحلية. احفظ نسخة احتياطية أولاً.</string>
+    <string name="update_cannot_verify">لم يتمكن Willow من التحقق من توقيع التحديث الذي تم تنزيله، لذلك لم يُفتح المثبّت. حاول مرة أخرى أو نزّل ملف APK من صفحة الإصدارات على GitHub.</string>
 </resources>

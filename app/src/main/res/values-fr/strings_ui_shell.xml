@@ -11,27 +11,4 @@
     <string name="healthrat_title">Pourquoi Willow utilise Health Connect</string>
     <string name="healthrat_intro">Willow ne demande l’accès à Health Connect que lorsque vous activez l’interrupteur dans les réglages. Voici les types de données qu’elle lit et écrit, et leur utilisation.</string>
     <!-- Clinician summary screen -->
-    <string name="clinscreen_date_range">Période</string>
-    <string name="clinscreen_from">Du</string>
-    <string name="clinscreen_to">Au</string>
-    <string name="clinscreen_3_months">3 mois</string>
-    <string name="clinscreen_6_months">6 mois</string>
-    <string name="clinscreen_12_months">12 mois</string>
-    <string name="clinscreen_include_notes">Inclure mes notes</string>
-    <string name="clinscreen_include_notes_sub">Les notes ne sont ajoutées que si vous activez cette option.</string>
-    <string name="clinscreen_not_enough_title">Pas encore assez de données</string>
-    <string name="clinscreen_not_enough_body">Notez d’abord quelques jours, puis revenez pour préparer un résumé pour votre médecin.</string>
-    <string name="clinscreen_share">Partager</string>
-    <string name="clinscreen_share_text_title">Partager en texte</string>
-    <string name="clinscreen_share_text_sub">Envoie le résumé en texte simple via le menu de partage.</string>
-    <string name="clinscreen_share_subject">Résumé Willow pour le médecin</string>
-    <string name="clinscreen_share_chooser">Partager le résumé pour le médecin</string>
-    <string name="clinscreen_share_sheet_failed">Impossible d’ouvrir le menu de partage</string>
-    <string name="clinscreen_share_text_button">Partager en texte</string>
-    <string name="clinscreen_pdf_failed">Impossible de créer le PDF</string>
-    <string name="clinscreen_share_pdf_button">Partager en PDF</string>
-    <string name="clinscreen_preview">Aperçu</string>
-    <string name="clinscreen_picker_from">Le résumé commence le</string>
-    <string name="clinscreen_picker_to">Le résumé se termine le</string>
-    <string name="clinscreen_change_date">Modifier la date de %1$s</string>
-</resources>
+    </resources>

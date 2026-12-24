@@ -205,7 +205,7 @@
     <string name="help_identity_answer">进入设置、身份与措辞。你可以选择她/她的、他/他的、TA/TA的或普通的\"你\"风格，隐藏带性别的词，并说明是谁在记录（你自己的周期、伴侣、使用激素后，或手术后或绝经后）。这个选择会改变\"今天\"、学习、诊所摘要和通知中的措辞。</string>
     <string name="help_identity_keywords">代词 性别 身份 措辞 包容 她 他 TA 伴侣 激素 手术 绝经</string>
     <string name="help_clinic_question">如何为全科医生制作摘要？</string>
-    <string name="help_clinic_answer">打开周期、规律，然后就诊摘要。选择日期范围，选择是否包含备注，然后以文本或一页 PDF 分享。文件在手机上生成，只有你分享时才会离开手机。</string>
+    <string name="help_clinic_answer">打开设置，进入数据与备份，然后选择分享与导出，再选择诊所 PDF。Willow 会在手机上生成一页 PDF，包含你的周期记录、平均值、症状和备注。在你分享之前，不会发送任何内容。</string>
     <string name="help_clinic_keywords">诊所 全科医生 医生 预约 pdf 摘要 报告 分享 时间线</string>
     <string name="help_simple_question">什么是简洁模式？</string>
     <string name="help_simple_answer">简洁模式让文字更大，\"今天\"显示的卡片更少，并让快速记录只保留经量。额外屏幕集中在一个\"更多\"按钮后。可在设置中打开或关闭。两种模式下你的数据相同。</string>

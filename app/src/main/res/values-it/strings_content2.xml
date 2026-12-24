@@ -26,7 +26,7 @@
     <string name="help_identity_answer">Vai su Impostazioni, Identità e formulazione. Puoi scegliere lei/lui/loro o uno stile neutro con \"tu\", nascondere parole di genere e indicare chi sta tracciando (il tuo ciclo, un partner, dopo ormoni o dopo un intervento o la menopausa). La scelta cambia il testo in Oggi, in Impara, nel riepilogo per il medico e nelle notifiche.</string>
     <string name="help_identity_keywords">pronomi genere identità formulazione inclusivo lei lui loro partner ormoni intervento menopausa</string>
     <string name="help_clinic_question">Come creo un riepilogo per il mio medico?</string>
-    <string name="help_clinic_answer">Apri Cicli, Schemi, poi Riepilogo per il medico. Scegli un intervallo di date, decidi se includere le note, poi condividilo come testo o come PDF di una pagina. Il file è creato sul telefono e lo lascia solo quando lo condividi.</string>
+    <string name="help_clinic_answer">Apri Impostazioni, Dati e backup, poi Condividi ed esporta, poi PDF per il medico. Willow crea sul telefono un PDF di una pagina con la cronologia dei cicli, le medie, i sintomi e le note. Niente viene inviato finché non lo condividi.</string>
     <string name="help_clinic_keywords">riepilogo medico dottore appuntamento pdf sintesi referto condividi cronologia</string>
     <string name="help_simple_question">Cos\'è la modalità semplice?</string>
     <string name="help_simple_answer">La modalità semplice ingrandisce il testo, mostra meno schede in Oggi e limita il registro rapido al solo flusso. Le schermate extra sono dietro un unico pulsante Altro. Attivala o disattivala nelle Impostazioni. I tuoi dati sono uguali in entrambe le modalità.</string>

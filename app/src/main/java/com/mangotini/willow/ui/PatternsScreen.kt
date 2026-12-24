@@ -77,7 +77,6 @@ fun PatternsScreen(
     logs: List<DayLog>,
     prediction: CyclePrediction,
     onBack: () -> Unit,
-    onOpenClinicianSummary: () -> Unit = {},
     customEntries: List<CustomEntry> = emptyList()
 ) {
     val report = remember(logs, prediction) { PatternsFindings.build(prediction, logs) }
@@ -463,16 +462,6 @@ fun PatternsScreen(
                 if (hasWeight) {
                     item { WeightChart(logs = logs) }
                 }
-            }
-        }
-
-        // ------------------------------------------------------------------ Clinician summary link
-        item {
-            WillowCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp)) {
-                WillowRow(
-                    title = stringResource(R.string.patterns_clinician_button),
-                    onClick = onOpenClinicianSummary
-                )
             }
         }
 

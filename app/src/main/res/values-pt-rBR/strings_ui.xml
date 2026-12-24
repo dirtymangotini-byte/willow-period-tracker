@@ -299,7 +299,7 @@
     <string name="set_hc_missing_text">O Health Connect vem integrado no Android 14 e mais novo. Do Android 8 ao 13, instale o Health Connect pela Play Store e ative o botão de novo. O Willow continua funcionando sem ele.</string>
     <string name="set_hc_open_store">Abrir Play Store</string>
     <string name="set_enter_passphrase_title">Digite a frase-senha do backup</string>
-    <string name="set_enter_passphrase_text">Este é um backup criptografado do Willow. Digite a frase-senha que você definiu ao ativar o backup criptografado.</string>
+    <string name="set_enter_passphrase_text">Este é um backup criptografado do Willow. Digite a frase-senha definida para este backup. Se a frase-senha for perdida, o backup não pode ser aberto.</string>
     <string name="set_passphrase_label">Frase-senha</string>
     <string name="set_open_backup">Abrir backup</string>
     <string name="set_change_pin_title">Alterar PIN de bloqueio do app</string>
@@ -352,7 +352,7 @@
         <item quantity="other">%1$d min longe</item>
     </plurals>
     <plurals name="set_every_days">
-        <item quantity="one">Todos os dias</item>
+        <item quantity="one">A cada %1$d dia</item>
         <item quantity="many">A cada %1$d dias</item>
         <item quantity="other">A cada %1$d dias</item>
     </plurals>
@@ -467,7 +467,6 @@
     <string name="more_cycles_sub">Histórico de ciclos, médias e menstruações passadas.</string>
     <string name="more_patterns_title">Padrões</string>
     <string name="more_patterns_sub">Gráficos de tendência e insights do ciclo.</string>
-    <string name="more_clinician_sub">Uma linha do tempo para seu médico. Compartilhe como texto ou PDF.</string>
     <string name="more_learn_title">Aprender</string>
     <string name="more_learn_sub">Artigos de saúde offline e o guia.</string>
     <string name="more_help_sub">Respostas para perguntas comuns.</string>
@@ -521,4 +520,12 @@
     <string name="update_download_connection">Não foi possível baixar a atualização. Verifique sua conexão com a internet e tente de novo.</string>
     <string name="update_installer_failed">O Android não conseguiu abrir o instalador. Tente de novo.</string>
     <string name="update_new_version_ready">Uma nova versão do Willow está pronta.</string>
+    <string name="backup_enc_save_button">Salvar backup criptografado</string>
+    <string name="backup_enc_save_note">Salvar backup criptografado cria um arquivo .willowbackup bloqueado no local que você escolher, como uma nuvem ou um cartão de memória. Todo o conteúdo é criptografado: registros, configurações do ciclo, lembretes, datas de gravidez, pílula, contracepção e lembretes de higiene. O nome e a data do arquivo não ficam ocultos. Se você perder a frase-senha, o backup não pode ser aberto e o Willow não pode recuperá-la.</string>
+    <string name="backup_enc_dialog_title">Escolha uma frase-senha para este arquivo</string>
+    <string name="backup_enc_dialog_text">Todo o arquivo de backup é bloqueado com esta frase-senha. Ele guarda seus registros, configurações do ciclo, lembretes, datas de gravidez, pílula, contracepção e lembretes de higiene. Só esta frase-senha o abre. Se você perder a frase-senha, o backup não pode ser aberto e o Willow não pode recuperá-la. Anote-a em um lugar seguro.</string>
+    <string name="backup_enc_save_confirm">Escolher onde salvar</string>
+    <string name="backup_enc_saved">Backup criptografado salvo</string>
+    <string name="update_signature_refused">O Willow não ofereceu esta atualização porque o APK baixado não está assinado com a mesma chave do aplicativo neste celular. Desinstale o Willow antigo uma vez e instale o APK novamente. Desinstalar apaga os registros e configurações locais. Salve um backup antes.</string>
+    <string name="update_cannot_verify">O Willow não conseguiu verificar a assinatura da atualização baixada, por isso o instalador não foi aberto. Tente de novo ou baixe o APK na página de versões do GitHub.</string>
 </resources>

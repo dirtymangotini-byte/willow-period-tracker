@@ -8,4 +8,12 @@
     <string name="backup_enc_newer_version">Questo backup è stato creato da una versione più recente di Willow. Aggiorna l\'app e riprova.</string>
     <string name="backup_enc_damaged">Questo file di backup è danneggiato e non può essere aperto.</string>
     <string name="backup_enc_wrong_passphrase">Quella passphrase non ha aperto il backup oppure il file è stato modificato. Controlla la passphrase e riprova.</string>
+    <string name="backup_enc_save_button">Salva backup cifrato</string>
+    <string name="backup_enc_save_note">Salva backup cifrato crea un file .willowbackup bloccato nel luogo che scegli, come un cloud o una scheda di memoria. Tutto il contenuto è cifrato: registrazioni, impostazioni del ciclo, promemoria, date di gravidanza, confezione di pillole, contraccezione e promemoria per l\'igiene. Il nome e la data del file non sono nascosti. Se perdi la frase d\'accesso, il backup non può essere aperto e Willow non può recuperarla.</string>
+    <string name="backup_enc_dialog_title">Imposta una frase d\'accesso per questo file</string>
+    <string name="backup_enc_dialog_text">L\'intero file di backup è bloccato con questa frase d\'accesso. Contiene le tue registrazioni, impostazioni del ciclo, promemoria, date di gravidanza, confezione di pillole, contraccezione e promemoria per l\'igiene. Solo questa frase d\'accesso lo apre. Se perdi la frase d\'accesso, il backup non può essere aperto e Willow non può recuperarla. Annotala in un posto sicuro.</string>
+    <string name="backup_enc_save_confirm">Scegli dove salvare</string>
+    <string name="backup_enc_saved">Backup cifrato salvato</string>
+    <string name="update_signature_refused">Willow non ha offerto questo aggiornamento perché l\'APK scaricato non è firmato con la stessa chiave dell\'app su questo telefono. Disinstalla una volta la vecchia versione di Willow, poi installa di nuovo l\'APK. La disinstallazione elimina registrazioni e impostazioni locali. Salva prima un backup.</string>
+    <string name="update_cannot_verify">Willow non è riuscito a verificare la firma dell\'aggiornamento scaricato, quindi l\'installer non è stato aperto. Riprova o scarica l\'APK dalla pagina delle release su GitHub.</string>
 </resources>

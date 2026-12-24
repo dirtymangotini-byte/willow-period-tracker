@@ -11,27 +11,4 @@
     <string name="healthrat_title">Willow Health Connect क्यों इस्तेमाल करता है</string>
     <string name="healthrat_intro">Willow सेटिंग्स में स्विच चालू करने पर ही Health Connect की अनुमति माँगता है। ये वे डेटा प्रकार हैं जिन्हें यह पढ़ता और लिखता है, और हर एक का उपयोग।</string>
     <!-- Clinician summary screen -->
-    <string name="clinscreen_date_range">तारीख़ की सीमा</string>
-    <string name="clinscreen_from">से</string>
-    <string name="clinscreen_to">तक</string>
-    <string name="clinscreen_3_months">3 महीने</string>
-    <string name="clinscreen_6_months">6 महीने</string>
-    <string name="clinscreen_12_months">12 महीने</string>
-    <string name="clinscreen_include_notes">मेरे नोट्स शामिल करें</string>
-    <string name="clinscreen_include_notes_sub">नोट्स तभी जुड़ते हैं जब आप इसे चालू करते हैं।</string>
-    <string name="clinscreen_not_enough_title">अभी पर्याप्त डेटा नहीं है</string>
-    <string name="clinscreen_not_enough_body">पहले कुछ दिन लॉग करें, फिर अपने डॉक्टर के लिए सारांश बनाने आएँ।</string>
-    <string name="clinscreen_share">शेयर करें</string>
-    <string name="clinscreen_share_text_title">टेक्स्ट के रूप में शेयर करें</string>
-    <string name="clinscreen_share_text_sub">सारांश को सादे टेक्स्ट के रूप में शेयर शीट से भेजता है।</string>
-    <string name="clinscreen_share_subject">Willow क्लिनिशियन सारांश</string>
-    <string name="clinscreen_share_chooser">क्लिनिशियन सारांश शेयर करें</string>
-    <string name="clinscreen_share_sheet_failed">शेयर शीट नहीं खुल सकी</string>
-    <string name="clinscreen_share_text_button">टेक्स्ट शेयर करें</string>
-    <string name="clinscreen_pdf_failed">PDF नहीं बन सकी</string>
-    <string name="clinscreen_share_pdf_button">PDF शेयर करें</string>
-    <string name="clinscreen_preview">झलक</string>
-    <string name="clinscreen_picker_from">सारांश की शुरुआत</string>
-    <string name="clinscreen_picker_to">सारांश का अंत</string>
-    <string name="clinscreen_change_date">%1$s की तारीख़ बदलें</string>
-</resources>
+    </resources>

@@ -192,65 +192,6 @@
     <string name="dsum_footer_2">ve doğum kontrol yöntemi olarak kullanılmamalıdır.</string>
 
     <!-- ClinicianSummary -->
-    <string name="clin_section_summary">Özet</string>
-    <string name="clin_section_timeline">Zaman çizelgesi (P = adet günü, . = diğer gün)</string>
-    <string name="clin_section_symptoms">Belirti örüntüleri</string>
-    <string name="clin_section_insights">Döngü içgörüleri</string>
-    <string name="clin_section_notes">Kullanıcının seçtiği notlar</string>
-    <string name="clin_range_short_full">%1$s - %2$s</string>
-    <string name="clin_timeline_cycle_length"> · döngü uzunluğu %1$d gün</string>
-    <string name="clin_timeline_next_not_in_range"> · sonraki adet aralıkta değil</string>
-    <plurals name="clin_timeline_line">
-        <item quantity="one">Adet %1$s · %2$d gün%3$s</item>
-        <item quantity="other">Adet %1$s · %2$d gün%3$s</item>
-    </plurals>
-    <string name="clin_timeline_bar">  %1$s</string>
-    <string name="clin_no_periods_in_range">Bu tarih aralığında adet kaydedilmedi.</string>
-    <plurals name="clin_date_range">
-        <item quantity="one">Tarih aralığı: %1$s ile %2$s arası (%3$d gün)</item>
-        <item quantity="other">Tarih aralığı: %1$s ile %2$s arası (%3$d gün)</item>
-    </plurals>
-    <string name="clin_goal_in_app">Uygulamadaki hedef: %1$s</string>
-    <string name="clin_cycles_complete">Aralıkta tamamlanan döngüler: %1$d</string>
-    <string name="clin_average_cycle_range">Aralıktaki ortalama döngü: %1$s gün (en kısa %2$d, en uzun %3$d, değişim %4$d gün)</string>
-    <string name="clin_period_length_range">Aralıktaki adet uzunluğu: %1$s gün</string>
-    <string name="clin_not_enough_cycles">Bu aralıkta ortalamasını almak için yeterli tamamlanmış döngü yok. En az 2 adet kaydedin.</string>
-    <string name="clin_avg_cycle_used">Tahminler için kullanılan ortalama döngü: %1$d gün (%2$s)</string>
-    <string name="clin_learned_from_logged">kayıtlı döngülerden öğrenildi</string>
-    <string name="clin_app_setting">uygulama ayarı</string>
-    <string name="clin_avg_period_used">Tahminler için kullanılan ortalama adet: %1$d gün</string>
-    <string name="clin_symptoms_days_logged">Belirtiler (kayıtlı gün): %1$s</string>
-    <plurals name="clin_headache_days">
-        <item quantity="one">Baş ağrısı %1$d gün</item>
-        <item quantity="other">Baş ağrısı %1$d gün</item>
-    </plurals>
-    <plurals name="clin_back_pain_days">
-        <item quantity="one">Sırt ağrısı %1$d gün</item>
-        <item quantity="other">Sırt ağrısı %1$d gün</item>
-    </plurals>
-    <plurals name="clin_breast_tenderness_days">
-        <item quantity="one">Meme hassasiyeti %1$d gün</item>
-        <item quantity="other">Meme hassasiyeti %1$d gün</item>
-    </plurals>
-    <plurals name="clin_sleep_average">
-        <item quantity="one">Ortalama uyku %2$d günde %1$s saat</item>
-        <item quantity="other">Ortalama uyku %2$d günde %1$s saat</item>
-    </plurals>
-    <plurals name="clin_exercise_average">
-        <item quantity="one">Ortalama egzersiz %2$d günde %1$d dakika</item>
-        <item quantity="other">Ortalama egzersiz %2$d günde %1$d dakika</item>
-    </plurals>
-    <string name="clin_perimenopause_signs">Perimenopoz belirtileri: %1$s</string>
-    <string name="clin_no_symptoms_in_range">Bu aralıkta belirti veya ayrıntılı kayıt alanı yok.</string>
-    <string name="clin_insight_line">%1$s. %2$s (%3$s)</string>
-    <string name="clin_note_line">%1$s: %2$s</string>
-    <string name="clin_no_notes_in_range">Bu aralıkta not yok.</string>
-    <string name="clin_older_periods_not_shown">(daha eski adetler gösterilmiyor)</string>
-    <string name="clin_title">Willow klinisyen özeti</string>
-    <string name="clin_subtitle">Hekim veya kadın doğum uzmanı randevusu için · %1$s ile %2$s arası</string>
-    <string name="clin_footer_1">Willow\'daki tahminler kayıtlı tarihlere dayalı tahminlerdir. Tıbbi tavsiye değildir ve doğum kontrol yöntemi olarak kullanılmamalıdır.</string>
-    <string name="clin_footer_2">Bu özet telefonda Willow tarafından oluşturuldu. Hiçbir veri hiçbir yere gönderilmedi.</string>
-
     <!-- ClinicSummary -->
     <string name="clinic_as_of">Tarih itibarıyla: %1$s</string>
     <string name="clinic_goal_in_app">Uygulamadaki hedef: %1$s</string>

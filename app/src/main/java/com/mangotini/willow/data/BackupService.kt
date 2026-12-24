@@ -62,6 +62,20 @@ object BackupService {
         }
 
     /**
+     * Locks [json] with [passphrase] and writes the encrypted backup into the file the user
+     * chose through the Android document picker. Encryption runs off the main thread and every
+     * failure becomes a plain-English error, never a throw.
+     */
+    suspend fun saveEncryptedBackup(context: Context, json: String, passphrase: String, uri: Uri): BackupSaveResult {
+        val encrypted = try {
+            withContext(Dispatchers.Default) { EncryptedBackup.encrypt(json, passphrase) }
+        } catch (t: Throwable) {
+            return failure(context, R.string.backup_error_crypto, "encrypt failed: ${t.javaClass.simpleName}")
+        }
+        return savePlainBackup(context, encrypted, uri)
+    }
+
+    /**
      * Writes [json] into [file] directly. Used by the shared backup test and by callers that
      * already have a private file. Never throws.
      */

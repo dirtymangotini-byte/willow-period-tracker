@@ -36,10 +36,7 @@
     <string name="start_fresh_dialog_text">Isso exclui todos os registros, históricos de ciclo, lembretes e configurações deste celular. Não é possível desfazer. Digite %1$s para confirmar.</string>
     <string name="start_fresh_confirm">Apagar tudo</string>
     <!-- Resumo clínico -->
-    <string name="clinician_title">Resumo clínico</string>
-    <string name="clinician_subtitle">Escolha um período e compartilhe como texto ou PDF.</string>
     <!-- Padrões / links clínicos -->
-    <string name="patterns_clinician_button">Resumo clínico</string>
     <!-- Cartões de configurações -->
     <string name="settings_reminders_label">Lembretes</string>
     <string name="settings_reminders_title">Lembretes discretos e flexíveis</string>
@@ -293,30 +290,6 @@
     <string name="diagui_subject">Diagnóstico do Willow</string>
     <string name="healthrat_title">Por que o Willow usa o Health Connect</string>
     <string name="healthrat_intro">O Willow pede acesso ao Health Connect só quando você ativa o botão nas Configurações. Estes são os tipos de dados que ele lê e grava, e para que cada um é usado.</string>
-    <string name="clinscreen_date_range">Período</string>
-    <string name="clinscreen_from">De</string>
-    <string name="clinscreen_to">Até</string>
-    <string name="clinscreen_3_months">3 meses</string>
-    <string name="clinscreen_6_months">6 meses</string>
-    <string name="clinscreen_12_months">12 meses</string>
-    <string name="clinscreen_include_notes">Incluir minhas notas</string>
-    <string name="clinscreen_include_notes_sub">As notas só são incluídas quando você ativa esta opção.</string>
-    <string name="clinscreen_not_enough_title">Ainda não há dados suficientes</string>
-    <string name="clinscreen_not_enough_body">Registre alguns dias primeiro e depois volte para criar um resumo para seu médico.</string>
-    <string name="clinscreen_share">Compartilhar</string>
-    <string name="clinscreen_share_text_title">Compartilhar como texto</string>
-    <string name="clinscreen_share_text_sub">Envia o resumo como texto simples pelo menu de compartilhamento.</string>
-    <string name="clinscreen_share_subject">Resumo clínico do Willow</string>
-    <string name="clinscreen_share_chooser">Compartilhar resumo clínico</string>
-    <string name="clinscreen_share_sheet_failed">Não foi possível abrir o menu de compartilhamento</string>
-    <string name="clinscreen_share_text_button">Compartilhar texto</string>
-    <string name="clinscreen_pdf_failed">Não foi possível criar o PDF</string>
-    <string name="clinscreen_share_pdf_button">Compartilhar PDF</string>
-    <string name="clinscreen_preview">Prévia</string>
-    <string name="clinscreen_picker_from">O resumo começa em</string>
-    <string name="clinscreen_picker_to">O resumo termina em</string>
-    <string name="clinscreen_change_date">Alterar data de %1$s</string>
-
     <!-- strings_ui_log.xml -->
     <string name="log_subtitle_cycle_day">Dia %1$d do ciclo</string>
     <string name="log_subtitle_separator">" · "</string>

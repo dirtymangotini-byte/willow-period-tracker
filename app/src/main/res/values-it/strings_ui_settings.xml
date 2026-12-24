@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect è integrato in Android 14 e versioni successive. Su Android da 8 a 13, installa Health Connect dal Play Store, poi riattiva l\'interruttore. Willow continua a funzionare senza.</string>
     <string name="set_hc_open_store">Apri Play Store</string>
     <string name="set_enter_passphrase_title">Inserisci la passphrase del backup</string>
-    <string name="set_enter_passphrase_text">Questo è un backup crittografato di Willow. Inserisci la passphrase impostata quando hai attivato il backup crittografato.</string>
+    <string name="set_enter_passphrase_text">Questo è un backup Willow cifrato. Inserisci la frase d\'accesso impostata per questo backup. Se la frase d\'accesso viene persa, il backup non può essere aperto.</string>
     <string name="set_passphrase_label">Passphrase</string>
     <string name="set_open_backup">Apri backup</string>
     <string name="set_change_pin_title">Cambia PIN di blocco app</string>
@@ -208,7 +208,6 @@
     <string name="more_cycles_sub">Storico dei cicli, medie e mestruazioni passate.</string>
     <string name="more_patterns_title">Schemi</string>
     <string name="more_patterns_sub">Grafici degli andamenti e analisi del ciclo.</string>
-    <string name="more_clinician_sub">Una cronologia per il tuo medico. Condividi come testo o PDF.</string>
     <string name="more_learn_title">Impara</string>
     <string name="more_learn_sub">Articoli di salute offline e la guida.</string>
     <string name="more_help_sub">Risposte alle domande comuni.</string>

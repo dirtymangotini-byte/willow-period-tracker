@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect is built in on Android 14 and newer. On Android 8 to 13, install Health Connect from the Play Store, then turn the switch on again. Willow keeps working without it.</string>
     <string name="set_hc_open_store">Open Play Store</string>
     <string name="set_enter_passphrase_title">Enter the backup passphrase</string>
-    <string name="set_enter_passphrase_text">This is an encrypted Willow backup. Enter the passphrase you set when you turned on the encrypted backup.</string>
+    <string name="set_enter_passphrase_text">This is an encrypted Willow backup. Enter the passphrase set for this backup. If the passphrase is lost, the backup cannot be opened.</string>
     <string name="set_passphrase_label">Passphrase</string>
     <string name="set_open_backup">Open backup</string>
     <string name="set_change_pin_title">Change app-lock PIN</string>
@@ -203,7 +203,6 @@
     <string name="more_cycles_sub">Cycle history, averages and past periods.</string>
     <string name="more_patterns_title">Patterns</string>
     <string name="more_patterns_sub">Trend charts and cycle insights.</string>
-    <string name="more_clinician_sub">A timeline for your GP. Share as text or PDF.</string>
     <string name="more_learn_title">Learn</string>
     <string name="more_learn_sub">Offline health articles and the guide.</string>
     <string name="more_help_sub">Answers to common questions.</string>

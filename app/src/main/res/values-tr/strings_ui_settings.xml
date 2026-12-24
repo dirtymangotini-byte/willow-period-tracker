@@ -35,7 +35,7 @@
     <string name="set_hc_missing_text">Health Connect Android 14 ve sonrasında yerleşiktir. Android 8 ile 13 arasında Health Connect\'i Play Store\'dan yükleyin, sonra anahtarı yeniden açın. Willow onsuz da çalışmaya devam eder.</string>
     <string name="set_hc_open_store">Play Store\'u aç</string>
     <string name="set_enter_passphrase_title">Yedek parolasını girin</string>
-    <string name="set_enter_passphrase_text">Bu şifreli bir Willow yedeği. Şifreli yedeği açtığınızda belirlediğiniz parolayı girin.</string>
+    <string name="set_enter_passphrase_text">Bu şifreli bir Willow yedeğidir. Bu yedek için belirlenen parolayı girin. Parola kaybolursa yedek açılamaz.</string>
     <string name="set_passphrase_label">Parola</string>
     <string name="set_open_backup">Yedeği aç</string>
     <string name="set_change_pin_title">Uygulama kilidi PIN\'ini değiştir</string>
@@ -203,7 +203,6 @@
     <string name="more_cycles_sub">Döngü geçmişi, ortalamalar ve geçmiş adetler.</string>
     <string name="more_patterns_title">Örüntüler</string>
     <string name="more_patterns_sub">Eğilim grafikleri ve döngü içgörüleri.</string>
-    <string name="more_clinician_sub">Hekiminiz için bir zaman çizelgesi. Metin veya PDF olarak paylaşın.</string>
     <string name="more_learn_title">Öğren</string>
     <string name="more_learn_sub">Çevrimdışı sağlık yazıları ve rehber.</string>
     <string name="more_help_sub">Sık sorulan soruların yanıtları.</string>
