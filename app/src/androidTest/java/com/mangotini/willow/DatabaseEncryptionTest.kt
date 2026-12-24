@@ -167,6 +167,21 @@ class DatabaseEncryptionTest {
             assertEquals("Encrypted copy must keep both rows", 2, count)
         }
 
+        val beforeFiles = dbFile.parentFile?.listFiles()?.filter { it.name.startsWith("willow.db") }
+            ?.joinToString { it.name + ":" + it.length() } ?: ""
+        val bytesKey = net.zetetic.database.sqlcipher.SQLiteDatabase.openDatabase(
+            dbFile.path,
+            passphrase.toByteArray(Charsets.UTF_8),
+            null,
+            net.zetetic.database.sqlcipher.SQLiteDatabase.OPEN_READONLY,
+            null
+        )
+        val bytesCount = bytesKey.rawQuery("SELECT COUNT(*) FROM day_logs", null).use { c ->
+            c.moveToFirst()
+            c.getInt(0)
+        }
+        bytesKey.close()
+
         // Opening through the encrypted builder runs 3→4→5.
         val db = WillowDatabase.buildEncrypted(context, passphrase)
         val rawDb = db.openHelper.readableDatabase
@@ -198,7 +213,7 @@ class DatabaseEncryptionTest {
                 c.getInt(0)
             }
             direct.close()
-            throw AssertionError("DEBUG roomCount=$rawCount directCount=$directCount version=${rawDb.version} tables=$tables cols=$cols master=$master files=$files")
+            throw AssertionError("DEBUG roomCount=$rawCount directCount=$directCount bytesCount=$bytesCount beforeFiles=$beforeFiles version=${rawDb.version} tables=$tables cols=$cols master=$master files=$files")
         }
         assertEquals("Rows must still exist in day_logs right after Room opens", 2, rawCount)
         val rows = db.logDao().getAll().sortedBy { it.epochDay }
