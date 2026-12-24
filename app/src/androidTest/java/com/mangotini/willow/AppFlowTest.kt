@@ -314,11 +314,16 @@ class AppFlowTest {
         shot("11-pregnant-dialog")
         rule.onAllNodesWithText("Save", ignoreCase = true).onFirst().performScrollTo().performClick()
         rule.waitForIdle()
-        // The pregnant dates card sits below the current month grid: swipe up until it shows,
-        // and stop as soon as it is found so the list is not scrolled past it.
+        // The pregnant dates card sits below the current month grid: scroll the calendar list
+        // straight to it so a fast fling cannot skip past it.
+        runCatching {
+            rule.onNodeWithTag("calendar_list")
+                .performScrollToNode(hasText("Pregnant dates", ignoreCase = true))
+        }
+        rule.waitForIdle()
         var card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
         var attempts = 0
-        while (card.isEmpty() && attempts < 4) {
+        while (card.isEmpty() && attempts < 6) {
             rule.onNodeWithTag("calendar_list").performTouchInput { swipeUp() }
             rule.waitForIdle()
             card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()

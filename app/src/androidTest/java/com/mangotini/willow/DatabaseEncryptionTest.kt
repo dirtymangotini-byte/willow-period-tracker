@@ -185,8 +185,8 @@ class DatabaseEncryptionTest {
                 while (c.moveToNext()) cols.add(c.getString(1))
             }
             val master = mutableListOf<String>()
-            rawDb.query("SELECT name, identity_hash FROM room_master_table").use { c ->
-                while (c.moveToNext()) master.add(c.getString(0) + ":" + c.getString(1))
+            rawDb.query("SELECT identity_hash FROM room_master_table").use { c ->
+                while (c.moveToNext()) master.add(c.getString(0))
             }
             val files = dbFile.parentFile?.listFiles()?.filter { it.name.startsWith("willow.db") }
                 ?.joinToString { it.name + ":" + it.length() } ?: ""
