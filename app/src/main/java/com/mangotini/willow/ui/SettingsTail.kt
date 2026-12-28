@@ -698,6 +698,12 @@ internal fun LazyListScope.settingsTailItems(
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 12.dp)
                 )
+                Text(
+                    text = stringResource(R.string.settail_license),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
                 Surface(
                     color = WillowColors.AmberSoft,
                     shape = MaterialTheme.shapes.medium,
