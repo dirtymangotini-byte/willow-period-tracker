@@ -1,0 +1,27 @@
+Willow is a simple, private period and cycle tracker for Android. Log your period, flow, symptoms and mood. Willow predicts your next period, fertile window and ovulation from the dates you log, and says plainly how sure each estimate is: a date range, a certainty label and the reason for the estimate. When the history is too thin or too variable, Willow shows no date and says why.
+
+Everything stays on your phone. Willow has no account, no server, no ads, no analytics, no tracking and no cloud. No dark theme by choice.
+
+FEATURES
+- Today: cycle-phase ring, one main log button, a next-period countdown with a range, an ovulation countdown and a plain "How this is predicted" row.
+- Five life-stage and goal modes: Track my cycle, Trying to conceive, Contraception reminder only, Pregnancy, and Perimenopause & menopause. All modes use the same logs.
+- Learn: an offline health library with eleven plain-English articles and cited public health sources (NHS, WHO, ACOG, NICE), plus four rule-based guide flows. No AI model and no network.
+- Rich optional logging: sleep, exercise, cravings, pain and headaches, skin, digestion, libido, medication, temperature, perimenopause signs, custom symptoms and moods.
+- Calendar: one continuous scroll through months, Year view, recorded and estimated marks, pregnant date ranges.
+- Charts and Patterns: cycle length, period length, flow mix, symptoms by cycle day, sleep, pain and other trends, all offline.
+- Import from Flo and Clue: pick a Flo JSON export or a Clue ZIP export. Willow opens the ZIP on the phone and asks for the Clue password when needed. Paste-and-map CSV stays as a fallback. Apple Health, Google Health History and any CSV with a date and a flow column also work.
+- Encrypted database at rest (SQLCipher, with the key sealed by the Android keystore) and encrypted backup on or off the phone (PBKDF2-HMAC-SHA256 and AES-256-GCM).
+- App lock with PIN or biometrics, discreet notifications, screenshot and app-switcher blocking.
+- Clinic-ready one-page PDF summary, CSV export and plain JSON backup.
+- Pill pack, contraception renewals, hygiene reminders and a home screen calendar widget.
+- Optional Health Connect sync, off by default.
+- 12 languages: English, Spanish, French, German, Brazilian Portuguese, Hindi, Arabic, Indonesian, Simplified Chinese, Japanese, Russian, Turkish and Italian.
+
+PERMISSIONS AND NETWORK
+The INTERNET permission is used only by the in-app updater: it checks GitHub Releases for a newer version and downloads that version's APK when you tap Update. Nothing else in Willow sends data over the internet. Source links in Learn open your browser only when you tap them. No proprietary or tracking libraries are used.
+
+LICENCE
+Willow is free and open-source software under the GNU General Public License v3.0 (GPL-3.0). Source code: https://github.com/dirtymangotini-byte/willow-period-tracker
+
+NOTES
+Predictions are estimates based on the dates you log. Willow is not medical advice and must not be used as contraception. Willow is a personal project and is not a medical device.

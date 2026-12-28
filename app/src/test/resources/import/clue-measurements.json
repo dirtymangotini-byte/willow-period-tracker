@@ -1,0 +1,8 @@
+[
+  { "date": "2026-11-01", "type": "period", "value": { "option": "heavy" } },
+  { "date": "2026-11-02", "type": "period", "value": { "option": "medium" } },
+  { "date": "2026-11-03", "type": "period", "value": { "option": "very_heavy" } },
+  { "date": "2026-11-04", "type": "spotting", "value": {} },
+  { "date": "2026-11-02", "type": "pain", "value": [ { "option": "period_cramps" } ] },
+  { "date": "2026-10-05", "type": "period", "value": { "option": "light" } }
+]
