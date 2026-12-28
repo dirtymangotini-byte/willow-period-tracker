@@ -1,7 +1,10 @@
 package com.mangotini.willow.ui
 
+import android.net.Uri
+import android.provider.OpenableColumns
 import android.widget.Toast
-import androidx.compose.foundation.background
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -25,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -46,18 +50,23 @@ import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.DayLog
+import com.mangotini.willow.domain.ImportFileData
+import com.mangotini.willow.domain.ImportFileError
+import com.mangotini.willow.domain.ImportFileResult
 import com.mangotini.willow.domain.ImportSource
 import com.mangotini.willow.domain.TrackerImport
 import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.SectionLabel
 import com.mangotini.willow.ui.components.WillowCard
 import com.mangotini.willow.ui.theme.WillowColors
+import java.io.File
 import java.time.LocalDate
 
 /**
- * Paste-and-map import from another tracker. The user pastes an exported CSV, checks the
- * column mapping (date, flow, note), previews the days, and confirms. Everything is read on
- * the phone; nothing is uploaded.
+ * Import from another tracker. Pick the export file from Flo (JSON) or Clue (ZIP, opened on
+ * the phone), or paste CSV text as a fallback. The user checks the column mapping (date,
+ * flow, note), previews the days, and confirms. Everything is read on the phone; nothing is
+ * uploaded.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -68,7 +77,14 @@ fun ImportScreen(
 ) {
     val context = LocalContext.current
     var text by remember { mutableStateOf("") }
-    val table = remember(text) { TrackerImport.parse(text) }
+    var fileData by remember { mutableStateOf<ImportFileData?>(null) }
+    var fileError by remember { mutableStateOf<ImportFileError?>(null) }
+    var pickedFile by remember { mutableStateOf<File?>(null) }
+    var pickedName by remember { mutableStateOf<String?>(null) }
+    var zipPassword by remember { mutableStateOf("") }
+
+    val pasteTable = remember(text) { TrackerImport.parse(text) }
+    val table = fileData?.table ?: pasteTable
 
     var dateColumn by remember(table) { mutableStateOf(table?.let { TrackerImport.guessDateColumn(it) } ?: 0) }
     var flowColumn by remember(table) { mutableStateOf(table?.let { TrackerImport.guessFlowColumn(it) }) }
@@ -78,7 +94,49 @@ fun ImportScreen(
         if (table == null || table.headers.isEmpty()) null
         else TrackerImport.buildLogs(table, dateColumn, flowColumn, noteColumn, today)
     }
-    val source = remember(table) { table?.let { TrackerImport.detectSource(it) } ?: ImportSource.GENERIC }
+    val source = fileData?.source ?: pasteTable?.let { TrackerImport.detectSource(it) } ?: ImportSource.GENERIC
+
+    fun handleFile(file: File, password: String?) {
+        when (val result = TrackerImport.readExportFile(file, password)) {
+            is ImportFileResult.Ok -> {
+                fileData = result.data
+                fileError = null
+            }
+            is ImportFileResult.Error -> {
+                fileData = null
+                fileError = result.reason
+            }
+        }
+    }
+
+    fun pickUri(uri: Uri) {
+        val name = runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+        }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "file"
+        val copied = runCatching {
+            val target = File(context.cacheDir, "willow-import.tmp")
+            val input = context.contentResolver.openInputStream(uri) ?: error("No stream")
+            input.use { source -> target.outputStream().use { out -> source.copyTo(out) } }
+            target
+        }.getOrNull()
+        if (copied == null) {
+            pickedFile = null
+            pickedName = name
+            fileData = null
+            fileError = ImportFileError.UNREADABLE
+            return
+        }
+        pickedFile = copied
+        pickedName = name
+        zipPassword = ""
+        handleFile(copied, null)
+    }
+
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) pickUri(uri)
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -149,16 +207,113 @@ fun ImportScreen(
         ) {
             item {
                 WillowCard {
-                    SectionLabel(text = stringResource(R.string.importui_step1_label), color = WillowColors.Plum)
+                    SectionLabel(text = stringResource(R.string.importui_pick_label), color = WillowColors.Plum)
                     Text(
-                        text = stringResource(R.string.importui_step1_help),
+                        text = stringResource(R.string.importui_pick_help),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            onClick = { filePicker.launch(arrayOf("*/*")) },
+                            shape = CircleShape
+                        ) {
+                            Text(stringResource(R.string.importui_pick_button))
+                        }
+                        if (pickedName != null && pickedFile != null) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            TextButton(onClick = {
+                                pickedFile = null
+                                pickedName = null
+                                fileData = null
+                                fileError = null
+                                zipPassword = ""
+                            }) {
+                                Text(stringResource(R.string.importui_file_clear), color = WillowColors.Plum)
+                            }
+                        }
+                    }
+                    if (fileData != null && pickedName != null) {
+                        Text(
+                            text = stringResource(R.string.importui_file_loaded, pickedName.orEmpty()),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                    }
+                    val currentError = fileError
+                    if (currentError != null) {
+                        Text(
+                            text = stringResource(R.string.importui_file_error_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = WillowColors.Ink,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                        Text(
+                            text = stringResource(
+                                when (currentError) {
+                                    ImportFileError.NEEDS_PASSWORD -> R.string.importui_file_error_needs_password
+                                    ImportFileError.WRONG_PASSWORD -> R.string.importui_file_error_wrong_password
+                                    ImportFileError.UNREADABLE -> R.string.importui_file_failed
+                                    ImportFileError.NOT_RECOGNISED -> R.string.importui_file_error_generic
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                        if (currentError == ImportFileError.NEEDS_PASSWORD || currentError == ImportFileError.WRONG_PASSWORD) {
+                            Text(
+                                text = stringResource(R.string.importui_zip_password_help),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WillowColors.Muted,
+                                modifier = Modifier.padding(top = 6.dp)
+                            )
+                            OutlinedTextField(
+                                value = zipPassword,
+                                onValueChange = { zipPassword = it },
+                                label = { Text(stringResource(R.string.importui_zip_password_label)) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+                            )
+                            TextButton(
+                                onClick = {
+                                    val file = pickedFile
+                                    if (file != null) handleFile(file, zipPassword)
+                                },
+                                enabled = zipPassword.isNotEmpty() && pickedFile != null
+                            ) {
+                                Text(stringResource(R.string.importui_open_zip), color = WillowColors.Plum)
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                WillowCard {
+                    SectionLabel(text = stringResource(R.string.importui_paste_label), color = WillowColors.Plum)
+                    Text(
+                        text = stringResource(R.string.importui_paste_help),
                         style = MaterialTheme.typography.bodySmall,
                         color = WillowColors.Muted,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                     OutlinedTextField(
                         value = text,
-                        onValueChange = { if (it.length <= 200_000) text = it },
+                        onValueChange = {
+                            if (it.length <= 200_000) {
+                                text = it
+                                if (it.isNotEmpty()) {
+                                    fileData = null
+                                    fileError = null
+                                }
+                            }
+                        },
                         placeholder = { Text(stringResource(R.string.importui_placeholder)) },
                         minLines = 5,
                         maxLines = 9,
