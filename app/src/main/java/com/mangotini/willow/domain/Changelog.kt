@@ -17,6 +17,15 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "2.0.0",
+            changes = listOf(
+                "Added the GPL-3.0 licence at the repo root, a licence line and badge in the README, and a licence line in About. The repo had no licence before, so Willow was not legally open source until now.",
+                "Import now reads real export files. Pick a Flo JSON file or a Clue ZIP file; Willow opens the ZIP on the phone, including the Clue password. Paste-and-map CSV stays as a fallback. The import screen says which files work and what to do when a file is not recognised.",
+                "F-Droid preparation: fastlane listing with title, descriptions, changelog and screenshots, a signed release build, and no proprietary or tracking dependencies. INTERNET is still used only for the updater.",
+                "Everything stays local and private: no server, no accounts, no analytics, no ads, no cloud. No dark theme."
+            )
+        ),
+        ChangelogRelease(
             version = "1.9.0",
             changes = listOf(
                 "One clinician summary: it stays in Data and backup under Share and export as Clinic PDF. The Patterns link and the simple-mode More button that led to a second summary are gone, and Help points to the one place.",

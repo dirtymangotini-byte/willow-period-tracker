@@ -82,6 +82,11 @@ jobs:
       - name: Assemble debug APK
         run: gradle assembleDebug --no-daemon --console=plain
 
+      # F-Droid-ready signed release build. Uses the same fixed project key as the debug
+      # build so the in-app updater still accepts the version.
+      - name: Assemble signed release APK
+        run: gradle assembleRelease --no-daemon --console=plain
+
       # The in-app updater reads the version marker line below from the newest versioned
       # release body (tag v<version>) and looks for an asset named willow-<version>-debug.apk.
       - name: Read app version
@@ -95,12 +100,15 @@ jobs:
       - name: Collect APK
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk "willow-${{ steps.version.outputs.name }}-debug.apk"
-          ls -l "willow-${{ steps.version.outputs.name }}-debug.apk"
+          cp app/build/outputs/apk/release/app-release.apk "willow-${{ steps.version.outputs.name }}.apk"
+          ls -l "willow-${{ steps.version.outputs.name }}-debug.apk" "willow-${{ steps.version.outputs.name }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: willow-period-tracker-apk
-          path: willow-${{ steps.version.outputs.name }}-debug.apk
+          path: |
+            willow-${{ steps.version.outputs.name }}-debug.apk
+            willow-${{ steps.version.outputs.name }}.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -119,8 +127,10 @@ jobs:
 
             Release of Willow Period Tracker ${{ steps.version.outputs.name }}, build ${{ github.run_number }}, from commit ${{ github.sha }}.
 
-            The APK file is named `willow-${{ steps.version.outputs.name }}-debug.apk`. Install it with `adb install willow-${{ steps.version.outputs.name }}-debug.apk`, or copy the file to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
-          files: willow-${{ steps.version.outputs.name }}-debug.apk
+            The in-app updater APK is `willow-${{ steps.version.outputs.name }}-debug.apk`. The signed release build is `willow-${{ steps.version.outputs.name }}.apk`. Both use the same project key. Install one with `adb install <file>`, or copy it to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
+          files: |
+            willow-${{ steps.version.outputs.name }}-debug.apk
+            willow-${{ steps.version.outputs.name }}.apk
           fail_on_unmatched_files: true
 
       # Older installed apps look at the android-latest release. Keep it pointing at the
@@ -136,8 +146,10 @@ jobs:
 
             This page points at the newest APK: Willow Period Tracker ${{ steps.version.outputs.name }}, build ${{ github.run_number }} (commit ${{ github.sha }}).
 
-            The APK file is named `willow-${{ steps.version.outputs.name }}-debug.apk`. The versioned release for this build is tagged `v${{ steps.version.outputs.name }}`.
-          files: willow-${{ steps.version.outputs.name }}-debug.apk
+            The in-app updater APK is `willow-${{ steps.version.outputs.name }}-debug.apk`. The signed release build is `willow-${{ steps.version.outputs.name }}.apk`. The versioned release for this build is tagged `v${{ steps.version.outputs.name }}`.
+          files: |
+            willow-${{ steps.version.outputs.name }}-debug.apk
+            willow-${{ steps.version.outputs.name }}.apk
           fail_on_unmatched_files: true
 
   emulator:

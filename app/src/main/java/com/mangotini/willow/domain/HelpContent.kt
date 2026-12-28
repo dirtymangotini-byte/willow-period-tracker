@@ -43,7 +43,7 @@ object HelpContent {
             entry(
                 "import",
                 R.string.help_import_question,
-                R.string.help_import_answer,
+                R.string.help_import_answer_v2,
                 R.string.help_import_keywords
             ),
             entry(

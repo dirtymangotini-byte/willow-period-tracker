@@ -17,8 +17,8 @@ android {
         applicationId = "com.mangotini.willow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "1.9.0"
+        versionCode = 15
+        versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
     }
@@ -37,6 +37,9 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Signed with the same fixed project key as the debug build, so updates install
+            // over older builds and F-Droid has a signed release APK to compare against.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -99,6 +102,9 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // Opens Clue ZIP exports on the phone, including password-protected ZIP files. Apache 2.0.
+    implementation("net.lingala.zip4j:zip4j:2.11.5")
 
     implementation("androidx.health.connect:connect-client:1.1.0")
 
