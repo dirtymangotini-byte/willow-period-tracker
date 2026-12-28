@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Adım 1 · Dışa aktarma dosyanı seç</string>
+    <string name="importui_pick_help">Flo veya Clue uygulamasından dışa aktardığın dosyayı seç. Flo bir JSON dosyası gönderir. Clue bir ZIP dosyası gönderir ve Willow bu dosyayı telefonda açar.</string>
+    <string name="importui_pick_button">Dosya seç</string>
+    <string name="importui_zip_password_label">ZIP şifresi</string>
+    <string name="importui_zip_password_help">Clue ZIP dosyalarında Clue uygulamasında gösterilen bir şifre vardır. Willow dosyayı bu telefonda açabilsin diye şifreyi buraya yaz.</string>
+    <string name="importui_open_zip">ZIP aç</string>
+    <string name="importui_file_loaded">%1$s dosyası bu telefonda okundu.</string>
+    <string name="importui_file_clear">Dosyayı kaldır</string>
+    <string name="importui_file_error_title">Willow bu dosyayı okuyamadı</string>
+    <string name="importui_file_error_needs_password">Bu ZIP dosyası için şifre gerekiyor. Clue uygulamasındaki şifreyi yaz, sonra ZIP aç düğmesine dokun.</string>
+    <string name="importui_file_error_wrong_password">Bu şifre ZIP dosyasını açmadı. Clue uygulamasındaki şifreyi kontrol edip tekrar dene.</string>
+    <string name="importui_file_error_generic">Willow Flo JSON dışa aktarmalarını, Clue ZIP dışa aktarmalarını, Apple Health ve Google Health History CSV dosyalarını ve tarih ile akış sütunu olan her CSV dosyasını okur. Ekran görüntüsü veya PDF değil, dışa aktarma dosyasını seçtiğinden emin ol. Yine olmazsa dışa aktarmayı bir bilgisayarda aç, satırları CSV metni olarak kopyala ve aşağıdaki kutuya yapıştır.</string>
+    <string name="importui_file_failed">Willow bu dosyayı açamadı. Tekrar dene veya CSV metnini aşağıya yapıştır.</string>
+    <string name="importui_paste_label">Ya da CSV metni yapıştır (yedek yol)</string>
+    <string name="importui_paste_help">Bir dosya tanınmazsa bir CSV dışa aktarmasını aç, tüm metni kopyala ve buraya yapıştır. Tarih ve akış sütunu olan bir dosya da olur.</string>
+    <string name="settail_license">Lisans: GNU General Public License v3.0 (GPL-3.0). Willow özgür ve açık kaynak yazılımdır. Kodu aynı lisans altında okuyabilir, değiştirebilir ve paylaşabilirsin.</string>
+    <string name="help_import_answer_v2">Ayarlar, Verileriniz ve ardından İçe Aktar bölümüne git. Flo JSON dışa aktarmanı veya Clue ZIP dışa aktarmanı seç; Willow ZIP dosyasını telefonda açar ve gerekirse Clue şifresini sorar. CSV yapıştırma ve eşleme yedek yol olarak durur. Willow sütunları tahmin eder, sen kontrol edersin, önizlemeyi görürsün ve onaylarsın. Zaten kaydettiğin günler ayrıntılarını korur. Her şey telefonda okunur.</string>
+</resources>

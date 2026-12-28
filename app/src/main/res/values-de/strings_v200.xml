@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Schritt 1 · Exportdatei auswählen</string>
+    <string name="importui_pick_help">Wähle die Datei, die du aus Flo oder Clue exportiert hast. Flo sendet eine JSON-Datei. Clue sendet eine ZIP-Datei, und Willow öffnet sie auf dem Telefon.</string>
+    <string name="importui_pick_button">Datei auswählen</string>
+    <string name="importui_zip_password_label">ZIP-Passwort</string>
+    <string name="importui_zip_password_help">Clue-ZIP-Dateien haben ein Passwort, das in der Clue-App angezeigt wird. Gib es hier ein, damit Willow die Datei auf diesem Telefon öffnen kann.</string>
+    <string name="importui_open_zip">ZIP öffnen</string>
+    <string name="importui_file_loaded">Datei %1$s wurde auf diesem Telefon gelesen.</string>
+    <string name="importui_file_clear">Datei entfernen</string>
+    <string name="importui_file_error_title">Willow konnte diese Datei nicht lesen</string>
+    <string name="importui_file_error_needs_password">Diese ZIP-Datei braucht ein Passwort. Gib das Passwort aus der Clue-App ein und tippe dann auf ZIP öffnen.</string>
+    <string name="importui_file_error_wrong_password">Dieses Passwort hat die ZIP-Datei nicht geöffnet. Prüfe das Passwort in der Clue-App und versuche es erneut.</string>
+    <string name="importui_file_error_generic">Willow liest JSON-Exporte von Flo, ZIP-Exporte von Clue, CSV-Dateien von Apple Health und Google Health History sowie jede CSV mit Datum- und Flussspalte. Prüfe, dass du die Exportdatei gewählt hast, kein Bildschirmfoto und kein PDF. Wenn es weiter fehlschlägt, öffne den Export auf einem Computer, kopiere die Zeilen als CSV-Text und füge sie in das Feld unten ein.</string>
+    <string name="importui_file_failed">Willow konnte diese Datei nicht öffnen. Versuche es erneut oder füge den CSV-Text unten ein.</string>
+    <string name="importui_paste_label">Oder CSV-Text einfügen (Ersatzweg)</string>
+    <string name="importui_paste_help">Wenn eine Datei nicht erkannt wird, öffne einen CSV-Export, kopiere den ganzen Text und füge ihn hier ein. Eine Datei mit Datum- und Flussspalte funktioniert auch.</string>
+    <string name="settail_license">Lizenz: GNU General Public License v3.0 (GPL-3.0). Willow ist freie und quelloffene Software. Du darfst den Code lesen, ändern und unter derselben Lizenz teilen.</string>
+    <string name="help_import_answer_v2">Gehe zu Einstellungen, Deine Daten und dann Importieren. Wähle deinen JSON-Export von Flo oder deinen ZIP-Export von Clue; Willow öffnet die ZIP-Datei auf dem Telefon und fragt nach dem Clue-Passwort, wenn es nötig ist. CSV einfügen und zuordnen bleibt als Ersatzweg. Willow errät die Spalten, du prüfst sie, siehst eine Vorschau und bestätigst. Tage, die du schon erfasst hast, behalten ihre Angaben. Alles wird auf dem Telefon gelesen.</string>
+</resources>

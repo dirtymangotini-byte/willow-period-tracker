@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Step 1 · Pick your export file</string>
+    <string name="importui_pick_help">Pick the file you exported from Flo or Clue. Flo sends a JSON file. Clue sends a ZIP file, and Willow opens it on the phone.</string>
+    <string name="importui_pick_button">Choose file</string>
+    <string name="importui_zip_password_label">ZIP password</string>
+    <string name="importui_zip_password_help">Clue ZIP files have a password shown in the Clue app. Type it here so Willow can open the file on this phone.</string>
+    <string name="importui_open_zip">Open ZIP</string>
+    <string name="importui_file_loaded">Read %1$s on this phone.</string>
+    <string name="importui_file_clear">Remove file</string>
+    <string name="importui_file_error_title">Willow could not read this file</string>
+    <string name="importui_file_error_needs_password">This ZIP file needs a password. Type the password from the Clue app, then tap Open ZIP.</string>
+    <string name="importui_file_error_wrong_password">That password did not open the ZIP file. Check the password in the Clue app and try again.</string>
+    <string name="importui_file_error_generic">Willow reads Flo JSON exports, Clue ZIP exports, Apple Health and Google Health History CSVs, and any CSV with a date and a flow column. Check that you picked the export file, not a screenshot or PDF. If it still fails, open the export on a computer, copy the rows as CSV text, and paste them in the box below.</string>
+    <string name="importui_file_failed">Willow could not open this file. Try again, or paste the CSV text below.</string>
+    <string name="importui_paste_label">Or paste CSV text (fallback)</string>
+    <string name="importui_paste_help">If a file is not recognised, open a CSV export, copy all of the text, and paste it here. A file with a date column and a flow column works too.</string>
+    <string name="settail_license">Licence: GNU General Public License v3.0 (GPL-3.0). Willow is free and open-source software. You can read, change and share the code under the same licence.</string>
+    <string name="help_import_answer_v2">Go to Settings, Your data, then Import. Pick your Flo JSON export or your Clue ZIP export; Willow opens the ZIP on the phone and asks for the Clue password if it needs one. Paste-and-map CSV is still there as a fallback. Willow guesses the columns, you check them, see a preview, then confirm. Days you already logged keep their details. Everything is read on the phone.</string>
+</resources>

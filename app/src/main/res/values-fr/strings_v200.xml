@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Étape 1 · Choisissez votre fichier exporté</string>
+    <string name="importui_pick_help">Choisissez le fichier exporté depuis Flo ou Clue. Flo envoie un fichier JSON. Clue envoie un fichier ZIP, et Willow ouvre ce fichier sur le téléphone.</string>
+    <string name="importui_pick_button">Choisir un fichier</string>
+    <string name="importui_zip_password_label">Mot de passe du ZIP</string>
+    <string name="importui_zip_password_help">Les fichiers ZIP de Clue ont un mot de passe affiché dans Clue. Saisissez-le ici pour que Willow ouvre le fichier sur ce téléphone.</string>
+    <string name="importui_open_zip">Ouvrir le ZIP</string>
+    <string name="importui_file_loaded">Fichier %1$s lu sur ce téléphone.</string>
+    <string name="importui_file_clear">Retirer le fichier</string>
+    <string name="importui_file_error_title">Willow ne peut pas lire ce fichier</string>
+    <string name="importui_file_error_needs_password">Ce fichier ZIP demande un mot de passe. Saisissez le mot de passe affiché dans Clue, puis touchez Ouvrir le ZIP.</string>
+    <string name="importui_file_error_wrong_password">Ce mot de passe ne correspond pas au fichier ZIP. Vérifiez le mot de passe dans Clue et réessayez.</string>
+    <string name="importui_file_error_generic">Willow lit les exports JSON de Flo, les exports ZIP de Clue, les CSV Apple Health et Google Health History, et tout CSV avec une colonne de date et une colonne de flux. Vérifiez que vous avez choisi le fichier exporté, pas une capture ni un PDF. Si cela échoue encore, ouvrez le fichier sur un ordinateur, copiez les lignes en texte CSV et collez-les dans le champ ci-dessous.</string>
+    <string name="importui_file_failed">Willow ne peut pas ouvrir ce fichier. Réessayez ou collez le texte CSV ci-dessous.</string>
+    <string name="importui_paste_label">Ou collez du texte CSV (solution de repli)</string>
+    <string name="importui_paste_help">En cas de fichier non reconnu, ouvrez un export CSV, copiez tout le texte et collez-le ici. Un fichier avec une colonne de date et une colonne de flux convient aussi.</string>
+    <string name="settail_license">Licence : GNU General Public License v3.0 (GPL-3.0). Willow est un logiciel libre et open source. Vous pouvez lire, modifier et partager le code sous la même licence.</string>
+    <string name="help_import_answer_v2">Allez dans Réglages, Vos données, puis Importer. Choisissez votre export JSON de Flo ou votre export ZIP de Clue ; Willow ouvre le ZIP sur le téléphone et demande le mot de passe Clue si nécessaire. Le collage et le mappage CSV restent une solution de repli. Willow devine les colonnes, vous les vérifiez, vous voyez un aperçu, puis vous confirmez. Les jours déjà enregistrés gardent leurs détails. Tout est lu sur le téléphone.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">ステップ 1 · エクスポートファイルを選ぶ</string>
+    <string name="importui_pick_help">Flo または Clue からエクスポートしたファイルを選びます。Flo は JSON ファイルを送ります。Clue は ZIP ファイルを送り、Willow がスマートフォン上で開きます。</string>
+    <string name="importui_pick_button">ファイルを選ぶ</string>
+    <string name="importui_zip_password_label">ZIP のパスワード</string>
+    <string name="importui_zip_password_help">Clue の ZIP ファイルには Clue アプリに表示されるパスワードがあります。Willow がこのスマートフォンで開けるよう、ここに入力してください。</string>
+    <string name="importui_open_zip">ZIP を開く</string>
+    <string name="importui_file_loaded">ファイル %1$s をこのスマートフォンで読み込みました。</string>
+    <string name="importui_file_clear">ファイルを削除</string>
+    <string name="importui_file_error_title">Willow はこのファイルを読めませんでした</string>
+    <string name="importui_file_error_needs_password">この ZIP ファイルにはパスワードが必要です。Clue アプリのパスワードを入力し、ZIP を開くをタップしてください。</string>
+    <string name="importui_file_error_wrong_password">そのパスワードでは ZIP ファイルを開けませんでした。Clue アプリでパスワードを確認して、もう一度お試しください。</string>
+    <string name="importui_file_error_generic">Willow は Flo の JSON エクスポート、Clue の ZIP エクスポート、Apple Health と Google Health History の CSV、日付列と流量列のある CSV を読み込みます。スクリーンショットや PDF ではなく、エクスポートファイルを選んだか確認してください。それでも失敗する場合は、パソコンでエクスポートを開き、行を CSV テキストとしてコピーし、下の欄に貼り付けてください。</string>
+    <string name="importui_file_failed">Willow はこのファイルを開けませんでした。もう一度お試しいただくか、下に CSV テキストを貼り付けてください。</string>
+    <string name="importui_paste_label">または CSV テキストを貼り付ける（予備）</string>
+    <string name="importui_paste_help">ファイルが認識されない場合は、CSV エクスポートを開いてすべてのテキストをコピーし、ここに貼り付けてください。日付列と流量列のあるファイルも使えます。</string>
+    <string name="settail_license">ライセンス：GNU General Public License v3.0 (GPL-3.0)。Willow は自由でオープンソースのソフトウェアです。同じライセンスでコードを読み、変更し、共有できます。</string>
+    <string name="help_import_answer_v2">設定、あなたのデータ、インポートの順に開きます。Flo の JSON エクスポートまたは Clue の ZIP エクスポートを選びます。Willow はスマートフォン上で ZIP を開き、必要なら Clue のパスワードを尋ねます。CSV の貼り付けと列の対応付けは予備の方法として残っています。Willow が列を推測し、確認してプレビューを見てから確定します。すでに記録した日は詳細が保たれます。すべてスマートフォン上で読み込まれます。</string>
+</resources>

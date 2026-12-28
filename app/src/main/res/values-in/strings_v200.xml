@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Langkah 1 · Pilih file ekspor Anda</string>
+    <string name="importui_pick_help">Pilih file yang Anda ekspor dari Flo atau Clue. Flo mengirim file JSON. Clue mengirim file ZIP, dan Willow membukanya di ponsel.</string>
+    <string name="importui_pick_button">Pilih file</string>
+    <string name="importui_zip_password_label">Kata sandi ZIP</string>
+    <string name="importui_zip_password_help">File ZIP dari Clue punya kata sandi yang ditampilkan di aplikasi Clue. Ketik di sini agar Willow dapat membuka file di ponsel ini.</string>
+    <string name="importui_open_zip">Buka ZIP</string>
+    <string name="importui_file_loaded">File %1$s sudah dibaca di ponsel ini.</string>
+    <string name="importui_file_clear">Hapus file</string>
+    <string name="importui_file_error_title">Willow tidak dapat membaca file ini</string>
+    <string name="importui_file_error_needs_password">File ZIP ini memerlukan kata sandi. Ketik kata sandi dari aplikasi Clue, lalu ketuk Buka ZIP.</string>
+    <string name="importui_file_error_wrong_password">Kata sandi itu tidak membuka file ZIP. Periksa kata sandi di aplikasi Clue lalu coba lagi.</string>
+    <string name="importui_file_error_generic">Willow membaca ekspor JSON dari Flo, ekspor ZIP dari Clue, CSV dari Apple Health dan Google Health History, dan CSV apa pun dengan kolom tanggal dan aliran. Pastikan Anda memilih file ekspor, bukan tangkapan layar atau PDF. Jika masih gagal, buka ekspor di komputer, salin baris sebagai teks CSV, dan tempel di kotak di bawah.</string>
+    <string name="importui_file_failed">Willow tidak dapat membuka file ini. Coba lagi atau tempel teks CSV di bawah.</string>
+    <string name="importui_paste_label">Atau tempel teks CSV (cadangan)</string>
+    <string name="importui_paste_help">Jika file tidak dikenali, buka ekspor CSV, salin semua teks, dan tempel di sini. File dengan kolom tanggal dan aliran juga bisa.</string>
+    <string name="settail_license">Lisensi: GNU General Public License v3.0 (GPL-3.0). Willow adalah perangkat lunak bebas dan sumber terbuka. Anda dapat membaca, mengubah, dan membagikan kode di bawah lisensi yang sama.</string>
+    <string name="help_import_answer_v2">Buka Pengaturan, Data Anda, lalu Impor. Pilih ekspor JSON Flo atau ekspor ZIP Clue Anda; Willow membuka ZIP di ponsel dan meminta kata sandi Clue jika perlu. Tempel dan petakan CSV tetap ada sebagai cadangan. Willow menebak kolom, Anda memeriksanya, melihat pratinjau, lalu mengonfirmasi. Hari yang sudah Anda catat mempertahankan detailnya. Semuanya dibaca di ponsel.</string>
+</resources>

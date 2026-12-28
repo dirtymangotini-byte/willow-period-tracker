@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Шаг 1 · Выберите файл экспорта</string>
+    <string name="importui_pick_help">Выберите файл, экспортированный из Flo или Clue. Flo присылает файл JSON. Clue присылает файл ZIP, и Willow открывает его на телефоне.</string>
+    <string name="importui_pick_button">Выбрать файл</string>
+    <string name="importui_zip_password_label">Пароль ZIP</string>
+    <string name="importui_zip_password_help">У ZIP-файлов Clue есть пароль, который показан в приложении Clue. Введите его здесь, чтобы Willow открыл файл на этом телефоне.</string>
+    <string name="importui_open_zip">Открыть ZIP</string>
+    <string name="importui_file_loaded">Файл %1$s прочитан на этом телефоне.</string>
+    <string name="importui_file_clear">Убрать файл</string>
+    <string name="importui_file_error_title">Willow не смог прочитать этот файл</string>
+    <string name="importui_file_error_needs_password">Для этого ZIP-файла нужен пароль. Введите пароль из приложения Clue и нажмите Открыть ZIP.</string>
+    <string name="importui_file_error_wrong_password">Этот пароль не открыл ZIP-файл. Проверьте пароль в приложении Clue и попробуйте снова.</string>
+    <string name="importui_file_error_generic">Willow читает экспорт JSON из Flo, экспорт ZIP из Clue, CSV из Apple Health и Google Health History, а также любой CSV со столбцами даты и потока. Проверьте, что вы выбрали файл экспорта, а не снимок экрана или PDF. Если всё равно не получается, откройте экспорт на компьютере, скопируйте строки как текст CSV и вставьте их в поле ниже.</string>
+    <string name="importui_file_failed">Willow не смог открыть этот файл. Попробуйте снова или вставьте текст CSV ниже.</string>
+    <string name="importui_paste_label">Или вставьте текст CSV (запасной способ)</string>
+    <string name="importui_paste_help">Если файл не распознан, откройте экспорт CSV, скопируйте весь текст и вставьте его здесь. Файл со столбцами даты и потока тоже подходит.</string>
+    <string name="settail_license">Лицензия: GNU General Public License v3.0 (GPL-3.0). Willow — свободное программное обеспечение с открытым кодом. Вы можете читать, изменять и распространять код на условиях этой же лицензии.</string>
+    <string name="help_import_answer_v2">Откройте Настройки, Ваши данные, затем Импорт. Выберите экспорт Flo в JSON или экспорт Clue в ZIP; Willow откроет ZIP на телефоне и спросит пароль Clue, если он нужен. Вставка CSV и сопоставление столбцов остаются запасным способом. Willow угадает столбцы, вы их проверите, увидите предпросмотр и подтвердите. Уже записанные дни сохраняют свои данные. Всё читается на телефоне.</string>
+</resources>

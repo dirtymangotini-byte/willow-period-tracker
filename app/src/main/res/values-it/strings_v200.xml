@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">Passo 1 · Scegli il file esportato</string>
+    <string name="importui_pick_help">Scegli il file che hai esportato da Flo o Clue. Flo invia un file JSON. Clue invia un file ZIP e Willow lo apre sul telefono.</string>
+    <string name="importui_pick_button">Scegli file</string>
+    <string name="importui_zip_password_label">Password ZIP</string>
+    <string name="importui_zip_password_help">I file ZIP di Clue hanno una password mostrata in Clue. Scrivila qui così Willow può aprire il file su questo telefono.</string>
+    <string name="importui_open_zip">Apri ZIP</string>
+    <string name="importui_file_loaded">File %1$s letto su questo telefono.</string>
+    <string name="importui_file_clear">Rimuovi file</string>
+    <string name="importui_file_error_title">Willow non è riuscito a leggere questo file</string>
+    <string name="importui_file_error_needs_password">Questo file ZIP richiede una password. Scrivi la password di Clue, poi tocca Apri ZIP.</string>
+    <string name="importui_file_error_wrong_password">Questa password non ha aperto il file ZIP. Controlla la password in Clue e riprova.</string>
+    <string name="importui_file_error_generic">Willow legge esportazioni JSON di Flo, esportazioni ZIP di Clue, CSV di Apple Health e Google Health History e qualsiasi CSV con colonna data e flusso. Controlla di aver scelto il file esportato, non uno screenshot o un PDF. Se fallisce ancora, apri il file esportato su un computer, copia le righe come testo CSV e incollale nel riquadro qui sotto.</string>
+    <string name="importui_file_failed">Willow non è riuscito ad aprire questo file. Riprova o incolla il testo CSV qui sotto.</string>
+    <string name="importui_paste_label">Oppure incolla testo CSV (alternativa)</string>
+    <string name="importui_paste_help">Se un file non viene riconosciuto, apri un file CSV esportato, copia tutto il testo e incollalo qui. Va bene anche un file con colonna data e flusso.</string>
+    <string name="settail_license">Licenza: GNU General Public License v3.0 (GPL-3.0). Willow è software libero e open source. Puoi leggere, modificare e condividere il codice con la stessa licenza.</string>
+    <string name="help_import_answer_v2">Vai su Impostazioni, I tuoi dati, poi Importa. Scegli il file JSON esportato da Flo o il file ZIP esportato da Clue; Willow apre lo ZIP sul telefono e chiede la password di Clue se serve. Incolla e mappa CSV resta come alternativa. Willow indovina le colonne, tu le controlli, vedi l\'anteprima e confermi. I giorni già registrati mantengono i loro dettagli. Tutto viene letto sul telefono.</string>
+</resources>

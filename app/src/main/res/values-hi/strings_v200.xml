@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">चरण 1 · अपनी एक्सपोर्ट फ़ाइल चुनें</string>
+    <string name="importui_pick_help">वह फ़ाइल चुनें जो आपने Flo या Clue से एक्सपोर्ट की है। Flo एक JSON फ़ाइल भेजता है। Clue एक ZIP फ़ाइल भेजता है, और Willow उसे फ़ोन पर खोलता है।</string>
+    <string name="importui_pick_button">फ़ाइल चुनें</string>
+    <string name="importui_zip_password_label">ZIP पासवर्ड</string>
+    <string name="importui_zip_password_help">Clue की ZIP फ़ाइलों में एक पासवर्ड होता है जो Clue ऐप में दिखता है। उसे यहाँ लिखें ताकि Willow इस फ़ोन पर फ़ाइल खोल सके।</string>
+    <string name="importui_open_zip">ZIP खोलें</string>
+    <string name="importui_file_loaded">फ़ाइल %1$s इस फ़ोन पर पढ़ी गई।</string>
+    <string name="importui_file_clear">फ़ाइल हटाएँ</string>
+    <string name="importui_file_error_title">Willow इस फ़ाइल को नहीं पढ़ सका</string>
+    <string name="importui_file_error_needs_password">इस ZIP फ़ाइल के लिए पासवर्ड चाहिए। Clue ऐप का पासवर्ड लिखें, फिर ZIP खोलें पर टैप करें।</string>
+    <string name="importui_file_error_wrong_password">उस पासवर्ड से ZIP फ़ाइल नहीं खुली। Clue ऐप में पासवर्ड जाँचें और फिर कोशिश करें।</string>
+    <string name="importui_file_error_generic">Willow Flo की JSON एक्सपोर्ट, Clue की ZIP एक्सपोर्ट, Apple Health और Google Health History की CSV, और तारीख व फ़्लो कॉलम वाली किसी भी CSV पढ़ता है। जाँचें कि आपने एक्सपोर्ट फ़ाइल चुनी है, स्क्रीनशॉट या PDF नहीं। फिर भी न चले तो एक्सपोर्ट को कंप्यूटर पर खोलें, पंक्तियाँ CSV टेक्स्ट के रूप में कॉपी करें और नीचे बॉक्स में पेस्ट करें।</string>
+    <string name="importui_file_failed">Willow यह फ़ाइल नहीं खोल सका। फिर कोशिश करें या नीचे CSV टेक्स्ट पेस्ट करें।</string>
+    <string name="importui_paste_label">या CSV टेक्स्ट पेस्ट करें (वैकल्पिक रास्ता)</string>
+    <string name="importui_paste_help">अगर कोई फ़ाइल पहचानी नहीं गई, तो CSV एक्सपोर्ट खोलें, पूरा टेक्स्ट कॉपी करें और यहाँ पेस्ट करें। तारीख और फ़्लो कॉलम वाली फ़ाइल भी काम करती है।</string>
+    <string name="settail_license">लाइसेंस: GNU General Public License v3.0 (GPL-3.0)। Willow मुफ़्त और ओपन-सोर्स सॉफ़्टवेयर है। आप कोड को उसी लाइसेंस के तहत पढ़, बदल और साझा कर सकते हैं।</string>
+    <string name="help_import_answer_v2">सेटिंग्स, आपका डेटा, फिर आयात पर जाएँ। अपनी Flo JSON एक्सपोर्ट या Clue ZIP एक्सपोर्ट चुनें; Willow ZIP को फ़ोन पर खोलता है और ज़रूरत हो तो Clue का पासवर्ड पूछता है। CSV पेस्ट और मैप करना वैकल्पिक रास्ते के रूप में अभी भी है। Willow कॉलम अनुमान लगाता है, आप जाँचते हैं, पूर्वावलोकन देखते हैं और पुष्टि करते हैं। पहले से दर्ज दिनों का विवरण बना रहता है। सब कुछ फ़ोन पर पढ़ा जाता है।</string>
+</resources>

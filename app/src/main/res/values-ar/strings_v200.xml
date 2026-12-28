@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="importui_pick_label">الخطوة 1 · اختر ملف التصدير</string>
+    <string name="importui_pick_help">اختر الملف الذي صدّرته من Flo أو Clue. يرسل Flo ملف JSON. يرسل Clue ملف ZIP، ويفتحه Willow على الهاتف.</string>
+    <string name="importui_pick_button">اختر ملفًا</string>
+    <string name="importui_zip_password_label">كلمة مرور ZIP</string>
+    <string name="importui_zip_password_help">ملفات ZIP من Clue لها كلمة مرور تظهر في تطبيق Clue. اكتبها هنا ليفتح Willow الملف على هذا الهاتف.</string>
+    <string name="importui_open_zip">افتح ZIP</string>
+    <string name="importui_file_loaded">تمت قراءة الملف %1$s على هذا الهاتف.</string>
+    <string name="importui_file_clear">إزالة الملف</string>
+    <string name="importui_file_error_title">لم يستطع Willow قراءة هذا الملف</string>
+    <string name="importui_file_error_needs_password">هذا الملف المضغوط ZIP يحتاج إلى كلمة مرور. اكتب كلمة المرور من تطبيق Clue ثم اضغط افتح ZIP.</string>
+    <string name="importui_file_error_wrong_password">لم تفتح كلمة المرور هذه ملف ZIP. تحقق من كلمة المرور في تطبيق Clue وحاول مرة أخرى.</string>
+    <string name="importui_file_error_generic">يقرأ Willow ملفات JSON المصدّرة من Flo، وملفات ZIP من Clue، وملفات CSV من Apple Health وGoogle Health History، وأي CSV فيه عمود تاريخ وعمود تدفق. تأكد من اختيار ملف التصدير، لا لقطة شاشة أو PDF. إذا فشل ذلك، افتح التصدير على حاسوب، وانسخ الصفوف كنص CSV، والصقها في المربع أدناه.</string>
+    <string name="importui_file_failed">لم يستطع Willow فتح هذا الملف. حاول مرة أخرى أو الصق نص CSV أدناه.</string>
+    <string name="importui_paste_label">أو الصق نص CSV (طريقة بديلة)</string>
+    <string name="importui_paste_help">إذا لم يُعرف الملف، افتح تصدير CSV، وانسخ كل النص، والصقه هنا. يعمل أيضًا ملف فيه عمود تاريخ وعمود تدفق.</string>
+    <string name="settail_license">الترخيص: GNU General Public License v3.0 (GPL-3.0). Willow برنامج حر ومفتوح المصدر. يمكنك قراءة الشيفرة وتغييرها ومشاركتها تحت الترخيص نفسه.</string>
+    <string name="help_import_answer_v2">اذهب إلى الإعدادات، بياناتك، ثم استيراد. اختر تصدير Flo بصيغة JSON أو تصدير Clue بصيغة ZIP؛ يفتح Willow ملف ZIP على الهاتف ويطلب كلمة مرور Clue عند الحاجة. يبقى لصق CSV وتعيين الأعمدة طريقة بديلة. يخمّن Willow الأعمدة، وتراجعها، وترى معاينة، ثم تؤكد. الأيام التي سجلتها تحتفظ بتفاصيلها. كل شيء يُقرأ على الهاتف.</string>
+</resources>
