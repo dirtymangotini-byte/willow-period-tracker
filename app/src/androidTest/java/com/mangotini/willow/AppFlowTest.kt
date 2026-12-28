@@ -117,6 +117,13 @@ class AppFlowTest {
         throw AssertionError("Content description not found: '$part'. Screen:\n$dump")
     }
 
+    /** Reads the version name from the installed APK so the journey follows every version bump. */
+    private fun appVersionName(): String {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        @Suppress("DEPRECATION")
+        return context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+    }
+
     /** Fails when any of the given texts is on screen. Used to keep Settings top level clean. */
     private fun assertTextAbsent(text: String, substring: Boolean = false) {
         rule.waitForIdle()
@@ -351,7 +358,7 @@ class AppFlowTest {
         waitForText("App lock off · Health Connect off")
         waitForText("Automatic backup off")
         waitForText("Pill pack, renewals, hygiene, widget")
-        waitForText("Willow version 1.9.0 (build ", substring = true)
+        waitForText("Willow version ${appVersionName()} (build ", substring = true)
         assertTextAbsent("Choose a group to open its settings.")
         assertTextAbsent("Open privacy screen")
         assertTextAbsent("Check for updates")
@@ -575,7 +582,8 @@ class AppFlowTest {
         // ------------------------------------------------------------ Diagnostics (no second erase here)
         tapText("About and diagnostics")
         waitForText("App updates")
-        waitForText("Willow version 1.9.0 (build ", substring = true)
+        waitForText("Willow version ${appVersionName()} (build ", substring = true)
+        waitForText("GPL-3.0", substring = true)
         assertTextAbsent("Patterns")
         assertTextAbsent("Clinician summary")
         scrollToText("Open Help")
@@ -587,7 +595,7 @@ class AppFlowTest {
         scrollToText("What's new")
         waitForText("What's new")
         tapText("What's new")
-        waitForText("Version 1.9.0")
+        waitForText("Version ${appVersionName()}")
         waitForText("Current version")
         shot("27b-whats-new")
         scrollToText("Version 1.5.1")
