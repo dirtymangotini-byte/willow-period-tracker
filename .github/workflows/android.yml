@@ -71,7 +71,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots
+          mkdir -p fastlane/metadata/android/en-US/images/phoneScreenshots
+          cp docs/screenshots/*.png fastlane/metadata/android/en-US/images/phoneScreenshots/
+          git add docs/screenshots fastlane/metadata/android/en-US/images/phoneScreenshots
           if git diff --cached --quiet; then
             echo "Screenshots are up to date"
           else
