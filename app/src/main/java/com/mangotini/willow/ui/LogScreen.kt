@@ -101,6 +101,9 @@ fun LogScreen(
     val today = prediction.today
     val existing = state.logs[date]
     val isFuture = date.isAfter(today)
+    // A future day can be edited when it already has a log, for example a period day that
+    // Willow filled in automatically after the user logged the first day.
+    val canEdit = !isFuture || existing?.hasAnything == true
     val status = CyclePredictor.statusFor(prediction, date)
     val goal = state.profile.goal
     val visibleGroups = state.privacy.logGroups
@@ -235,12 +238,13 @@ fun LogScreen(
 
     /** One tap on a flow chip: saves that flow now and keeps the screen open for Undo. */
     fun quickFlowTap(level: FlowLevel) {
-        if (isFuture) return
+        if (!canEdit) return
         val log = currentLog().copy(flow = level)
         val before = LinkedHashMap<LocalDate, DayLog?>()
+        // Capture the full possible period run, including future days filled in automatically.
         for (offset in 0L..9L) {
             val day = date.plusDays(offset)
-            if (!day.isAfter(today)) before[day] = state.logs[day]
+            before[day] = state.logs[day]
         }
         undoBefore = before
         lastSavedFlow = level
@@ -355,7 +359,7 @@ fun LogScreen(
                 if (detailed) {
                     Button(
                         onClick = { save() },
-                        enabled = !isFuture,
+                        enabled = canEdit,
                         shape = CircleShape,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -386,7 +390,7 @@ fun LogScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            if (isFuture) {
+            if (isFuture && existing?.isPeriodDay != true) {
                 item {
                     WillowCard(containerColor = WillowColors.AmberSoft) {
                         Text(

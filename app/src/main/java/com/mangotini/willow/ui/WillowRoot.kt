@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -146,7 +147,15 @@ fun WillowRoot(
                                 selected = baseRoute == tab.route,
                                 onClick = { if (baseRoute != tab.route) navigateTab(tab.route) },
                                 icon = { Icon(tab.icon, contentDescription = label) },
-                                label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = WillowColors.Plum,
                                     selectedTextColor = WillowColors.Plum,

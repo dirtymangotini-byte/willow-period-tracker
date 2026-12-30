@@ -2,6 +2,11 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.0.1
+
+- The calendar now scrolls as one continuous list of months from the past through today to future months. The Pregnant dates, This month and Coming up cards moved into a Coming up panel that opens from a new button beside Today. The button has a 48dp touch target and a clear label for screen readers.
+- When you log the first day of a period, Willow now marks the following days of an average period as recorded period days, including days after today. You can still edit or remove any of those future days, and Undo removes the whole auto-filled run.
+
 ## 2.0.0
 
 - Added the GPL-3.0 licence at the repo root, a licence line and badge in the README, and a licence line in About. The repo had no licence before, so Willow was not legally open source until now.

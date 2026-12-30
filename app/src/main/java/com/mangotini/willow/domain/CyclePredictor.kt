@@ -350,13 +350,12 @@ object CyclePredictor {
 
     /**
      * Days to mark as a period when a period starts on [start]: the start day plus the next
-     * days up to [periodLength], never past [today].
+     * days up to [periodLength]. Days after today are included too, so a newly logged period is
+     * marked as a period instead of staying predicted. Every day stays editable.
      */
-    fun periodDaysFromStart(start: LocalDate, periodLength: Int, today: LocalDate): List<LocalDate> {
+    fun periodDaysFromStart(start: LocalDate, periodLength: Int): List<LocalDate> {
         val length = periodLength.coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH)
-        return (0 until length)
-            .map { start.plusDays(it.toLong()) }
-            .filter { !it.isAfter(today) }
+        return (0 until length).map { start.plusDays(it.toLong()) }
     }
 
     /** The run of consecutive period days that contains [day], oldest first. */

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
@@ -122,10 +123,8 @@ class CalendarHistoryTest {
     private val currentMonth = YearMonth.of(2026, 12)
 
     /** Index of a month's sticky header in the month list, as used by the screen. */
-    private fun monthHeaderIndex(month: YearMonth): Int {
-        val base = ChronoUnit.MONTHS.between(firstMonth, month).toInt() * 2
-        return if (month.isAfter(currentMonth)) base + 1 else base
-    }
+    private fun monthHeaderIndex(month: YearMonth): Int =
+        ChronoUnit.MONTHS.between(firstMonth, month).toInt() * 2
 
     private fun scrollToMonth(month: YearMonth) {
         compose.onNodeWithTag("calendar_list")
@@ -133,9 +132,8 @@ class CalendarHistoryTest {
         compose.waitForIdle()
     }
 
-    private fun scrollToCurrentMonthCards() {
-        compose.onNodeWithTag("calendar_list")
-            .performScrollToIndex(monthHeaderIndex(currentMonth) + 2)
+    private fun openComingUp() {
+        compose.onNodeWithTag("calendar_coming_up_button").performClick()
         compose.waitForIdle()
     }
 
@@ -281,12 +279,51 @@ class CalendarHistoryTest {
             !hasDescription("Estimated: fertile") && !hasDescription("Estimated: predicted period") &&
                 !hasDescription("Estimated: estimated ovulation")
         )
-        // The refusal wording is still on the current month cards below the grid.
-        scrollToCurrentMonthCards()
-        compose.waitForIdle()
+        // The refusal wording is still in the Coming up panel.
+        openComingUp()
         val refusal = compose.onAllNodesWithText("Willow cannot predict your next period yet.", substring = true)
             .fetchSemanticsNodes()
-        assertTrue("Refusal wording missing from the calendar cards", refusal.isNotEmpty())
+        assertTrue("Refusal wording missing from the Coming up panel", refusal.isNotEmpty())
+    }
+
+    @Test
+    fun calendarScrollsAsOneFlow_withNoCardsBetweenPastAndFuture() {
+        val logs = legacyLogs()
+        compose.setContent {
+            WillowTheme {
+                CalendarScreen(
+                    logs = logs,
+                    prediction = predictionFor(logs),
+                    onOpenLog = {},
+                    showFertility = true,
+                    pregnantRanges = pregnantRanges
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        // December is the current month. January 2027 is the very next item in the list, with
+        // no Coming up, This month or pregnant card in between.
+        val januaryHeader = monthHeaderIndex(YearMonth.of(2027, 1))
+        scrollToMonth(YearMonth.of(2026, 12))
+        assertTrue(
+            "The last item of December must be its grid",
+            compose.onAllNodesWithTag("calendar_list").fetchSemanticsNodes().isNotEmpty()
+        )
+        compose.onNodeWithTag("calendar_list").performScrollToIndex(januaryHeader)
+        compose.waitForIdle()
+        assertText("January 2027", "January 2027 header must follow December directly")
+        assertTrue(
+            "Coming up, This month and Pregnant dates cards must not sit between months",
+            compose.onAllNodesWithText("Next predicted periods").fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodesWithText("Pregnant dates").fetchSemanticsNodes().isEmpty()
+        )
+        assertDescription("Estimated: predicted period", "Future prediction marks must keep working")
+
+        // Past months still scroll directly into the current month with no cards between them.
+        scrollToMonth(YearMonth.of(2026, 11))
+        assertText("November 2026", "November header missing")
+        assertDescription("25 November, Recorded: period day, Medium flow", "Past period marks must keep working")
     }
 
     @Test
@@ -350,9 +387,13 @@ class CalendarHistoryTest {
         }
         compose.waitForIdle()
 
-        // The existing pregnant dates card is kept below the current month.
-        scrollToCurrentMonthCards()
+        // The pregnant dates card is in the Coming up panel, out of the month scroll.
+        openComingUp()
         assertText("1 April 2026 to 10 April 2026", "Pregnant range summary missing")
+        assertText("Next predicted periods", "Coming up details missing")
+        assertText("THIS MONTH", "Month summary missing from Coming up details")
+        compose.onAllNodesWithText("Close").onFirst().performClick()
+        compose.waitForIdle()
 
         // The Mark pregnant dates control is fixed at the top and opens the dialog.
         compose.onAllNodesWithText("Mark pregnant dates").onFirst().performClick()

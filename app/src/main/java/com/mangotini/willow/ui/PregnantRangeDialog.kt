@@ -177,33 +177,58 @@ fun PregnantRangesCard(
             text = stringResource(R.string.pregnant_title),
             color = WillowColors.Pregnancy
         )
+        val largeText = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f
         ranges.sortedBy { it.start }.forEach { range ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = if (range.end == null) {
-                        stringResource(
-                            R.string.pregnant_range_ongoing_summary,
-                            DateMath.formatFull(range.start)
-                        )
-                    } else {
-                        stringResource(
-                            R.string.pregnant_range_summary,
-                            DateMath.formatFull(range.start),
-                            DateMath.formatFull(range.end)
-                        )
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Ink,
-                    modifier = Modifier.weight(1f)
+            val summary = if (range.end == null) {
+                stringResource(
+                    R.string.pregnant_range_ongoing_summary,
+                    DateMath.formatFull(range.start)
                 )
-                TextButton(onClick = { onEdit(range) }) {
-                    Text(stringResource(R.string.pregnant_edit), color = WillowColors.Plum)
+            } else {
+                stringResource(
+                    R.string.pregnant_range_summary,
+                    DateMath.formatFull(range.start),
+                    DateMath.formatFull(range.end)
+                )
+            }
+            if (largeText) {
+                // At large font sizes the date needs the full card width, with actions below it.
+                Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WillowColors.Ink
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = { onEdit(range) }) {
+                            Text(stringResource(R.string.pregnant_edit), color = WillowColors.Plum)
+                        }
+                        TextButton(onClick = { onRemove(range) }) {
+                            Text(stringResource(R.string.pregnant_remove), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
                 }
-                TextButton(onClick = { onRemove(range) }) {
-                    Text(stringResource(R.string.pregnant_remove), color = MaterialTheme.colorScheme.error)
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = { onEdit(range) }) {
+                        Text(stringResource(R.string.pregnant_edit), color = WillowColors.Plum)
+                    }
+                    TextButton(onClick = { onRemove(range) }) {
+                        Text(stringResource(R.string.pregnant_remove), color = MaterialTheme.colorScheme.error)
+                    }
                 }
             }
         }

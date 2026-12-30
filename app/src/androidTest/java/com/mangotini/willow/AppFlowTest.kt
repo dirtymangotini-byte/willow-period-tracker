@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import android.view.KeyEvent
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -20,9 +21,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
@@ -171,8 +174,8 @@ class AppFlowTest {
         rule.waitForIdle()
     }
 
-    private fun countText(text: String): Int =
-        rule.onAllNodesWithText(text, ignoreCase = true).fetchSemanticsNodes().size
+    private fun countText(text: String, substring: Boolean = false): Int =
+        rule.onAllNodesWithText(text, substring = substring, ignoreCase = true).fetchSemanticsNodes().size
 
     @Test
     fun fullJourney() {
@@ -236,6 +239,37 @@ class AppFlowTest {
         waitForText("Done")
         tapText("Done")
         waitForText("How this is predicted")
+
+        // ------------------------------------------------------------ Calendar: period auto-fill
+        // Logging today as a period day fills the following days up to the average period length,
+        // including tomorrow and later days. Those days show as recorded period days.
+        val fillToday = LocalDate.now()
+        val fillTomorrow = fillToday.plusDays(1)
+        val fillDayAfter = fillToday.plusDays(2)
+        val fillMonthFormat = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US)
+        val fillDayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.US)
+        val fillMonthFormatShort = DateTimeFormatter.ofPattern("MMMM", Locale.US)
+        tapTab("Calendar")
+        waitForText("Edit period dates")
+        waitForText(YearMonth.from(fillToday).format(fillMonthFormat))
+        waitForContentDescription("${fillTomorrow.format(fillDayFormat)}, Recorded: period day")
+        shot("09b-calendar-auto-filled-period-today")
+        // The day after tomorrow is also a recorded period day, even across a month border.
+        if (YearMonth.from(fillDayAfter) != YearMonth.from(fillToday)) {
+            rule.onNodeWithTag("calendar_list").performScrollToNode(
+                androidx.compose.ui.test.hasContentDescription(
+                    "${fillDayAfter.dayOfMonth} ${fillDayAfter.format(fillMonthFormatShort)}, Recorded: period day",
+                    substring = true
+                )
+            )
+            rule.waitForIdle()
+            shot("09c-calendar-auto-filled-period-next-month")
+            rule.onNodeWithTag("calendar_today_button").performClick()
+            rule.waitForIdle()
+        } else {
+            waitForContentDescription("${fillDayAfter.format(fillDayFormat)}, Recorded: period day")
+            shot("09c-calendar-auto-filled-period-future")
+        }
 
         // ------------------------------------------------------------ Charts tab with Your cycles inside
         tapTab("Charts")
@@ -319,25 +353,13 @@ class AppFlowTest {
         shot("11-pregnant-dialog")
         rule.onAllNodesWithText("Save", ignoreCase = true).onFirst().performScrollTo().performClick()
         rule.waitForIdle()
-        // The pregnant dates card sits below the current month grid: scroll the calendar list
-        // straight to it so a fast fling cannot skip past it.
-        runCatching {
-            rule.onNodeWithTag("calendar_list")
-                .performScrollToNode(hasText("Pregnant dates", ignoreCase = true))
-        }
+        // The pregnant dates card and Coming up details are in a panel outside the month list,
+        // so the calendar months scroll as one continuous flow. Open the panel with its button.
+        rule.onNodeWithTag("calendar_coming_up_button").performClick()
         rule.waitForIdle()
-        var card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
-        var attempts = 0
-        while (card.isEmpty() && attempts < 6) {
-            rule.onNodeWithTag("calendar_list").performTouchInput { swipeUp() }
-            rule.waitForIdle()
-            card = rule.onAllNodesWithText("Pregnant dates", ignoreCase = true).fetchSemanticsNodes()
-            attempts++
-        }
-        if (card.isEmpty()) {
-            throw AssertionError("Pregnant dates card missing below the current month grid")
-        }
+        waitForText("Pregnant dates")
         shot("12-calendar-pregnant-range")
+        closeComingUp()
 
         // ------------------------------------------------------------ Settings groups
         tapTab("Settings")
@@ -623,5 +645,67 @@ class AppFlowTest {
         pressBack()
         scrollToText("App updates")
         waitForText("App updates")
+
+        // ------------------------------------------------------------ Calendar: continuous scroll and Coming up panel
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val density = context.resources.displayMetrics.density
+        val monthFormat = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US)
+        val currentMonth = YearMonth.from(LocalDate.now())
+        tapTab("Calendar")
+        waitForText("Edit period dates")
+        waitForText(currentMonth.format(monthFormat))
+
+        // The Coming up button has a 48dp touch target and a clear accessible name.
+        val comingUpName = context.getString(R.string.calendar_coming_up)
+        waitForContentDescription(comingUpName)
+        fun assertComingUpTarget(label: String) {
+            val node = rule.onNodeWithTag("calendar_coming_up_button").fetchSemanticsNode()
+            val widthDp = node.boundsInRoot.width / density
+            val heightDp = node.boundsInRoot.height / density
+            if (widthDp < 47.5f || heightDp < 47.5f) {
+                throw AssertionError("$label touch target is ${widthDp}dp x ${heightDp}dp, smaller than 48dp")
+            }
+            rule.onNodeWithTag("calendar_coming_up_button").assertContentDescriptionEquals(comingUpName)
+        }
+        assertComingUpTarget("Coming up button")
+
+        // No Coming up, Next predicted periods or Pregnant dates cards sit between calendar months.
+        // The THIS MONTH badge in the current month header is not a card.
+        if (countText("Next predicted periods") > 0 || countText("Coming up") > 0 || countText("Pregnant dates") > 0) {
+            throw AssertionError("Calendar cards must not sit between months")
+        }
+        shot("28-calendar-continuous-today")
+
+        // Scroll back to the past month, then forward to the future month, in the same list.
+        fun monthListHeaderIndex(month: YearMonth): Int =
+            java.time.temporal.ChronoUnit.MONTHS.between(YearMonth.of(1900, 1), month).toInt() * 2
+        rule.onNodeWithTag("calendar_list")
+            .performScrollToIndex(monthListHeaderIndex(currentMonth.minusMonths(1)))
+        rule.waitForIdle()
+        waitForText(currentMonth.minusMonths(1).format(monthFormat))
+        shot("28a-calendar-continuous-past")
+        rule.onNodeWithTag("calendar_today_button").performClick()
+        rule.waitForIdle()
+        waitForText(currentMonth.format(monthFormat))
+        rule.onNodeWithTag("calendar_list")
+            .performScrollToIndex(monthListHeaderIndex(currentMonth.plusMonths(1)))
+        rule.waitForIdle()
+        waitForText(currentMonth.plusMonths(1).format(monthFormat))
+        shot("28b-calendar-continuous-future")
+
+        // The Coming up panel opens from the button.
+        rule.onNodeWithTag("calendar_coming_up_button").performClick()
+        rule.waitForIdle()
+        waitForText("Coming up")
+        waitForText("This month")
+        shot("29-calendar-coming-up-panel")
+        closeComingUp()
     }
+
+    /** Closes the Coming up panel by its own button, without scrolling the month list behind it. */
+    private fun closeComingUp() {
+        rule.onNodeWithTag("calendar_coming_up_close").performScrollTo().performClick()
+        rule.waitForIdle()
+    }
+
 }

@@ -305,19 +305,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /**
      * Saves one day. When it starts a new period (a period day whose previous day is not a
      * period day), the following days up to the effective period length are filled as period
-     * days too, never past today. Those days stay editable.
+     * days too, including days after today. Those days stay editable and can be removed.
      */
     fun saveLog(log: DayLog) {
         viewModelScope.launch {
             val current = state.value
-            val today = LocalDate.now()
             val previousIsPeriod = current.logs[log.date.minusDays(1)]?.isPeriodDay == true
             val startsPeriod = log.isPeriodDay && !previousIsPeriod
             val written = mutableListOf(log)
             dao.upsert(log.toEntity())
             if (startsPeriod) {
                 val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
-                val fills = CyclePredictor.periodDaysFromStart(log.date, periodLength, today)
+                val fills = CyclePredictor.periodDaysFromStart(log.date, periodLength)
                     .filter { it != log.date }
                     .mapNotNull { date ->
                         val existing = current.logs[date]
@@ -345,8 +344,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Logs a period that started on [start], for example one from months ago. That day and the
-     * following days up to the effective period length are marked as period days (not past
-     * today). The days stay editable and can be deleted.
+     * following days up to the effective period length are marked as period days. The days stay
+     * editable and can be deleted.
      */
     fun logPeriod(start: LocalDate) {
         viewModelScope.launch {
@@ -354,7 +353,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val today = LocalDate.now()
             val startDate = if (start.isAfter(today)) today else start
             val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
-            val days = CyclePredictor.periodDaysFromStart(startDate, periodLength, today)
+            val days = CyclePredictor.periodDaysFromStart(startDate, periodLength)
             val updated = days.map { date ->
                 val existing = current.logs[date]
                 when {

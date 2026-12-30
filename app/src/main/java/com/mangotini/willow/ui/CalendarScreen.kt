@@ -25,13 +25,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -57,6 +62,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.CalendarDayMarks
 import com.mangotini.willow.domain.CalendarMonthMarks
@@ -91,23 +97,14 @@ private fun monthIndexOf(month: YearMonth): Int =
     ChronoUnit.MONTHS.between(FIRST_MONTH, month).toInt().coerceIn(0, MONTH_COUNT - 1)
 
 /**
- * Index of a month's sticky header in the month list. Each month has a header and a grid item;
- * the current month also has the extra cards item below its grid, which shifts later months by 1.
+ * Index of a month's sticky header in the month list. Each month has one header and one grid item,
+ * and nothing else sits between months, so the whole calendar scrolls as one continuous flow.
  */
-private fun headerIndexFor(month: YearMonth, currentMonth: YearMonth): Int {
-    val base = monthIndexOf(month) * 2
-    return if (month.isAfter(currentMonth)) base + 1 else base
-}
+private fun headerIndexFor(month: YearMonth): Int = monthIndexOf(month) * 2
 
 /** The month whose header or grid is nearest the top of the month list. */
-private fun visibleMonthOf(state: LazyListState, currentMonth: YearMonth): YearMonth {
-    val currentHeader = monthIndexOf(currentMonth) * 2
-    val index = state.firstVisibleItemIndex
-    val monthIndex = when {
-        index <= currentHeader + 1 -> index / 2
-        index == currentHeader + 2 -> monthIndexOf(currentMonth)
-        else -> (index - 1) / 2
-    }
+private fun visibleMonthOf(state: LazyListState): YearMonth {
+    val monthIndex = state.firstVisibleItemIndex / 2
     return FIRST_MONTH.plusMonths(monthIndex.coerceIn(0, MONTH_COUNT - 1).toLong())
 }
 
@@ -128,6 +125,7 @@ fun CalendarScreen(
     var viewText by rememberSaveable { mutableStateOf(CalendarView.MONTH.name) }
     val view = remember(viewText) { CalendarView.valueOf(viewText) }
     var showLegend by rememberSaveable { mutableStateOf(true) }
+    var showComingUp by rememberSaveable { mutableStateOf(false) }
     var showPregnantDialog by rememberSaveable { mutableStateOf(false) }
     var editingStartDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
     var editingRangeKey by rememberSaveable { mutableStateOf<String?>(null) }
@@ -135,7 +133,7 @@ fun CalendarScreen(
 
     // Opening the calendar lands on the current month.
     val monthListState = rememberLazyListState(
-        initialFirstVisibleItemIndex = headerIndexFor(currentMonth, currentMonth)
+        initialFirstVisibleItemIndex = headerIndexFor(currentMonth)
     )
     val yearListState = rememberLazyListState(
         initialFirstVisibleItemIndex = ((currentYear - FIRST_YEAR).coerceIn(0, YEAR_COUNT - 1)) * 2
@@ -157,7 +155,7 @@ fun CalendarScreen(
     LaunchedEffect(scrollTick, viewText) {
         if (viewText == CalendarView.MONTH.name) {
             scrollTarget?.let { target ->
-                monthListState.scrollToItem(headerIndexFor(target, currentMonth))
+                monthListState.scrollToItem(headerIndexFor(target))
                 scrollTarget = null
             }
         }
@@ -204,6 +202,16 @@ fun CalendarScreen(
                     ) {
                         Text(stringResource(R.string.action_today), color = WillowColors.Plum)
                     }
+                    IconButton(
+                        onClick = { showComingUp = true },
+                        modifier = Modifier.size(48.dp).testTag("calendar_coming_up_button")
+                    ) {
+                        Icon(
+                            Icons.Rounded.CalendarMonth,
+                            contentDescription = stringResource(R.string.calendar_coming_up),
+                            tint = WillowColors.Plum
+                        )
+                    }
                 }
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
@@ -220,7 +228,7 @@ fun CalendarScreen(
                         label = stringResource(R.string.calendar_view_year),
                         selected = view == CalendarView.YEAR,
                         onClick = {
-                            val visible = visibleMonthOf(monthListState, currentMonth)
+                            val visible = visibleMonthOf(monthListState)
                             viewText = CalendarView.YEAR.name
                             yearTarget = visible.year
                             yearTick++
@@ -282,33 +290,6 @@ fun CalendarScreen(
                                 onOpenLog = onOpenLog
                             )
                         }
-                        if (month == currentMonth) {
-                            item(key = "month-cards-$month") {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-                                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                                ) {
-                                    if (pregnantRanges.isNotEmpty()) {
-                                        PregnantRangesCard(
-                                            ranges = pregnantRanges,
-                                            onEdit = { range ->
-                                                editingStartDay = range.start.toEpochDay()
-                                                editingRangeKey = range.key
-                                                showPregnantDialog = true
-                                            },
-                                            onRemove = { range -> onRemovePregnantRange(range) }
-                                        )
-                                    }
-                                    MonthNoteCard(
-                                        month = month,
-                                        logs = logs,
-                                        prediction = prediction,
-                                        showFertility = showFertility
-                                    )
-                                    ComingUpCard(prediction, showFertility = showFertility)
-                                }
-                            }
-                        }
                     }
                 }
             } else {
@@ -351,6 +332,49 @@ fun CalendarScreen(
                 .testTag("calendar_edit_period_dates")
         ) {
             Text(stringResource(R.string.calendar_edit_period_dates))
+        }
+    }
+
+    if (showComingUp) {
+        Dialog(onDismissRequest = { showComingUp = false }) {
+            Surface(
+                shape = MaterialTheme.shapes.extraLarge,
+                color = Color.White,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    if (pregnantRanges.isNotEmpty()) {
+                        PregnantRangesCard(
+                            ranges = pregnantRanges,
+                            onEdit = { range ->
+                                editingStartDay = range.start.toEpochDay()
+                                editingRangeKey = range.key
+                                showComingUp = false
+                                showPregnantDialog = true
+                            },
+                            onRemove = { range -> onRemovePregnantRange(range) }
+                        )
+                    }
+                    MonthNoteCard(
+                        month = currentMonth,
+                        logs = logs,
+                        prediction = prediction,
+                        showFertility = showFertility
+                    )
+                    ComingUpCard(prediction, showFertility = showFertility)
+                    TextButton(
+                        onClick = { showComingUp = false },
+                        modifier = Modifier.align(Alignment.End).testTag("calendar_coming_up_close")
+                    ) {
+                        Text(stringResource(R.string.action_close))
+                    }
+                }
+            }
         }
     }
 

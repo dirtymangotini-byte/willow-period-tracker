@@ -3,7 +3,11 @@ package com.mangotini.willow.ui
 import androidx.test.core.app.ApplicationProvider
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.WillowApp
+import com.mangotini.willow.domain.CalendarMonthMarks
+import com.mangotini.willow.domain.CyclePredictor
+import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.Goal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,14 +30,14 @@ class CalendarDataFlowTest {
         val today = LocalDate.now()
         val oldStart = today.minusMonths(6).withDayOfMonth(10)
         val otherStart = today.minusMonths(2).withDayOfMonth(5)
-        vm.completeOnboarding(com.mangotini.willow.domain.Goal.TRACK_CYCLE, today.withDayOfMonth(1), 28, 5)
+        vm.completeOnboarding(Goal.TRACK_CYCLE, today.withDayOfMonth(1), 28, 5)
         waitFor("onboarded") { vm.state.value.profile.onboarded }
         vm.logPeriod(oldStart)
         waitFor("first past period") { vm.state.value.logs[oldStart]?.isPeriodDay == true }
         vm.logPeriod(otherStart)
         waitFor("second past period") { vm.state.value.logs[otherStart]?.isPeriodDay == true }
         vm.saveLog(
-            com.mangotini.willow.domain.DayLog(
+            DayLog(
                 date = today.minusMonths(4).withDayOfMonth(3),
                 flow = FlowLevel.SPOTTING,
                 symptoms = setOf("Cramps"),
@@ -91,6 +95,49 @@ class CalendarDataFlowTest {
         waitFor("neutral wording on") { vm.state.value.privacy.neutralNotifications }
         vm.setHideNotificationContentOnLockScreen(false)
         waitFor("lock screen hiding off") { !vm.state.value.privacy.hideNotificationContentOnLockScreen }
+    }
+
+    @Test
+    fun loggingAPeriodDayFillsTheAveragePeriodLengthIncludingFutureDays() {
+        val app = ApplicationProvider.getApplicationContext<WillowApp>()
+        val today = LocalDate.now()
+        kotlinx.coroutines.runBlocking {
+            app.container.logDao.clear()
+            app.container.repository.completeOnboarding(Goal.TRACK_CYCLE, today.minusDays(10), 28, 6)
+        }
+        val vm = MainViewModel(app)
+        waitFor("loaded") {
+            vm.state.value.loaded && vm.state.value.profile.onboarded && vm.state.value.profile.periodLength == 6
+        }
+
+        // Log today as the first day of a period. Today and the next days up to the average
+        // period length (6 days) must become period days, including tomorrow and later days.
+        vm.saveLog(DayLog(date = today, flow = FlowLevel.MEDIUM))
+        waitFor("auto-filled period days") { vm.state.value.logs[today.plusDays(5)]?.isPeriodDay == true }
+        val expected = (0L..5L).map { today.plusDays(it) }
+        for (date in expected) {
+            assertEquals("$date must be a period day", true, vm.state.value.logs[date]?.isPeriodDay)
+        }
+        assertEquals("The day after the average length must not be a period day", false, vm.state.value.logs[today.plusDays(6)]?.isPeriodDay == true)
+
+        // The calendar marks tomorrow as a recorded period day, not as only predicted.
+        val prediction = vm.state.value.prediction!!
+        val tomorrow = today.plusDays(1)
+        val marks = CalendarMonthMarks.forDay(
+            tomorrow,
+            vm.state.value.logs[tomorrow],
+            CyclePredictor.statusFor(prediction, tomorrow)
+        )
+        assertEquals(true, marks.loggedPeriod)
+
+        // Per-day flow is optional and editable: change tomorrow's flow, then remove it.
+        vm.saveLog(DayLog(date = tomorrow, flow = FlowLevel.HEAVY))
+        waitFor("flow changed") { vm.state.value.logs[tomorrow]?.flow == FlowLevel.HEAVY }
+        vm.saveLog(DayLog(date = tomorrow, flow = null))
+        waitFor("period day removed") { vm.state.value.logs[tomorrow]?.isPeriodDay != true }
+        assertEquals(false, vm.state.value.logs[tomorrow]?.isPeriodDay == true)
+        // The other filled days stay period days.
+        assertEquals(true, vm.state.value.logs[today.plusDays(2)]?.isPeriodDay)
     }
 
     private fun waitFor(what: String, timeoutMs: Long = 10_000, condition: () -> Boolean) {

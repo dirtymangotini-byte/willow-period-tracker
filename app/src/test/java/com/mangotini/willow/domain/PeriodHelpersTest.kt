@@ -11,7 +11,7 @@ class PeriodHelpersTest {
 
     @Test
     fun periodDaysFromStart_fillsTheStartAndFollowingDaysUpToTheLength() {
-        val days = CyclePredictor.periodDaysFromStart(date("2026-10-01"), 5, date("2026-12-23"))
+        val days = CyclePredictor.periodDaysFromStart(date("2026-10-01"), 5)
         assertEquals(
             listOf(
                 date("2026-10-01"),
@@ -25,18 +25,26 @@ class PeriodHelpersTest {
     }
 
     @Test
-    fun periodDaysFromStart_neverFillsDaysAfterToday() {
-        val days = CyclePredictor.periodDaysFromStart(date("2026-12-21"), 5, date("2026-12-23"))
-        assertEquals(listOf(date("2026-12-21"), date("2026-12-22"), date("2026-12-23")), days)
-
-        val today = CyclePredictor.periodDaysFromStart(date("2026-12-23"), 5, date("2026-12-23"))
-        assertEquals(listOf(date("2026-12-23")), today)
+    fun periodDaysFromStart_fillsDaysAfterTodayToo() {
+        // A period that starts on 30 December fills 31 December and the days after it, so
+        // those days are period days and not only predicted.
+        val days = CyclePredictor.periodDaysFromStart(date("2026-12-30"), 5)
+        assertEquals(
+            listOf(
+                date("2026-12-30"),
+                date("2026-12-31"),
+                date("2027-01-01"),
+                date("2027-01-02"),
+                date("2027-01-03")
+            ),
+            days
+        )
     }
 
     @Test
     fun periodDaysFromStart_clampsTheLength() {
-        assertEquals(10, CyclePredictor.periodDaysFromStart(date("2026-01-01"), 99, date("2026-12-23")).size)
-        assertEquals(1, CyclePredictor.periodDaysFromStart(date("2026-01-01"), 0, date("2026-12-23")).size)
+        assertEquals(10, CyclePredictor.periodDaysFromStart(date("2026-01-01"), 99).size)
+        assertEquals(1, CyclePredictor.periodDaysFromStart(date("2026-01-01"), 0).size)
     }
 
     @Test
