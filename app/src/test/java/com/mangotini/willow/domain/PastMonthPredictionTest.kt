@@ -196,6 +196,23 @@ class PastMonthPredictionTest {
     }
 
     @Test
+    fun completedCycleBeforeRecordedStart_showsNoPredictedPeriod() {
+        val logs = history()
+        val prediction = predict(logs)
+        // The June 10 cycle ended with the recorded July 8 start (28 days). July 7 was the
+        // expected start, but the real period began on July 8, so no predicted period or
+        // period range may stay on July 7 or earlier in that cycle.
+        for (d in 1..7) {
+            val status = CyclePredictor.statusFor(prediction, LocalDate.of(2026, 7, d))
+            assertFalse("Jul $d must not be a predicted period", status.isPredictedPeriod)
+            assertFalse("Jul $d must not be in a period estimate range", status.isPeriodRange)
+        }
+        // A missed-log gap still shows the expected period, for example October 1 to 3.
+        assertTrue(CyclePredictor.statusFor(prediction, date("2026-10-01")).isPredictedPeriod)
+        assertTrue(CyclePredictor.statusFor(prediction, date("2026-10-03")).isPredictedPeriod)
+    }
+
+    @Test
     fun recordedPeriodDaysInPastMonths_staySolidAndWinOverEstimates() {
         val logs = history()
         val prediction = predict(logs)

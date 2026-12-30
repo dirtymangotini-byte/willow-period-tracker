@@ -3,12 +3,14 @@ package com.mangotini.willow.ui
 import androidx.test.core.app.ApplicationProvider
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.WillowApp
+import com.mangotini.willow.data.toEntity
 import com.mangotini.willow.domain.CalendarMonthMarks
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -138,6 +140,61 @@ class CalendarDataFlowTest {
         assertEquals(false, vm.state.value.logs[tomorrow]?.isPeriodDay == true)
         // The other filled days stay period days.
         assertEquals(true, vm.state.value.logs[today.plusDays(2)]?.isPeriodDay)
+    }
+
+    @Test
+    fun loggingANewPeriod_clearsStalePredictionAndMovesNextPeriodAndFertileWindow() {
+        val app = ApplicationProvider.getApplicationContext<WillowApp>()
+        val today = LocalDate.now()
+        val previousStart = today.minusDays(29)
+        // Steady 28 day history whose last period started on Dec 1, so the old prediction
+        // expects the next period on Dec 29.
+        val pastDays = (0..6).flatMap { back ->
+            val start = today.minusDays(29 + 28L * back)
+            (0L..4L).map { offset -> start.plusDays(offset) }
+        }
+        kotlinx.coroutines.runBlocking {
+            app.container.logDao.clear()
+            app.container.repository.completeOnboarding(Goal.TRACK_CYCLE, pastDays.first(), 28, 5)
+            app.container.logDao.upsertAll(pastDays.map { DayLog(date = it, flow = FlowLevel.MEDIUM).toEntity() })
+        }
+        val vm = MainViewModel(app)
+        waitFor("loaded with history") {
+            vm.state.value.loaded && vm.state.value.profile.onboarded && vm.state.value.logs.size >= pastDays.size
+        }
+        waitFor("old prediction") { vm.state.value.prediction?.cycleStart == previousStart }
+        assertEquals(today.minusDays(1), vm.state.value.prediction!!.nextPeriodStart)
+
+        // Log the new period today: it starts one day after the old predicted start.
+        vm.saveLog(DayLog(date = today, flow = FlowLevel.MEDIUM))
+        waitFor("new period prediction") {
+            vm.state.value.prediction?.cycleStart == today && vm.state.value.logs[today.plusDays(4)]?.isPeriodDay == true
+        }
+        val after = vm.state.value.prediction!!
+        assertEquals("Unexpected new prediction: $after", today.plusDays(28), after.nextPeriodStart)
+        assertEquals(today.plusDays(9), after.fertileStart)
+        assertEquals(today.plusDays(14), after.fertileEnd)
+
+        // No predicted period or period range stays on 29 December or any earlier day.
+        var day = previousStart
+        while (day.isBefore(today)) {
+            val status = CyclePredictor.statusFor(after, day)
+            assertFalse("$day must not be a predicted period day", status.isPredictedPeriod)
+            assertFalse("$day must not be in a period estimate range", status.isPeriodRange)
+            day = day.plusDays(1)
+        }
+        assertTrue(CyclePredictor.statusFor(after, today.plusDays(28)).isPredictedPeriod)
+        assertTrue(CyclePredictor.statusFor(after, today.plusDays(9)).isFertile)
+        assertFalse(CyclePredictor.statusFor(after, today.plusDays(8)).isFertile)
+
+        // Removing the newest period moves the prediction back to the old cycle.
+        vm.deletePeriod(today)
+        waitFor("prediction after delete") {
+            vm.state.value.logs[today]?.isPeriodDay != true && vm.state.value.prediction?.cycleStart == previousStart
+        }
+        val removed = vm.state.value.prediction!!
+        assertEquals(today.minusDays(1), removed.nextPeriodStart)
+        assertTrue(removed.isLate)
     }
 
     private fun waitFor(what: String, timeoutMs: Long = 10_000, condition: () -> Boolean) {

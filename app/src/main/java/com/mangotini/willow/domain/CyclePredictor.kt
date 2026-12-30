@@ -369,10 +369,11 @@ object CyclePredictor {
      *
      * Past dates before the current cycle are shown against the logged history: each earlier
      * cycle gets its estimated fertile window and ovulation day, and a predicted period where
-     * the next period was expected from the learned cycle length (for example in a month with
-     * no recorded period). Recorded days still win in the UI. Dates before the first logged
-     * period get no marks, and a refused forecast ([CyclePrediction.forecastable] is false)
-     * shows nothing anywhere.
+     * the next period was expected from the learned cycle length and no period was logged. A
+     * cycle that ended in a recorded period within a plausible length shows no predicted period
+     * or range, so a stale prediction never sits on or before the latest recorded period.
+     * Recorded days still win in the UI. Dates before the first logged period get no marks, and
+     * a refused forecast ([CyclePrediction.forecastable] is false) shows nothing anywhere.
      */
     fun statusFor(prediction: CyclePrediction, date: LocalDate): DayStatus {
         // Pregnant days have no period, fertile window or ovulation prediction, even when a
@@ -432,10 +433,14 @@ object CyclePredictor {
     /**
      * Estimated marks for a date in an earlier cycle (before [CyclePrediction.cycleStart]).
      * Each logged cycle start anchors its own fertile window and ovulation day using the
-     * learned cycle length. The predicted period sits where the next period was expected: the
-     * cycle start plus the learned cycle length, for the learned period length, and never on or
-     * after the next actual logged period start. A date before the first logged cycle start has
-     * no marks. Cycle day and phase stay null so the log screen does not show estimates as facts.
+     * learned cycle length. A predicted period sits where the next period was expected (the
+     * cycle start plus the learned cycle length, for the learned period length) only when the
+     * period was missed in that gap. When a later period was logged within a plausible cycle,
+     * the actual period replaces the estimate: no predicted period or range stays on or before
+     * that recorded period start, so a new period added on 30 December does not leave a
+     * predicted period on 29 December from the old cycle. A date before the first logged cycle
+     * start has no marks. Cycle day and phase stay null so the log screen does not show
+     * estimates as facts.
      */
     private fun pastStatusFor(prediction: CyclePrediction, date: LocalDate): DayStatus {
         val cycleStart = prediction.cycleStart
@@ -447,17 +452,24 @@ object CyclePredictor {
         val earliest = prediction.cycleLengthEarliest.toLong()
         val latest = prediction.cycleLengthLatest.toLong()
 
+        // A recorded next period within a plausible cycle supersedes the period estimate for
+        // this cycle. Estimates stay in a gap where a period was not logged.
+        val nextStart = starts.firstOrNull { it.isAfter(start) }
+        val gap = prediction.cycles.firstOrNull { it.start == start }?.cycleLengthDays
+        val showPeriodEstimate = nextStart == null || gap == null || isMissedLogGap(gap, prediction)
+
         val ovulation = start.plusDays(cycleLength - luteal)
         val fertileStart = ovulation.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())
         val expectedStart = start.plusDays(cycleLength)
         val expectedEnd = expectedStart.plusDays(periodLength - 1)
-        val inExpectedPeriod = !date.isBefore(expectedStart) && !date.isAfter(expectedEnd)
+        val inExpectedPeriod = showPeriodEstimate &&
+            !date.isBefore(expectedStart) && !date.isAfter(expectedEnd)
         val isFertile = !date.isBefore(fertileStart) && !date.isAfter(ovulation)
         val ovulationDay = date == ovulation
 
         val periodEarliest = start.plusDays(earliest)
         val periodLatest = start.plusDays(latest + periodLength - 1)
-        val periodRange = !date.isBefore(periodEarliest) && !date.isAfter(periodLatest)
+        val periodRange = showPeriodEstimate && !date.isBefore(periodEarliest) && !date.isAfter(periodLatest)
         val ovEarliest = start.plusDays(earliest - luteal)
         val ovLatest = start.plusDays(latest - luteal)
         val fertileRange = !date.isBefore(ovEarliest.minusDays(FERTILE_DAYS_BEFORE_OVULATION.toLong())) &&
@@ -470,6 +482,21 @@ object CyclePredictor {
             isPeriodRange = periodRange,
             isFertileRange = fertileRange
         )
+    }
+
+    /** True when a logged gap is outside the plausible range or much longer than the median. */
+    private fun isMissedLogGap(gap: Int, prediction: CyclePrediction): Boolean {
+        if (gap !in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH) return true
+        val completeCount = prediction.cycles.count { it.cycleLengthDays != null }
+        if (completeCount < MIN_COMPLETE_CYCLES) return false
+        val raw = prediction.cycles
+            .mapNotNull { it.cycleLengthDays }
+            .filter { it in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH }
+            .take(HISTORY_WINDOW)
+        if (raw.size < MIN_COMPLETE_CYCLES) return false
+        val median = raw.sorted()[raw.size / 2]
+        val kept = raw.filter { it <= median * MISSED_LOG_FACTOR }
+        return kept.size >= MIN_COMPLETE_CYCLES && gap > median * MISSED_LOG_FACTOR
     }
 
     /**

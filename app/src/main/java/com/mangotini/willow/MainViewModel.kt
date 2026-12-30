@@ -75,6 +75,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
@@ -141,6 +143,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val lockFlow = MutableStateFlow(LockUiState())
     private val backupErrorFlow = MutableStateFlow<String?>(null)
     private var backgroundAt: Long? = null
+    /** Serialises log changes so a fast save and delete cannot leave a stale saved period start. */
+    private val logMutex = Mutex()
 
     /**
      * The database stays closed until the privacy settings are known and, when App lock is on,
@@ -309,36 +313,38 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun saveLog(log: DayLog) {
         viewModelScope.launch {
-            val current = state.value
-            val previousIsPeriod = current.logs[log.date.minusDays(1)]?.isPeriodDay == true
-            val startsPeriod = log.isPeriodDay && !previousIsPeriod
-            val written = mutableListOf(log)
-            dao.upsert(log.toEntity())
-            if (startsPeriod) {
-                val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
-                val fills = CyclePredictor.periodDaysFromStart(log.date, periodLength)
-                    .filter { it != log.date }
-                    .mapNotNull { date ->
-                        val existing = current.logs[date]
-                        when {
-                            existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM)
-                            existing.flow?.isPeriod == true -> null
-                            else -> existing.copy(flow = FlowLevel.MEDIUM)
+            logMutex.withLock {
+                val current = state.value
+                val previousIsPeriod = current.logs[log.date.minusDays(1)]?.isPeriodDay == true
+                val startsPeriod = log.isPeriodDay && !previousIsPeriod
+                val written = mutableListOf(log)
+                dao.upsert(log.toEntity())
+                if (startsPeriod) {
+                    val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
+                    val fills = CyclePredictor.periodDaysFromStart(log.date, periodLength)
+                        .filter { it != log.date }
+                        .mapNotNull { date ->
+                            val existing = current.logs[date]
+                            when {
+                                existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM)
+                                existing.flow?.isPeriod == true -> null
+                                else -> existing.copy(flow = FlowLevel.MEDIUM)
+                            }
                         }
+                    if (fills.isNotEmpty()) {
+                        dao.upsertAll(fills.map { it.toEntity() })
+                        written += fills
                     }
-                if (fills.isNotEmpty()) {
-                    dao.upsertAll(fills.map { it.toEntity() })
-                    written += fills
                 }
+                val allLogs = current.logs + written.associateBy { it.date }
+                if (log.isPeriodDay || startsPeriod) syncLastPeriodStart(allLogs)
+                // Share the day only when the user has turned Health Connect on and allowed it.
+                if (healthFlow.value.connected) {
+                    health.pushAll(allLogs.values)
+                }
+                CalendarWidgetProvider.updateAll(app)
+                runAutoBackupIfDue()
             }
-            val allLogs = current.logs + written.associateBy { it.date }
-            if (log.isPeriodDay || startsPeriod) syncLastPeriodStart(current.profile, allLogs)
-            // Share the day only when the user has turned Health Connect on and allowed it.
-            if (healthFlow.value.connected) {
-                health.pushAll(allLogs.values)
-            }
-            CalendarWidgetProvider.updateAll(app)
-            runAutoBackupIfDue()
         }
     }
 
@@ -349,25 +355,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun logPeriod(start: LocalDate) {
         viewModelScope.launch {
-            val current = state.value
-            val today = LocalDate.now()
-            val startDate = if (start.isAfter(today)) today else start
-            val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
-            val days = CyclePredictor.periodDaysFromStart(startDate, periodLength)
-            val updated = days.map { date ->
-                val existing = current.logs[date]
-                when {
-                    existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM)
-                    existing.flow?.isPeriod == true -> existing
-                    else -> existing.copy(flow = FlowLevel.MEDIUM)
+            logMutex.withLock {
+                val current = state.value
+                val today = LocalDate.now()
+                val startDate = if (start.isAfter(today)) today else start
+                val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
+                val days = CyclePredictor.periodDaysFromStart(startDate, periodLength)
+                val updated = days.map { date ->
+                    val existing = current.logs[date]
+                    when {
+                        existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM)
+                        existing.flow?.isPeriod == true -> existing
+                        else -> existing.copy(flow = FlowLevel.MEDIUM)
+                    }
                 }
+                if (updated.isNotEmpty()) dao.upsertAll(updated.map { it.toEntity() })
+                val allLogs = current.logs + updated.associateBy { it.date }
+                syncLastPeriodStart(allLogs)
+                if (healthFlow.value.connected) health.pushAll(allLogs.values)
+                CalendarWidgetProvider.updateAll(app)
+                runAutoBackupIfDue()
             }
-            if (updated.isNotEmpty()) dao.upsertAll(updated.map { it.toEntity() })
-            val allLogs = current.logs + updated.associateBy { it.date }
-            syncLastPeriodStart(current.profile, allLogs)
-            if (healthFlow.value.connected) health.pushAll(allLogs.values)
-            CalendarWidgetProvider.updateAll(app)
-            runAutoBackupIfDue()
         }
     }
 
@@ -378,24 +386,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun deletePeriod(day: LocalDate) {
         viewModelScope.launch {
-            val current = state.value
-            val periodDays = current.logs.values.filter { it.isPeriodDay }.map { it.date }
-            val run = CyclePredictor.periodRunContaining(periodDays, day)
-            if (run.isEmpty()) return@launch
-            val runSet = run.toSet()
-            val cleared = mutableListOf<DayLog>()
-            val removed = mutableListOf<DayLogEntity>()
-            for (date in run) {
-                val existing = current.logs[date] ?: continue
-                val withoutFlow = existing.copy(flow = null)
-                if (withoutFlow.hasAnything) cleared += withoutFlow else removed += existing.toEntity()
+            logMutex.withLock {
+                val current = state.value
+                val periodDays = current.logs.values.filter { it.isPeriodDay }.map { it.date }
+                val run = CyclePredictor.periodRunContaining(periodDays, day)
+                if (run.isEmpty()) return@withLock
+                val runSet = run.toSet()
+                val cleared = mutableListOf<DayLog>()
+                val removed = mutableListOf<DayLogEntity>()
+                for (date in run) {
+                    val existing = current.logs[date] ?: continue
+                    val withoutFlow = existing.copy(flow = null)
+                    if (withoutFlow.hasAnything) cleared += withoutFlow else removed += existing.toEntity()
+                }
+                if (cleared.isNotEmpty()) dao.upsertAll(cleared.map { it.toEntity() })
+                for (entity in removed) dao.delete(entity.epochDay)
+                val allLogs = current.logs - runSet + cleared.associateBy { it.date }
+                syncLastPeriodStart(allLogs)
+                if (healthFlow.value.connected) health.pushAll(allLogs.values)
+                runAutoBackupIfDue()
             }
-            if (cleared.isNotEmpty()) dao.upsertAll(cleared.map { it.toEntity() })
-            for (entity in removed) dao.delete(entity.epochDay)
-            val allLogs = current.logs - runSet + cleared.associateBy { it.date }
-            syncLastPeriodStart(current.profile, allLogs)
-            if (healthFlow.value.connected) health.pushAll(allLogs.values)
-            runAutoBackupIfDue()
         }
     }
 
@@ -404,17 +414,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * the saved start is later than every logged run, the newest logged run becomes the start,
      * so a past period is not hidden behind an old onboarding date.
      */
-    private suspend fun syncLastPeriodStart(profile: UserProfile, logs: Map<LocalDate, DayLog>) {
+    private suspend fun syncLastPeriodStart(logs: Map<LocalDate, DayLog>) {
         val periodDays = logs.values.filter { it.isPeriodDay }.map { it.date }
         val newest = CyclePredictor.periodRuns(periodDays).lastOrNull()?.first() ?: return
-        val hasAtOrAfterProfile = periodDays.any { !it.isBefore(profile.lastPeriodStart) }
-        val next = when {
-            newest.isAfter(profile.lastPeriodStart) -> newest
-            !hasAtOrAfterProfile -> newest
-            else -> profile.lastPeriodStart
-        }
-        if (next != profile.lastPeriodStart) {
-            repo.updateProfile { it.copy(lastPeriodStart = next) }
+        // Read the latest saved profile inside the update so fast save/delete changes cannot
+        // overwrite each other with a stale last period start.
+        repo.updateProfile { profile ->
+            val hasAtOrAfterProfile = periodDays.any { !it.isBefore(profile.lastPeriodStart) }
+            val next = when {
+                newest.isAfter(profile.lastPeriodStart) -> newest
+                !hasAtOrAfterProfile -> newest
+                else -> profile.lastPeriodStart
+            }
+            if (next == profile.lastPeriodStart) profile else profile.copy(lastPeriodStart = next)
         }
     }
 
@@ -854,7 +866,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 for ((date, log) in before) {
                     if (log == null || !log.hasAnything) after.remove(date) else after[date] = log
                 }
-                syncLastPeriodStart(current.profile, after)
+                syncLastPeriodStart(after)
                 if (healthFlow.value.connected) health.pushAll(after.values)
                 runAutoBackupIfDue()
             }.onFailure { error ->
@@ -1068,7 +1080,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             if (merged.isEmpty()) return@launch
             dao.upsertAll(merged.map { it.toEntity() })
             val allLogs = current.logs + merged.associateBy { it.date }
-            syncLastPeriodStart(current.profile, allLogs)
+            syncLastPeriodStart(allLogs)
             if (healthFlow.value.connected) health.pushAll(allLogs.values)
             runAutoBackupIfDue()
         }

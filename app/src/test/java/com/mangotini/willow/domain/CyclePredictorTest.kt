@@ -330,11 +330,12 @@ class CyclePredictorTest {
     fun statusFor_currentCycleMarksPeriodFertileAndOvulation() {
         val prediction = CyclePredictor.predict(profile, steadyHistory(date("2026-03-01")), date("2026-03-04"))
 
-        // Before the first logged cycle start there are no marks at all. Feb 28 belongs to the
-        // earlier logged cycle and now sits in the estimate range around the Mar 1 start (1.7.0).
+        // Before the first logged cycle start there are no marks at all. The cycle before the
+        // Mar 1 period ended with that recorded start, so Feb 28 gets no predicted period or
+        // period range: a stale prediction never sits before the latest recorded period.
         assertEquals(DayStatus(), CyclePredictor.statusFor(prediction, date("2025-12-06")))
         val feb28 = CyclePredictor.statusFor(prediction, date("2026-02-28"))
-        assertTrue(feb28.isPeriodRange)
+        assertFalse(feb28.isPeriodRange)
         assertFalse(feb28.isPredictedPeriod)
 
         val day4 = CyclePredictor.statusFor(prediction, date("2026-03-04"))
@@ -422,6 +423,56 @@ class CyclePredictorTest {
         assertEquals(14, tomorrow.cycleDay)
         assertTrue(tomorrow.isFertile)
         assertFalse(tomorrow.isPredictedOvulation)
+    }
+
+    @Test
+    fun newPeriodOnDec30_clearsDec29PredictionAndMovesNextPeriodAndFertileWindow() {
+        // Steady 28 day history ending with a period start on Dec 1. The next period is
+        // expected on Dec 29.
+        val starts = listOf(
+            "2026-04-21", "2026-05-19", "2026-06-16", "2026-07-14",
+            "2026-08-11", "2026-09-08", "2026-10-06", "2026-11-03", "2026-12-01"
+        )
+        val history = starts.flatMap { run(date(it), 5) }.toSet()
+        val cycleProfile = CycleProfile(
+            lastPeriodStart = date("2026-12-01"),
+            averageCycleLength = 28,
+            periodLength = 5,
+            lutealPhase = 14
+        )
+        val before = CyclePredictor.predict(cycleProfile, history, date("2026-12-30"))
+        assertEquals("The old cycle predicts Dec 29 before the new period is logged", date("2026-12-29"), before.nextPeriodStart)
+        assertTrue(before.isLate)
+
+        // Log the new period on Dec 30, with the following days auto-filled as period days.
+        val withNewPeriod = history + run(date("2026-12-30"), 5)
+        val after = CyclePredictor.predict(cycleProfile, withNewPeriod, date("2026-12-30"))
+        assertTrue(after.forecastable)
+        assertEquals(date("2026-12-30"), after.cycleStart)
+        assertEquals(28, after.effectiveCycleLength)
+        assertEquals(date("2027-01-27"), after.nextPeriodStart)
+        assertEquals(date("2027-01-08"), after.fertileStart)
+        assertEquals(date("2027-01-13"), after.fertileEnd)
+
+        // No predicted period or period range stays on 29 Dec or any earlier day.
+        var day = date("2026-12-01")
+        while (!day.isAfter(date("2026-12-29"))) {
+            val status = CyclePredictor.statusFor(after, day)
+            assertFalse("$day must not be a predicted period day", status.isPredictedPeriod)
+            assertFalse("$day must not be in a period estimate range", status.isPeriodRange)
+            day = day.plusDays(1)
+        }
+
+        // The next predicted period and fertile window start from the new period.
+        assertTrue(CyclePredictor.statusFor(after, date("2027-01-27")).isPredictedPeriod)
+        assertTrue(CyclePredictor.statusFor(after, date("2027-01-08")).isFertile)
+        assertFalse(CyclePredictor.statusFor(after, date("2027-01-07")).isFertile)
+
+        // Removing the new period puts the prediction back on the old cycle.
+        val removed = CyclePredictor.predict(cycleProfile, history, date("2026-12-30"))
+        assertEquals(date("2026-12-01"), removed.cycleStart)
+        assertEquals(date("2026-12-29"), removed.nextPeriodStart)
+        assertTrue(removed.isLate)
     }
 
     @Test

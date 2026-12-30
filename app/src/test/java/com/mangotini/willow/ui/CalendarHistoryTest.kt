@@ -251,6 +251,53 @@ class CalendarHistoryTest {
     }
 
     @Test
+    fun newPeriodOn30December_removes29DecemberPrediction_andMovesNextPeriod() {
+        val logs = mutableMapOf<LocalDate, DayLog>()
+        val starts = listOf(
+            "2026-04-21", "2026-05-19", "2026-06-16", "2026-07-14",
+            "2026-08-11", "2026-09-08", "2026-10-06", "2026-11-03", "2026-12-01"
+        )
+        for (start in starts) {
+            for (date in period(start)) logs[date] = DayLog(date = date, flow = FlowLevel.MEDIUM)
+        }
+        // The new period was logged on 30 December; the following days were auto-filled.
+        for (start in listOf("2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03")) {
+            logs[day(start)] = DayLog(date = day(start), flow = FlowLevel.MEDIUM)
+        }
+        val today = day("2026-12-30")
+        val prediction = CyclePredictor.predict(
+            CycleProfile(lastPeriodStart = day("2026-12-01")),
+            logs.values.filter { it.isPeriodDay }.map { it.date },
+            today
+        )
+        compose.setContent {
+            WillowTheme {
+                CalendarScreen(
+                    logs = logs,
+                    prediction = prediction,
+                    onOpenLog = {},
+                    showFertility = true
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        assertDescription("30 December, Recorded: period day, Medium flow", "New period day missing")
+        // 29 December was the old prediction. It must not stay predicted after the new period.
+        assertTrue(
+            "29 December must not stay predicted:\n${dumpDescriptions()}",
+            !hasDescription("29 December, Estimated: predicted period") &&
+                !hasDescription("28 December, Estimated: predicted period")
+        )
+
+        // The next predicted period and fertile window move to the new cycle in January.
+        scrollToMonth(YearMonth.of(2027, 1))
+        assertText("January 2027", "January header missing")
+        assertDescription("27 January, Estimated: predicted period", "Next predicted period did not move to Jan 27")
+        assertDescription("8 January, Estimated: fertile day, estimate", "Fertile window did not move to Jan 8")
+    }
+
+    @Test
     fun refusedForecast_showsNoEstimatedMarksInPastMonths() {
         // Two logged runs only: too little history, so the honest rule refuses every prediction.
         val logs = mutableMapOf<LocalDate, DayLog>()
@@ -348,9 +395,12 @@ class CalendarHistoryTest {
         assertText("September 2026", "Month row missing in year view")
         val summaries = compose.onAllNodesWithText("Recorded period days", substring = true)
             .fetchSemanticsNodes().joinToString("\n") { it.config.toString() }
+        // September has 5 recorded days and 2 estimated period days (29 and 30 September).
+        // 1 September is no longer estimated: the recorded period started on 2 September,
+        // and a stale prediction must not stay before the recorded period start.
         assertTrue(
             "Year view summary for September is wrong. Summaries:\n$summaries",
-            compose.onAllNodesWithText("Recorded period days: 5 · Estimated period days: 3 · Estimated fertile days: 6")
+            compose.onAllNodesWithText("Recorded period days: 5 · Estimated period days: 2 · Estimated fertile days: 6")
                 .fetchSemanticsNodes().isNotEmpty()
         )
         assertText("No period or fertile days", "Year view must say when a month has no marks")

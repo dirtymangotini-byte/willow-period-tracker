@@ -2,6 +2,10 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.0.2
+
+- When you log a new period, Willow now recalculates the cycle from that period. A predicted period day no longer stays on or before the day the new period started, and the next predicted period and fertile days move to match the new cycle.
+
 ## 2.0.1
 
 - The calendar now scrolls as one continuous list of months from the past through today to future months. The Pregnant dates, This month and Coming up cards moved into a Coming up panel that opens from a new button beside Today. The button has a 48dp touch target and a clear label for screen readers.
