@@ -12,6 +12,7 @@ import com.mangotini.willow.domain.Goal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -22,6 +23,20 @@ import java.time.LocalDate
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class CalendarDataFlowTest {
+
+    /**
+     * Robolectric builds a new Application and data directory for each test, but the
+     * preferencesDataStore delegate is a process-wide singleton. Drop its cached store so
+     * each test opens DataStore for its own application directory.
+     */
+    @Before
+    fun resetDataStoreSingleton() {
+        val holder = Class.forName("com.mangotini.willow.data.ProfileRepositoryKt")
+        val delegateField = holder.getDeclaredField("willowDataStore\$delegate").apply { isAccessible = true }
+        val delegate = delegateField.get(null)
+        val instanceField = delegate.javaClass.getDeclaredField("INSTANCE").apply { isAccessible = true }
+        instanceField.set(delegate, null)
+    }
 
     @Test
     fun loggedPastPeriodsStayInStateLogs() {
