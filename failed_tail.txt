@@ -1,0 +1,503 @@
+Emulator UI journey	Run emulator UI tests	﻿2027-01-02T08:11:00.8559627Z ##[group]Run reactivecircus/android-emulator-runner@v2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8560076Z with:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8560425Z   api-level: 36
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8560743Z   arch: x86_64
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8561081Z   target: google_apis
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8561372Z   profile: pixel_6
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8561718Z   disable-animations: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8562222Z   emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8562749Z   script: bash .github/scripts/emulator-test.sh
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8563153Z   cores: 2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8563444Z   avd-name: test
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8563750Z   force-avd-creation: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8564106Z   emulator-boot-timeout: 600
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8564460Z   emulator-port: 5554
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8564767Z   disable-spellchecker: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8565142Z   disable-linux-hw-accel: auto
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8565454Z   enable-hw-keyboard: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8565839Z   channel: stable
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8566213Z env:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8566719Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8567260Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8567733Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8568126Z   GRADLE_USER_HOME: /home/runner/.gradle
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8568526Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8569131Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8569602Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8570117Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8570519Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.8570879Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9030040Z ##[group]Configure emulator
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9031605Z API level: 36
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9031998Z System image API level: 36
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9032488Z target: google_apis
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9032974Z CPU architecture: x86_64
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9034192Z Hardware profile: pixel_6
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9034719Z Cores: 2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9035068Z RAM size: 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9035435Z Heap size: 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9035823Z SD card path or size: 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9036217Z Disk size: 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9036481Z AVD name: test
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9036808Z force avd creation: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9037168Z Emulator boot timeout: 600
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9037648Z emulator port: 5554
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9038086Z emulator options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9038543Z disable animations: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9039171Z disable spellchecker: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9039505Z disable Linux hardware acceleration: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9039879Z enable hardware keyboard: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9040200Z Channel: 0 (stable)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9040474Z Script:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9040755Z bash .github/scripts/emulator-test.sh
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9041139Z Pre emulator launch script:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9041745Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9042188Z ##[group]Install Android SDK
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:00.9310799Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:05.4278256Z Installing latest build tools, platform tools, and platform.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:05.4288048Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-36'> /dev/null
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:06.5515641Z Installing latest emulator.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:06.5525327Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:20.6807624Z Installing system images.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:11:20.6818768Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-36;google_apis;x86_64' --channel=0 > /dev/null
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.1795132Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.1796018Z ##[group]Create AVD
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.1796436Z Creating AVD.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.1810757Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-36;google_apis;x86_64' --device 'pixel_6'
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.8233964Z Loading local repository...                                                     
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.8237915Z [=========                              ] 25% Loading local repository...       
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.8243673Z [=========                              ] 25% Fetch remote repository...        
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.8244641Z [=======================================] 100% Fetch remote repository...       
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:11.9917427Z Auto-selecting single ABI x86_64
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3363203Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3383752Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3385008Z ##[group]Launch Emulator
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3385372Z Starting emulator.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3397735Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim &
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3500307Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3501103Z INFO         | Graphics backend: gfxstream
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3501779Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-36/google_apis/x86_64/
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3897431Z INFO         | Saving last run QEMU version for the AVD to 2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3898613Z INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3899771Z INFO         | Increasing RAM size to 2560MB
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3900662Z ##############################################################################
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3901568Z ##                        WARNING - ACTION REQUIRED                         ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3902571Z ##  Consider using the '-metrics-collection' flag to help improve the       ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3903581Z ##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3904668Z ##  flag to bypass this warning and turn off the metrics collection.        ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3905651Z ##  In a future release this warning will turn into a one-time blocking     ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3906618Z ##  prompt to ask for explicit user input regarding metrics collection.     ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3907450Z ##                                                                          ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3908375Z ##  Please see '-help-metrics-collection' for more details. You can use     ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3909557Z ##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3911312Z ##  data is being collected by emulator as part of usage statistics.        ##
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3914948Z ##############################################################################
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3915742Z INFO         | Guest GLES Driver: Auto (ext controls)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3916827Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3917729Z INFO         | Checking system compatibility:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3918543Z INFO         |   Checking: hasSufficientDiskSpace
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3920157Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3921208Z INFO         |   Checking: hasSufficientHwGpu
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3922007Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3922705Z INFO         |   Checking: hasSufficientSystem
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3923629Z INFO         |      Ok: System requirements to run avd: `test` are met
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.3925029Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9097703Z ERROR        | Unable to connect to adb daemon on port: 5037
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9133909Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2561
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9134854Z INFO         | Initializing gfxstream backend
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9145106Z INFO         | startOpenglesRendererImpl: gpu info
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9145648Z INFO         | 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9149497Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9150470Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9151513Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9152554Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9153440Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9154598Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9279903Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9280673Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9823060Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9846829Z INFO         | SharedLibrary::open for [libX11]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9847505Z WARNING      | Could not open libX11.so, try libX11.so.6
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9848127Z INFO         | SharedLibrary::open for [libX11.so.6]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9848844Z INFO         | SharedLibrary::open for [libX11-xcb]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9849581Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9850142Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9865886Z INFO         | queryConfigs: Host EGL config 0x10 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9866566Z INFO         | queryConfigs: Host EGL config 0x11 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9870280Z INFO         | queryConfigs: Host EGL config 0x12 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9871151Z INFO         | queryConfigs: Host EGL config 0x13 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9872028Z INFO         | queryConfigs: Host EGL config 0x14 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9872654Z INFO         | queryConfigs: Host EGL config 0x15 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9873265Z INFO         | queryConfigs: Host EGL config 0x17 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9873793Z INFO         | queryConfigs: Host EGL config 0x18 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9874407Z INFO         | queryConfigs: Host EGL config 0x19 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9875031Z INFO         | queryConfigs: Host EGL config 0x1a was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9875747Z INFO         | queryConfigs: Host EGL config 0x1b was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9876442Z INFO         | queryConfigs: Host EGL config 0x1c was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9877078Z INFO         | queryConfigs: Host EGL config 0x1d was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9877693Z INFO         | queryConfigs: Host EGL config 0x1e was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9878316Z INFO         | queryConfigs: Host EGL config 0x1f was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9879039Z INFO         | queryConfigs: Host EGL config 0x21 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9879712Z INFO         | queryConfigs: Host EGL config 0x22 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9880281Z INFO         | queryConfigs: Host EGL config 0x23 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9880855Z INFO         | queryConfigs: Host EGL config 0x24 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9881450Z INFO         | queryConfigs: Host EGL config 0x25 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9882040Z INFO         | queryConfigs: Host EGL config 0x26 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9882633Z INFO         | queryConfigs: Host EGL config 0x27 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9883409Z INFO         | queryConfigs: Host EGL config 0x28 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9883850Z INFO         | queryConfigs: Host EGL config 0x29 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9884325Z INFO         | queryConfigs: Host EGL config 0x2a was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9884764Z INFO         | queryConfigs: Host EGL config 0x2b was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9885244Z INFO         | queryConfigs: Host EGL config 0x2c was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9885691Z INFO         | queryConfigs: Host EGL config 0x2d was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9886121Z INFO         | queryConfigs: Host EGL config 0x2e was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9886615Z INFO         | queryConfigs: Host EGL config 0x2f was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9887026Z INFO         | queryConfigs: Host EGL config 0x30 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9887552Z INFO         | queryConfigs: Host EGL config 0x31 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9887981Z INFO         | queryConfigs: Host EGL config 0x32 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9888829Z INFO         | queryConfigs: Host EGL config 0x33 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9889513Z INFO         | queryConfigs: Host EGL config 0x35 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9890006Z INFO         | queryConfigs: Host EGL config 0x36 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9890576Z INFO         | queryConfigs: Host EGL config 0x37 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9891109Z INFO         | queryConfigs: Host EGL config 0x38 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9891638Z INFO         | queryConfigs: Host EGL config 0x39 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9892151Z INFO         | queryConfigs: Host EGL config 0x3a was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9892710Z INFO         | queryConfigs: Host EGL config 0x3b was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9893188Z INFO         | queryConfigs: Host EGL config 0x3c was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9893629Z INFO         | queryConfigs: Host EGL config 0x3d was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9894076Z INFO         | queryConfigs: Host EGL config 0x3f was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9894583Z INFO         | queryConfigs: Host EGL config 0x40 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9895169Z INFO         | queryConfigs: Host EGL config 0x41 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9895639Z INFO         | queryConfigs: Host EGL config 0x42 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9896103Z INFO         | queryConfigs: Host EGL config 0x43 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9896551Z INFO         | queryConfigs: Host EGL config 0x44 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9897022Z INFO         | queryConfigs: Host EGL config 0x45 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9897500Z INFO         | queryConfigs: Host EGL config 0x46 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9897945Z INFO         | queryConfigs: Host EGL config 0x47 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9898425Z INFO         | queryConfigs: Host EGL config 0x48 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9899083Z INFO         | queryConfigs: Host EGL config 0x49 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9899605Z INFO         | queryConfigs: Host EGL config 0x4a was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9900082Z INFO         | queryConfigs: Host EGL config 0x4b was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9900532Z INFO         | queryConfigs: Host EGL config 0x1 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9900994Z INFO         | queryConfigs: Host EGL config 0x2 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9901479Z INFO         | queryConfigs: Host EGL config 0x3 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9901901Z INFO         | queryConfigs: Host EGL config 0x5 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9902620Z INFO         | queryConfigs: Host EGL config 0x6 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9903178Z INFO         | queryConfigs: Host EGL config 0x7 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9903728Z INFO         | queryConfigs: Host EGL config 0x8 was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9904314Z INFO         | queryConfigs: Host EGL config 0xa was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9904866Z INFO         | queryConfigs: Host EGL config 0xb was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9905418Z INFO         | queryConfigs: Host EGL config 0xc was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9906362Z INFO         | queryConfigs: Host EGL config 0xd was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9906813Z INFO         | queryConfigs: Host EGL config 0xe was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9907283Z INFO         | queryConfigs: Host EGL config 0xf was not added
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9941514Z INFO         | Initializing VkEmulation features:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9942000Z INFO         |     glInteropSupported: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9942430Z INFO         |     useDeferredCommands: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9942847Z INFO         |     createResourceWithRequirements: true
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9943305Z INFO         |     useVulkanComposition: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9943732Z INFO         |     useVulkanNativeSwapchain: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9944187Z INFO         |     enable guestRenderDoc: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9944776Z INFO         |     enable Ycbcr emulation: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9945322Z INFO         |     guestVulkanOnly: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9945949Z INFO         |     useDedicatedAllocations: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9946625Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9947282Z INFO         |     enableProtectedMemoryEmulation: false
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9948460Z INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9959447Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9960486Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9961229Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9963231Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9965103Z INFO         | Graphics Device Extensions N/A
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:12.9965721Z INFO         | Disabling sparse binding feature support
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0047683Z INFO         | Sending adb public key [QAAAADeH/bN5Iav7XvySFz6L5iwqKE9dKQv8Lrbrj2kcU9+IX4mm04aEFQMS9kGkXdDUsk83PAp2k30R0VWLNVk62g7mwhrlxGdpA3FzyvfXRBdRKDsBr3wM8dP8tyZAsO1wxfRPTu90VNGEwqKNJGTFCi9HieI0hJSBBc3jPEAjo70fgdQ7Ywj7g8r31iKPGLdLfRINg4ncPcvhVl0QyjS0iEg6kYjsLRP5E8ixy1nTRyQV93N4Gz3Vi8QG7NjMZgpymc32ZMD+wtLPH5FBjBDSE15HKuPju3t6noSAPnpHqTW51kuK7xHZQUzmit5LNHC6ZRyLhJX8qV+FYw0DP1qk5TNSF72nGNi5XXUsIvCk8YWzt7Es0b8uHB5WFCoH17WPIEtWG8ocMYtEVs3fGCBZrDMz4gdQ8SmBYiOFuxqZLP5yIpox+/xcfbzm+hRQTpkwtdcucrnzydcrDyHVxHtIXBEMqW9CSJT/bYcEYEoxvzFl6PUGdGEJ+6DNBSLYHq53vDUxiXT6PgoqLBu0P5PgW3G8ADFRzpWtlbWlgcZ2ab7smLBQCKtFaaR1gm5I4XD74ZbkWYCqHZLp3oEBX1H37unD3+0QOeCcHijT6p8RI5wat+D6yFyY9CBhDO4gW/s5Q6VmsFrbbujB0yX7a75XuopPg5v0jHpz7wwT+wJ1YtM+tb3zhAEAAQA= runner@unknown]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0051755Z INFO         | Userspace boot properties:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0052442Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0052979Z INFO         |   androidboot.dalvik.vm.heapsize=576m
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0053464Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0053916Z INFO         |   androidboot.debug.sf.nobootanimation=1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0054343Z INFO         |   androidboot.hardware=ranchu
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0054804Z INFO         |   androidboot.hardware.gltransport=pipe
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0055219Z INFO         |   androidboot.hardware.vulkan=ranchu
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0055909Z INFO         |   androidboot.logcat=*:V
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0056293Z INFO         |   androidboot.opengles.version=196608
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0056719Z INFO         |   androidboot.qemu=1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0060334Z INFO         |   androidboot.qemu.adb.pubkey=QAAAADeH/bN5Iav7XvySFz6L5iwqKE9dKQv8Lrbrj2kcU9+IX4mm04aEFQMS9kGkXdDUsk83PAp2k30R0VWLNVk62g7mwhrlxGdpA3FzyvfXRBdRKDsBr3wM8dP8tyZAsO1wxfRPTu90VNGEwqKNJGTFCi9HieI0hJSBBc3jPEAjo70fgdQ7Ywj7g8r31iKPGLdLfRINg4ncPcvhVl0QyjS0iEg6kYjsLRP5E8ixy1nTRyQV93N4Gz3Vi8QG7NjMZgpymc32ZMD+wtLPH5FBjBDSE15HKuPju3t6noSAPnpHqTW51kuK7xHZQUzmit5LNHC6ZRyLhJX8qV+FYw0DP1qk5TNSF72nGNi5XXUsIvCk8YWzt7Es0b8uHB5WFCoH17WPIEtWG8ocMYtEVs3fGCBZrDMz4gdQ8SmBYiOFuxqZLP5yIpox+/xcfbzm+hRQTpkwtdcucrnzydcrDyHVxHtIXBEMqW9CSJT/bYcEYEoxvzFl6PUGdGEJ+6DNBSLYHq53vDUxiXT6PgoqLBu0P5PgW3G8ADFRzpWtlbWlgcZ2ab7smLBQCKtFaaR1gm5I4XD74ZbkWYCqHZLp3oEBX1H37unD3+0QOeCcHijT6p8RI5wat+D6yFyY9CBhDO4gW/s5Q6VmsFrbbujB0yX7a75XuopPg5v0jHpz7wwT+wJ1YtM+tb3zhAEAAQA= runner@unknown
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0064014Z INFO         |   androidboot.qemu.avd_name=test
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0064648Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0065150Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0065695Z INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0066194Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0066726Z INFO         |   androidboot.qemu.gltransport.name=pipe
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0067153Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0067660Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0068128Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0068653Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0069394Z INFO         |   androidboot.qemu.skin=1080x2400
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0069817Z INFO         |   androidboot.qemu.virtiowifi=1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0070249Z INFO         |   androidboot.qemu.vsync=60
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0070714Z INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0071367Z INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c7066294bde838d4d5243cce5d37992bd5
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0071974Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0072430Z INFO         |   androidboot.vbmeta.size=6848
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0072864Z INFO         |   androidboot.veritymode=enforcing
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0306970Z WARNING: cannnot unmap ptr 0x7fe8c2201000 as it is in the protected range from 0x7fe822200000 to 0x7fe8c2400000
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:13.0595805Z INFO         | Monitoring duration of emulator setup.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0301680Z INFO         | Activated packet streamer for bluetooth emulation
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0302398Z INFO         | Successfully initialized netsim WiFi
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0302997Z INFO         | Activated packet streamer for uwb emulation
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0352519Z INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0353288Z INFO         | setDisplayActiveConfig: id:0, 1080x2400
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0353948Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0442874Z USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.0444307Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:14.1866404Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:22.3447637Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:22.3479626Z * daemon not running; starting now at tcp:5037
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:22.4292855Z * daemon started successfully
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:22.4294873Z adb: device offline
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:22.4304425Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:24.4338358Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:24.4372150Z adb: device offline
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:24.4377199Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:26.4412849Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:26.4444023Z adb: device offline
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:26.4449994Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:28.4473895Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:28.4508501Z adb: device offline
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:28.4510923Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:30.4531533Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:30.4563385Z adb: device offline
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:30.4567528Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:32.4624632Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:32.4962457Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:34.5028186Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:34.5323198Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:36.5367734Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:36.5567433Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:38.5689623Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:38.5943718Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:40.6001149Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:40.6222712Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:42.6292476Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:42.6518735Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:44.6577333Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:44.6870265Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:46.6934848Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:46.7159984Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:48.7216333Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:48.7625466Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:50.7762601Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:50.8513489Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:52.8655981Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:52.9291464Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:54.9324448Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:54.9629957Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:55.6192473Z INFO         | Boot completed in 43245 ms
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:55.6230490Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:56.9712627Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.0590918Z 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.0620175Z Emulator booted.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.0660554Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.6977795Z Disabling animations.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.7010762Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:57.8391109Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:58.0678496Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:58.2222144Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:58.2261066Z [command]/usr/bin/sh -c bash .github/scripts/emulator-test.sh
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:58.2322886Z APK=apk/willow-2.4.0-debug.apk
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:12:58.2343055Z -rw-r--r-- 1 runner runner 39313119 Jan  2 08:11 apk/willow-2.4.0-debug.apk
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:06.6960814Z Performing Streamed Install
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:06.6990071Z Success
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:06.7030376Z adb install rc=0
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:07.9121937Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:09.6113339Z Daemon will be stopped at the end of the build 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:22.6291194Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:22.6315961Z > Task :app:preBuild UP-TO-DATE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:22.6326462Z > Task :app:preDebugBuild UP-TO-DATE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:22.8120269Z > Task :app:generateDebugBuildConfig
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:23.4111529Z > Task :app:checkDebugAarMetadata
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:23.4150011Z > Task :app:generateDebugResValues FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:23.6107533Z > Task :app:mapDebugSourceSetPaths
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:23.7103322Z > Task :app:generateDebugResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:23.9101401Z > Task :app:mergeDebugResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.0093259Z > Task :app:packageDebugResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.5098216Z > Task :app:parseDebugLocalResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.5140655Z > Task :app:createDebugCompatibleScreenManifests
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.5180653Z > Task :app:extractDeepLinksDebug FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.6149945Z > Task :app:processDebugMainManifest FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.6150507Z > Task :app:processDebugManifest FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.6151069Z > Task :app:processDebugManifestForPackage FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:24.9097830Z > Task :app:processDebugResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:26.8095205Z > Task :app:javaPreCompileDebug FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:26.8160550Z > Task :app:preDebugAndroidTestBuild SKIPPED
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.2097203Z > Task :app:processDebugAndroidTestManifest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.2117957Z > Task :app:generateDebugAndroidTestBuildConfig
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.3100227Z > Task :app:checkDebugAndroidTestAarMetadata
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.3123928Z > Task :app:generateDebugAndroidTestResValues FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.3159799Z > Task :app:mapDebugAndroidTestSourceSetPaths
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.3189656Z > Task :app:generateDebugAndroidTestResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.4107783Z > Task :app:mergeDebugAndroidTestResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.5116061Z > Task :app:processDebugAndroidTestResources FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.5141079Z > Task :app:javaPreCompileDebugAndroidTest FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.5160412Z > Task :app:mergeDebugShaders
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.5171266Z > Task :app:compileDebugShaders NO-SOURCE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.5196865Z > Task :app:generateDebugAssets UP-TO-DATE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.7097267Z > Task :app:mergeDebugAssets
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.7137144Z > Task :app:compressDebugAssets FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.7150346Z > Task :app:desugarDebugFileDependencies FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:27.9099781Z > Task :app:mergeDebugJniLibFolders
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.0133222Z > Task :app:checkDebugDuplicateClasses
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.1095200Z > Task :app:mergeDebugNativeLibs
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.9119644Z > Task :app:mergeExtDexDebug FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.9169959Z > Task :app:mergeLibDexDebug FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.9210180Z > Task :app:validateSigningDebug
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:28.9259993Z > Task :app:writeDebugAppMetadata
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.0170424Z > Task :app:writeDebugSigningConfigVersions
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.0210804Z > Task :app:mergeDebugAndroidTestShaders
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1111870Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1185085Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1199455Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1200174Z > Task :app:stripDebugDebugSymbols
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1203586Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libsqlcipher.so.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1204454Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1204853Z > Task :app:mergeDebugAndroidTestAssets
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1205390Z > Task :app:compressDebugAndroidTestAssets FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.1206002Z > Task :app:desugarDebugAndroidTestFileDependencies FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.2200472Z > Task :app:checkDebugAndroidTestDuplicateClasses
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.2232645Z > Task :app:mergeDebugAndroidTestJniLibFolders
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.3128436Z > Task :app:mergeExtDexDebugAndroidTest FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.3182313Z > Task :app:mergeLibDexDebugAndroidTest FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.3184905Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.3239957Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.3269760Z > Task :app:validateSigningDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:29.4120428Z > Task :app:writeDebugAndroidTestSigningConfigVersions
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:13:38.3111009Z > Task :app:kspDebugKotlin
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:08.3092298Z > Task :app:compileDebugKotlin
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:31.8897306Z INFO         | Created VkInstance:0x55fd9ac57800 for application:'' engine:''.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:31.9052895Z INFO         | Destroyed VkInstance:0x55fd9ac57800 for application:'' engine:''.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9094223Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/MainViewModel.kt:173:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9101966Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/MainViewModel.kt:183:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9130507Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/domain/CalendarWidgetModel.kt:78:43 Condition is always 'true'.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9139456Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/GoalModeScreens.kt:498:46 Condition is always 'true'.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9146434Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/LearnScreen.kt:406:40 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9151720Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/LearnScreen.kt:449:39 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:37.9157560Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/TodayScreen.kt:646:23 Condition is always 'true'.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:40.9091335Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:40.9100590Z > Task :app:compileDebugJavaWithJavac
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:41.2090918Z > Task :app:bundleDebugClassesToCompileJar
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:55.0095139Z > Task :app:dexBuilderDebug
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:56.2098458Z > Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:56.3131832Z > Task :app:processDebugJavaRes
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:57.3100367Z > Task :app:kspDebugAndroidTestKotlin
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:58.3102688Z > Task :app:mergeDebugJavaResource
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:58.8130413Z > Task :app:mergeProjectDexDebug
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:14:59.4130143Z > Task :app:compileDebugAndroidTestKotlin
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.5101615Z > Task :app:compileDebugAndroidTestJavaWithJavac
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.7114382Z > Task :app:dexBuilderDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.7130449Z > Task :app:mergeDebugAndroidTestGlobalSynthetics FROM-CACHE
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.7154572Z > Task :app:processDebugAndroidTestJavaRes
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.8097752Z > Task :app:mergeProjectDexDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.8110418Z > Task :app:mergeDebugAndroidTestJavaResource
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.9100475Z > Task :app:packageDebug
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:00.9108374Z > Task :app:createDebugApkListingFileRedirect
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:01.0091564Z > Task :app:packageDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:01.0130213Z > Task :app:createDebugAndroidTestApkListingFileRedirect
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:01.2105131Z [EmulatorConsole]: Failed to start Emulator console for 5554
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:10.8119782Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:10.8130230Z > Task :app:connectedDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:10.8194679Z Starting 3 tests on emulator-5554 - 16
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:20.8089406Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:20.8090142Z emulator-5554 - 16 Tests 0/3 completed. (0 skipped) (0 failed)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3119438Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3150007Z > Task :app:connectedDebugAndroidTest
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3179525Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3274767Z com.mangotini.willow.AppFlowTest > fullJourney[emulator-5554 - 16] ^[[31mFAILED ^[[0m
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3275795Z 	java.lang.AssertionError: Failed: performScrollToNode(Text + EditableText contains 'In 6 months' (ignoreCase: false) as substring)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:52.3277171Z 	Reason: Expected exactly '1' node but could not find any node that satisfies: ((((ScrollToIndex is defined) && (ScrollBy is defined)) && ((HorizontalScrollAxisRange is defined) || (VerticalScrollAxisRange is defined))) && (hasAnyDescendantThat(Text + EditableText contains 'Renewal or replacement date' (ignoreCase: false))))
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:56.0120908Z Tests on emulator-5554 - 16 failed: There was 1 failure(s).
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:56.0123160Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:56.0123504Z Finished 3 tests on emulator-5554 - 16
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.2096095Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.2097113Z > Task :app:connectedDebugAndroidTest FAILED
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.2098058Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798877593099.json
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3113080Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3128238Z FAILURE: Build failed with an exception.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3129172Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3129453Z * What went wrong:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3130236Z Execution failed for task ':app:connectedDebugAndroidTest'.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3140771Z > There were failing tests. See the report at: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/build/reports/androidTests/connected/debug/index.html
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3141618Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3141760Z * Try:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3142142Z > Run with --stacktrace option to get the stack trace.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3142572Z > Run with --info or --debug option to get more log output.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3142992Z > Run with --scan to get full insights.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3143474Z > Get more help at https://help.gradle.org.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3143738Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3143905Z BUILD FAILED in 2m 50s
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.3144234Z 69 actionable tasks: 43 executed, 26 from cache
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7064394Z === failure excerpt ===
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7080930Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7082024Z com.mangotini.willow.AppFlowTest > fullJourney[emulator-5554 - 16] ^[[31mFAILED ^[[0m
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7082839Z 	java.lang.AssertionError: Failed: performScrollToNode(Text + EditableText contains 'In 6 months' (ignoreCase: false) as substring)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7083523Z > Task :app:connectedDebugAndroidTest FAILED
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7083892Z BUILD FAILED in 2m 50s
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7097641Z     <failure>java.lang.AssertionError: Failed: performScrollToNode(Text + EditableText contains 'In 6 months' (ignoreCase: false) as substring)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7100446Z Reason: Expected exactly '1' node but could not find any node that satisfies: ((((ScrollToIndex is defined) &amp;&amp; (ScrollBy is defined)) &amp;&amp; ((HorizontalScrollAxisRange is defined) || (VerticalScrollAxisRange is defined))) &amp;&amp; (hasAnyDescendantThat(Text + EditableText contains 'Renewal or replacement date' (ignoreCase: false))))
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7101690Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7102097Z at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7102938Z at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7103610Z at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7104273Z at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:285)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7104830Z at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:243)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7105443Z at com.mangotini.willow.AppFlowTest.fullJourney(AppFlowTest.kt:494)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7105778Z </failure>
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7105978Z   </testcase>
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7106430Z   <testcase name="freshDatabaseIsEncryptedAndReopens" classname="com.mangotini.willow.DatabaseEncryptionTest" time="1.552" />
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7107184Z   <testcase name="plain154DatabaseIsEncryptedInPlaceAndKeepsRows" classname="com.mangotini.willow.DatabaseEncryptionTest" time="1.131" />
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.7107706Z </testsuite>
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8952738Z /sdcard/Pictures/Willow/./: 39 files pulled, 0 skipped. 13.0 MB/s (2439978 bytes in 0.179s)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8967190Z screenshots:
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8984248Z total 2432
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8984976Z -rw-r--r-- 1 runner runner  86509 Jan  2 08:15 01-onboarding-start.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8986158Z -rw-r--r-- 1 runner runner 184530 Jan  2 08:15 02-onboarding-goal.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8986734Z -rw-r--r-- 1 runner runner 118940 Jan  2 08:15 03-onboarding-date.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8987295Z -rw-r--r-- 1 runner runner 134822 Jan  2 08:15 04-onboarding-summary.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8987741Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 05-today.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8988186Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 05b-today-prediction.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8988685Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 06-quick-log.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8989293Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 07-quick-log-saved.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8989830Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 08-quick-log-undone.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8990396Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 09-quick-log-light-saved.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8991031Z -rw-r--r-- 1 runner runner 200936 Jan  2 08:15 09b-calendar-auto-filled-period-today.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8991613Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 09b-quick-log-menu.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8992116Z -rw-r--r-- 1 runner runner 200936 Jan  2 08:15 09c-calendar-auto-filled-period-future.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8992638Z -rw-r--r-- 1 runner runner 187413 Jan  2 08:15 11-pregnant-dialog.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8993166Z -rw-r--r-- 1 runner runner 212057 Jan  2 08:15 12-calendar-pregnant-range.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8993705Z -rw-r--r-- 1 runner runner 202114 Jan  2 08:15 12a-calendar-current-month.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8994220Z -rw-r--r-- 1 runner runner 230620 Jan  2 08:15 12b-calendar-year-view.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8994728Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 13-charts-top.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8995231Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 14-charts-lower.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8995711Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 15-cycles-list.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8996157Z -rw-r--r-- 1 runner runner  11078 Jan  2 08:15 15b-past-period-picker.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8996675Z -rw-r--r-- 1 runner runner 202126 Jan  2 08:15 15c-calendar-earlier-month.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8997147Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 16-settings-groups.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8998178Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17-settings-beyond-periods.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8998705Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17-settings-logging.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.8999449Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17-settings-privacy-and-lock.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9000028Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17-settings-reminders.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9000578Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17b-settings-privacy-shared.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9001128Z -rw-r--r-- 1 runner runner   7657 Jan  2 08:15 17b-settings-reminders-card.png
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9006972Z ##[error]The process '/usr/bin/sh' failed with exit code 1
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9015028Z ##[group]Terminate Emulator
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9023088Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9052989Z OK: killing emulator, bye bye
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9053414Z OK
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9057001Z INFO         | Wait for emulator (pid 2561) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9057752Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9058268Z ##[endgroup]
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9221733Z USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:57.9222369Z INFO         | Saving snapshot 'default_boot' took 0 ms
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:58.1935157Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:58.2095592Z INFO         | removeAll
+Emulator UI journey	Run emulator UI tests	2027-01-02T08:15:58.2624471Z WARNING      | Netsim Wifi dns:///localhost:41099 is gone due to Stream removed (CANCELLED)
