@@ -242,6 +242,7 @@ index b4195b5..14e3d0a 100644
 +++ b/app/src/main/res/values-ar/strings.xml
 @@ -53,6 +53,8 @@
      <string name="settings_simple_title">الوضع البسيط</string>
+     <string name="settings_simple_explainer">نص أكبر، بطاقات أقل، والشاشات الإضافية خلف زر واحد.</string>
      <string name="settings_simple_note">يتبع حجم النص إعداد حجم الخط في هاتفك في الوضعين، حتى أكبر حجم.</string>
 +    <string name="settings_reduced_motion_title">Reduced motion</string>
 +    <string name="settings_reduced_motion_desc">Less movement</string>
@@ -256,4 +257,255 @@ index b4195b5..14e3d0a 100644
      <string name="snooze_5m">غفوة 5 دقائق</string>
      <string name="snooze_15m">غفوة 15 دقيقة</string>
      <string name="snooze_30m">غفوة 30 دقيقة</string>
-... (truncated? no, read_files returned full? It showed all? The output was cut in display but maybe full. We'll trust.)
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index c4345d9..43be5fe 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Einfacher Modus</string>
+     <string name="settings_simple_explainer">Größerer Text, weniger Karten und die zusätzlichen Bildschirme hinter einer Schaltfläche.</string>
+     <string name="settings_simple_note">Die Textgröße folgt in beiden Modi der Schriftgröße deines Telefons, bis zur größten Stufe.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Hilfe und Diagnose</string>
+     <string name="settings_help_title">Hilfe und Diagnose</string>
+     <string name="settings_help_note">Die Hilfe beantwortet häufige Fragen offline. Die Diagnose zeigt App-Fakten und ein kurzes Fehlerprotokoll, das nur auf diesem Telefon gespeichert wird.</string>
+@@ -487,6 +489,7 @@
+     <string name="rem_kind_weekly">Wöchentlicher Check-in</string>
+     <string name="rem_kind_appointment">Termin</string>
+     <string name="rem_kind_backup">Sicherung</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">5 Min. Schlummern</string>
+     <string name="snooze_15m">15 Min. Schlummern</string>
+     <string name="snooze_30m">30 Min. schlafen</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index bdfc7e9..19628aa 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Modo sencillo</string>
+     <string name="settings_simple_explainer">Texto más grande, menos tarjetas y las pantallas extra detrás de un botón.</string>
+     <string name="settings_simple_note">El tamaño del texto sigue el ajuste de fuente de tu teléfono en ambos modos, hasta el tamaño más grande.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Ayuda y diagnóstico</string>
+     <string name="settings_help_title">Ayuda y diagnóstico</string>
+     <string name="settings_help_note">La ayuda responde preguntas frecuentes sin conexión. El diagnóstico muestra datos de la app y un registro breve de errores que solo se guarda en este teléfono.</string>
+@@ -491,6 +493,7 @@
+     <string name="rem_kind_weekly">Registro semanal</string>
+     <string name="rem_kind_appointment">Cita</string>
+     <string name="rem_kind_backup">Copia de seguridad</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Dormir 5 min</string>
+     <string name="snooze_15m">Dormir 15 min</string>
+     <string name="snooze_30m">Dormir 30 min</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 0d5d3b3..b8c635b 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Mode simple</string>
+     <string name="settings_simple_explainer">Texte plus grand, moins de cartes et les écrans supplémentaires derrière un seul bouton.</string>
+     <string name="settings_simple_note">La taille du texte suit le réglage de police de votre téléphone dans les deux modes, jusqu’à la taille maximale.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Aide et diagnostic</string>
+     <string name="settings_help_title">Aide et diagnostic</string>
+     <string name="settings_help_note">L’aide répond hors ligne aux questions courantes. Le diagnostic affiche des informations sur l’application et un court journal d’erreurs conservé uniquement sur ce téléphone.</string>
+@@ -491,6 +493,7 @@
+     <string name="rem_kind_weekly">Enregistrement hebdomadaire</string>
+     <string name="rem_kind_appointment">Rendez-vous</string>
+     <string name="rem_kind_backup">Sauvegarde</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Répéter 5 minutes</string>
+     <string name="snooze_15m">Répéter 15 minutes</string>
+     <string name="snooze_30m">Répéter 30 minutes</string>
+diff --git a/app/src/main/res/values-hi/strings.xml b/app/src/main/res/values-hi/strings.xml
+index 946f34f..9261180 100644
+--- a/app/src/main/res/values-hi/strings.xml
++++ b/app/src/main/res/values-hi/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">सरल मोड</string>
+     <string name="settings_simple_explainer">बड़ा टेक्स्ट, कम कार्ड, और अतिरिक्त स्क्रीन एक ही बटन के पीछे।</string>
+     <string name="settings_simple_note">दोनों मोड में टेक्स्ट का आकार आपके फ़ोन की फ़ॉन्ट सेटिंग का पालन करता है, सबसे बड़े आकार तक।</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">मदद और डायग्नोस्टिक्स</string>
+     <string name="settings_help_title">मदद और डायग्नोस्टिक्स</string>
+     <string name="settings_help_note">मदद आम सवालों के जवाब ऑफ़लाइन देती है। डायग्नोस्टिक्स ऐप के तथ्य और इस फ़ोन पर रखा छोटा एरर लॉग दिखाता है।</string>
+@@ -487,6 +489,7 @@
+     <string name="rem_kind_weekly">साप्ताहिक चेक-इन</string>
+     <string name="rem_kind_appointment">नियुक्ति</string>
+     <string name="rem_kind_backup">बैकअप</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">5 मिनट के लिए स्नूज़ करें</string>
+     <string name="snooze_15m">15 मिनट स्नूज़ करें</string>
+     <string name="snooze_30m">30 मिनट स्नूज़ करें</string>
+diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
+index 32c6e42..69a1af0 100644
+--- a/app/src/main/res/values-in/strings.xml
++++ b/app/src/main/res/values-in/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Mode sederhana</string>
+     <string name="settings_simple_explainer">Teks lebih besar, lebih sedikit kartu, dan layar tambahan di balik satu tombol.</string>
+     <string name="settings_simple_note">Ukuran teks mengikuti pengaturan ukuran huruf ponsel Anda di kedua mode, hingga ukuran terbesar.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Bantuan dan diagnostik</string>
+     <string name="settings_help_title">Bantuan dan diagnostik</string>
+     <string name="settings_help_note">Bantuan menjawab pertanyaan umum tanpa internet. Diagnostik menampilkan fakta aplikasi dan log kesalahan singkat yang hanya disimpan di ponsel ini.</string>
+@@ -483,6 +485,7 @@
+     <string name="rem_kind_weekly">Check-in mingguan</string>
+     <string name="rem_kind_appointment">Janji temu</string>
+     <string name="rem_kind_backup">Cadangan</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Tunda 5 menit</string>
+     <string name="snooze_15m">Tunda 15 menit</string>
+     <string name="snooze_30m">Tunda 30 menit</string>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index d3f536b..c727315 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Modalità semplice</string>
+     <string name="settings_simple_explainer">Testo più grande, meno schede e le schermate extra dietro un solo pulsante.</string>
+     <string name="settings_simple_note">La dimensione del testo segue l\'impostazione del telefono in entrambe le modalità, fino alla dimensione massima.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Guida e diagnostica</string>
+     <string name="settings_help_title">Guida e diagnostica</string>
+     <string name="settings_help_note">La guida risponde offline alle domande comuni. La diagnostica mostra dati sull\'app e un breve registro errori conservato solo su questo telefono.</string>
+@@ -491,6 +493,7 @@
+     <string name="rem_kind_weekly">Check-in settimanale</string>
+     <string name="rem_kind_appointment">Appuntamento</string>
+     <string name="rem_kind_backup">Backup</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Posticipa 5 minuti</string>
+     <string name="snooze_15m">Posticipa 15 minuti</string>
+     <string name="snooze_30m">Posticipa 30 minuti</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index dad9b1b..ae07423 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">シンプルモード</string>
+     <string name="settings_simple_explainer">文字を大きくし、カードを減らし、追加の画面を1つのボタンにまとめます。</string>
+     <string name="settings_simple_note">どちらのモードでも、文字サイズは端末のフォントサイズ設定に従い、最大サイズまで大きくなります。</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">ヘルプと診断</string>
+     <string name="settings_help_title">ヘルプと診断</string>
+     <string name="settings_help_note">ヘルプはよくある質問にオフラインで答えます。診断ではアプリの情報と、この端末だけに保存される短いエラーログを表示します。</string>
+@@ -483,6 +485,7 @@
+     <string name="rem_kind_weekly">毎週のチェックイン</string>
+     <string name="rem_kind_appointment">予約</string>
+     <string name="rem_kind_backup">バックアップ</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">スヌーズ 5 分</string>
+     <string name="snooze_15m">スヌーズ 15 分</string>
+     <string name="snooze_30m">30分間のスヌーズ</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+index 5be0e77..04050a1 100644
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Modo simples</string>
+     <string name="settings_simple_explainer">Texto maior, menos cartões e as telas extras atrás de um botão.</string>
+     <string name="settings_simple_note">O tamanho do texto segue a configuração de fonte do celular nos dois modos, até o maior tamanho.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Ajuda e diagnóstico</string>
+     <string name="settings_help_title">Ajuda e diagnóstico</string>
+     <string name="settings_help_note">A Ajuda responde perguntas comuns offline. O Diagnóstico mostra informações do app e um pequeno registro de erros que fica só neste celular.</string>
+@@ -666,6 +668,7 @@
+     <string name="rem_kind_weekly">Check-in semanal</string>
+     <string name="rem_kind_appointment">Compromisso</string>
+     <string name="rem_kind_backup">Cópia de segurança</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Soneca 5 minutos</string>
+     <string name="snooze_15m">Soneca 15 minutos</string>
+     <string name="snooze_30m">Soneca 30 minutos</string>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 21d403c..1743c16 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Простой режим</string>
+     <string name="settings_simple_explainer">Крупнее текст, меньше карточек, а дополнительные экраны — за одной кнопкой.</string>
+     <string name="settings_simple_note">Размер текста следует настройке шрифта вашего телефона в обоих режимах, вплоть до самого крупного.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Помощь и диагностика</string>
+     <string name="settings_help_title">Помощь и диагностика</string>
+     <string name="settings_help_note">В разделе «Помощь» есть ответы на частые вопросы без интернета. «Диагностика» показывает данные приложения и короткий журнал ошибок, который хранится только на этом телефоне.</string>
+@@ -495,6 +497,7 @@
+     <string name="rem_kind_weekly">Еженедельный заезд</string>
+     <string name="rem_kind_appointment">Назначение</string>
+     <string name="rem_kind_backup">Резервное копирование</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Отложить на 5 минут</string>
+     <string name="snooze_15m">Отложить на 15 минут</string>
+     <string name="snooze_30m">Отложить на 30 мин.</string>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index c1eda86..fdacbd4 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Basit mod</string>
+     <string name="settings_simple_explainer">Daha büyük yazı, daha az kart ve ekstra ekranlar tek bir düğmenin arkasında.</string>
+     <string name="settings_simple_note">Yazı boyutları her iki modda da telefonunuzun yazı tipi boyutu ayarına uyar, en büyük boyuta kadar.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Yardım ve tanılar</string>
+     <string name="settings_help_title">Yardım ve tanılar</string>
+     <string name="settings_help_note">Yardım, sık sorulan soruları çevrimdışı yanıtlar. Tanılar uygulama bilgilerini ve yalnızca bu telefonda tutulan kısa bir hata gönlüğünü gösterir.</string>
+@@ -487,6 +489,7 @@
+     <string name="rem_kind_weekly">Haftalık giriş</string>
+     <string name="rem_kind_appointment">Randevu</string>
+     <string name="rem_kind_backup">Yedekleme</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">5 dakika ertele</string>
+     <string name="snooze_15m">15 dakika ertele</string>
+     <string name="snooze_30m">30 dakika ertele</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index 17bebfd..b975a00 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">简洁模式</string>
+     <string name="settings_simple_explainer">更大的文字、更少的卡片，额外屏幕集中在一个按钮后。</string>
+     <string name="settings_simple_note">两种模式下文字大小都跟随手机的字体大小设置，最大可到最大字号。</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">帮助与诊断</string>
+     <string name="settings_help_title">帮助与诊断</string>
+     <string name="settings_help_note">帮助可离线回答常见问题。诊断显示应用信息和仅保存在这部手机上的简短错误日志。</string>
+@@ -483,6 +485,7 @@
+     <string name="rem_kind_weekly">每周签到</string>
+     <string name="rem_kind_appointment">预约</string>
+     <string name="rem_kind_backup">备份</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">贪睡 5 分钟</string>
+     <string name="snooze_15m">贪睡 15 分钟</string>
+     <string name="snooze_30m">贪睡 30 分钟</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 4d1b431..c8f1f0e 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Simple mode</string>
+     <string name="settings_simple_explainer">Bigger text, fewer cards, and the extra screens behind one button.</string>
+     <string name="settings_simple_note">Text sizes follow your phone\'s font size setting in both modes, up to the largest size.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Help and diagnostics</string>
+     <string name="settings_help_title">Help and diagnostics</string>
+     <string name="settings_help_note">Help answers common questions offline. Diagnostics shows app facts and a short error log kept on this phone only.</string>
+@@ -624,6 +626,7 @@
+     <string name="rem_kind_weekly">Weekly check-in</string>
+     <string name="rem_kind_appointment">Appointment</string>
+     <string name="rem_kind_backup">Backup</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Snooze 5 min</string>
+     <string name="snooze_15m">Snooze 15 min</string>
+     <string name="snooze_30m">Snooze 30 min</string>

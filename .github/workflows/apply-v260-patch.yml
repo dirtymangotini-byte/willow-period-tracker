@@ -1,5 +1,7 @@
 name: Apply v2.6.0 patch
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +15,6 @@ jobs:
       - name: Apply patch
         run: |
           set -e
-          cat .github/patches/v2.6.0.patch.c* > .github/patches/v2.6.0.patch
           if [ ! -s .github/patches/v2.6.0.patch ]; then
             echo "No patch present; nothing to do."
             exit 0
