@@ -1,5 +1,10 @@
 package com.mangotini.willow.ui
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -124,6 +129,7 @@ fun WillowRoot(
     }
 
     val simpleMode = state.privacy.simpleMode
+    val reducedMotion = state.privacy.reducedMotion
     val tabs = if (simpleMode) simpleTabs else allTabs
     val showBar = tabs.any { it.route == baseRoute }
 
@@ -174,7 +180,11 @@ fun WillowRoot(
             NavHost(
                 navController = navController,
                 startDestination = startDestination,
-                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()),
+                enterTransition = { if (reducedMotion) EnterTransition.None else slideInHorizontally(initialOffsetX = { it }) },
+                exitTransition = { if (reducedMotion) ExitTransition.None else slideOutHorizontally(targetOffsetX = { -it / 4 }) },
+                popEnterTransition = { if (reducedMotion) EnterTransition.None else slideInHorizontally(initialOffsetX = { -it / 4 }) },
+                popExitTransition = { if (reducedMotion) ExitTransition.None else slideOutHorizontally(targetOffsetX = { it }) }
             ) {
                 composable("onboarding") {
                     OnboardingScreen(

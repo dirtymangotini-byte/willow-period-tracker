@@ -11,7 +11,9 @@ data class UpdateInfo(
     val buildNumber: Int,
     val notes: String,
     val apkUrl: String,
-    val releaseUrl: String
+    val releaseUrl: String,
+    /** APK download URLs keyed by ABI, for split release builds. Empty when only a universal APK exists. */
+    val abiUrls: Map<String, String> = emptyMap()
 ) {
     /** Used to remember a dismissed update for this version and build. */
     val key: String get() = "$versionName-$buildNumber"
@@ -50,6 +52,15 @@ object UpdateCheck {
     /** The versioned APK file name for [versionName], for example `willow-1.5.1-debug.apk`. */
     fun assetNameFor(versionName: String): String = "willow-${versionName.trim().removePrefix("v")}-debug.apk"
 
+    /** Picks the best APK URL for the device ABIs: a split matching the first supported ABI, else the universal APK. */
+    fun selectApkUrl(info: UpdateInfo, supportedAbis: List<String>): String {
+        for (abi in supportedAbis) {
+            val url = info.abiUrls[abi]
+            if (!url.isNullOrBlank()) return url
+        }
+        return info.apkUrl
+    }
+
     /** The release tag for [versionName], for example `v1.5.1`. */
     fun releaseTagFor(versionName: String): String = "v${versionName.trim().removePrefix("v")}"
 
@@ -82,12 +93,22 @@ object UpdateCheck {
             ?: candidates.firstOrNull { VERSIONED_ASSET.matches(it.first) }?.second
             ?: candidates.firstOrNull { it.first == APK_ASSET_NAME }?.second
             ?: return null
+        val abis = setOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+        val abiUrls = mutableMapOf<String, String>()
+        for ((name, candidateUrl) in candidates) {
+            for (abi in abis) {
+                if (name.contains(abi, ignoreCase = true) && name.endsWith(".apk", ignoreCase = true)) {
+                    abiUrls[abi] = candidateUrl
+                }
+            }
+        }
         return UpdateInfo(
             versionName = version,
             buildNumber = build,
             notes = cleanNotes(body),
             apkUrl = url,
-            releaseUrl = root.optString("html_url")
+            releaseUrl = root.optString("html_url"),
+            abiUrls = abiUrls
         )
     }
 

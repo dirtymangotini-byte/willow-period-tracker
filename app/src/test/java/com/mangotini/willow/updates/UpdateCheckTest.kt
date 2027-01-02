@@ -145,6 +145,11 @@ class UpdateCheckTest {
             release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
             release("v1.5.1", "1.5.1", 114, "willow-1.5.1-debug.apk")
         ).joinToString(",") + "]"
+        val list = "[" + listOf(
+            release("android-latest", "1.5.1", 114, "willow-1.5.1-debug.apk"),
+            release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
+            release("v1.5.1", "1.5.1", 114, "willow-1.5.1-debug.apk")
+        ).joinToString(",") + "]"
         val parsed = UpdateCheck.parseReleasesJson(list)
         assertNotNull(parsed)
         assertEquals("1.5.1", parsed!!.versionName)
@@ -181,6 +186,24 @@ class UpdateCheckTest {
         assertFalse("An unsigned APK must be refused", UpdateCheck.signersMatch(emptySet(), installed))
         assertFalse("A missing installed signature must be refused", UpdateCheck.signersMatch(setOf("certA"), emptySet()))
         assertFalse(UpdateCheck.signersMatch(setOf("certA", "certB"), installed))
+    }
+
+    @Test
+    fun selectApkUrl_prefersTheSplitMatchingTheDeviceAbi() {
+        val info = UpdateInfo(
+            versionName = "2.6.0",
+            buildNumber = 23,
+            notes = "notes",
+            apkUrl = "https://example.com/willow-2.6.0-debug.apk",
+            releaseUrl = "https://example.com/release",
+            abiUrls = mapOf(
+                "arm64-v8a" to "https://example.com/willow-2.6.0-arm64-v8a.apk",
+                "armeabi-v7a" to "https://example.com/willow-2.6.0-armeabi-v7a.apk"
+            )
+        )
+        assertEquals("https://example.com/willow-2.6.0-arm64-v8a.apk", UpdateCheck.selectApkUrl(info, listOf("arm64-v8a", "armeabi-v7a")))
+        assertEquals("https://example.com/willow-2.6.0-armeabi-v7a.apk", UpdateCheck.selectApkUrl(info, listOf("armeabi-v7a")))
+        assertEquals("https://example.com/willow-2.6.0-debug.apk", UpdateCheck.selectApkUrl(info, listOf("x86")))
     }
 
     @Test
