@@ -488,11 +488,12 @@ class AppFlowTest {
                 tapText("Add a method")
                 waitForText("Renewal or replacement date")
                 rule.waitForIdle()
-                // Scroll only the dialog itself so the page behind it is not touched, then click the chip.
-                rule.onNode(
-                    hasScrollToNodeAction() and hasAnyDescendant(hasText("Renewal or replacement date"))
-                ).performScrollToNode(hasText("In 6 months", substring = true))
-                rule.waitForIdle()
+                // Scroll the dialog by swiping on its own text, so the page behind it is not touched.
+                repeat(3) {
+                    if (rule.onAllNodesWithText("In 6 months", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
+                    rule.onAllNodesWithText("Renewal or replacement date").onFirst().performTouchInput { swipeUp() }
+                    rule.waitForIdle()
+                }
                 rule.onAllNodesWithText("In 6 months", ignoreCase = true).onFirst().performClick()
                 rule.waitForIdle()
                 rule.onNodeWithTag("beyond_contra_save").performScrollTo().performClick()
