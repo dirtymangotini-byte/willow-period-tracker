@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Mencoba hamil</string>
     <string name="model_goal_trying_desc">Fokus pada ovulasi dan jendela subur Anda.</string>
     <string name="model_goal_contraception_title">Pengingat kontrasepsi saja</string>
-    <string name="model_goal_contraception_desc">Catat haid dan dapatkan pengingat. Tanpa jendela subur dan tanpa perkiraan peluang kehamilan.</string>
+    <string name="model_goal_contraception_desc">Catat menstruasi dan dapatkan pengingat. Tanpa jendela subur dan tanpa pita kesuburan.</string>
     <string name="model_goal_pregnancy_title">Kehamilan</string>
     <string name="model_goal_pregnancy_desc">Lihat minggu kehamilan, perkiraan tanggal lahir, dan janji temu Anda.</string>
     <string name="model_goal_perimenopause_title">Perimenopause &amp; menopause</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Folikuler</string>
     <string name="model_phase_ovulation">Ovulasi</string>
     <string name="model_phase_luteal">Luteal</string>
-    <string name="model_chance_low">Rendah</string>
-    <string name="model_chance_medium">Sedang</string>
-    <string name="model_chance_high">Tinggi</string>
     <string name="model_certainty_settings">Berdasarkan pengaturan Anda</string>
     <string name="model_certainty_steady">Berdasarkan siklus yang stabil</string>
     <string name="model_certainty_variable">Berdasarkan siklus yang bervariasi</string>

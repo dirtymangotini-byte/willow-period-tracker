@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">妊娠を目指す</string>
     <string name="model_goal_trying_desc">排卵と妊娠しやすい時期に注目します。</string>
     <string name="model_goal_contraception_title">避妊リマインダーのみ</string>
-    <string name="model_goal_contraception_desc">生理を記録してリマインダーを受け取ります。妊娠しやすい時期や妊娠の可能性は表示しません。</string>
+    <string name="model_goal_contraception_desc">生理を記録してリマインダーを受け取ります。受精しやすい時期の表示と妊よう性帯はありません。</string>
     <string name="model_goal_pregnancy_title">妊娠</string>
     <string name="model_goal_pregnancy_desc">妊娠週数、出産予定日、予約を確認します。</string>
     <string name="model_goal_perimenopause_title">更年期前半・更年期</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">卵胞期</string>
     <string name="model_phase_ovulation">排卵期</string>
     <string name="model_phase_luteal">黄体期</string>
-    <string name="model_chance_low">低い</string>
-    <string name="model_chance_medium">中程度</string>
-    <string name="model_chance_high">高い</string>
     <string name="model_certainty_settings">設定に基づく</string>
     <string name="model_certainty_steady">安定した周期に基づく</string>
     <string name="model_certainty_variable">変動する周期に基づく</string>

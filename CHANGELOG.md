@@ -2,6 +2,15 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.2.0
+
+- Trying to conceive now shows a TTC overview with today's fertility band, the test-plan date, temperature shift and OPK evidence lines, sex days in the estimated fertile window, and prenatal-vitamin days from the last 14 days.
+- A sustained basal body temperature shift (3 consecutive readings at least 0.2 C above the mean of the 4 to 6 before, from 7 readings) can anchor the next period in TTC mode when the median luteal length is 9 to 18 days. Cycle-mode forecasts do not change.
+- Positive OPK tests are shown as suggestive only and never confirm ovulation, and temperature shifts never claim to confirm it either. The calendar marks the test plan: the expected period date, or estimated ovulation plus 14, never an earlier date.
+- Ovulation is now shown as a window 10 to 16 days before the next-period window, and the fertile range runs from 5 days before the earliest ovulation to the latest. Wording still says this is not contraception.
+- The Low, Medium and High chance of pregnancy labels are gone. Today shows a qualitative band instead: higher-fertility estimate, possible, or outside window, with no numeric chance anywhere.
+- New seeded fuzz test runs 600 generated histories through the predictor and fails on any broken rule: range contains the estimate, half-width 2 to 14 days, refusal rule, no forecast on stale history, no cycle day above 91.
+
 ## 2.1.0
 
 - The next-period forecast now uses the median of up to six cycles, and the range comes from how spread out those cycles are (1.4826 x MAD and the 80th-percentile residual, plus 2 days, between 2 and 14 days each side). Range-first wording stays the same.

@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Hamile kalmaya çalışıyorum</string>
     <string name="model_goal_trying_desc">Yumurtlama ve doğurgan pencerenize odaklanın.</string>
     <string name="model_goal_contraception_title">Yalnızca doğum kontrolü hatırlatması</string>
-    <string name="model_goal_contraception_desc">Adetlerinizi takip edin ve hatırlatıcı alın. Doğurgan pencere ve gebelik olasılığı tahmini yok.</string>
+    <string name="model_goal_contraception_desc">Adetlerini kaydet ve hatırlatıcı al. Doğurganlık penceresi ve doğurganlık bandı yok.</string>
     <string name="model_goal_pregnancy_title">Gebelik</string>
     <string name="model_goal_pregnancy_desc">Gebelik haftanızı, tahmini doğum tarihinizi ve randevularınızı görün.</string>
     <string name="model_goal_perimenopause_title">Perimenopoz ve menopoz</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Foliküler</string>
     <string name="model_phase_ovulation">Yumurtlama</string>
     <string name="model_phase_luteal">Luteal</string>
-    <string name="model_chance_low">Düşük</string>
-    <string name="model_chance_medium">Orta</string>
-    <string name="model_chance_high">Yüksek</string>
     <string name="model_certainty_settings">Ayarlarınıza dayanıyor</string>
     <string name="model_certainty_steady">Düzenli döngülere dayanıyor</string>
     <string name="model_certainty_variable">Değişen döngülere dayanıyor</string>

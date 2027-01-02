@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">备孕</string>
     <string name="model_goal_trying_desc">重点关注排卵和你的易孕期。</string>
     <string name="model_goal_contraception_title">仅避孕提醒</string>
-    <string name="model_goal_contraception_desc">记录经期并获得提醒。不显示易孕期，也不提供怀孕概率估计。</string>
+    <string name="model_goal_contraception_desc">记录月经并获取提醒。不显示易孕期窗口和生育力区间。</string>
     <string name="model_goal_pregnancy_title">怀孕</string>
     <string name="model_goal_pregnancy_desc">查看你的孕周、预产期和预约。</string>
     <string name="model_goal_perimenopause_title">围绝经期与绝经</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">卵泡期</string>
     <string name="model_phase_ovulation">排卵期</string>
     <string name="model_phase_luteal">黄体期</string>
-    <string name="model_chance_low">低</string>
-    <string name="model_chance_medium">中</string>
-    <string name="model_chance_high">高</string>
     <string name="model_certainty_settings">基于你的设置</string>
     <string name="model_certainty_steady">基于稳定的周期</string>
     <string name="model_certainty_variable">基于有变化的周期</string>

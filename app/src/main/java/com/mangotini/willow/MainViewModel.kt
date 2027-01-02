@@ -50,6 +50,7 @@ import com.mangotini.willow.domain.NotificationStyle
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.domain.Pronouns
 import com.mangotini.willow.domain.ReminderPlan
+import com.mangotini.willow.domain.TtcEvidence
 import com.mangotini.willow.domain.TrackerImport
 import com.mangotini.willow.domain.TrackingFor
 import com.mangotini.willow.health.HealthConnectAvailability
@@ -202,7 +203,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val ready = entities != null
             val logs = entities?.map { it.toDomain() }?.associateBy { it.date } ?: emptyMap()
             val periodDays = logs.values.filter { it.isPeriodDay }.map { it.date }
-            val prediction = CyclePredictor.predict(profile.toCycleProfile(), periodDays, today, pregnant)
+            val cycleProfile = profile.toCycleProfile()
+            // BBT evidence anchors the next period in TTC mode only. Cycle-mode forecasts are unchanged.
+            val bbtAnchor = if (profile.goal == Goal.TRYING_TO_CONCEIVE) {
+                val cycleStart = periodDays.filter { it.isAfter(cycleProfile.lastPeriodStart) }.maxOrNull()
+                    ?: cycleProfile.lastPeriodStart
+                TtcEvidence.nextPeriodAnchor(logs.values, cycleStart)
+            } else {
+                null
+            }
+            val prediction = CyclePredictor.predict(cycleProfile, periodDays, today, pregnant, bbtAnchor)
             WillowUiState(
                 loaded = ready,
                 profile = profile,

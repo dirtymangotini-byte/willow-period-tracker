@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Cerco una gravidanza</string>
     <string name="model_goal_trying_desc">Concentrati su ovulazione e finestra fertile.</string>
     <string name="model_goal_contraception_title">Solo promemoria contraccezione</string>
-    <string name="model_goal_contraception_desc">Traccia le mestruazioni e ricevi promemoria. Nessuna finestra fertile e nessuna stima della probabilità di gravidanza.</string>
+    <string name="model_goal_contraception_desc">Registra il ciclo e ricevi promemoria. Nessuna finestra fertile e nessuna fascia di fertilità.</string>
     <string name="model_goal_pregnancy_title">Gravidanza</string>
     <string name="model_goal_pregnancy_desc">Vedi la settimana di gravidanza, la data prevista e gli appuntamenti.</string>
     <string name="model_goal_perimenopause_title">Perimenopausa e menopausa</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Follicolare</string>
     <string name="model_phase_ovulation">Ovulazione</string>
     <string name="model_phase_luteal">Luteale</string>
-    <string name="model_chance_low">Bassa</string>
-    <string name="model_chance_medium">Media</string>
-    <string name="model_chance_high">Alta</string>
     <string name="model_certainty_settings">In base alle tue impostazioni</string>
     <string name="model_certainty_steady">In base a cicli stabili</string>
     <string name="model_certainty_variable">In base a cicli variabili</string>

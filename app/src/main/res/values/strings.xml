@@ -159,7 +159,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Predictions use your logged dates and are less steady when cycles change. That is expected, not a mistake.</string>
     <string name="contraception_label">Contraception mode</string>
-    <string name="contraception_body">This mode tracks your periods and reminders only. It shows no fertile window and no chance-of-pregnancy estimate.</string>
+    <string name="contraception_body">This mode tracks your periods and reminders only. It shows no fertile window and no fertility band.</string>
     <string name="contraception_note">Willow is not contraception. Talk to a GP, sexual health clinic or pharmacy about birth control that suits you.</string>
     <!-- Calendar -->
     <string name="calendar_title">Calendar</string>
@@ -216,4 +216,40 @@
     <string name="set_cycle_context_irregular">Irregular cycles</string>
     <string name="set_cycle_context_pcos">PCOS</string>
     <string name="set_cycle_context_perimenopause">Perimenopause</string>
+    <string name="model_fertility_higher">Higher-fertility estimate</string>
+    <string name="model_fertility_possible">Possible</string>
+    <string name="model_fertility_outside">Outside window</string>
+    <string name="today_fertility_band">Fertility today: %1$s</string>
+    <string name="ttc_overview_title">TTC overview</string>
+    <string name="ttc_overview_sub">Evidence and plans for trying to conceive</string>
+    <string name="ttc_overview_open">Open TTC overview</string>
+    <string name="ttc_band_label">Fertility today</string>
+    <string name="ttc_band_higher">Higher-fertility estimate</string>
+    <string name="ttc_band_possible">Possible</string>
+    <string name="ttc_band_outside">Outside window</string>
+    <string name="ttc_band_higher_note">Today is inside your estimated fertile window. This is an estimate, not contraception.</string>
+    <string name="ttc_band_possible_note">Today is in the wider range around your estimated fertile window. This is an estimate, not contraception.</string>
+    <string name="ttc_band_outside_note">Today is outside your estimated fertile window. This is an estimate, not contraception.</string>
+    <string name="ttc_refusal_note">A forecast is withheld right now, so there is no fertility band or test plan. Log a new period start to see them again.</string>
+    <string name="ttc_test_plan_label">Test plan</string>
+    <string name="ttc_test_plan_period">Test on your expected period date: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Test %2$d days after your estimated ovulation: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow never suggests an earlier test date.</string>
+    <string name="ttc_bbt_label">Basal body temperature</string>
+    <string name="ttc_bbt_shift">A sustained rise started on %1$s (%2$s °C above the mean of the 4 to 6 readings before). This suggests ovulation may have happened. It does not confirm ovulation.</string>
+    <string name="ttc_bbt_anchor">With a typical luteal length of %1$d days from %2$d past cycles, the rise suggests your next period may start around %3$s.</string>
+    <string name="ttc_bbt_no_shift">You have %1$d temperature readings this cycle. No sustained rise found yet.</string>
+    <string name="ttc_bbt_need_more">A temperature shift needs at least %2$d readings this cycle. You have %1$d.</string>
+    <string name="ttc_opk_label">Ovulation tests (OPK)</string>
+    <string name="ttc_opk_positive">Positive LH test on %1$s. A positive test is suggestive only and does not confirm ovulation.</string>
+    <string name="ttc_opk_none">No positive LH test logged this cycle.</string>
+    <string name="ttc_opk_counts">Positive tests: %1$d. Negative tests: %2$d. A positive test is suggestive only and does not confirm ovulation.</string>
+    <string name="ttc_sex_label">Sex days in the fertile window</string>
+    <string name="ttc_sex_days">Sex logged on %1$d days in the estimated fertile window: %2$s.</string>
+    <string name="ttc_sex_none">No sex logged in the estimated fertile window this cycle.</string>
+    <string name="ttc_vitamin_label">Prenatal vitamins</string>
+    <string name="ttc_vitamin_days">Prenatal vitamin or folic acid noted on %1$d of the last 14 days.</string>
+    <string name="ttc_vitamin_hint">Add it in Medication on the daily log to count it here.</string>
+    <string name="ttc_evidence_note">Temperature and OPK evidence never confirms ovulation. This is an estimate, not contraception.</string>
+    <string name="calendar_test_day">test day</string>
 </resources>

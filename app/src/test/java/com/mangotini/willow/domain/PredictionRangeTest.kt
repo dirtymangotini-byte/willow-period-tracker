@@ -43,11 +43,13 @@ class PredictionRangeTest {
         assertEquals(date("2026-01-27"), prediction.nextPeriodEarliest)
         assertEquals(date("2026-02-04"), prediction.nextPeriodLatest)
         assertEquals(date("2026-01-29"), prediction.nextPeriodStart)
-        // Ovulation = cycle start + cycle length - 14 days luteal. Earliest Jan 13, latest Jan 17.
-        assertEquals(date("2026-01-13"), prediction.ovulationEarliest)
-        assertEquals(date("2026-01-17"), prediction.ovulationLatest)
-        assertEquals(date("2026-01-08"), prediction.fertileEarliest)
-        assertEquals(date("2026-01-17"), prediction.fertileLatest)
+        // Conservative window: ovulation sits 10 to 16 days before the next-period window, which
+        // starts Jan 27 to Jan 31. Earliest ovulation Jan 11, latest Jan 21; the fertile range
+        // runs from 5 days before the earliest ovulation (Jan 6) to the latest (Jan 21).
+        assertEquals(date("2026-01-11"), prediction.ovulationEarliest)
+        assertEquals(date("2026-01-21"), prediction.ovulationLatest)
+        assertEquals(date("2026-01-06"), prediction.fertileEarliest)
+        assertEquals(date("2026-01-21"), prediction.fertileLatest)
         assertTrue(prediction.explanation.startsWith("Based on your settings: 28 day cycle"))
         assertEquals(0, prediction.cyclesUsed)
         assertNull(prediction.irregularNote)
@@ -201,14 +203,15 @@ class PredictionRangeTest {
         val outside = CyclePredictor.statusFor(prediction, date("2026-04-06"))
         assertFalse(outside.isPeriodRange)
 
-        // Next cycle (starts Mar 29): core fertile Apr 7-12, range earliest Apr 5, latest Apr 14.
-        val fertileRangeDay = CyclePredictor.statusFor(prediction, date("2026-04-05"))
+        // Next cycle (starts Mar 29): core fertile Apr 7-12, next-period window starts Apr 24 to
+        // Apr 28, so the conservative fertile range runs Apr 3 to Apr 18.
+        val fertileRangeDay = CyclePredictor.statusFor(prediction, date("2026-04-03"))
         assertTrue(fertileRangeDay.isFertileRange)
         assertFalse(fertileRangeDay.isFertile)
-        val fertileLatest = CyclePredictor.statusFor(prediction, date("2026-04-14"))
+        val fertileLatest = CyclePredictor.statusFor(prediction, date("2026-04-18"))
         assertTrue(fertileLatest.isFertileRange)
         assertFalse(fertileLatest.isFertile)
-        val fertileOutside = CyclePredictor.statusFor(prediction, date("2026-04-15"))
+        val fertileOutside = CyclePredictor.statusFor(prediction, date("2026-04-19"))
         assertFalse(fertileOutside.isFertileRange)
     }
 

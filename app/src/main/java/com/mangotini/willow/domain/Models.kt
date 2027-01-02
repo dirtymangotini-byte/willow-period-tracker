@@ -54,15 +54,23 @@ enum class Phase(private val labelRes: Int) {
     val label: String get() = AppStrings.get(labelRes)
 }
 
-enum class PregnancyChance(private val labelRes: Int) {
-    LOW(R.string.model_chance_low),
-    MEDIUM(R.string.model_chance_medium),
-    HIGH(R.string.model_chance_high);
+/**
+ * Qualitative fertility band shown in place of a numeric chance of pregnancy. It is an estimate
+ * from logged dates only: it never confirms ovulation and is never contraception.
+ */
+enum class FertilityBand(private val labelRes: Int) {
+    /** Today is in the core estimated fertile window (higher-fertility estimate). */
+    HIGHER_ESTIMATE(R.string.model_fertility_higher),
+
+    /** Today is in the outer range of the estimated fertile window (possible). */
+    POSSIBLE(R.string.model_fertility_possible),
+
+    /** Today is outside the estimated fertile window. */
+    OUTSIDE_WINDOW(R.string.model_fertility_outside);
 
     val label: String get() = AppStrings.get(labelRes)
 }
 
-/** How much trust to put in a prediction, based on the logged history. */
 enum class PredictionCertainty(private val labelRes: Int) {
     SETTINGS(R.string.model_certainty_settings),
     STEADY(R.string.model_certainty_steady),
@@ -186,7 +194,8 @@ data class CyclePrediction(
     val daysUntilOvulation: Long,
     val isLate: Boolean,
     val lateDays: Int,
-    val chance: PregnancyChance,
+    /** Qualitative fertility band for today. Never a numeric chance of pregnancy. */
+    val fertilityBand: FertilityBand,
     /** True when the effective lengths above come from logged history instead of settings. */
     val usingHistory: Boolean,
     val insights: CycleInsights,

@@ -159,7 +159,7 @@
     </plurals>
     <string name="perimenopause_steady_note">अनुमान आपकी लॉग की गई तारीख़ों से बनते हैं और साइकिल बदलने पर कम स्थिर होते हैं। यह अपेक्षित है, गलती नहीं।</string>
     <string name="contraception_label">गर्भनिरोधक मोड</string>
-    <string name="contraception_body">यह मोड सिर्फ़ आपके पीरियड और रिमाइंडर ट्रैक करता है। यह कोई उर्वरता अवधि या गर्भधारण की संभावना का अनुमान नहीं दिखाता।</string>
+    <string name="contraception_body">यह मोड केवल आपके मासिक धर्म और रिमाइंडर दर्ज करता है। यह कोई उपजाऊ खिड़की या प्रजनन क्षमता बैंड नहीं दिखाता।</string>
     <string name="contraception_note">Willow गर्भनिरोधक नहीं है। अपने लिए उपयुक्त गर्भनिरोधक के बारे में डॉक्टर, यौन स्वास्थ्य क्लिनिक या फ़ार्मेसी से बात करें।</string>
     <!-- Calendar -->
     <string name="calendar_title">कैलेंडर</string>
@@ -216,4 +216,40 @@
     <string name="set_cycle_context_irregular">अनियमित साइकिल</string>
     <string name="set_cycle_context_pcos">PCOS</string>
     <string name="set_cycle_context_perimenopause">पेरिमेनोपॉज़</string>
+    <string name="model_fertility_higher">अधिक प्रजनन क्षमता का अनुमान</string>
+    <string name="model_fertility_possible">संभव</string>
+    <string name="model_fertility_outside">खिड़की के बाहर</string>
+    <string name="today_fertility_band">आज प्रजनन क्षमता: %1$s</string>
+    <string name="ttc_overview_title">TTC अवलोकन</string>
+    <string name="ttc_overview_sub">गर्भधारण की कोशिश के लिए प्रमाण और योजना</string>
+    <string name="ttc_overview_open">TTC अवलोकन खोलें</string>
+    <string name="ttc_band_label">आज प्रजनन क्षमता</string>
+    <string name="ttc_band_higher">अधिक प्रजनन क्षमता का अनुमान</string>
+    <string name="ttc_band_possible">संभव</string>
+    <string name="ttc_band_outside">खिड़की के बाहर</string>
+    <string name="ttc_band_higher_note">आज आपकी अनुमानित उपजाऊ खिड़की के भीतर है। यह एक अनुमान है, गर्भनिरोध नहीं।</string>
+    <string name="ttc_band_possible_note">आज आपकी अनुमानित उपजाऊ खिड़की के आसपास की व्यापक सीमा में है। यह एक अनुमान है, गर्भनिरोध नहीं।</string>
+    <string name="ttc_band_outside_note">आज आपकी अनुमानित उपजाऊ खिड़की के बाहर है। यह एक अनुमान है, गर्भनिरोध नहीं।</string>
+    <string name="ttc_refusal_note">अभी कोई पूर्वानुमान नहीं दिया जा रहा, इसलिए प्रजनन क्षमता बैंड और परीक्षण योजना नहीं है। उन्हें फिर से देखने के लिए नई मासिक धर्म शुरुआत दर्ज करें।</string>
+    <string name="ttc_test_plan_label">परीक्षण योजना</string>
+    <string name="ttc_test_plan_period">अपनी अपेक्षित मासिक धर्म तिथि पर परीक्षण करें: %1$s।</string>
+    <string name="ttc_test_plan_ovulation">अपने अनुमानित ओव्यूलेशन के %2$d दिन बाद परीक्षण करें: %1$s।</string>
+    <string name="ttc_test_plan_note">Willow कभी भी पहले की परीक्षण तिथि नहीं सुझाता।</string>
+    <string name="ttc_bbt_label">बेसल शरीर तापमान</string>
+    <string name="ttc_bbt_shift">%1$s को एक लगातार वृद्धि शुरू हुई (पिछले 4 से 6 रीडिंग के औसत से %2$s °C अधिक)। यह संकेत देता है कि ओव्यूलेशन हुआ हो सकता है। यह ओव्यूलेशन की पुष्टि नहीं करता।</string>
+    <string name="ttc_bbt_anchor">%2$d पिछले चक्रों से %1$d दिन की सामान्य ल्यूटियल लंबाई के साथ, वृद्धि संकेत देती है कि आपका अगला मासिक धर्म लगभग %3$s को शुरू हो सकता है।</string>
+    <string name="ttc_bbt_no_shift">इस चक्र में आपके %1$d तापमान रीडिंग हैं। अभी कोई लगातार वृद्धि नहीं मिली।</string>
+    <string name="ttc_bbt_need_more">तापमान वृद्धि के लिए इस चक्र में कम से कम %2$d रीडिंग चाहिए। आपके पास %1$d हैं।</string>
+    <string name="ttc_opk_label">ओव्यूलेशन परीक्षण (OPK)</string>
+    <string name="ttc_opk_positive">%1$s को सकारात्मक LH परीक्षण। सकारात्मक परीक्षण केवल संकेत है और ओव्यूलेशन की पुष्टि नहीं करता।</string>
+    <string name="ttc_opk_none">इस चक्र में कोई सकारात्मक LH परीक्षण दर्ज नहीं।</string>
+    <string name="ttc_opk_counts">सकारात्मक परीक्षण: %1$d। नकारात्मक परीक्षण: %2$d। सकारात्मक परीक्षण केवल संकेत है और ओव्यूलेशन की पुष्टि नहीं करता।</string>
+    <string name="ttc_sex_label">उपजाऊ खिड़की में संभोग के दिन</string>
+    <string name="ttc_sex_days">अनुमानित उपजाऊ खिड़की में %1$d दिन संभोग दर्ज: %2$s।</string>
+    <string name="ttc_sex_none">इस चक्र में अनुमानित उपजाऊ खिड़की में कोई संभोग दर्ज नहीं।</string>
+    <string name="ttc_vitamin_label">प्रसवपूर्व विटामिन</string>
+    <string name="ttc_vitamin_days">पिछले 14 दिनों में से %1$d दिन प्रसवपूर्व विटामिन या फोलिक एसिड नोट किया गया।</string>
+    <string name="ttc_vitamin_hint">यहाँ गिनने के लिए इसे दैनिक लॉग में दवा में जोड़ें।</string>
+    <string name="ttc_evidence_note">तापमान और OPK प्रमाण कभी ओव्यूलेशन की पुष्टि नहीं करते। यह एक अनुमान है, गर्भनिरोध नहीं।</string>
+    <string name="calendar_test_day">परीक्षण दिन</string>
 </resources>

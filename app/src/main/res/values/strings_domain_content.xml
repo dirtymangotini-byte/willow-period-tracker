@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Trying to conceive</string>
     <string name="model_goal_trying_desc">Focus on ovulation and your fertile window.</string>
     <string name="model_goal_contraception_title">Contraception reminder only</string>
-    <string name="model_goal_contraception_desc">Track your periods and get reminders. No fertile window and no chance-of-pregnancy estimate.</string>
+    <string name="model_goal_contraception_desc">Track your periods and get reminders. No fertile window and no fertility band.</string>
     <string name="model_goal_pregnancy_title">Pregnancy</string>
     <string name="model_goal_pregnancy_desc">See your week of pregnancy, your due date and appointments.</string>
     <string name="model_goal_perimenopause_title">Perimenopause &amp; menopause</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Follicular</string>
     <string name="model_phase_ovulation">Ovulation</string>
     <string name="model_phase_luteal">Luteal</string>
-    <string name="model_chance_low">Low</string>
-    <string name="model_chance_medium">Medium</string>
-    <string name="model_chance_high">High</string>
     <string name="model_certainty_settings">Based on your settings</string>
     <string name="model_certainty_steady">Based on steady cycles</string>
     <string name="model_certainty_variable">Based on cycles that vary</string>

@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Планирование беременности</string>
     <string name="model_goal_trying_desc">Сосредоточьтесь на овуляции и фертильном окне.</string>
     <string name="model_goal_contraception_title">Только напоминание о контрацепции</string>
-    <string name="model_goal_contraception_desc">Отслеживайте месячные и получайте напоминания. Без фертильного окна и оценки вероятности беременности.</string>
+    <string name="model_goal_contraception_desc">Отмечайте месячные и получайте напоминания. Без окна фертильности и шкалы фертильности.</string>
     <string name="model_goal_pregnancy_title">Беременность</string>
     <string name="model_goal_pregnancy_desc">Смотрите неделю беременности, предполагаемую дату родов и приёмы.</string>
     <string name="model_goal_perimenopause_title">Перименопауза и менопауза</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Фолликулярная</string>
     <string name="model_phase_ovulation">Овуляция</string>
     <string name="model_phase_luteal">Лютеиновая</string>
-    <string name="model_chance_low">Низкая</string>
-    <string name="model_chance_medium">Средняя</string>
-    <string name="model_chance_high">Высокая</string>
     <string name="model_certainty_settings">По вашим настройкам</string>
     <string name="model_certainty_steady">По стабильным циклам</string>
     <string name="model_certainty_variable">По меняющимся циклам</string>

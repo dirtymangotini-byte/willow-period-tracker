@@ -29,13 +29,11 @@
     <string name="today_greeting_afternoon">Guten Tag</string>
     <string name="today_greeting_evening">Guten Abend</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Schwangerschaftswahrscheinlichkeit: %1$s</string>
     <string name="today_ttc_fertile_now">Heute liegt in deinem geschätzten fruchtbaren Fenster. Sex alle 1–2 Tage bietet die beste Chance.</string>
     <string name="today_ttc_window">Dein fruchtbares Fenster wird auf %1$s geschätzt.</string>
     <string name="today_phase_pill">%1$s-Phase</string>
     <string name="today_fertile_window_estimate">Fruchtbares Fenster · Schätzung</string>
     <string name="today_most_likely">Am wahrscheinlichsten %1$s · Eisprung geschätzt um %2$s.</string>
-    <string name="today_chance_est">%1$s Wahrscheinlichkeit (geschätzt)</string>
     <string name="today_fertile_ttc_note">Die fruchtbarsten Tage sind die drei Tage vor dem Eisprung und der Eisprungtag selbst. Das ist eine Schätzung und keine Verhütung.</string>
     <string name="today_fertile_note">Fruchtbare Tage sind eine Schätzung aus deinen eingetragenen Daten. Sie sind nie sicher, und Willow ist keine Verhütung.</string>
     <string name="today_daily_log_label">Täglicher Eintrag</string>

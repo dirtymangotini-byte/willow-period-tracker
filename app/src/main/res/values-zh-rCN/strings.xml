@@ -155,7 +155,7 @@
     </plurals>
     <string name="perimenopause_steady_note">预测基于你记录的日期，周期变化时不太稳定。这是正常的，不是错误。</string>
     <string name="contraception_label">避孕模式</string>
-    <string name="contraception_body">此模式只记录经期和提醒，不显示易孕期，也不提供怀孕概率估计。</string>
+    <string name="contraception_body">此模式仅跟踪月经和提醒，不显示易孕期窗口或生育力区间。</string>
     <string name="contraception_note">Willow 不是避孕工具。请咨询全科医生、性健康诊所或药房，了解适合你的避孕方式。</string>
     <!-- Calendar -->
     <string name="calendar_title">日历</string>
@@ -212,4 +212,40 @@
     <string name="set_cycle_context_irregular">周期不规律</string>
     <string name="set_cycle_context_pcos">多囊卵巢综合征</string>
     <string name="set_cycle_context_perimenopause">围绝经期</string>
+    <string name="model_fertility_higher">较高生育力估计</string>
+    <string name="model_fertility_possible">可能</string>
+    <string name="model_fertility_outside">窗口外</string>
+    <string name="today_fertility_band">今日生育力：%1$s</string>
+    <string name="ttc_overview_title">备孕概览</string>
+    <string name="ttc_overview_sub">备孕的证据与计划</string>
+    <string name="ttc_overview_open">打开备孕概览</string>
+    <string name="ttc_band_label">今日生育力</string>
+    <string name="ttc_band_higher">较高生育力估计</string>
+    <string name="ttc_band_possible">可能</string>
+    <string name="ttc_band_outside">窗口外</string>
+    <string name="ttc_band_higher_note">今天位于估计的易孕期内。这是估计，不能作为避孕依据。</string>
+    <string name="ttc_band_possible_note">今天位于估计易孕期周围的更宽范围内。这是估计，不能作为避孕依据。</string>
+    <string name="ttc_band_outside_note">今天位于估计的易孕期之外。这是估计，不能作为避孕依据。</string>
+    <string name="ttc_refusal_note">当前暂不显示预测，因此没有生育力区间和检测计划。记录新的月经开始日期即可再次查看。</string>
+    <string name="ttc_test_plan_label">检测计划</string>
+    <string name="ttc_test_plan_period">在预计月经日期检测：%1$s。</string>
+    <string name="ttc_test_plan_ovulation">在估计排卵后 %2$d 天检测：%1$s。</string>
+    <string name="ttc_test_plan_note">Willow 从不建议更早的检测日期。</string>
+    <string name="ttc_bbt_label">基础体温</string>
+    <string name="ttc_bbt_shift">%1$s 开始出现持续升高（比之前 4 至 6 次读数的平均值高 %2$s °C）。这提示可能已经排卵，但不能确认排卵。</string>
+    <string name="ttc_bbt_anchor">根据 %2$d 个既往周期得出的典型黄体期 %1$d 天，这次升高提示下次月经可能在 %3$s 左右开始。</string>
+    <string name="ttc_bbt_no_shift">本周期有 %1$d 次体温记录。尚未发现持续升高。</string>
+    <string name="ttc_bbt_need_more">体温升高需要本周期至少 %2$d 次记录。您有 %1$d 次。</string>
+    <string name="ttc_opk_label">排卵试纸（OPK）</string>
+    <string name="ttc_opk_positive">%1$s 的 LH 检测为阳性。阳性结果仅供参考，不能确认排卵。</string>
+    <string name="ttc_opk_none">本周期未记录到阳性 LH 检测。</string>
+    <string name="ttc_opk_counts">阳性检测：%1$d 次。阴性检测：%2$d 次。阳性结果仅供参考，不能确认排卵。</string>
+    <string name="ttc_sex_label">易孕期内的同房天数</string>
+    <string name="ttc_sex_days">在估计易孕期内有 %1$d 天记录同房：%2$s。</string>
+    <string name="ttc_sex_none">本周期在估计易孕期内未记录同房。</string>
+    <string name="ttc_vitamin_label">孕期维生素</string>
+    <string name="ttc_vitamin_days">过去 14 天中有 %1$d 天记录了孕期维生素或叶酸。</string>
+    <string name="ttc_vitamin_hint">请在每日记录的用药中添加，才会在此计入。</string>
+    <string name="ttc_evidence_note">体温和 OPK 证据从不确认排卵。这是估计，不能作为避孕依据。</string>
+    <string name="calendar_test_day">检测日</string>
 </resources>

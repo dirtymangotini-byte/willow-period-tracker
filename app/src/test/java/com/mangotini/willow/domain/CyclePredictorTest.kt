@@ -117,7 +117,7 @@ class CyclePredictorTest {
         assertEquals(11L, prediction.daysUntilOvulation)
         assertFalse(prediction.isLate)
         assertEquals(0, prediction.lateDays)
-        assertEquals(PregnancyChance.LOW, prediction.chance)
+        assertEquals(FertilityBand.OUTSIDE_WINDOW, prediction.fertilityBand)
         assertEquals(0, prediction.insights.cycleCount)
         assertNull(prediction.insights.averageCycleLength)
         assertNull(prediction.insights.variationDays)
@@ -127,22 +127,24 @@ class CyclePredictorTest {
 
     @Test
     fun predict_phaseBoundariesAcrossTheWholeCycle() {
-        // Period days: 1-5, fertile window: 10-15, ovulation: 15, luteal after that.
+        // Period days: 1-5, core fertile window: 10-15, ovulation: 15, luteal after that.
+        // The qualitative band is higher-fertility estimate in the core window, possible in the
+        // wider conservative range (here Mar 6 to Mar 21), and outside window elsewhere.
         val cases = listOf(
-            Triple("2026-03-05", Phase.PERIOD, PregnancyChance.LOW),
-            Triple("2026-03-06", Phase.FOLLICULAR, PregnancyChance.LOW),
-            Triple("2026-03-09", Phase.FOLLICULAR, PregnancyChance.LOW),
-            Triple("2026-03-10", Phase.OVULATION, PregnancyChance.HIGH),
-            Triple("2026-03-14", Phase.OVULATION, PregnancyChance.HIGH),
-            Triple("2026-03-15", Phase.OVULATION, PregnancyChance.HIGH),
-            Triple("2026-03-16", Phase.LUTEAL, PregnancyChance.MEDIUM),
-            Triple("2026-03-17", Phase.LUTEAL, PregnancyChance.LOW),
-            Triple("2026-03-28", Phase.LUTEAL, PregnancyChance.LOW)
+            Triple("2026-03-05", Phase.PERIOD, FertilityBand.OUTSIDE_WINDOW),
+            Triple("2026-03-06", Phase.FOLLICULAR, FertilityBand.POSSIBLE),
+            Triple("2026-03-09", Phase.FOLLICULAR, FertilityBand.POSSIBLE),
+            Triple("2026-03-10", Phase.OVULATION, FertilityBand.HIGHER_ESTIMATE),
+            Triple("2026-03-14", Phase.OVULATION, FertilityBand.HIGHER_ESTIMATE),
+            Triple("2026-03-15", Phase.OVULATION, FertilityBand.HIGHER_ESTIMATE),
+            Triple("2026-03-16", Phase.LUTEAL, FertilityBand.POSSIBLE),
+            Triple("2026-03-17", Phase.LUTEAL, FertilityBand.POSSIBLE),
+            Triple("2026-03-28", Phase.LUTEAL, FertilityBand.OUTSIDE_WINDOW)
         )
-        for ((today, phase, chance) in cases) {
+        for ((today, phase, band) in cases) {
             val prediction = CyclePredictor.predict(profile, emptyList(), date(today))
             assertEquals("phase on $today", phase, prediction.phase)
-            assertEquals("chance on $today", chance, prediction.chance)
+            assertEquals("band on $today", band, prediction.fertilityBand)
             assertFalse("late on $today", prediction.isLate)
         }
     }

@@ -40,6 +40,8 @@ import androidx.navigation.navArgument
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.CustomKind
+import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.TtcEvidence
 import com.mangotini.willow.ui.theme.WillowColors
 import com.mangotini.willow.ui.theme.WillowTypeScale
 import java.time.LocalDate
@@ -62,7 +64,7 @@ private val simpleTabs = allTabs.filter { it.route == "today" || it.route == "se
  */
 private val secureRoutes = setOf(
     "today", "log/{day}", "cycles", "patterns", "import", "privacy",
-    "backup", "restore", "settings", "diagnostics"
+    "backup", "restore", "settings", "diagnostics", "ttc"
 )
 
 @Composable
@@ -196,8 +198,19 @@ fun WillowRoot(
                         simpleMode = simpleMode,
                         onOpenMore = { navController.navigate("more") },
                         onOpenBeyond = { navController.navigate("settings?group=BEYOND_PERIODS") },
+                        onOpenTtc = { navController.navigate("ttc") },
                         viewModel = viewModel
                     )
+                }
+                composable("ttc") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        TtcOverviewScreen(
+                            prediction = prediction,
+                            logs = state.logs,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
                 }
                 composable("more") {
                     MoreScreen(
@@ -213,6 +226,11 @@ fun WillowRoot(
                 composable("calendar") {
                     val prediction = state.prediction
                     if (prediction != null) {
+                        val ttcTestDate = if (state.profile.goal == Goal.TRYING_TO_CONCEIVE && prediction.forecastable) {
+                            TtcEvidence.compute(prediction, state.logs.values, prediction.today).testDate
+                        } else {
+                            null
+                        }
                         CalendarScreen(
                             logs = state.logs,
                             prediction = prediction,
@@ -220,7 +238,8 @@ fun WillowRoot(
                             showFertility = state.profile.goal.showsFertility,
                             pregnantRanges = state.pregnantRanges,
                             onSavePregnantRange = { original, start, end -> viewModel.savePregnantRange(original, start, end) },
-                            onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) }
+                            onRemovePregnantRange = { range -> viewModel.removePregnantRange(range) },
+                            testPlanDate = ttcTestDate
                         )
                     }
                 }

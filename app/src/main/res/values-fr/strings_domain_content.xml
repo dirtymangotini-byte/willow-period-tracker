@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Essayer de concevoir</string>
     <string name="model_goal_trying_desc">Se concentrer sur l’ovulation et votre fenêtre féconde.</string>
     <string name="model_goal_contraception_title">Rappel de contraception uniquement</string>
-    <string name="model_goal_contraception_desc">Suivez vos règles et recevez des rappels. Sans fenêtre féconde ni estimation du risque de grossesse.</string>
+    <string name="model_goal_contraception_desc">Enregistre tes règles et reçois des rappels. Pas de fenêtre fertile ni de bande de fertilité.</string>
     <string name="model_goal_pregnancy_title">Grossesse</string>
     <string name="model_goal_pregnancy_desc">Voir votre semaine de grossesse, votre date de terme et vos rendez-vous.</string>
     <string name="model_goal_perimenopause_title">Périménopause et ménopause</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Folliculaire</string>
     <string name="model_phase_ovulation">Ovulation</string>
     <string name="model_phase_luteal">Lutéale</string>
-    <string name="model_chance_low">Faible</string>
-    <string name="model_chance_medium">Moyen</string>
-    <string name="model_chance_high">Élevé</string>
     <string name="model_certainty_settings">D’après vos réglages</string>
     <string name="model_certainty_steady">D’après des cycles réguliers</string>
     <string name="model_certainty_variable">D’après des cycles variables</string>

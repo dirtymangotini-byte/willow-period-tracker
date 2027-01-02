@@ -155,7 +155,7 @@
     </plurals>
     <string name="perimenopause_steady_note">予測は記録した日付に基づくため、周期が変わると安定しなくなります。これは想定内で、間違いではありません。</string>
     <string name="contraception_label">避妊モード</string>
-    <string name="contraception_body">このモードは生理とリマインダーの記録だけを行います。妊娠しやすい時期や妊娠の可能性は表示しません。</string>
+    <string name="contraception_body">このモードは生理とリマインダーのみを記録します。受精しやすい時期や妊よう性帯は表示しません。</string>
     <string name="contraception_note">Willowは避妊手段ではありません。自分に合う避妊法については、医師、性健康クリニック、薬局に相談してください。</string>
     <!-- Calendar -->
     <string name="calendar_title">カレンダー</string>
@@ -212,4 +212,40 @@
     <string name="set_cycle_context_irregular">不規則な周期</string>
     <string name="set_cycle_context_pcos">PCOS</string>
     <string name="set_cycle_context_perimenopause">更年期移行期</string>
+    <string name="model_fertility_higher">妊娠しやすい時期の推定</string>
+    <string name="model_fertility_possible">可能性あり</string>
+    <string name="model_fertility_outside">期間外</string>
+    <string name="today_fertility_band">今日の妊よう性：%1$s</string>
+    <string name="ttc_overview_title">TTC 概要</string>
+    <string name="ttc_overview_sub">妊娠を目指すための手がかりと計画</string>
+    <string name="ttc_overview_open">TTC 概要を開く</string>
+    <string name="ttc_band_label">今日の妊よう性</string>
+    <string name="ttc_band_higher">妊娠しやすい時期の推定</string>
+    <string name="ttc_band_possible">可能性あり</string>
+    <string name="ttc_band_outside">期間外</string>
+    <string name="ttc_band_higher_note">今日は推定される妊娠しやすい時期の内側です。これは推定であり、避妊にはなりません。</string>
+    <string name="ttc_band_possible_note">今日は推定される妊娠しやすい時期の周囲の広い範囲にあります。これは推定であり、避妊にはなりません。</string>
+    <string name="ttc_band_outside_note">今日は推定される妊娠しやすい時期の外側です。これは推定であり、避妊にはなりません。</string>
+    <string name="ttc_refusal_note">現在は予測を控えているため、妊よう性帯も検査計画もありません。新しい生理開始日を記録すると再び表示されます。</string>
+    <string name="ttc_test_plan_label">検査計画</string>
+    <string name="ttc_test_plan_period">予定の生理日に検査してください：%1$s。</string>
+    <string name="ttc_test_plan_ovulation">推定排卵日の %2$d 日後に検査してください：%1$s。</string>
+    <string name="ttc_test_plan_note">Willow はより早い検査日を提案しません。</string>
+    <string name="ttc_bbt_label">基礎体温</string>
+    <string name="ttc_bbt_shift">%1$s から持続的な上昇が始まりました（直前 4〜6 回の平均より %2$s °C 高い）。排卵が起きた可能性を示しますが、排卵を確認するものではありません。</string>
+    <string name="ttc_bbt_anchor">%2$d 個の過去周期から得た黄体期の典型的な長さ %1$d 日では、この上昇は次の生理が %3$s 頃に始まる可能性を示します。</string>
+    <string name="ttc_bbt_no_shift">この周期の体温記録は %1$d 回です。持続的な上昇はまだ見つかっていません。</string>
+    <string name="ttc_bbt_need_more">体温の上昇を判定するにはこの周期であと %2$d 回以上の記録が必要です。現在 %1$d 回です。</string>
+    <string name="ttc_opk_label">排卵検査薬（OPK）</string>
+    <string name="ttc_opk_positive">%1$s に LH 検査が陽性でした。陽性は目安にすぎず、排卵を確認するものではありません。</string>
+    <string name="ttc_opk_none">この周期に陽性の LH 検査の記録はありません。</string>
+    <string name="ttc_opk_counts">陽性：%1$d 回。陰性：%2$d 回。陽性は目安にすぎず、排卵を確認するものではありません。</string>
+    <string name="ttc_sex_label">妊娠しやすい時期の性交日</string>
+    <string name="ttc_sex_days">推定される妊娠しやすい時期に %1$d 日性交を記録：%2$s。</string>
+    <string name="ttc_sex_none">この周期は推定される妊娠しやすい時期に性交の記録がありません。</string>
+    <string name="ttc_vitamin_label">葉酸・妊婦用ビタミン</string>
+    <string name="ttc_vitamin_days">直近 14 日のうち %1$d 日に妊婦用ビタミンまたは葉酸の記録があります。</string>
+    <string name="ttc_vitamin_hint">ここで数えるには、毎日の記録の「薬」に追加してください。</string>
+    <string name="ttc_evidence_note">体温と OPK の手がかりは排卵を確認するものではありません。これは推定であり、避妊にはなりません。</string>
+    <string name="calendar_test_day">検査日</string>
 </resources>

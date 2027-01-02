@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Schwangerschaft planen</string>
     <string name="model_goal_trying_desc">Konzentriere dich auf den Eisprung und dein fruchtbares Fenster.</string>
     <string name="model_goal_contraception_title">Nur Verhütungserinnerung</string>
-    <string name="model_goal_contraception_desc">Verfolge deine Perioden und erhalte Erinnerungen. Kein fruchtbares Fenster und keine Schwangerschaftswahrscheinlichkeit.</string>
+    <string name="model_goal_contraception_desc">Erfasse deine Perioden und erhalte Erinnerungen. Kein fruchtbares Fenster und kein Fruchtbarkeitsband.</string>
     <string name="model_goal_pregnancy_title">Schwangerschaft</string>
     <string name="model_goal_pregnancy_desc">Sieh deine Schwangerschaftswoche, deinen Geburtstermin und deine Termine.</string>
     <string name="model_goal_perimenopause_title">Wechseljahre &amp; Menopause</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Follikelphase</string>
     <string name="model_phase_ovulation">Eisprung</string>
     <string name="model_phase_luteal">Lutealphase</string>
-    <string name="model_chance_low">Niedrig</string>
-    <string name="model_chance_medium">Mittel</string>
-    <string name="model_chance_high">Hoch</string>
     <string name="model_certainty_settings">Basierend auf deinen Einstellungen</string>
     <string name="model_certainty_steady">Basierend auf stabilen Zyklen</string>
     <string name="model_certainty_variable">Basierend auf schwankenden Zyklen</string>

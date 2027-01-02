@@ -20,13 +20,11 @@
     <string name="today_greeting_afternoon">Selamat siang</string>
     <string name="today_greeting_evening">Selamat malam</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Peluang kehamilan: %1$s</string>
     <string name="today_ttc_fertile_now">Hari ini berada di dalam perkiraan jendela subur Anda. Berhubungan setiap 1–2 hari memberi peluang terbaik.</string>
     <string name="today_ttc_window">Perkiraan jendela subur Anda adalah %1$s.</string>
     <string name="today_phase_pill">Fase %1$s</string>
     <string name="today_fertile_window_estimate">Jendela subur · perkiraan</string>
     <string name="today_most_likely">Paling mungkin %1$s · perkiraan ovulasi sekitar %2$s.</string>
-    <string name="today_chance_est">Peluang %1$s (perkiraan)</string>
     <string name="today_fertile_ttc_note">Hari paling subur adalah tiga hari sebelum ovulasi dan hari ovulasi itu sendiri. Ini perkiraan, bukan alat kontrasepsi.</string>
     <string name="today_fertile_note">Hari subur adalah perkiraan dari tanggal yang Anda catat. Tidak pernah pasti, dan Willow bukan alat kontrasepsi.</string>
     <string name="today_daily_log_label">Catatan harian</string>

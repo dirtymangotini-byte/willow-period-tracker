@@ -20,13 +20,11 @@
     <string name="today_greeting_afternoon">下午好</string>
     <string name="today_greeting_evening">晚上好</string>
     <string name="today_header_date">%1$s %2$d 日</string>
-    <string name="today_chance_of_pregnancy">怀孕概率：%1$s</string>
     <string name="today_ttc_fertile_now">今天在你的估计易孕期内。每 1–2 天同房一次机会最大。</string>
     <string name="today_ttc_window">你的易孕期估计为 %1$s。</string>
     <string name="today_phase_pill">%1$s期</string>
     <string name="today_fertile_window_estimate">易孕期 · 估计</string>
     <string name="today_most_likely">最可能 %1$s · 排卵估计在 %2$s 左右。</string>
-    <string name="today_chance_est">%1$s概率（估计）</string>
     <string name="today_fertile_ttc_note">最易受孕的日子是排卵前三天和排卵日当天。这是估计，不是避孕。</string>
     <string name="today_fertile_note">易孕日是根据你记录的日期做出的估计。它们从不完全确定，Willow 也不是避孕工具。</string>
     <string name="today_daily_log_label">每日记录</string>

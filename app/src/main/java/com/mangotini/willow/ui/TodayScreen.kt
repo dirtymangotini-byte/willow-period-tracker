@@ -57,7 +57,7 @@ import com.mangotini.willow.domain.ForecastWording
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.Phase
-import com.mangotini.willow.domain.PregnancyChance
+import com.mangotini.willow.domain.FertilityBand
 import com.mangotini.willow.ui.components.CycleRing
 import com.mangotini.willow.ui.components.LegendDot
 import com.mangotini.willow.ui.components.LogoMark
@@ -80,6 +80,7 @@ fun TodayScreen(
     simpleMode: Boolean = false,
     onOpenMore: () -> Unit = {},
     onOpenBeyond: () -> Unit = {},
+    onOpenTtc: () -> Unit = {},
     viewModel: com.mangotini.willow.MainViewModel? = null
 ) {
     val prediction = state.prediction ?: return
@@ -149,7 +150,8 @@ fun TodayScreen(
                 HeroCard(
                     prediction = prediction,
                     goal = goal,
-                    periodStartRecorded = state.logs[prediction.cycleStart]?.isPeriodDay == true
+                    periodStartRecorded = state.logs[prediction.cycleStart]?.isPeriodDay == true,
+                    onOpenTtc = onOpenTtc
                 )
             }
             item {
@@ -361,7 +363,8 @@ private fun TodayHeader(today: LocalDate) {
 private fun HeroCard(
     prediction: CyclePrediction,
     goal: Goal,
-    periodStartRecorded: Boolean = false
+    periodStartRecorded: Boolean = false,
+    onOpenTtc: () -> Unit = {}
 ) {
     val shape = MaterialTheme.shapes.extraLarge
     Column(
@@ -389,7 +392,7 @@ private fun HeroCard(
             Spacer(modifier = Modifier.weight(1f))
             if (goal.showsFertility && prediction.forecastable) {
                 Text(
-                    text = stringResource(R.string.today_chance_of_pregnancy, prediction.chance.label),
+                    text = stringResource(R.string.today_fertility_band, prediction.fertilityBand.label),
                     style = MaterialTheme.typography.labelMedium,
                     color = WillowColors.Muted
                 )
@@ -442,7 +445,7 @@ private fun HeroCard(
             }
         }
         if (goal == Goal.TRYING_TO_CONCEIVE && prediction.forecastable) {
-            val message = if (prediction.chance == PregnancyChance.HIGH) {
+            val message = if (prediction.fertilityBand == FertilityBand.HIGHER_ESTIMATE) {
                 stringResource(R.string.today_ttc_fertile_now)
             } else {
                 stringResource(R.string.today_ttc_window, DateMath.formatRange(prediction.fertileEarliest, prediction.fertileLatest))
@@ -458,6 +461,13 @@ private fun HeroCard(
                     color = Color(0xFF0E3B31),
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
                 )
+            }
+            Button(
+                onClick = onOpenTtc,
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 48.dp)
+            ) {
+                Text(stringResource(R.string.ttc_overview_open))
             }
         }
     }

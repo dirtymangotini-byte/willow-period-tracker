@@ -159,7 +159,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Vorhersagen nutzen deine eingetragenen Daten und sind weniger stabil, wenn Zyklen schwanken. Das ist erwartet und kein Fehler.</string>
     <string name="contraception_label">Verhütungsmodus</string>
-    <string name="contraception_body">Dieser Modus verfolgt nur deine Perioden und Erinnerungen. Er zeigt kein fruchtbares Fenster und keine Schwangerschaftswahrscheinlichkeit.</string>
+    <string name="contraception_body">Dieser Modus verfolgt nur deine Perioden und Erinnerungen. Er zeigt kein fruchtbares Fenster und kein Fruchtbarkeitsband.</string>
     <string name="contraception_note">Willow ist keine Verhütung. Sprich mit einem Hausarzt, einer Beratungsstelle für sexuelle Gesundheit oder einer Apotheke über eine Verhütungsmethode, die zu dir passt.</string>
     <!-- Calendar -->
     <string name="calendar_title">Kalender</string>
@@ -216,4 +216,40 @@
     <string name="set_cycle_context_irregular">Unregelmäßige Zyklen</string>
     <string name="set_cycle_context_pcos">PCOS</string>
     <string name="set_cycle_context_perimenopause">Perimenopause</string>
+    <string name="model_fertility_higher">Schätzung höherer Fruchtbarkeit</string>
+    <string name="model_fertility_possible">Möglich</string>
+    <string name="model_fertility_outside">Außerhalb des Fensters</string>
+    <string name="today_fertility_band">Fruchtbarkeit heute: %1$s</string>
+    <string name="ttc_overview_title">TTC-Übersicht</string>
+    <string name="ttc_overview_sub">Hinweise und Pläne für den Kinderwunsch</string>
+    <string name="ttc_overview_open">TTC-Übersicht öffnen</string>
+    <string name="ttc_band_label">Fruchtbarkeit heute</string>
+    <string name="ttc_band_higher">Schätzung höherer Fruchtbarkeit</string>
+    <string name="ttc_band_possible">Möglich</string>
+    <string name="ttc_band_outside">Außerhalb des Fensters</string>
+    <string name="ttc_band_higher_note">Heute liegt in deinem geschätzten fruchtbaren Fenster. Das ist eine Schätzung, keine Verhütung.</string>
+    <string name="ttc_band_possible_note">Heute liegt im weiteren Bereich um dein geschätztes fruchtbares Fenster. Das ist eine Schätzung, keine Verhütung.</string>
+    <string name="ttc_band_outside_note">Heute liegt außerhalb deines geschätzten fruchtbaren Fensters. Das ist eine Schätzung, keine Verhütung.</string>
+    <string name="ttc_refusal_note">Eine Prognose wird gerade zurückgehalten, daher gibt es weder Fruchtbarkeitsband noch Testplan. Erfasse einen neuen Periodenbeginn, um sie wieder zu sehen.</string>
+    <string name="ttc_test_plan_label">Testplan</string>
+    <string name="ttc_test_plan_period">Teste am erwarteten Datum deiner Periode: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Teste %2$d Tage nach deinem geschätzten Eisprung: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow schlägt nie ein früheres Testdatum vor.</string>
+    <string name="ttc_bbt_label">Basaltemperatur</string>
+    <string name="ttc_bbt_shift">Ein anhaltender Anstieg begann am %1$s (%2$s °C über dem Mittel der 4 bis 6 vorherigen Messungen). Das deutet darauf hin, dass ein Eisprung stattgefunden haben könnte. Es bestätigt keinen Eisprung.</string>
+    <string name="ttc_bbt_anchor">Bei einer typischen Lutealphase von %1$d Tagen aus %2$d vergangenen Zyklen deutet der Anstieg darauf hin, dass deine nächste Periode um den %3$s beginnen könnte.</string>
+    <string name="ttc_bbt_no_shift">Du hast %1$d Temperaturmessungen in diesem Zyklus. Noch kein anhaltender Anstieg gefunden.</string>
+    <string name="ttc_bbt_need_more">Ein Temperaturanstieg braucht mindestens %2$d Messungen in diesem Zyklus. Du hast %1$d.</string>
+    <string name="ttc_opk_label">Ovulationstests (OPK)</string>
+    <string name="ttc_opk_positive">Positiver LH-Test am %1$s. Ein positiver Test ist nur ein Hinweis und bestätigt keinen Eisprung.</string>
+    <string name="ttc_opk_none">Kein positiver LH-Test in diesem Zyklus erfasst.</string>
+    <string name="ttc_opk_counts">Positive Tests: %1$d. Negative Tests: %2$d. Ein positiver Test ist nur ein Hinweis und bestätigt keinen Eisprung.</string>
+    <string name="ttc_sex_label">Sex-Tage im fruchtbaren Fenster</string>
+    <string name="ttc_sex_days">Sex an %1$d Tagen im geschätzten fruchtbaren Fenster erfasst: %2$s.</string>
+    <string name="ttc_sex_none">Kein Sex im geschätzten fruchtbaren Fenster in diesem Zyklus erfasst.</string>
+    <string name="ttc_vitamin_label">Schwangerschaftsvitamine</string>
+    <string name="ttc_vitamin_days">Schwangerschaftsvitamin oder Folsäure an %1$d der letzten 14 Tage notiert.</string>
+    <string name="ttc_vitamin_hint">Trage es unter Medikamente im Tagesprotokoll ein, damit es hier zählt.</string>
+    <string name="ttc_evidence_note">Temperatur- und OPK-Hinweise bestätigen nie einen Eisprung. Das ist eine Schätzung, keine Verhütung.</string>
+    <string name="calendar_test_day">Testtag</string>
 </resources>

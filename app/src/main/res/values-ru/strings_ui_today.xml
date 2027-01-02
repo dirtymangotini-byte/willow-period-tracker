@@ -23,13 +23,11 @@
     <string name="today_greeting_afternoon">Добрый день</string>
     <string name="today_greeting_evening">Добрый вечер</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Вероятность беременности: %1$s</string>
     <string name="today_ttc_fertile_now">Сегодня вы внутри расчётного фертильного окна. Секс каждые 1–2 дня даёт лучший шанс.</string>
     <string name="today_ttc_window">Ваше фертильное окно рассчитано как %1$s.</string>
     <string name="today_phase_pill">%1$s фаза</string>
     <string name="today_fertile_window_estimate">Фертильное окно · прогноз</string>
     <string name="today_most_likely">Скорее всего %1$s · овуляция примерно %2$s.</string>
-    <string name="today_chance_est">%1$s вероятность (оценка)</string>
     <string name="today_fertile_ttc_note">Самые фертильные дни — три дня до овуляции и сам день овуляции. Это прогноз, а не контрацепция.</string>
     <string name="today_fertile_note">Фертильные дни — это оценка по записанным вами датам. Она никогда не бывает точной, а Willow не является контрацепцией.</string>
     <string name="today_daily_log_label">Запись дня</string>

@@ -22,13 +22,11 @@
     <string name="today_greeting_afternoon">Bon après-midi</string>
     <string name="today_greeting_evening">Bonsoir</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Risque de grossesse : %1$s</string>
     <string name="today_ttc_fertile_now">Aujourd’hui se situe dans votre fenêtre féconde estimée. Des rapports tous les 1 à 2 jours donnent les meilleures chances.</string>
     <string name="today_ttc_window">Votre fenêtre féconde est estimée à %1$s.</string>
     <string name="today_phase_pill">Phase %1$s</string>
     <string name="today_fertile_window_estimate">Fenêtre féconde · estimation</string>
     <string name="today_most_likely">Plus probable : %1$s · ovulation estimée vers %2$s.</string>
-    <string name="today_chance_est">Risque %1$s (est.)</string>
     <string name="today_fertile_ttc_note">Les jours les plus féconds sont les trois jours avant l’ovulation et le jour de l’ovulation. C’est une estimation, pas une contraception.</string>
     <string name="today_fertile_note">Les jours féconds sont une estimation d’après vos dates notées. Ils ne sont jamais certains, et Willow n’est pas une contraception.</string>
     <string name="today_daily_log_label">Note du jour</string>

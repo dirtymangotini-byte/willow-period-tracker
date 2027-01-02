@@ -117,7 +117,8 @@ fun CalendarScreen(
     showFertility: Boolean = true,
     pregnantRanges: List<PregnantRange> = emptyList(),
     onSavePregnantRange: (PregnantRange?, LocalDate, LocalDate?) -> Unit = { _, _, _ -> },
-    onRemovePregnantRange: (PregnantRange) -> Unit = {}
+    onRemovePregnantRange: (PregnantRange) -> Unit = {},
+    testPlanDate: LocalDate? = null
 ) {
     val today = prediction.today
     val currentMonth = remember(today) { YearMonth.from(today) }
@@ -287,7 +288,8 @@ fun CalendarScreen(
                                 prediction = prediction,
                                 today = today,
                                 showFertility = showFertility,
-                                onOpenLog = onOpenLog
+                                onOpenLog = onOpenLog,
+                                testPlanDate = testPlanDate
                             )
                         }
                     }
@@ -431,7 +433,8 @@ private fun MonthGridCard(
     prediction: CyclePrediction,
     today: LocalDate,
     showFertility: Boolean,
-    onOpenLog: (LocalDate) -> Unit
+    onOpenLog: (LocalDate) -> Unit,
+    testPlanDate: LocalDate? = null
 ) {
     WillowCard(
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
@@ -469,7 +472,8 @@ private fun MonthGridCard(
                             marks = marks,
                             status = status,
                             onClick = { onOpenLog(date) },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
+                            isTestDay = testPlanDate == date
                         )
                     }
                 }
@@ -568,7 +572,8 @@ private fun DayCell(
     marks: CalendarDayMarks,
     status: DayStatus,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isTestDay: Boolean = false
 ) {
     val loggedPeriod = marks.loggedPeriod
     val spotting = marks.spotting
@@ -617,10 +622,16 @@ private fun DayCell(
         isToday -> stringResource(R.string.calendar_day_status_today)
         else -> ""
     }
-    val dayDescription = if (statusText.isBlank()) {
+    val testDayLabel = stringResource(R.string.calendar_test_day)
+    val describedStatus = if (isTestDay) {
+        if (statusText.isBlank()) testDayLabel else "$statusText, $testDayLabel"
+    } else {
+        statusText
+    }
+    val dayDescription = if (describedStatus.isBlank()) {
         DateMath.formatLong(date)
     } else {
-        stringResource(R.string.calendar_day_description, DateMath.formatLong(date), statusText)
+        stringResource(R.string.calendar_day_description, DateMath.formatLong(date), describedStatus)
     }
 
     Box(
@@ -697,6 +708,18 @@ private fun DayCell(
                     radius = radius,
                     center = center,
                     style = Stroke(width = 2.dp.toPx())
+                )
+            }
+
+            // TTC test-plan marker: a small plum dot in the top-right corner of the day circle.
+            if (isTestDay) {
+                drawCircle(
+                    color = WillowColors.Plum,
+                    radius = 3.dp.toPx(),
+                    center = Offset(
+                        center.x + radius * 0.65f,
+                        center.y - radius * 0.65f
+                    )
                 )
             }
         }

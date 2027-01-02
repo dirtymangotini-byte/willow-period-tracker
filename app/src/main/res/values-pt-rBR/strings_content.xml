@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">Tentando engravidar</string>
     <string name="model_goal_trying_desc">Foque na ovulação e na sua janela fértil.</string>
     <string name="model_goal_contraception_title">Apenas lembrete de contracepção</string>
-    <string name="model_goal_contraception_desc">Acompanhe sua menstruação e receba lembretes. Sem janela fértil e sem estimativa de chance de gravidez.</string>
+    <string name="model_goal_contraception_desc">Registre seus períodos e receba lembretes. Sem janela fértil e sem faixa de fertilidade.</string>
     <string name="model_goal_pregnancy_title">Gravidez</string>
     <string name="model_goal_pregnancy_desc">Veja sua semana de gravidez, a data prevista do parto e as consultas.</string>
     <string name="model_goal_perimenopause_title">Perimenopausa &amp; menopausa</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">Folicular</string>
     <string name="model_phase_ovulation">Ovulação</string>
     <string name="model_phase_luteal">Lútea</string>
-    <string name="model_chance_low">Baixa</string>
-    <string name="model_chance_medium">Média</string>
-    <string name="model_chance_high">Alta</string>
     <string name="model_certainty_settings">Com base nas suas configurações</string>
     <string name="model_certainty_steady">Com base em ciclos estáveis</string>
     <string name="model_certainty_variable">Com base em ciclos que variam</string>

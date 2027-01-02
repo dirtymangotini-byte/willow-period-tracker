@@ -162,7 +162,7 @@
     </plurals>
     <string name="perimenopause_steady_note">As previsões usam as datas que você registrou e ficam menos estáveis quando os ciclos mudam. Isso é esperado, não um erro.</string>
     <string name="contraception_label">Modo contracepção</string>
-    <string name="contraception_body">Esse modo registra apenas sua menstruação e lembretes. Não mostra janela fértil nem estimativa de chance de gravidez.</string>
+    <string name="contraception_body">Este modo registra apenas seus períodos e lembretes. Não mostra janela fértil nem faixa de fertilidade.</string>
     <string name="contraception_note">O Willow não é método contraceptivo. Fale com um médico, uma clínica de saúde sexual ou uma farmácia sobre o método contraceptivo adequado para você.</string>
     <!-- Calendário -->
     <string name="calendar_title">Calendário</string>
@@ -236,13 +236,11 @@
     <string name="today_greeting_afternoon">Boa tarde</string>
     <string name="today_greeting_evening">Boa noite</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Chance de gravidez: %1$s</string>
     <string name="today_ttc_fertile_now">Hoje está dentro da sua janela fértil estimada. Relações a cada 1–2 dias dão a melhor chance.</string>
     <string name="today_ttc_window">Sua janela fértil está estimada em %1$s.</string>
     <string name="today_phase_pill">Fase %1$s</string>
     <string name="today_fertile_window_estimate">Janela fértil · estimativa</string>
     <string name="today_most_likely">Mais provável: %1$s · ovulação estimada por volta de %2$s.</string>
-    <string name="today_chance_est">Chance %1$s (est.)</string>
     <string name="today_fertile_ttc_note">Os dias mais férteis são os três dias antes da ovulação e o próprio dia da ovulação. Isso é uma estimativa, não é método contraceptivo.</string>
     <string name="today_fertile_note">Os dias férteis são uma estimativa a partir das datas que você registra. Nunca são certos, e o Willow não é método contraceptivo.</string>
     <string name="today_daily_log_label">Registro diário</string>
@@ -397,4 +395,40 @@
     <string name="set_cycle_context_irregular">Ciclos irregulares</string>
     <string name="set_cycle_context_pcos">SOP</string>
     <string name="set_cycle_context_perimenopause">Perimenopausa</string>
+    <string name="model_fertility_higher">Estimativa de fertilidade maior</string>
+    <string name="model_fertility_possible">Possível</string>
+    <string name="model_fertility_outside">Fora da janela</string>
+    <string name="today_fertility_band">Fertilidade hoje: %1$s</string>
+    <string name="ttc_overview_title">Resumo de TTC</string>
+    <string name="ttc_overview_sub">Evidências e planos para tentar engravidar</string>
+    <string name="ttc_overview_open">Abrir resumo de TTC</string>
+    <string name="ttc_band_label">Fertilidade hoje</string>
+    <string name="ttc_band_higher">Estimativa de fertilidade maior</string>
+    <string name="ttc_band_possible">Possível</string>
+    <string name="ttc_band_outside">Fora da janela</string>
+    <string name="ttc_band_higher_note">Hoje está dentro da sua janela fértil estimada. É uma estimativa, não é contracepção.</string>
+    <string name="ttc_band_possible_note">Hoje está na faixa mais ampla ao redor da sua janela fértil estimada. É uma estimativa, não é contracepção.</string>
+    <string name="ttc_band_outside_note">Hoje está fora da sua janela fértil estimada. É uma estimativa, não é contracepção.</string>
+    <string name="ttc_refusal_note">Uma previsão está suspensa agora, então não há faixa de fertilidade nem plano de teste. Registre um novo início de período para vê-los novamente.</string>
+    <string name="ttc_test_plan_label">Plano de teste</string>
+    <string name="ttc_test_plan_period">Faça o teste na data prevista da sua menstruação: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Faça o teste %2$d dias após sua ovulação estimada: %1$s.</string>
+    <string name="ttc_test_plan_note">O Willow nunca sugere uma data de teste mais cedo.</string>
+    <string name="ttc_bbt_label">Temperatura basal</string>
+    <string name="ttc_bbt_shift">Uma elevação sustentada começou em %1$s (%2$s °C acima da média das 4 a 6 leituras anteriores). Isso sugere que a ovulação pode ter acontecido. Não confirma a ovulação.</string>
+    <string name="ttc_bbt_anchor">Com uma duração lútea típica de %1$d dias a partir de %2$d ciclos anteriores, a elevação sugere que sua próxima menstruação pode começar por volta de %3$s.</string>
+    <string name="ttc_bbt_no_shift">Você tem %1$d leituras de temperatura neste ciclo. Nenhuma elevação sustentada encontrada ainda.</string>
+    <string name="ttc_bbt_need_more">Uma elevação de temperatura precisa de pelo menos %2$d leituras neste ciclo. Você tem %1$d.</string>
+    <string name="ttc_opk_label">Testes de ovulação (OPK)</string>
+    <string name="ttc_opk_positive">Teste de LH positivo em %1$s. Um teste positivo é apenas sugestivo e não confirma a ovulação.</string>
+    <string name="ttc_opk_none">Nenhum teste de LH positivo registrado neste ciclo.</string>
+    <string name="ttc_opk_counts">Testes positivos: %1$d. Testes negativos: %2$d. Um teste positivo é apenas sugestivo e não confirma a ovulação.</string>
+    <string name="ttc_sex_label">Dias de sexo na janela fértil</string>
+    <string name="ttc_sex_days">Sexo registrado em %1$d dias na janela fértil estimada: %2$s.</string>
+    <string name="ttc_sex_none">Nenhum sexo registrado na janela fértil estimada neste ciclo.</string>
+    <string name="ttc_vitamin_label">Vitaminas pré-natais</string>
+    <string name="ttc_vitamin_days">Vitamina pré-natal ou ácido fólico anotado em %1$d dos últimos 14 dias.</string>
+    <string name="ttc_vitamin_hint">Adicione em Medicamentos no registro diário para contar aqui.</string>
+    <string name="ttc_evidence_note">Evidências de temperatura e OPK nunca confirmam a ovulação. É uma estimativa, não é contracepção.</string>
+    <string name="calendar_test_day">dia de teste</string>
 </resources>

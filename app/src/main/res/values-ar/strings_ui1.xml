@@ -25,13 +25,11 @@
     <string name="today_greeting_afternoon">طاب يومك</string>
     <string name="today_greeting_evening">مساء الخير</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">احتمال الحمل: %1$s</string>
     <string name="today_ttc_fertile_now">اليوم داخل فترة الخصوبة التقديرية. المحاولة كل يوم إلى يومين تعطي أفضل فرصة.</string>
     <string name="today_ttc_window">فترة الخصوبة التقديرية هي %1$s.</string>
     <string name="today_phase_pill">مرحلة %1$s</string>
     <string name="today_fertile_window_estimate">فترة الخصوبة · تقدير</string>
     <string name="today_most_likely">الأرجح %1$s · الإباضة تقديريًا حوالي %2$s.</string>
-    <string name="today_chance_est">احتمال %1$s (تقديري)</string>
     <string name="today_fertile_ttc_note">أكثر الأيام خصوبة هي الأيام الثلاثة قبل الإباضة ويوم الإباضة نفسه. هذا تقدير وليس وسيلة منع حمل.</string>
     <string name="today_fertile_note">أيام الخصوبة تقدير من تواريخك المسجلة. ليست مؤكدة أبدًا، وWillow ليست وسيلة منع حمل.</string>
     <string name="today_daily_log_label">السجل اليومي</string>

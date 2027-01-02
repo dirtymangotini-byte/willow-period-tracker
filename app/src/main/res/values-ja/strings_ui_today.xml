@@ -20,13 +20,11 @@
     <string name="today_greeting_afternoon">こんにちは</string>
     <string name="today_greeting_evening">こんばんは</string>
     <string name="today_header_date">%1$s %2$d日</string>
-    <string name="today_chance_of_pregnancy">妊娠の可能性：%1$s</string>
     <string name="today_ttc_fertile_now">今日は妊娠しやすい時期の予測内です。1〜2日おきに行うと最も可能性が高くなります。</string>
     <string name="today_ttc_window">妊娠しやすい時期は%1$sと予測されています。</string>
     <string name="today_phase_pill">%1$s</string>
     <string name="today_fertile_window_estimate">妊娠しやすい時期 · 予測</string>
     <string name="today_most_likely">最も可能性が高いのは%1$s · 排卵は%2$sごろと予測</string>
-    <string name="today_chance_est">%1$sの可能性（予測）</string>
     <string name="today_fertile_ttc_note">最も妊娠しやすいのは排卵前の3日間と排卵日です。これは予測であり、避妊手段ではありません。</string>
     <string name="today_fertile_note">妊娠しやすい日は記録した日付からの予測です。確実なものではなく、Willowは避妊手段ではありません。</string>
     <string name="today_daily_log_label">毎日の記録</string>

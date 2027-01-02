@@ -163,7 +163,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Las predicciones usan las fechas que registras y son menos estables cuando el ciclo cambia. Es lo esperado, no un error.</string>
     <string name="contraception_label">Modo anticoncepción</string>
-    <string name="contraception_body">Este modo solo registra tus periodos y recordatorios. No muestra ventana fértil ni probabilidad de embarazo.</string>
+    <string name="contraception_body">Este modo solo registra tus periodos y recordatorios. No muestra ventana fértil ni banda de fertilidad.</string>
     <string name="contraception_note">Willow no es un método anticonceptivo. Habla con tu médico de cabecera, un centro de salud sexual o una farmacia sobre el método anticonceptivo que te conviene.</string>
     <!-- Calendar -->
     <string name="calendar_title">Calendario</string>
@@ -220,4 +220,40 @@
     <string name="set_cycle_context_irregular">Ciclos irregulares</string>
     <string name="set_cycle_context_pcos">SOP</string>
     <string name="set_cycle_context_perimenopause">Perimenopausia</string>
+    <string name="model_fertility_higher">Estimación de mayor fertilidad</string>
+    <string name="model_fertility_possible">Posible</string>
+    <string name="model_fertility_outside">Fuera de la ventana</string>
+    <string name="today_fertility_band">Fertilidad hoy: %1$s</string>
+    <string name="ttc_overview_title">Resumen de TTC</string>
+    <string name="ttc_overview_sub">Evidencia y planes para buscar un embarazo</string>
+    <string name="ttc_overview_open">Abrir resumen de TTC</string>
+    <string name="ttc_band_label">Fertilidad hoy</string>
+    <string name="ttc_band_higher">Estimación de mayor fertilidad</string>
+    <string name="ttc_band_possible">Posible</string>
+    <string name="ttc_band_outside">Fuera de la ventana</string>
+    <string name="ttc_band_higher_note">Hoy estás dentro de tu ventana fértil estimada. Es una estimación, no un método anticonceptivo.</string>
+    <string name="ttc_band_possible_note">Hoy estás en el rango más amplio alrededor de tu ventana fértil estimada. Es una estimación, no un método anticonceptivo.</string>
+    <string name="ttc_band_outside_note">Hoy estás fuera de tu ventana fértil estimada. Es una estimación, no un método anticonceptivo.</string>
+    <string name="ttc_refusal_note">Ahora no se muestra una previsión, así que no hay banda de fertilidad ni plan de prueba. Registra una nueva fecha de menstruación para verlos de nuevo.</string>
+    <string name="ttc_test_plan_label">Plan de prueba</string>
+    <string name="ttc_test_plan_period">Haz la prueba en la fecha prevista de tu menstruación: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Haz la prueba %2$d días después de tu ovulación estimada: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow nunca sugiere una fecha de prueba más temprana.</string>
+    <string name="ttc_bbt_label">Temperatura basal</string>
+    <string name="ttc_bbt_shift">Un aumento sostenido empezó el %1$s (%2$s °C por encima de la media de las 4 a 6 lecturas anteriores). Esto sugiere que la ovulación pudo haber ocurrido. No confirma la ovulación.</string>
+    <string name="ttc_bbt_anchor">Con una duración lútea típica de %1$d días según %2$d ciclos anteriores, el aumento sugiere que tu próxima menstruación podría empezar alrededor del %3$s.</string>
+    <string name="ttc_bbt_no_shift">Tienes %1$d lecturas de temperatura en este ciclo. Aún no se encontró un aumento sostenido.</string>
+    <string name="ttc_bbt_need_more">Un aumento de temperatura necesita al menos %2$d lecturas en este ciclo. Tienes %1$d.</string>
+    <string name="ttc_opk_label">Pruebas de ovulación (OPK)</string>
+    <string name="ttc_opk_positive">Prueba de LH positiva el %1$s. Una prueba positiva es solo orientativa y no confirma la ovulación.</string>
+    <string name="ttc_opk_none">No se registró ninguna prueba de LH positiva en este ciclo.</string>
+    <string name="ttc_opk_counts">Pruebas positivas: %1$d. Pruebas negativas: %2$d. Una prueba positiva es solo orientativa y no confirma la ovulación.</string>
+    <string name="ttc_sex_label">Días con relaciones en la ventana fértil</string>
+    <string name="ttc_sex_days">Relaciones registradas en %1$d días dentro de la ventana fértil estimada: %2$s.</string>
+    <string name="ttc_sex_none">No se registraron relaciones en la ventana fértil estimada este ciclo.</string>
+    <string name="ttc_vitamin_label">Vitaminas prenatales</string>
+    <string name="ttc_vitamin_days">Vitamina prenatal o ácido fólico anotado en %1$d de los últimos 14 días.</string>
+    <string name="ttc_vitamin_hint">Añádela en Medicación del registro diario para que cuente aquí.</string>
+    <string name="ttc_evidence_note">La evidencia de temperatura y OPK nunca confirma la ovulación. Es una estimación, no un método anticonceptivo.</string>
+    <string name="calendar_test_day">día de prueba</string>
 </resources>

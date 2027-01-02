@@ -22,13 +22,11 @@
     <string name="today_greeting_afternoon">Buenas tardes</string>
     <string name="today_greeting_evening">Buenas noches</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Probabilidad de embarazo: %1$s</string>
     <string name="today_ttc_fertile_now">Hoy estás dentro de tu ventana fértil estimada. Tener relaciones cada 1–2 días da la mejor oportunidad.</string>
     <string name="today_ttc_window">Tu ventana fértil se estima entre el %1$s.</string>
     <string name="today_phase_pill">Fase %1$s</string>
     <string name="today_fertile_window_estimate">Ventana fértil · estimación</string>
     <string name="today_most_likely">Más probable: %1$s · ovulación estimada cerca del %2$s.</string>
-    <string name="today_chance_est">Probabilidad %1$s (est.)</string>
     <string name="today_fertile_ttc_note">Los días más fértiles son los tres días anteriores a la ovulación y el día de la ovulación. Es una estimación, no un método anticonceptivo.</string>
     <string name="today_fertile_note">Los días fértiles son una estimación a partir de las fechas que registras. Nunca son seguros y Willow no es un método anticonceptivo.</string>
     <string name="today_daily_log_label">Registro diario</string>

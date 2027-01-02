@@ -155,7 +155,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Perkiraan memakai tanggal yang Anda catat dan kurang stabil saat siklus berubah. Itu wajar, bukan kesalahan.</string>
     <string name="contraception_label">Mode kontrasepsi</string>
-    <string name="contraception_body">Mode ini hanya mencatat haid dan pengingat Anda. Tidak menampilkan jendela subur maupun perkiraan peluang kehamilan.</string>
+    <string name="contraception_body">Mode ini hanya melacak menstruasi dan pengingat. Tidak menampilkan jendela subur atau pita kesuburan.</string>
     <string name="contraception_note">Willow bukan alat kontrasepsi. Bicarakan dengan dokter umum, klinik kesehatan seksual, atau apotek tentang alat kontrasepsi yang cocok untuk Anda.</string>
     <!-- Calendar -->
     <string name="calendar_title">Kalender</string>
@@ -212,4 +212,40 @@
     <string name="set_cycle_context_irregular">Siklus tidak teratur</string>
     <string name="set_cycle_context_pcos">PCOS</string>
     <string name="set_cycle_context_perimenopause">Perimenopause</string>
+    <string name="model_fertility_higher">Perkiraan kesuburan lebih tinggi</string>
+    <string name="model_fertility_possible">Mungkin</string>
+    <string name="model_fertility_outside">Di luar jendela</string>
+    <string name="today_fertility_band">Kesuburan hari ini: %1$s</string>
+    <string name="ttc_overview_title">Ringkasan TTC</string>
+    <string name="ttc_overview_sub">Bukti dan rencana untuk mencoba hamil</string>
+    <string name="ttc_overview_open">Buka ringkasan TTC</string>
+    <string name="ttc_band_label">Kesuburan hari ini</string>
+    <string name="ttc_band_higher">Perkiraan kesuburan lebih tinggi</string>
+    <string name="ttc_band_possible">Mungkin</string>
+    <string name="ttc_band_outside">Di luar jendela</string>
+    <string name="ttc_band_higher_note">Hari ini berada di dalam jendela subur perkiraan Anda. Ini perkiraan, bukan alat kontrasepsi.</string>
+    <string name="ttc_band_possible_note">Hari ini berada di rentang yang lebih luas di sekitar jendela subur perkiraan Anda. Ini perkiraan, bukan alat kontrasepsi.</string>
+    <string name="ttc_band_outside_note">Hari ini berada di luar jendela subur perkiraan Anda. Ini perkiraan, bukan alat kontrasepsi.</string>
+    <string name="ttc_refusal_note">Prakiraan sedang ditahan, jadi tidak ada pita kesuburan atau rencana tes. Catat awal haid baru untuk melihatnya lagi.</string>
+    <string name="ttc_test_plan_label">Rencana tes</string>
+    <string name="ttc_test_plan_period">Lakukan tes pada tanggal haid yang diperkirakan: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Lakukan tes %2$d hari setelah perkiraan ovulasi: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow tidak pernah menyarankan tanggal tes yang lebih awal.</string>
+    <string name="ttc_bbt_label">Suhu tubuh basal</string>
+    <string name="ttc_bbt_shift">Kenaikan berkelanjutan dimulai pada %1$s (%2$s °C di atas rata-rata 4 hingga 6 pembacaan sebelumnya). Ini menandakan ovulasi mungkin terjadi. Ini tidak memastikan ovulasi.</string>
+    <string name="ttc_bbt_anchor">Dengan panjang fase luteal khas %1$d hari dari %2$d siklus sebelumnya, kenaikan ini menandakan haid berikutnya mungkin dimulai sekitar %3$s.</string>
+    <string name="ttc_bbt_no_shift">Anda memiliki %1$d pembacaan suhu di siklus ini. Belum ditemukan kenaikan berkelanjutan.</string>
+    <string name="ttc_bbt_need_more">Kenaikan suhu membutuhkan setidaknya %2$d pembacaan di siklus ini. Anda memiliki %1$d.</string>
+    <string name="ttc_opk_label">Tes ovulasi (OPK)</string>
+    <string name="ttc_opk_positive">Tes LH positif pada %1$s. Tes positif hanya petunjuk dan tidak memastikan ovulasi.</string>
+    <string name="ttc_opk_none">Tidak ada tes LH positif yang dicatat di siklus ini.</string>
+    <string name="ttc_opk_counts">Tes positif: %1$d. Tes negatif: %2$d. Tes positif hanya petunjuk dan tidak memastikan ovulasi.</string>
+    <string name="ttc_sex_label">Hari berhubungan di jendela subur</string>
+    <string name="ttc_sex_days">Hubungan intim dicatat pada %1$d hari di jendela subur perkiraan: %2$s.</string>
+    <string name="ttc_sex_none">Tidak ada hubungan intim yang dicatat di jendela subur perkiraan siklus ini.</string>
+    <string name="ttc_vitamin_label">Vitamin prenatal</string>
+    <string name="ttc_vitamin_days">Vitamin prenatal atau asam folat dicatat pada %1$d dari 14 hari terakhir.</string>
+    <string name="ttc_vitamin_hint">Tambahkan di Obat pada catatan harian agar dihitung di sini.</string>
+    <string name="ttc_evidence_note">Bukti suhu dan OPK tidak pernah memastikan ovulasi. Ini perkiraan, bukan alat kontrasepsi.</string>
+    <string name="calendar_test_day">hari tes</string>
 </resources>

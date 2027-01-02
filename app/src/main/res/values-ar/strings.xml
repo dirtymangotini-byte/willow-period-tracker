@@ -175,7 +175,7 @@
     </plurals>
     <string name="perimenopause_steady_note">تستخدم التوقعات تواريخك المسجلة وتكون أقل ثباتًا عندما تتغير الدورات. هذا متوقع وليس خطأ.</string>
     <string name="contraception_label">وضع منع الحمل</string>
-    <string name="contraception_body">يتتبع هذا الوضع دوراتك والتذكيرات فقط. لا يعرض فترة خصوبة ولا تقديرًا لاحتمال الحمل.</string>
+    <string name="contraception_body">هذا الوضع يتتبع دوراتك وتذكيراتك فقط. لا يعرض نافذة خصوبة ولا نطاق خصوبة.</string>
     <string name="contraception_note">Willow ليست وسيلة منع حمل. تحدث إلى طبيب أو عيادة صحة جنسية أو صيدلية حول وسيلة منع الحمل المناسبة لك.</string>
     <!-- Calendar -->
     <string name="calendar_title">التقويم</string>
@@ -241,4 +241,40 @@
     <string name="set_cycle_context_irregular">دورات غير منتظمة</string>
     <string name="set_cycle_context_pcos">متلازمة المبيض متعدد الكيسات</string>
     <string name="set_cycle_context_perimenopause">ما قبل انقطاع الطمث</string>
+    <string name="model_fertility_higher">تقدير خصوبة أعلى</string>
+    <string name="model_fertility_possible">محتمل</string>
+    <string name="model_fertility_outside">خارج النافذة</string>
+    <string name="today_fertility_band">الخصوبة اليوم: %1$s</string>
+    <string name="ttc_overview_title">نظرة عامة على TTC</string>
+    <string name="ttc_overview_sub">أدلة وخطط لمحاولة الحمل</string>
+    <string name="ttc_overview_open">افتح نظرة TTC</string>
+    <string name="ttc_band_label">الخصوبة اليوم</string>
+    <string name="ttc_band_higher">تقدير خصوبة أعلى</string>
+    <string name="ttc_band_possible">محتمل</string>
+    <string name="ttc_band_outside">خارج النافذة</string>
+    <string name="ttc_band_higher_note">اليوم داخل نافذة الخصوبة المقدّرة. هذا تقدير وليس وسيلة منع حمل.</string>
+    <string name="ttc_band_possible_note">اليوم ضمن النطاق الأوسع حول نافذة الخصوبة المقدّرة. هذا تقدير وليس وسيلة منع حمل.</string>
+    <string name="ttc_band_outside_note">اليوم خارج نافذة الخصوبة المقدّرة. هذا تقدير وليس وسيلة منع حمل.</string>
+    <string name="ttc_refusal_note">التوقع متوقف حاليًا، لذا لا يوجد نطاق خصوبة ولا خطة اختبار. سجّلي بداية دورة جديدة لرؤيتهما مجددًا.</string>
+    <string name="ttc_test_plan_label">خطة الاختبار</string>
+    <string name="ttc_test_plan_period">اختبري في تاريخ الدورة المتوقع: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">اختبري بعد %2$d يومًا من الإباضة المقدّرة: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow لا يقترح أبدًا تاريخ اختبار أبكر.</string>
+    <string name="ttc_bbt_label">درجة حرارة الجسم الأساسية</string>
+    <string name="ttc_bbt_shift">بدأ ارتفاع مستمر في %1$s (أعلى من متوسط 4 إلى 6 قراءات سابقة بمقدار %2$s °C). هذا يشير إلى احتمال حدوث الإباضة. لا يؤكد الإباضة.</string>
+    <string name="ttc_bbt_anchor">مع طول طور أصفري معتاد من %1$d يومًا من %2$d دورات سابقة، يشير الارتفاع إلى أن دورتك القادمة قد تبدأ حول %3$s.</string>
+    <string name="ttc_bbt_no_shift">لديك %1$d قراءة حرارة في هذه الدورة. لم يُعثر على ارتفاع مستمر بعد.</string>
+    <string name="ttc_bbt_need_more">الارتفاع في الحرارة يحتاج إلى %2$d قراءة على الأقل في هذه الدورة. لديك %1$d.</string>
+    <string name="ttc_opk_label">اختبارات الإباضة (OPK)</string>
+    <string name="ttc_opk_positive">اختبار LH إيجابي في %1$s. الاختبار الإيجابي إشاري فقط ولا يؤكد الإباضة.</string>
+    <string name="ttc_opk_none">لم يُسجّل أي اختبار LH إيجابي في هذه الدورة.</string>
+    <string name="ttc_opk_counts">اختبارات إيجابية: %1$d. اختبارات سلبية: %2$d. الاختبار الإيجابي إشاري فقط ولا يؤكد الإباضة.</string>
+    <string name="ttc_sex_label">أيام الجماع في نافذة الخصوبة</string>
+    <string name="ttc_sex_days">تم تسجيل الجماع في %1$d أيام داخل نافذة الخصوبة المقدّرة: %2$s.</string>
+    <string name="ttc_sex_none">لم يُسجّل جماع في نافذة الخصوبة المقدّرة هذه الدورة.</string>
+    <string name="ttc_vitamin_label">فيتامينات ما قبل الحمل</string>
+    <string name="ttc_vitamin_days">تم تدوين فيتامين ما قبل الحمل أو حمض الفوليك في %1$d من آخر 14 يومًا.</string>
+    <string name="ttc_vitamin_hint">أضيفيه في الأدوية ضمن السجل اليومي ليُحتسب هنا.</string>
+    <string name="ttc_evidence_note">أدلة الحرارة وOPK لا تؤكد الإباضة أبدًا. هذا تقدير وليس وسيلة منع حمل.</string>
+    <string name="calendar_test_day">يوم الاختبار</string>
 </resources>

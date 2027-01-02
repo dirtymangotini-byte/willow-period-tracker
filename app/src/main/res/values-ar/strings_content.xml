@@ -6,7 +6,7 @@
     <string name="model_goal_trying_title">محاولة الحمل</string>
     <string name="model_goal_trying_desc">ركّز على الإباضة وفترة خصوبتك.</string>
     <string name="model_goal_contraception_title">تذكير بمنع الحمل فقط</string>
-    <string name="model_goal_contraception_desc">تتبّع دوراتك واحصل على تذكيرات. بلا فترة خصوبة وبلا تقدير لاحتمال الحمل.</string>
+    <string name="model_goal_contraception_desc">سجّلي دوراتك واحصلي على تذكيرات. بلا نافذة خصوبة وبلا نطاق خصوبة.</string>
     <string name="model_goal_pregnancy_title">الحمل</string>
     <string name="model_goal_pregnancy_desc">انظر إلى أسبوع حملك وموعد ولادتك ومواعيدك.</string>
     <string name="model_goal_perimenopause_title">ما حول انقطاع الطمث وانقطاع الطمث</string>
@@ -19,9 +19,6 @@
     <string name="model_phase_follicular">الجريبي</string>
     <string name="model_phase_ovulation">الإباضة</string>
     <string name="model_phase_luteal">الأصفر</string>
-    <string name="model_chance_low">منخفض</string>
-    <string name="model_chance_medium">متوسط</string>
-    <string name="model_chance_high">مرتفع</string>
     <string name="model_certainty_settings">حسب إعداداتك</string>
     <string name="model_certainty_steady">حسب دورات ثابتة</string>
     <string name="model_certainty_variable">حسب دورات متغيرة</string>

@@ -21,13 +21,11 @@
     <string name="today_greeting_afternoon">İyi günler</string>
     <string name="today_greeting_evening">İyi akşamlar</string>
     <string name="today_header_date">%1$s %2$d</string>
-    <string name="today_chance_of_pregnancy">Gebelik olasılığı: %1$s</string>
     <string name="today_ttc_fertile_now">Bugün tahmini doğurgan pencerenizin içinde. Her 1–2 günde bir denemek en iyi şansı verir.</string>
     <string name="today_ttc_window">Doğurgan pencereniz tahmini olarak %1$s.</string>
     <string name="today_phase_pill">%1$s evresi</string>
     <string name="today_fertile_window_estimate">Doğurgan pencere · tahmini</string>
     <string name="today_most_likely">En olası %1$s · yumurtlama yaklaşık %2$s civarında tahmin ediliyor.</string>
-    <string name="today_chance_est">%1$s olasılık (tahmini)</string>
     <string name="today_fertile_ttc_note">En doğurgan günler yumurtlamadan önceki üç gün ve yumurtlama günüdür. Bu bir tahmindir, doğum kontrolü değildir.</string>
     <string name="today_fertile_note">Doğurgan günler kaydettiğiniz tarihlerden yapılan bir tahmindir. Hiçbir zaman kesin değildir ve Willow doğum kontrol yöntemi değildir.</string>
     <string name="today_daily_log_label">Günlük kayıt</string>

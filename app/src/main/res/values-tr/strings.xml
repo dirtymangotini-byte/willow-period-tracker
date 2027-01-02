@@ -159,7 +159,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Tahminler kaydettiğiniz tarihleri kullanır ve döngüler değiştiğinde daha az sabit olur. Bu beklenen bir durumdur, hata değildir.</string>
     <string name="contraception_label">Doğum kontrolü modu</string>
-    <string name="contraception_body">Bu mod yalnızca adetlerinizi ve hatırlatıcılarınızı takip eder. Doğurgan pencere ve gebelik olasılığı tahmini göstermez.</string>
+    <string name="contraception_body">Bu mod yalnızca adetlerini ve hatırlatıcılarını izler. Doğurganlık penceresi veya doğurganlık bandı göstermez.</string>
     <string name="contraception_note">Willow doğum kontrol yöntemi değildir. Size uygun doğum kontrolü için bir hekime, cinsel sağlık kliniğine veya eczaneye danışın.</string>
     <!-- Calendar -->
     <string name="calendar_title">Takvim</string>
@@ -216,4 +216,40 @@
     <string name="set_cycle_context_irregular">Düzensiz döngüler</string>
     <string name="set_cycle_context_pcos">PKOS</string>
     <string name="set_cycle_context_perimenopause">Perimenopoz</string>
+    <string name="model_fertility_higher">Daha yüksek doğurganlık tahmini</string>
+    <string name="model_fertility_possible">Olası</string>
+    <string name="model_fertility_outside">Pencere dışında</string>
+    <string name="today_fertility_band">Bugünkü doğurganlık: %1$s</string>
+    <string name="ttc_overview_title">TTC özeti</string>
+    <string name="ttc_overview_sub">Hamile kalmayı denemek için kanıtlar ve planlar</string>
+    <string name="ttc_overview_open">TTC özetini aç</string>
+    <string name="ttc_band_label">Bugünkü doğurganlık</string>
+    <string name="ttc_band_higher">Daha yüksek doğurganlık tahmini</string>
+    <string name="ttc_band_possible">Olası</string>
+    <string name="ttc_band_outside">Pencere dışında</string>
+    <string name="ttc_band_higher_note">Bugün tahmini doğurganlık pencerenizin içinde. Bu bir tahmindir, doğum kontrolü değildir.</string>
+    <string name="ttc_band_possible_note">Bugün tahmini doğurganlık pencerenizin çevresindeki daha geniş aralıkta. Bu bir tahmindir, doğum kontrolü değildir.</string>
+    <string name="ttc_band_outside_note">Bugün tahmini doğurganlık pencerenizin dışında. Bu bir tahmindir, doğum kontrolü değildir.</string>
+    <string name="ttc_refusal_note">Şu anda tahmin gösterilmiyor, bu yüzden doğurganlık bandı ve test planı yok. Tekrar görmek için yeni bir adet başlangıcı kaydedin.</string>
+    <string name="ttc_test_plan_label">Test planı</string>
+    <string name="ttc_test_plan_period">Beklenen adet tarihinizde test yapın: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Tahmini yumurtlamadan %2$d gün sonra test yapın: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow asla daha erken bir test tarihi önermez.</string>
+    <string name="ttc_bbt_label">Bazal vücut sıcaklığı</string>
+    <string name="ttc_bbt_shift">%1$s tarihinde sürekli bir yükselme başladı (önceki 4–6 ölçümün ortalamasından %2$s °C yüksek). Bu, yumurtlamanın olmuş olabileceğini gösterir. Yumurtlamayı doğrulamaz.</string>
+    <string name="ttc_bbt_anchor">%2$d geçmiş döngüden %1$d günlük tipik luteal uzunlukla, yükselme bir sonraki adetinizin yaklaşık %3$s civarında başlayabileceğini gösterir.</string>
+    <string name="ttc_bbt_no_shift">Bu döngüde %1$d sıcaklık ölçümünüz var. Henüz sürekli bir yükselme bulunmadı.</string>
+    <string name="ttc_bbt_need_more">Sıcaklık yükselmesi için bu döngüde en az %2$d ölçüm gerekir. Sizde %1$d var.</string>
+    <string name="ttc_opk_label">Yumurtlama testleri (OPK)</string>
+    <string name="ttc_opk_positive">%1$s tarihinde pozitif LH testi. Pozitif test yalnızca yol göstericidir ve yumurtlamayı doğrulamaz.</string>
+    <string name="ttc_opk_none">Bu döngüde pozitif LH testi kaydedilmedi.</string>
+    <string name="ttc_opk_counts">Pozitif testler: %1$d. Negatif testler: %2$d. Pozitif test yalnızca yol göstericidir ve yumurtlamayı doğrulamaz.</string>
+    <string name="ttc_sex_label">Doğurganlık penceresindeki cinsel ilişki günleri</string>
+    <string name="ttc_sex_days">Tahmini doğurganlık penceresinde %1$d gün cinsel ilişki kaydedildi: %2$s.</string>
+    <string name="ttc_sex_none">Bu döngüde tahmini doğurganlık penceresinde cinsel ilişki kaydedilmedi.</string>
+    <string name="ttc_vitamin_label">Gebelik öncesi vitaminler</string>
+    <string name="ttc_vitamin_days">Son 14 günün %1$d gününde gebelik öncesi vitamin veya folik asit not edildi.</string>
+    <string name="ttc_vitamin_hint">Burada sayılması için günlükteki İlaçlar bölümüne ekleyin.</string>
+    <string name="ttc_evidence_note">Sıcaklık ve OPK kanıtları yumurtlamayı asla doğrulamaz. Bu bir tahmindir, doğum kontrolü değildir.</string>
+    <string name="calendar_test_day">test günü</string>
 </resources>

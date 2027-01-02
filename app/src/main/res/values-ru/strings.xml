@@ -167,7 +167,7 @@
     </plurals>
     <string name="perimenopause_steady_note">Прогнозы основаны на записанных вами датах и становятся менее точными, когда цикл меняется. Это ожидаемо, а не ошибка.</string>
     <string name="contraception_label">Режим контрацепции</string>
-    <string name="contraception_body">В этом режиме отслеживаются только месячные и напоминания. Фертильное окно и оценка вероятности беременности не показываются.</string>
+    <string name="contraception_body">Этот режим отслеживает только месячные и напоминания. Он не показывает окно фертильности и шкалу фертильности.</string>
     <string name="contraception_note">Willow не является контрацепцией. Поговорите с врачом, в клинике сексуального здоровья или в аптеке о подходящем для вас способе контрацепции.</string>
     <!-- Calendar -->
     <string name="calendar_title">Календарь</string>
@@ -224,4 +224,40 @@
     <string name="set_cycle_context_irregular">Нерегулярные циклы</string>
     <string name="set_cycle_context_pcos">СПКЯ</string>
     <string name="set_cycle_context_perimenopause">Перименопауза</string>
+    <string name="model_fertility_higher">Оценка повышенной фертильности</string>
+    <string name="model_fertility_possible">Возможно</string>
+    <string name="model_fertility_outside">Вне окна</string>
+    <string name="today_fertility_band">Фертильность сегодня: %1$s</string>
+    <string name="ttc_overview_title">Обзор TTC</string>
+    <string name="ttc_overview_sub">Признаки и планы для зачатия</string>
+    <string name="ttc_overview_open">Открыть обзор TTC</string>
+    <string name="ttc_band_label">Фертильность сегодня</string>
+    <string name="ttc_band_higher">Оценка повышенной фертильности</string>
+    <string name="ttc_band_possible">Возможно</string>
+    <string name="ttc_band_outside">Вне окна</string>
+    <string name="ttc_band_higher_note">Сегодня внутри расчётного окна фертильности. Это оценка, а не контрацепция.</string>
+    <string name="ttc_band_possible_note">Сегодня в более широком диапазоне вокруг расчётного окна фертильности. Это оценка, а не контрацепция.</string>
+    <string name="ttc_band_outside_note">Сегодня вне расчётного окна фертильности. Это оценка, а не контрацепция.</string>
+    <string name="ttc_refusal_note">Сейчас прогноз скрыт, поэтому нет шкалы фертильности и плана тестов. Отметьте новое начало месячных, чтобы увидеть их снова.</string>
+    <string name="ttc_test_plan_label">План тестов</string>
+    <string name="ttc_test_plan_period">Сделайте тест в ожидаемую дату месячных: %1$s.</string>
+    <string name="ttc_test_plan_ovulation">Сделайте тест через %2$d дней после расчётной овуляции: %1$s.</string>
+    <string name="ttc_test_plan_note">Willow никогда не предлагает более раннюю дату теста.</string>
+    <string name="ttc_bbt_label">Базальная температура</string>
+    <string name="ttc_bbt_shift">%1$s начался устойчивый рост (на %2$s °C выше среднего 4–6 предыдущих измерений). Это указывает на возможную овуляцию. Это не подтверждает овуляцию.</string>
+    <string name="ttc_bbt_anchor">При типичной длине лютеиновой фазы %1$d дней по %2$d прошлым циклам рост указывает на то, что следующие месячные могут начаться около %3$s.</string>
+    <string name="ttc_bbt_no_shift">В этом цикле у вас %1$d измерений температуры. Устойчивый рост пока не найден.</string>
+    <string name="ttc_bbt_need_more">Для роста температуры нужно минимум %2$d измерений в этом цикле. У вас %1$d.</string>
+    <string name="ttc_opk_label">Тесты на овуляцию (OPK)</string>
+    <string name="ttc_opk_positive">Положительный тест на ЛГ %1$s. Положительный тест лишь ориентир и не подтверждает овуляцию.</string>
+    <string name="ttc_opk_none">В этом цикле не отмечено положительных тестов на ЛГ.</string>
+    <string name="ttc_opk_counts">Положительных тестов: %1$d. Отрицательных тестов: %2$d. Положительный тест лишь ориентир и не подтверждает овуляцию.</string>
+    <string name="ttc_sex_label">Дни секса в окне фертильности</string>
+    <string name="ttc_sex_days">Секс отмечен в %1$d дней в расчётном окне фертильности: %2$s.</string>
+    <string name="ttc_sex_none">В этом цикле секс в расчётном окне фертильности не отмечен.</string>
+    <string name="ttc_vitamin_label">Пренатальные витамины</string>
+    <string name="ttc_vitamin_days">Пренатальный витамин или фолиевая кислота отмечены в %1$d из последних 14 дней.</string>
+    <string name="ttc_vitamin_hint">Добавьте их в раздел «Лекарства» ежедневного дневника, чтобы они учитывались здесь.</string>
+    <string name="ttc_evidence_note">Данные температуры и OPK никогда не подтверждают овуляцию. Это оценка, а не контрацепция.</string>
+    <string name="calendar_test_day">день теста</string>
 </resources>
