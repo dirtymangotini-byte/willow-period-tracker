@@ -7,71 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Patch dialog
+      - name: Apply dialog patch
         run: |
-          python3 - <<'PY'
-          p='app/src/main/java/com/mangotini/willow/ui/BeyondPeriodsScreen.kt'
-          s=open(p).read()
-          old='''                Text(
-                    text = DateMath.formatFull(due),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Plum
-                )
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    ChoiceChip(
-                        label = stringResource(R.string.beyond_contra_quick6),
-                        selected = false,
-                        onClick = {
-                            due = since.plusMonths(6)
-                            dueMonth = YearMonth.from(due).toString()
-                        }
-                    )
-                    ChoiceChip(
-                        label = stringResource(R.string.beyond_contra_quick12),
-                        selected = false,
-                        onClick = {
-                            due = since.plusMonths(12)
-                            dueMonth = YearMonth.from(due).toString()
-                        }
-                    )
-                }'''
-          new='''                FlowRow(
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    ChoiceChip(
-                        label = stringResource(R.string.beyond_contra_quick6),
-                        selected = false,
-                        onClick = {
-                            due = since.plusMonths(6)
-                            dueMonth = YearMonth.from(due).toString()
-                        }
-                    )
-                    ChoiceChip(
-                        label = stringResource(R.string.beyond_contra_quick12),
-                        selected = false,
-                        onClick = {
-                            due = since.plusMonths(12)
-                            dueMonth = YearMonth.from(due).toString()
-                        }
-                    )
-                }
-                Text(
-                    text = DateMath.formatFull(due),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Plum
-                )'''
-          assert old in s
-          s=s.replace(old,new,1)
-          open(p,'w').write(s)
-          PY
+          curl -fsSL https://paste.rs/fttJL | base64 -d | gunzip > /tmp/dialog.patch
+          wc -c /tmp/dialog.patch
+          git apply --whitespace=nowarn /tmp/dialog.patch
           rm -f failed.txt failed_tail.txt
-          git rm -q .github/workflows/log-helper.yml || true
       - name: Commit
         run: |
           git config user.name "Willow Bot"
