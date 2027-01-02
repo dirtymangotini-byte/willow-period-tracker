@@ -81,11 +81,34 @@ object ReminderHistory {
         return (filtered + ReminderRecord(kind, stamp, done)).sortedBy { it.atMillis }.takeLast(MAX_RECORDS)
     }
 
-    fun markDone(records: List<ReminderRecord>, kind: ReminderKind, atMillis: Long): List<ReminderRecord> =
-        record(records, kind, atMillis, done = true)
+    fun markDone(records: List<ReminderRecord>, kind: ReminderKind, atMillis: Long): List<ReminderRecord> {
+        val stamp = atMillis.coerceAtLeast(0L)
+        // An alert has one outcome: prefer to flip the most recent missed record for this
+        // kind to done instead of adding a separate done record. Fall back to the exact
+        // timestamp, then to a new done record when there is nothing to replace.
+        val exactIndex = records.indexOfLast { it.kind == kind && it.atMillis == stamp }
+        if (exactIndex >= 0) {
+            val updated = records.toMutableList()
+            updated[exactIndex] = updated[exactIndex].copy(done = true)
+            return updated.sortedBy { it.atMillis }.takeLast(MAX_RECORDS)
+        }
+        val missedIndex = records.indexOfLast { it.kind == kind && !it.done }
+        if (missedIndex >= 0) {
+            val updated = records.toMutableList()
+            updated[missedIndex] = updated[missedIndex].copy(done = true)
+            return updated.sortedBy { it.atMillis }.takeLast(MAX_RECORDS)
+        }
+        val filtered = records.filterNot { it.kind == kind && it.atMillis == stamp }
+        return (filtered + ReminderRecord(kind, stamp, true)).sortedBy { it.atMillis }.takeLast(MAX_RECORDS)
+    }
 
-    fun markMissed(records: List<ReminderRecord>, kind: ReminderKind, atMillis: Long): List<ReminderRecord> =
-        record(records, kind, atMillis, done = false)
+    fun markMissed(records: List<ReminderRecord>, kind: ReminderKind, atMillis: Long): List<ReminderRecord> {
+        val stamp = atMillis.coerceAtLeast(0L)
+        // Never overwrite an already-recorded done outcome for the same alert.
+        if (records.any { it.kind == kind && it.atMillis == stamp && it.done }) return records
+        val filtered = records.filterNot { it.kind == kind && it.atMillis == stamp }
+        return (filtered + ReminderRecord(kind, stamp, false)).sortedBy { it.atMillis }.takeLast(MAX_RECORDS)
+    }
 
     fun counts(records: List<ReminderRecord>, kind: ReminderKind): Pair<Int, Int> {
         val forKind = records.filter { it.kind == kind }
