@@ -145,11 +145,6 @@ class UpdateCheckTest {
             release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
             release("v1.5.1", "1.5.1", 114, "willow-1.5.1-debug.apk")
         ).joinToString(",") + "]"
-        val list = "[" + listOf(
-            release("android-latest", "1.5.1", 114, "willow-1.5.1-debug.apk"),
-            release("v1.5.0", "1.5.0", 108, "willow-1.5.0-debug.apk"),
-            release("v1.5.1", "1.5.1", 114, "willow-1.5.1-debug.apk")
-        ).joinToString(",") + "]"
         val parsed = UpdateCheck.parseReleasesJson(list)
         assertNotNull(parsed)
         assertEquals("1.5.1", parsed!!.versionName)
