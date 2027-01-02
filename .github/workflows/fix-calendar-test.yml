@@ -1,0 +1,29 @@
+name: fix-calendar-test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch test
+        run: |
+          python3 - <<'PY'
+          p='app/src/androidTest/java/com/mangotini/willow/AppFlowTest.kt'
+          s=open(p).read()
+          old='        var sawDay = false\n        for (i in 0 until 6) {'
+          new='        // The picker opens on the month of today minus 7 days. Move forward first when the chosen month is the current one.\n        if (YearMonth.from(pastStart).isAfter(YearMonth.from(today.minusDays(7)))) {\n            rule.onAllNodesWithContentDescription("Next month").onFirst().performClick()\n            rule.waitForIdle()\n        }\n        var sawDay = false\n        for (i in 0 until 6) {'
+          assert old in s
+          s=s.replace(old,new,1)
+          open(p,'w').write(s)
+          PY
+          rm -f failed.txt failed_tail.txt
+          git rm -q .github/workflows/log-helper.yml || true
+      - name: Commit
+        run: |
+          git config user.name "Willow Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Open current month in past period picker test when needed [skip ci]"
+          git push
