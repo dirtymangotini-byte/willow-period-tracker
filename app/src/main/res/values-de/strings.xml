@@ -200,4 +200,20 @@
     <string name="ring_period_today">Periode heute erwartet</string>
     <string name="ring_period_today_sub">Mach es ruhig</string>
     <string name="ring_period_in">Periode in %1$d Tagen</string>
+    <string name="forecast_refused_stale">Deine zuletzt eingetragene Periode begann vor mehr als 90 Tagen. Trage ein neues Periodendatum ein, um eine Prognose zu sehen.</string>
+    <string name="forecast_refused_expired">Dein zuletzt vorhergesagtes Periodenfenster endete vor mehr als 21 Tagen. Trage ein neues Periodendatum ein, um eine Prognose zu sehen.</string>
+    <string name="forecast_refused_stale_help">Trage dein letztes Periodendatum in Heute oder im Kalender ein.</string>
+    <string name="caution_late_not_diagnosis">Eine geschätzte Verspätung ist keine Diagnose.</string>
+    <string name="patterns_missing_days_note">Tage ohne Eintrag werden nie als symptomfreie Tage behandelt.</string>
+    <string name="clinic_missing_days_note">Tage ohne Eintrag werden nie als symptomfreie Tage behandelt.</string>
+    <string name="backup_kdf_note">Neue Sicherungen nutzen PBKDF2-HMAC-SHA256 mit 600.000 Wiederholungen und AES-256-GCM. Ältere Sicherungen lassen sich weiterhin mit der in der Datei gespeicherten Anzahl öffnen.</string>
+    <string name="predictor_context_irregular">Unregelmäßige Zyklen schwanken stärker, deshalb ist der Bereich 4 Tage breiter.</string>
+    <string name="predictor_context_pcos">PCOS kann die Zykluslänge verändern, deshalb ist der Bereich 5 Tage breiter.</string>
+    <string name="predictor_context_perimenopause">Die Perimenopause kann die Zykluslänge verändern, deshalb ist der Bereich 6 Tage breiter.</string>
+    <string name="set_cycle_context_title">Zykluskontext</string>
+    <string name="set_cycle_context_subtitle">Wenn einer dieser Punkte zutrifft, erweitert Willow den Prognosebereich und sagt warum. Das ist keine Diagnose und ändert deine Einträge nicht.</string>
+    <string name="set_cycle_context_none">Keiner</string>
+    <string name="set_cycle_context_irregular">Unregelmäßige Zyklen</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">Perimenopause</string>
 </resources>

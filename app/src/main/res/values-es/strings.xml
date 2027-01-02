@@ -204,4 +204,20 @@
     <string name="ring_period_today">Periodo previsto para hoy</string>
     <string name="ring_period_today_sub">Tómatelo con calma</string>
     <string name="ring_period_in">Periodo en %1$d días</string>
+    <string name="forecast_refused_stale">Tu última menstruación registrada empezó hace más de 90 días. Registra una nueva fecha de menstruación para ver una previsión.</string>
+    <string name="forecast_refused_expired">Tu última ventana de menstruación prevista terminó hace más de 21 días. Registra una nueva fecha de menstruación para ver una previsión.</string>
+    <string name="forecast_refused_stale_help">Registra la fecha de tu menstruación más reciente en Hoy o en el calendario.</string>
+    <string name="caution_late_not_diagnosis">Un retraso estimado no es un diagnóstico.</string>
+    <string name="patterns_missing_days_note">Los días sin registro nunca se tratan como días sin síntomas.</string>
+    <string name="clinic_missing_days_note">Los días sin registro nunca se tratan como días sin síntomas.</string>
+    <string name="backup_kdf_note">Las copias nuevas usan PBKDF2-HMAC-SHA256 con 600.000 iteraciones y AES-256-GCM. Las copias antiguas se siguen abriendo con el número de iteraciones guardado en el archivo.</string>
+    <string name="predictor_context_irregular">Los ciclos irregulares varían más, así que el rango es 4 días más amplio.</string>
+    <string name="predictor_context_pcos">El SOP puede cambiar la duración del ciclo, así que el rango es 5 días más amplio.</string>
+    <string name="predictor_context_perimenopause">La perimenopausia puede cambiar la duración del ciclo, así que el rango es 6 días más amplio.</string>
+    <string name="set_cycle_context_title">Contexto del ciclo</string>
+    <string name="set_cycle_context_subtitle">Si se aplica alguno de estos casos, Willow amplía el rango de la previsión y explica por qué. No es un diagnóstico y no cambia tus registros.</string>
+    <string name="set_cycle_context_none">Ninguno</string>
+    <string name="set_cycle_context_irregular">Ciclos irregulares</string>
+    <string name="set_cycle_context_pcos">SOP</string>
+    <string name="set_cycle_context_perimenopause">Perimenopausia</string>
 </resources>

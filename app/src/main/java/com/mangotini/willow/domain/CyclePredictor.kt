@@ -4,6 +4,8 @@ import com.mangotini.willow.R
 import com.mangotini.willow.text.AppStrings
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
@@ -15,16 +17,22 @@ import kotlin.math.roundToInt
  * - A period run is a block of consecutive period days. The first day of a run starts a cycle.
  * - A cycle length is the number of days from one run start to the next run start.
  * - With at least two complete logged cycles (a run with a following run start), the cycle and
- *   period lengths are learned from the last [HISTORY_WINDOW] complete cycles. Gaps outside the
- *   plausible range and gaps that look like missed logs (much longer than the median) are ignored.
- *   Without enough history, or when the user turns learning off, the settings are used.
+ *   period lengths are learned from the last [HISTORY_WINDOW] complete cycles. The cycle length
+ *   is their median. Gaps outside the plausible range and gaps that look like missed logs (much
+ *   longer than the median) are ignored. Without enough history, or when the user turns learning
+ *   off, the settings are used.
  * - Ovulation is predicted [lutealPhase] days before the next period. The fertile window is the
  *   five days before ovulation plus ovulation day.
- * - Every prediction is an estimate with a range. When the logged cycles vary, the range is the
- *   shortest to the longest recent cycle length. Without enough history the range is the
- *   effective cycle length plus or minus [DEFAULT_RANGE_DAYS].
+ * - Every prediction is an estimate with a range. The half-width comes from the spread of the
+ *   kept cycle lengths: 1.4826 x MAD and the 80th-percentile residual, plus 2 days, clamped to
+ *   [MIN_RANGE_HALF_WIDTH]..[MAX_RANGE_HALF_WIDTH]. A chosen health context (irregular cycles,
+ *   PCOS, perimenopause) widens it by 4, 5 or 6 days, capped at 14. Without enough history the
+ *   range is the effective cycle length plus or minus [DEFAULT_RANGE_DAYS].
  * - If today is past the predicted next period start and no new period is logged, the prediction
- *   is marked late. Dates stay anchored to the last period start.
+ *   is marked late. Dates stay anchored to the last period start. A forecast is withdrawn when
+ *   the upper bound of the predicted period window plus [FORECAST_GRACE_DAYS] days has passed.
+ * - When the last period start is more than [STALE_HISTORY_DAYS] days ago, the cycle day and all
+ *   predictions are withheld and the user is asked for a new period date.
  * - Honest forecast rule: Willow shows a predicted date only when at least
  *   [MIN_FORECAST_CYCLES] complete cycles are logged and their lengths (the recent plausible
  *   complete cycles used for the learned average, see [keptCycleLengths]) vary by no more than
@@ -59,6 +67,16 @@ object CyclePredictor {
     const val FORECAST_CYCLES = 18
     /** Days added on each side of the settings value when there is no history to learn from. */
     const val DEFAULT_RANGE_DAYS = 2
+    /** The forecast range is never narrower than estimate -/+ this many days. */
+    const val MIN_RANGE_HALF_WIDTH = 2
+    /** The forecast range is never wider than estimate -/+ this many days. */
+    const val MAX_RANGE_HALF_WIDTH = 14
+    /** Scale factor that turns the median absolute deviation into a normal-like spread. */
+    const val MAD_SCALE = 1.4826
+    /** After this many days without a period start, the cycle day and forecasts are withheld. */
+    const val STALE_HISTORY_DAYS = 90
+    /** Days after the latest possible period start before a forecast is withdrawn. */
+    const val FORECAST_GRACE_DAYS = 21
     /** Typical cycle range used in notes. */
     const val TYPICAL_MIN = 21
     const val TYPICAL_MAX = 35
@@ -136,28 +154,24 @@ object CyclePredictor {
         val nextPeriodStart = cycleStart.plusDays(cycleLength.toLong())
         val nextPeriodEnd = nextPeriodStart.plusDays(periodLength - 1L)
 
-        // Estimate range: shortest to longest recent cycle when there is history, otherwise a
-        // small window around the setting. The range is never a single day.
+        // Estimate range: the estimate plus or minus a half-width taken from the spread of the
+        // kept cycle lengths (1.4826 x MAD and the 80th-percentile residual, +2 days, clamped
+        // 2..14). A chosen health context widens it further, capped at 14. Without usable history
+        // the range is the setting plus or minus DEFAULT_RANGE_DAYS.
         val variationForKept = if (keptLengths.size >= MIN_COMPLETE_CYCLES) {
             keptLengths.max() - keptLengths.min()
         } else {
             null
         }
-        val earliestCycle: Int
-        val latestCycle: Int
-        if (keptLengths.size >= MIN_COMPLETE_CYCLES) {
-            var lo = keptLengths.min()
-            var hi = keptLengths.max()
-            if (hi - lo < 2) {
-                lo -= 1
-                hi += 1
-            }
-            earliestCycle = lo.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
-            latestCycle = hi.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        val baseHalfWidth = if (keptLengths.size >= MIN_COMPLETE_CYCLES) {
+            rangeHalfWidth(keptLengths)
         } else {
-            earliestCycle = (cycleLength - DEFAULT_RANGE_DAYS).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
-            latestCycle = (cycleLength + DEFAULT_RANGE_DAYS).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+            DEFAULT_RANGE_DAYS
         }
+        val halfWidth = (baseHalfWidth + contextWideningDays(profile.cycleContext))
+            .coerceIn(MIN_RANGE_HALF_WIDTH, MAX_RANGE_HALF_WIDTH)
+        val earliestCycle = (cycleLength - halfWidth).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        val latestCycle = (cycleLength + halfWidth).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
         val nextPeriodEarliest = cycleStart.plusDays(earliestCycle.toLong())
         val nextPeriodLatest = cycleStart.plusDays(latestCycle.toLong()).plusDays(periodLength - 1L)
         val ovulationEarliest = cycleStart.plusDays((earliestCycle - luteal).toLong().coerceAtLeast(MIN_FOLLICULAR_PHASE.toLong()))
@@ -166,10 +180,14 @@ object CyclePredictor {
         val fertileLatest = ovulationLatest
 
         val rawCycleDay = ChronoUnit.DAYS.between(cycleStart, today).toInt() + 1
-        val cycleDay = rawCycleDay.coerceAtLeast(1)
+        val daysSinceCycleStart = rawCycleDay - 1
+        // Stale-history guard: after STALE_HISTORY_DAYS without a period start the cycle day and
+        // every forecast are withheld, so the count cannot run on to 300 days or more.
+        val staleHistory = daysSinceCycleStart > STALE_HISTORY_DAYS
+        val cycleDay: Int? = if (staleHistory) null else rawCycleDay.coerceAtLeast(1)
 
         // Honest forecast rule. Variation is longest minus shortest of the recent plausible
-        // complete cycle lengths that feed the learned average. With fewer than three cycles the
+        // complete cycle lengths that feed the learned median. With fewer than three cycles the
         // spread is still reported (all plausible complete cycles) so the refusal sentence can
         // name it when relevant.
         val loggedCompleteCount = rawLengths.size
@@ -178,7 +196,7 @@ object CyclePredictor {
             rawLengths.size >= 2 -> rawLengths.max() - rawLengths.min()
             else -> 0
         }
-        val forecastable = loggedCompleteCount >= MIN_FORECAST_CYCLES &&
+        val historyForecastable = loggedCompleteCount >= MIN_FORECAST_CYCLES &&
             forecastVariation <= MAX_FORECAST_VARIATION_DAYS
 
         val daysUntilNextPeriod = ChronoUnit.DAYS.between(today, nextPeriodStart)
@@ -196,6 +214,11 @@ object CyclePredictor {
                 cursor = cursor.plusDays(1)
             }
         }
+        // Expired-anchor guard: once the upper bound of the predicted period window plus the
+        // grace days has passed, the forecast is withdrawn instead of staying "late" forever.
+        val forecastExpired = historyForecastable && !todayPregnant && !staleHistory &&
+            today.isAfter(nextPeriodLatest.plusDays(FORECAST_GRACE_DAYS.toLong()))
+        val forecastable = historyForecastable && !staleHistory && !forecastExpired
         val isLate = forecastable && daysUntilNextPeriod < 0 && !todayPregnant && !expectedInPregnancy
         val lateDays = if (isLate) (-daysUntilNextPeriod).toInt() else 0
         val daysUntilOvulation = ChronoUnit.DAYS.between(today, ovulation)
@@ -237,7 +260,7 @@ object CyclePredictor {
             (variationForKept ?: 0) >= 3 -> PredictionCertainty.VARIABLE
             else -> PredictionCertainty.STEADY
         }
-        val explanation = when {
+        val baseExplanation = when {
             usingHistory -> AppStrings.plural(
                 R.plurals.predictor_explanation_history, keptLengths.size, keptLengths.size, cycleLength
             )
@@ -245,6 +268,14 @@ object CyclePredictor {
                 AppStrings.get(R.string.predictor_explanation_settings_more, cycleLength)
             else -> AppStrings.get(R.string.predictor_explanation_settings, cycleLength, periodLength)
         }
+        // Say why the range is wider when the user chose a health context.
+        val contextReason = when (profile.cycleContext) {
+            CycleContext.NONE -> null
+            CycleContext.IRREGULAR -> AppStrings.get(R.string.predictor_context_irregular)
+            CycleContext.PCOS -> AppStrings.get(R.string.predictor_context_pcos)
+            CycleContext.PERIMENOPAUSE -> AppStrings.get(R.string.predictor_context_perimenopause)
+        }
+        val explanation = if (contextReason == null) baseExplanation else "$baseExplanation $contextReason"
 
         val insights = CycleInsights(
             averageCycleLength = learnedCycle,
@@ -291,7 +322,9 @@ object CyclePredictor {
             forecastable = forecastable,
             blockedCyclesLogged = loggedCompleteCount,
             blockedCyclesNeeded = (MIN_FORECAST_CYCLES - loggedCompleteCount).coerceAtLeast(0),
-            variationDays = forecastVariation
+            variationDays = forecastVariation,
+            staleHistory = staleHistory,
+            forecastExpired = forecastExpired
         )
     }
 
@@ -331,7 +364,46 @@ object CyclePredictor {
     fun learnedCycleLength(cycles: List<CycleRecord>): Int? {
         val kept = keptCycleLengths(cycles)
         if (kept.size < MIN_COMPLETE_CYCLES) return null
-        return average(kept).coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+        return median(kept).roundToInt().coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH)
+    }
+
+    /** Median of [values] as a double: the middle value, or the mean of the two middle values. */
+    fun median(values: List<Int>): Double = medianOf(values.map { it.toDouble() })
+
+    /** Median of doubles: the middle value, or the mean of the two middle values. */
+    fun medianOf(values: List<Double>): Double {
+        if (values.isEmpty()) return 0.0
+        val sorted = values.sorted()
+        val middle = sorted.size / 2
+        return if (sorted.size % 2 == 1) sorted[middle]
+        else (sorted[middle - 1] + sorted[middle]) / 2.0
+    }
+
+    /**
+     * Half-width of the forecast range from the spread of the kept cycle lengths: the larger of
+     * 1.4826 x MAD and the 80th-percentile residual (absolute distance from the median), rounded
+     * up, plus 2 days, clamped to [MIN_RANGE_HALF_WIDTH]..[MAX_RANGE_HALF_WIDTH].
+     */
+    fun rangeHalfWidth(lengths: List<Int>): Int {
+        if (lengths.isEmpty()) return DEFAULT_RANGE_DAYS
+        val med = median(lengths)
+        val residuals = lengths.map { abs(it - med) }.sorted()
+        val mad = medianOf(residuals)
+        val scaledMad = MAD_SCALE * mad
+        // 80th-percentile residual, nearest-rank: the smallest value at or above 80 percent.
+        val rank = ceil(0.8 * residuals.size).toInt().coerceIn(1, residuals.size)
+        val p80 = residuals[rank - 1]
+        val spread = maxOf(scaledMad, p80)
+        return (ceil(spread).toInt() + DEFAULT_RANGE_DAYS)
+            .coerceIn(MIN_RANGE_HALF_WIDTH, MAX_RANGE_HALF_WIDTH)
+    }
+
+    /** Extra days added to the forecast half-width for a chosen health context. */
+    fun contextWideningDays(context: CycleContext): Int = when (context) {
+        CycleContext.NONE -> 0
+        CycleContext.IRREGULAR -> 4
+        CycleContext.PCOS -> 5
+        CycleContext.PERIMENOPAUSE -> 6
     }
 
     /**

@@ -18,6 +18,8 @@ object ForecastWording {
     /** Why Willow cannot forecast yet, or null when [CyclePrediction.forecastable] is true. */
     fun refusalReason(prediction: CyclePrediction): String? {
         if (prediction.forecastable) return null
+        if (prediction.staleHistory) return AppStrings.get(R.string.forecast_refused_stale)
+        if (prediction.forecastExpired) return AppStrings.get(R.string.forecast_refused_expired)
         val logged = prediction.blockedCyclesLogged
         return when {
             logged <= 0 -> AppStrings.get(R.string.forecast_refused_no_history)
@@ -30,6 +32,9 @@ object ForecastWording {
     /** What will help reach the bar, or null when a forecast exists. */
     fun refusalHelp(prediction: CyclePrediction): String? {
         if (prediction.forecastable) return null
+        if (prediction.staleHistory || prediction.forecastExpired) {
+            return AppStrings.get(R.string.forecast_refused_stale_help)
+        }
         return if (prediction.blockedCyclesLogged < CyclePredictor.MIN_FORECAST_CYCLES) {
             AppStrings.get(
                 R.string.forecast_refused_help_cycles,

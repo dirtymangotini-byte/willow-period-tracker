@@ -494,14 +494,17 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
                 drawCircle(color = WillowColors.Sage, radius = stroke * 0.34f, center = ovulationPoint)
             }
 
-            val markerDay = ((prediction.cycleDay - 1).coerceIn(0, prediction.effectiveCycleLength - 1)) + 0.5f
-            val markerPoint = pointAt(markerDay)
-            drawCircle(color = Color.White, radius = stroke * 0.62f, center = markerPoint)
-            drawCircle(color = WillowColors.Plum, radius = stroke * 0.42f, center = markerPoint)
-            drawCircle(color = Color.White, radius = stroke * 0.14f, center = markerPoint)
+            // The cycle day marker is hidden when stale history withholds the day.
+            prediction.cycleDay?.let { cycleDay ->
+                val markerDay = ((cycleDay - 1).coerceIn(0, prediction.effectiveCycleLength - 1)) + 0.5f
+                val markerPoint = pointAt(markerDay)
+                drawCircle(color = Color.White, radius = stroke * 0.62f, center = markerPoint)
+                drawCircle(color = WillowColors.Plum, radius = stroke * 0.42f, center = markerPoint)
+                drawCircle(color = Color.White, radius = stroke * 0.14f, center = markerPoint)
+            }
         }
 
-        val dayText = stringResource(R.string.ring_day, prediction.cycleDay)
+        val dayText = prediction.cycleDay?.let { stringResource(R.string.ring_day, it) } ?: "—"
         val headline: String
         val subline: String
         when {
@@ -512,7 +515,8 @@ fun CycleRing(prediction: CyclePrediction, modifier: Modifier = Modifier, showFe
             }
             prediction.isLate -> {
                 headline = stringResource(R.string.ring_late)
-                subline = stringResource(R.string.ring_late_sub, DateMath.formatDays(prediction.lateDays))
+                subline = stringResource(R.string.ring_late_sub, DateMath.formatDays(prediction.lateDays)) +
+                    "\n" + stringResource(R.string.caution_late_not_diagnosis)
             }
             showFertility && prediction.daysUntilOvulation > 1L -> {
                 headline = stringResource(R.string.ring_ovulation_in, prediction.daysUntilOvulation.toInt())

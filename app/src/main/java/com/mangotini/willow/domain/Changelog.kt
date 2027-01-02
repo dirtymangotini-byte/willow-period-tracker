@@ -17,6 +17,16 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "2.1.0",
+            changes = listOf(
+                "The next-period forecast now uses the median of up to six cycles, and the range comes from how spread out those cycles are (1.4826 x MAD and the 80th-percentile residual, plus 2 days, between 2 and 14 days each side). Range-first wording stays the same.",
+                "After 90 days without a logged period start, Willow withholds the cycle day and every forecast and asks for a new period date. The cycle day no longer counts on to 300 days. A forecast now expires 21 days after the latest possible period start instead of staying late forever.",
+                "New Cycle context setting: irregular cycles, PCOS or perimenopause widens the range by 4, 5 or 6 days, capped at 14 days each side, and says why in the prediction reason. The forecast is still refused when cycles vary by more than 9 days.",
+                "Encrypted backups now use PBKDF2-HMAC-SHA256 with 600,000 iterations. The backup screen says so. Older backups still open with the iteration count saved in the file.",
+                "New plain caution lines: A late estimate is not a diagnosis, shown where the late state appears, and Missing days are never treated as symptom-free, shown on Patterns and in the Clinic PDF."
+            )
+        ),
+        ChangelogRelease(
             version = "2.0.2",
             changes = listOf(
                 "When you log a new period, Willow now recalculates the cycle from that period. A predicted period day no longer stays on or before the day the new period started, and the next predicted period and fertile days move to match the new cycle."

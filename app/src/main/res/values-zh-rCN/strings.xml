@@ -196,4 +196,20 @@
     <string name="ring_period_today">预计今天来经</string>
     <string name="ring_period_today_sub">放轻松</string>
     <string name="ring_period_in">%1$d 天后经期</string>
+    <string name="forecast_refused_stale">你最后记录的经期开始于 90 多天前。请记录新的经期日期以查看预测。</string>
+    <string name="forecast_refused_expired">上次预测的经期窗口已在 21 多天前结束。请记录新的经期日期以查看预测。</string>
+    <string name="forecast_refused_stale_help">在“今天”或日历中记录最近的经期日期。</string>
+    <string name="caution_late_not_diagnosis">推迟的估计不是诊断。</string>
+    <string name="patterns_missing_days_note">没有记录的日子绝不会被视为无症状。</string>
+    <string name="clinic_missing_days_note">没有记录的日子绝不会被视为无症状。</string>
+    <string name="backup_kdf_note">新备份使用 PBKDF2-HMAC-SHA256（600,000 次迭代）和 AES-256-GCM。旧备份仍按文件中保存的迭代次数打开。</string>
+    <string name="predictor_context_irregular">不规律周期变化更大，所以范围宽 4 天。</string>
+    <string name="predictor_context_pcos">多囊卵巢综合征会改变周期长度，所以范围宽 5 天。</string>
+    <string name="predictor_context_perimenopause">围绝经期会改变周期长度，所以范围宽 6 天。</string>
+    <string name="set_cycle_context_title">周期背景</string>
+    <string name="set_cycle_context_subtitle">如果符合其中一项，Willow 会扩大预测范围并说明原因。这不是诊断，也不会更改你的记录。</string>
+    <string name="set_cycle_context_none">无</string>
+    <string name="set_cycle_context_irregular">周期不规律</string>
+    <string name="set_cycle_context_pcos">多囊卵巢综合征</string>
+    <string name="set_cycle_context_perimenopause">围绝经期</string>
 </resources>

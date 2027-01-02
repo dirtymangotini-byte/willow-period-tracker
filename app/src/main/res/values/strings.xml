@@ -200,4 +200,20 @@
     <string name="ring_period_today">Period expected today</string>
     <string name="ring_period_today_sub">Take it easy</string>
     <string name="ring_period_in">Period in %1$d days</string>
+    <string name="forecast_refused_stale">Your last logged period started more than 90 days ago. Log a new period date to see a forecast.</string>
+    <string name="forecast_refused_expired">Your last predicted period window ended more than 21 days ago. Log a new period date to see a forecast.</string>
+    <string name="forecast_refused_stale_help">Log your most recent period date on Today or in the calendar.</string>
+    <string name="caution_late_not_diagnosis">A late estimate is not a diagnosis.</string>
+    <string name="patterns_missing_days_note">Missing days are never treated as symptom-free.</string>
+    <string name="clinic_missing_days_note">Missing days are never treated as symptom-free.</string>
+    <string name="backup_kdf_note">New backups use PBKDF2-HMAC-SHA256 with 600,000 iterations and AES-256-GCM. Older backups still open with the iteration count saved in the file.</string>
+    <string name="predictor_context_irregular">Irregular cycles vary more, so the range is 4 days wider.</string>
+    <string name="predictor_context_pcos">PCOS can change cycle length, so the range is 5 days wider.</string>
+    <string name="predictor_context_perimenopause">Perimenopause can change cycle length, so the range is 6 days wider.</string>
+    <string name="set_cycle_context_title">Cycle context</string>
+    <string name="set_cycle_context_subtitle">If one of these applies, Willow widens the forecast range and says why. It is not a diagnosis and does not change your logs.</string>
+    <string name="set_cycle_context_none">None</string>
+    <string name="set_cycle_context_irregular">Irregular cycles</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">Perimenopause</string>
 </resources>

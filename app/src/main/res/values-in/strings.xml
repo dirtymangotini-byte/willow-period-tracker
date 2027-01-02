@@ -196,4 +196,20 @@
     <string name="ring_period_today">Haid diperkirakan hari ini</string>
     <string name="ring_period_today_sub">Santai saja</string>
     <string name="ring_period_in">Haid dalam %1$d hari</string>
+    <string name="forecast_refused_stale">Haid terakhir yang Anda catat dimulai lebih dari 90 hari lalu. Catat tanggal haid baru untuk melihat perkiraan.</string>
+    <string name="forecast_refused_expired">Jendela haid terakhir yang diperkirakan berakhir lebih dari 21 hari lalu. Catat tanggal haid baru untuk melihat perkiraan.</string>
+    <string name="forecast_refused_stale_help">Catat tanggal haid terbaru Anda di Hari Ini atau di kalender.</string>
+    <string name="caution_late_not_diagnosis">Keterlambatan perkiraan bukan diagnosis.</string>
+    <string name="patterns_missing_days_note">Hari tanpa catatan tidak pernah dianggap bebas gejala.</string>
+    <string name="clinic_missing_days_note">Hari tanpa catatan tidak pernah dianggap bebas gejala.</string>
+    <string name="backup_kdf_note">Cadangan baru memakai PBKDF2-HMAC-SHA256 dengan 600.000 iterasi dan AES-256-GCM. Cadangan lama tetap terbuka dengan jumlah iterasi yang tersimpan di file.</string>
+    <string name="predictor_context_irregular">Siklus tidak teratur lebih bervariasi, jadi rentangnya 4 hari lebih lebar.</string>
+    <string name="predictor_context_pcos">PCOS dapat mengubah panjang siklus, jadi rentangnya 5 hari lebih lebar.</string>
+    <string name="predictor_context_perimenopause">Perimenopause dapat mengubah panjang siklus, jadi rentangnya 6 hari lebih lebar.</string>
+    <string name="set_cycle_context_title">Konteks siklus</string>
+    <string name="set_cycle_context_subtitle">Jika salah satu berlaku, Willow melebarkan rentang perkiraan dan menjelaskan alasannya. Ini bukan diagnosis dan tidak mengubah catatan Anda.</string>
+    <string name="set_cycle_context_none">Tidak ada</string>
+    <string name="set_cycle_context_irregular">Siklus tidak teratur</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">Perimenopause</string>
 </resources>

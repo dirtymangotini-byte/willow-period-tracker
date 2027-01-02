@@ -134,13 +134,22 @@ data class DayLog(
             note.isNotBlank()
 }
 
+/**
+ * Health context the user chooses for forecasts. It only widens the estimate range and adds a
+ * plain reason; it never changes logged data and it is not a diagnosis.
+ */
+enum class CycleContext {
+    NONE, IRREGULAR, PCOS, PERIMENOPAUSE
+}
+
 /** User-entered cycle settings. */
 data class CycleProfile(
     val lastPeriodStart: LocalDate,
     val averageCycleLength: Int = 28,
     val periodLength: Int = 5,
     val lutealPhase: Int = 14,
-    val learnFromHistory: Boolean = true
+    val learnFromHistory: Boolean = true,
+    val cycleContext: CycleContext = CycleContext.NONE
 )
 
 /** One menstrual cycle, from the first period day to the day before the next period starts. */
@@ -162,7 +171,8 @@ data class CycleInsights(
 data class CyclePrediction(
     val today: LocalDate,
     val cycleStart: LocalDate,
-    val cycleDay: Int,
+    /** Cycle day, or null when the history is stale and the day is withheld. */
+    val cycleDay: Int?,
     val phase: Phase,
     val effectiveCycleLength: Int,
     val effectivePeriodLength: Int,
@@ -214,7 +224,18 @@ data class CyclePrediction(
     /** How many more complete cycles are needed to reach [CyclePredictor.MIN_FORECAST_CYCLES]. */
     val blockedCyclesNeeded: Int = 0,
     /** Spread in days between the shortest and longest recent complete cycle lengths. */
-    val variationDays: Int = 0
+    val variationDays: Int = 0,
+    /**
+     * True when the last period start is more than [CyclePredictor.STALE_HISTORY_DAYS] days ago.
+     * No cycle day or predicted date is shown; the user is asked for a new period date.
+     */
+    val staleHistory: Boolean = false,
+    /**
+     * True when the last predicted period window ended more than
+     * [CyclePredictor.FORECAST_GRACE_DAYS] days ago. The forecast is withdrawn until a new period
+     * date is logged.
+     */
+    val forecastExpired: Boolean = false
 )
 
 /**

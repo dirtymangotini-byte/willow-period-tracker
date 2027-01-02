@@ -196,4 +196,20 @@
     <string name="ring_period_today">今日が生理予定日</string>
     <string name="ring_period_today_sub">無理をせず休みましょう</string>
     <string name="ring_period_in">生理まであと%1$d日</string>
+    <string name="forecast_refused_stale">最後に記録した生理の開始から90日以上経ちました。新しい生理の日付を記録すると予測が表示されます。</string>
+    <string name="forecast_refused_expired">最後に予測した生理の期間は21日以上前に終わりました。新しい生理の日付を記録すると予測が表示されます。</string>
+    <string name="forecast_refused_stale_help">今日またはカレンダーで、最新の生理の日付を記録してください。</string>
+    <string name="caution_late_not_diagnosis">遅れの予測は診断ではありません。</string>
+    <string name="patterns_missing_days_note">記録のない日は、症状がない日として扱われることはありません。</string>
+    <string name="clinic_missing_days_note">記録のない日は、症状がない日として扱われることはありません。</string>
+    <string name="backup_kdf_note">新しいバックアップは PBKDF2-HMAC-SHA256（600,000 回）と AES-256-GCM を使用します。古いバックアップはファイルに保存された回数で引き続き開けます。</string>
+    <string name="predictor_context_irregular">不規則な周期は変動が大きいため、範囲を4日広げています。</string>
+    <string name="predictor_context_pcos">PCOS は周期の長さを変えることがあるため、範囲を5日広げています。</string>
+    <string name="predictor_context_perimenopause">更年期移行期は周期の長さを変えることがあるため、範囲を6日広げています。</string>
+    <string name="set_cycle_context_title">周期の状況</string>
+    <string name="set_cycle_context_subtitle">いずれかに当てはまる場合、Willow は予測の範囲を広げて理由を示します。これは診断ではなく、記録は変わりません。</string>
+    <string name="set_cycle_context_none">なし</string>
+    <string name="set_cycle_context_irregular">不規則な周期</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">更年期移行期</string>
 </resources>

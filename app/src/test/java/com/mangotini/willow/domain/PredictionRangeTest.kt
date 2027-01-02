@@ -66,11 +66,12 @@ class PredictionRangeTest {
         )
         val prediction = CyclePredictor.predict(profile, periodDays, date("2026-04-02"))
 
+        // Lengths 28, 28, 29: median 28; residuals 0, 0, 1 -> half-width ceil(1) + 2 = 3.
         assertEquals(PredictionCertainty.STEADY, prediction.certainty)
-        assertEquals(27, prediction.cycleLengthEarliest)
-        assertEquals(30, prediction.cycleLengthLatest)
-        assertEquals(date("2026-04-23"), prediction.nextPeriodEarliest)
-        assertEquals(date("2026-04-30"), prediction.nextPeriodLatest)
+        assertEquals(25, prediction.cycleLengthEarliest)
+        assertEquals(31, prediction.cycleLengthLatest)
+        assertEquals(date("2026-04-21"), prediction.nextPeriodEarliest)
+        assertEquals(date("2026-05-01"), prediction.nextPeriodLatest)
         assertEquals("Based on your last 3 cycles, averaging 28 days.", prediction.explanation)
         assertEquals(3, prediction.cyclesUsed)
         assertNull(prediction.irregularNote)
@@ -78,7 +79,8 @@ class PredictionRangeTest {
 
     @Test
     fun varyingCycles_useShortestAndLongestAndShowVariableCertainty() {
-        // Lengths 27, 29, 30 -> spread 3 days, variation 3.
+        // Lengths 27, 29, 30 -> spread 3 days, variation 3. Median 29; residuals 2, 1, 0 ->
+        // half-width ceil(2) + 2 = 4.
         val periodDays = startsAt(
             "2026-01-01" to 5,
             "2026-01-28" to 5,
@@ -88,10 +90,10 @@ class PredictionRangeTest {
         val prediction = CyclePredictor.predict(profile, periodDays, date("2026-04-02"))
 
         assertEquals(PredictionCertainty.VARIABLE, prediction.certainty)
-        assertEquals(27, prediction.cycleLengthEarliest)
-        assertEquals(30, prediction.cycleLengthLatest)
-        assertEquals(date("2026-04-24"), prediction.nextPeriodEarliest)
-        assertEquals(date("2026-05-01"), prediction.nextPeriodLatest)
+        assertEquals(25, prediction.cycleLengthEarliest)
+        assertEquals(33, prediction.cycleLengthLatest)
+        assertEquals(date("2026-04-22"), prediction.nextPeriodEarliest)
+        assertEquals(date("2026-05-04"), prediction.nextPeriodLatest)
         assertEquals(29, prediction.effectiveCycleLength)
         assertTrue(prediction.explanation.startsWith("Based on your last 3 cycles, averaging 29 days."))
         assertNull(prediction.irregularNote)
@@ -107,9 +109,10 @@ class PredictionRangeTest {
         )
         val prediction = CyclePredictor.predict(profile, periodDays, date("2026-03-01"))
 
+        // Median 27; residuals 6, 6 -> half-width ceil(8.9) + 2 = 11 -> 20..38 after clamping.
         assertEquals(PredictionCertainty.IRREGULAR, prediction.certainty)
-        assertEquals(21, prediction.cycleLengthEarliest)
-        assertEquals(33, prediction.cycleLengthLatest)
+        assertEquals(20, prediction.cycleLengthEarliest)
+        assertEquals(38, prediction.cycleLengthLatest)
         assertEquals(27, prediction.effectiveCycleLength)
         // Only two complete cycles were logged, so the honest forecast rule refuses a date.
         assertFalse(prediction.forecastable)
@@ -121,7 +124,7 @@ class PredictionRangeTest {
         assertTrue(prediction.irregularNote!!.contains("rough guide"))
         // The range for the next period is much wider than a normal estimate.
         val span = prediction.nextPeriodLatest.toEpochDay() - prediction.nextPeriodEarliest.toEpochDay()
-        assertEquals(33 - 21 + 4L, span)
+        assertEquals(38 - 20 + 4L, span)
     }
 
     @Test
@@ -133,9 +136,10 @@ class PredictionRangeTest {
         )
         val prediction = CyclePredictor.predict(profile, periodDays, date("2026-04-01"))
 
+        // Median 41; residuals 1, 1 -> half-width ceil(1.4826) + 2 = 4 -> 37..45.
         assertEquals(41, prediction.effectiveCycleLength)
-        assertEquals(40, prediction.cycleLengthEarliest)
-        assertEquals(42, prediction.cycleLengthLatest)
+        assertEquals(37, prediction.cycleLengthEarliest)
+        assertEquals(45, prediction.cycleLengthLatest)
         assertEquals(PredictionCertainty.IRREGULAR, prediction.certainty)
         assertTrue(prediction.irregularNote!!.contains("outside the typical 21–35 day range"))
     }
@@ -181,8 +185,8 @@ class PredictionRangeTest {
             date("2026-03-04")
         )
         assertTrue(prediction.forecastable)
-        // Average 28 days widens to a 27..29 range: earliest Mar 28, core Mar 29 to Apr 2, latest Apr 3.
-        val beforeCore = CyclePredictor.statusFor(prediction, date("2026-03-28"))
+        // Median 28 days widens to a 26..30 range: earliest Mar 27, core Mar 29 to Apr 2, latest Apr 4.
+        val beforeCore = CyclePredictor.statusFor(prediction, date("2026-03-27"))
         assertTrue(beforeCore.isPeriodRange)
         assertFalse(beforeCore.isPredictedPeriod)
 
@@ -190,21 +194,21 @@ class PredictionRangeTest {
         assertTrue(core.isPredictedPeriod)
         assertTrue(core.isPeriodRange)
 
-        val afterCore = CyclePredictor.statusFor(prediction, date("2026-04-03"))
+        val afterCore = CyclePredictor.statusFor(prediction, date("2026-04-04"))
         assertTrue(afterCore.isPeriodRange)
         assertFalse(afterCore.isPredictedPeriod)
 
         val outside = CyclePredictor.statusFor(prediction, date("2026-04-06"))
         assertFalse(outside.isPeriodRange)
 
-        // Next cycle (starts Mar 29): core fertile Apr 7-12, range earliest Apr 6, latest Apr 13.
-        val fertileRangeDay = CyclePredictor.statusFor(prediction, date("2026-04-06"))
+        // Next cycle (starts Mar 29): core fertile Apr 7-12, range earliest Apr 5, latest Apr 14.
+        val fertileRangeDay = CyclePredictor.statusFor(prediction, date("2026-04-05"))
         assertTrue(fertileRangeDay.isFertileRange)
         assertFalse(fertileRangeDay.isFertile)
-        val fertileLatest = CyclePredictor.statusFor(prediction, date("2026-04-13"))
+        val fertileLatest = CyclePredictor.statusFor(prediction, date("2026-04-14"))
         assertTrue(fertileLatest.isFertileRange)
         assertFalse(fertileLatest.isFertile)
-        val fertileOutside = CyclePredictor.statusFor(prediction, date("2026-04-14"))
+        val fertileOutside = CyclePredictor.statusFor(prediction, date("2026-04-15"))
         assertFalse(fertileOutside.isFertileRange)
     }
 

@@ -26,7 +26,8 @@ object EncryptedBackup {
 
     const val FORMAT = "willow-backup-encrypted"
     const val VERSION = 1
-    const val ITERATIONS = 120_000
+    /** Current key-stretching work factor for new backups. Older files keep their stored count. */
+    const val ITERATIONS = 600_000
     const val MIN_PASSPHRASE_LENGTH = 8
     const val MAX_CHARS = 2_500_000
 

@@ -381,4 +381,20 @@
     <string name="log_second_temperature_note">Use para uma segunda medição mais tarde no dia. Ela fica separada da temperatura da manhã.</string>
     <string name="log_menopause_section">Sinais de perimenopausa · opcional</string>
     <string name="log_menopause_question">Quais sinais você nota hoje?</string>
+    <string name="forecast_refused_stale">Sua última menstruação registrada começou há mais de 90 dias. Registre uma nova data de menstruação para ver uma previsão.</string>
+    <string name="forecast_refused_expired">Sua última janela de menstruação prevista terminou há mais de 21 dias. Registre uma nova data de menstruação para ver uma previsão.</string>
+    <string name="forecast_refused_stale_help">Registre a data da sua menstruação mais recente em Hoje ou no calendário.</string>
+    <string name="caution_late_not_diagnosis">Um atraso estimado não é um diagnóstico.</string>
+    <string name="patterns_missing_days_note">Dias sem registro nunca são tratados como dias sem sintomas.</string>
+    <string name="clinic_missing_days_note">Dias sem registro nunca são tratados como dias sem sintomas.</string>
+    <string name="backup_kdf_note">Os backups novos usam PBKDF2-HMAC-SHA256 com 600.000 iterações e AES-256-GCM. Backups antigos continuam abrindo com o número de iterações salvo no arquivo.</string>
+    <string name="predictor_context_irregular">Ciclos irregulares variam mais, por isso a faixa é 4 dias mais ampla.</string>
+    <string name="predictor_context_pcos">A SOP pode mudar a duração do ciclo, por isso a faixa é 5 dias mais ampla.</string>
+    <string name="predictor_context_perimenopause">A perimenopausa pode mudar a duração do ciclo, por isso a faixa é 6 dias mais ampla.</string>
+    <string name="set_cycle_context_title">Contexto do ciclo</string>
+    <string name="set_cycle_context_subtitle">Se algum destes casos se aplica, a Willow amplia a faixa da previsão e explica por quê. Não é um diagnóstico e não muda seus registros.</string>
+    <string name="set_cycle_context_none">Nenhum</string>
+    <string name="set_cycle_context_irregular">Ciclos irregulares</string>
+    <string name="set_cycle_context_pcos">SOP</string>
+    <string name="set_cycle_context_perimenopause">Perimenopausa</string>
 </resources>

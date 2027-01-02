@@ -200,4 +200,20 @@
     <string name="ring_period_today">पीरियड आज अपेक्षित</string>
     <string name="ring_period_today_sub">आराम से रहें</string>
     <string name="ring_period_in">पीरियड %1$d दिन में</string>
+    <string name="forecast_refused_stale">आपका आख़िरी दर्ज किया पीरियड 90 दिन से ज़्यादा पहले शुरू हुआ था। अनुमान देखने के लिए नई पीरियड तारीख दर्ज करें।</string>
+    <string name="forecast_refused_expired">आपकी आख़िरी अनुमानित पीरियड अवधि 21 दिन से ज़्यादा पहले ख़त्म हो गई थी। अनुमान देखने के लिए नई पीरियड तारीख दर्ज करें।</string>
+    <string name="forecast_refused_stale_help">आज या कैलेंडर में अपनी सबसे हाल की पीरियड तारीख दर्ज करें।</string>
+    <string name="caution_late_not_diagnosis">अनुमानित देरी कोई निदान नहीं है।</string>
+    <string name="patterns_missing_days_note">बिना दर्ज किए दिनों को कभी लक्षण-मुक्त नहीं माना जाता।</string>
+    <string name="clinic_missing_days_note">बिना दर्ज किए दिनों को कभी लक्षण-मुक्त नहीं माना जाता।</string>
+    <string name="backup_kdf_note">नए बैकअप PBKDF2-HMAC-SHA256 के साथ 600,000 इटरेशन और AES-256-GCM का उपयोग करते हैं। पुराने बैकअप फ़ाइल में सहेजी गई इटरेशन संख्या के साथ अब भी खुलते हैं।</string>
+    <string name="predictor_context_irregular">अनियमित साइकिल ज़्यादा बदलती हैं, इसलिए रेंज 4 दिन ज़्यादा चौड़ी है।</string>
+    <string name="predictor_context_pcos">PCOS साइकिल की लंबाई बदल सकता है, इसलिए रेंज 5 दिन ज़्यादा चौड़ी है।</string>
+    <string name="predictor_context_perimenopause">पेरिमेनोपॉज़ साइकिल की लंबाई बदल सकता है, इसलिए रेंज 6 दिन ज़्यादा चौड़ी है।</string>
+    <string name="set_cycle_context_title">साइकिल संदर्भ</string>
+    <string name="set_cycle_context_subtitle">अगर इनमें से कोई बात लागू होती है, तो Willow अनुमान की रेंज चौड़ी करता है और कारण बताता है। यह निदान नहीं है और आपके लॉग नहीं बदलता।</string>
+    <string name="set_cycle_context_none">कोई नहीं</string>
+    <string name="set_cycle_context_irregular">अनियमित साइकिल</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">पेरिमेनोपॉज़</string>
 </resources>

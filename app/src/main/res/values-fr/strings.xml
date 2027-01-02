@@ -204,4 +204,20 @@
     <string name="ring_period_today">Règles prévues aujourd’hui</string>
     <string name="ring_period_today_sub">Prenez soin de vous</string>
     <string name="ring_period_in">Règles dans %1$d jours</string>
+    <string name="forecast_refused_stale">Tes dernières règles enregistrées ont commencé il y a plus de 90 jours. Enregistre une nouvelle date de règles pour voir une prévision.</string>
+    <string name="forecast_refused_expired">Ta dernière fenêtre de règles prévue s’est terminée il y a plus de 21 jours. Enregistre une nouvelle date de règles pour voir une prévision.</string>
+    <string name="forecast_refused_stale_help">Enregistre la date de tes règles les plus récentes dans Aujourd’hui ou dans le calendrier.</string>
+    <string name="caution_late_not_diagnosis">Un retard estimé n’est pas un diagnostic.</string>
+    <string name="patterns_missing_days_note">Les jours non enregistrés ne sont jamais traités comme des jours sans symptômes.</string>
+    <string name="clinic_missing_days_note">Les jours non enregistrés ne sont jamais traités comme des jours sans symptômes.</string>
+    <string name="backup_kdf_note">Les nouvelles sauvegardes utilisent PBKDF2-HMAC-SHA256 avec 600 000 itérations et AES-256-GCM. Les anciennes sauvegardes s’ouvrent toujours avec le nombre d’itérations enregistré dans le fichier.</string>
+    <string name="predictor_context_irregular">Les cycles irréguliers varient davantage, la plage est donc 4 jours plus large.</string>
+    <string name="predictor_context_pcos">Le SOPK peut modifier la durée du cycle, la plage est donc 5 jours plus large.</string>
+    <string name="predictor_context_perimenopause">La périménopause peut modifier la durée du cycle, la plage est donc 6 jours plus large.</string>
+    <string name="set_cycle_context_title">Contexte du cycle</string>
+    <string name="set_cycle_context_subtitle">Si l’un de ces cas s’applique, Willow élargit la plage de prévision et explique pourquoi. Ce n’est pas un diagnostic et cela ne change pas tes données.</string>
+    <string name="set_cycle_context_none">Aucun</string>
+    <string name="set_cycle_context_irregular">Cycles irréguliers</string>
+    <string name="set_cycle_context_pcos">SOPK</string>
+    <string name="set_cycle_context_perimenopause">Périménopause</string>
 </resources>

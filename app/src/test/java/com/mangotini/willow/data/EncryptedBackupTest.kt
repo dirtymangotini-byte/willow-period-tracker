@@ -100,6 +100,44 @@ class EncryptedBackupTest {
         assertEquals("willow-backup-2026-12-23.willowbackup", EncryptedBackup.backupFileName(LocalDate.parse("2026-12-23")))
     }
 
+    // ---------------------------------------------------------------- key stretching strength
+
+    @Test
+    fun newBackups_use600kIterations() {
+        assertEquals(600_000, EncryptedBackup.ITERATIONS)
+        val envelope = EncryptedBackup.encrypt(plainJson, passphrase)
+        assertEquals(600_000, JSONObject(envelope).getInt("iterations"))
+    }
+
+    @Test
+    fun oldBackupWith120kIterations_stillOpens() {
+        // Build an envelope the way 2.0.2 wrote it: PBKDF2-SHA256 with 120,000 iterations.
+        val random = java.security.SecureRandom()
+        val salt = ByteArray(16).also { random.nextBytes(it) }
+        val iv = ByteArray(12).also { random.nextBytes(it) }
+        val key = EncryptedBackup.deriveKey(passphrase, salt, 120_000)
+        val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(
+            javax.crypto.Cipher.ENCRYPT_MODE,
+            key,
+            javax.crypto.spec.GCMParameterSpec(128, iv)
+        )
+        val sealed = cipher.doFinal(plainJson.toByteArray(Charsets.UTF_8))
+        val encoder = java.util.Base64.getEncoder()
+        val oldEnvelope = JSONObject().apply {
+            put("format", EncryptedBackup.FORMAT)
+            put("version", 1)
+            put("iterations", 120_000)
+            put("salt", encoder.encodeToString(salt))
+            put("iv", encoder.encodeToString(iv))
+            put("data", encoder.encodeToString(sealed))
+        }.toString()
+
+        val opened = EncryptedBackup.decrypt(oldEnvelope, passphrase)
+        assertTrue(opened is EncryptedBackup.OpenResult.Success)
+        assertEquals(plainJson, (opened as EncryptedBackup.OpenResult.Success).plainJson)
+    }
+
     // ---------------------------------------------------------------- automatic backup rules
 
     @Test

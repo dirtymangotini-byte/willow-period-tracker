@@ -208,4 +208,20 @@
     <string name="ring_period_today">Месячные ожидаются сегодня</string>
     <string name="ring_period_today_sub">Поберегите себя</string>
     <string name="ring_period_in">Месячные через %1$d дн.</string>
+    <string name="forecast_refused_stale">Последняя отмеченная менструация началась более 90 дней назад. Отметьте новую дату менструации, чтобы увидеть прогноз.</string>
+    <string name="forecast_refused_expired">Последнее прогнозируемое окно менструации закончилось более 21 дня назад. Отметьте новую дату менструации, чтобы увидеть прогноз.</string>
+    <string name="forecast_refused_stale_help">Отметьте дату последней менструации в разделе «Сегодня» или в календаре.</string>
+    <string name="caution_late_not_diagnosis">Оценка задержки не является диагнозом.</string>
+    <string name="patterns_missing_days_note">Дни без записи никогда не считаются днями без симптомов.</string>
+    <string name="clinic_missing_days_note">Дни без записи никогда не считаются днями без симптомов.</string>
+    <string name="backup_kdf_note">Новые резервные копии используют PBKDF2-HMAC-SHA256 с 600 000 итераций и AES-256-GCM. Старые копии по-прежнему открываются с числом итераций, сохранённым в файле.</string>
+    <string name="predictor_context_irregular">Нерегулярные циклы сильнее меняются, поэтому диапазон шире на 4 дня.</string>
+    <string name="predictor_context_pcos">СПКЯ может менять длину цикла, поэтому диапазон шире на 5 дней.</string>
+    <string name="predictor_context_perimenopause">Перименопауза может менять длину цикла, поэтому диапазон шире на 6 дней.</string>
+    <string name="set_cycle_context_title">Контекст цикла</string>
+    <string name="set_cycle_context_subtitle">Если что-то из этого относится к вам, Willow расширяет диапазон прогноза и объясняет почему. Это не диагноз и не меняет ваши записи.</string>
+    <string name="set_cycle_context_none">Нет</string>
+    <string name="set_cycle_context_irregular">Нерегулярные циклы</string>
+    <string name="set_cycle_context_pcos">СПКЯ</string>
+    <string name="set_cycle_context_perimenopause">Перименопауза</string>
 </resources>

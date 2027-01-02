@@ -466,12 +466,19 @@ fun PatternsScreen(
         }
 
         item {
-            Text(
-                text = stringResource(R.string.patterns_footer_findings),
-                style = MaterialTheme.typography.bodySmall,
-                color = WillowColors.Muted,
-                modifier = Modifier.padding(horizontal = 6.dp)
-            )
+            Column(modifier = Modifier.padding(horizontal = 6.dp)) {
+                Text(
+                    text = stringResource(R.string.patterns_footer_findings),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+                Text(
+                    text = stringResource(R.string.patterns_missing_days_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
         }
     }
 }

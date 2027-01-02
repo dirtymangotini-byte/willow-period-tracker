@@ -102,6 +102,7 @@ import com.mangotini.willow.data.BackupSaveResult
 import com.mangotini.willow.data.BackupService
 import com.mangotini.willow.data.EncryptedBackup
 import com.mangotini.willow.domain.CsvExport
+import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.Goal
@@ -654,6 +655,41 @@ fun SettingsScreen(
                         checked = profile.learnFromHistory,
                         onCheckedChange = { viewModel.setLearnFromHistory(it) }
                     )
+
+                    SettingDivider()
+
+                    Text(
+                        text = stringResource(R.string.set_cycle_context_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = WillowColors.Ink,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.set_cycle_context_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WillowColors.Muted,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        CycleContext.entries.forEach { context ->
+                            ChoiceChip(
+                                label = stringResource(
+                                    when (context) {
+                                        CycleContext.NONE -> R.string.set_cycle_context_none
+                                        CycleContext.IRREGULAR -> R.string.set_cycle_context_irregular
+                                        CycleContext.PCOS -> R.string.set_cycle_context_pcos
+                                        CycleContext.PERIMENOPAUSE -> R.string.set_cycle_context_perimenopause
+                                    }
+                                ),
+                                selected = profile.cycleContext == context,
+                                onClick = { viewModel.setCycleContext(context) }
+                            )
+                        }
+                    }
 
                     SettingDivider()
 

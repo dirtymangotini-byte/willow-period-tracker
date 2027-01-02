@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mangotini.willow.domain.ContraceptionKind
 import com.mangotini.willow.domain.ContraceptionMethod
+import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.HygienePlan
@@ -43,11 +44,13 @@ data class UserProfile(
     val periodLength: Int = 5,
     val lutealPhase: Int = 14,
     val learnFromHistory: Boolean = true,
+    /** Health context that widens the forecast range by a few days. Never a diagnosis. */
+    val cycleContext: CycleContext = CycleContext.NONE,
     /** Due date for pregnancy mode. Null until the user sets one (or it is made from the last period). */
     val pregnancyDueDate: LocalDate? = null
 ) {
     fun toCycleProfile(): CycleProfile =
-        CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase, learnFromHistory)
+        CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase, learnFromHistory, cycleContext)
 }
 
 /** Saved state of the in-app updater: last check day and the dismissed version name. */
@@ -148,6 +151,7 @@ class ProfileRepository(context: Context) {
             periodLength = prefs[PERIOD_LENGTH] ?: 5,
             lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
             learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
+            cycleContext = CycleContext.entries.firstOrNull { it.name == prefs[CYCLE_CONTEXT] } ?: CycleContext.NONE,
             pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
         )
     }
@@ -341,6 +345,7 @@ class ProfileRepository(context: Context) {
                 periodLength = prefs[PERIOD_LENGTH] ?: 5,
                 lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
                 learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
+                cycleContext = CycleContext.entries.firstOrNull { it.name == prefs[CYCLE_CONTEXT] } ?: CycleContext.NONE,
                 pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
             )
             val next = transform(current)
@@ -351,6 +356,7 @@ class ProfileRepository(context: Context) {
             prefs[PERIOD_LENGTH] = next.periodLength
             prefs[LUTEAL_PHASE] = next.lutealPhase
             prefs[LEARN_FROM_HISTORY] = next.learnFromHistory
+            prefs[CYCLE_CONTEXT] = next.cycleContext.name
             if (next.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = next.pregnancyDueDate.toEpochDay()
         }
     }
@@ -441,6 +447,7 @@ class ProfileRepository(context: Context) {
             prefs[PERIOD_LENGTH] = profile.periodLength
             prefs[LUTEAL_PHASE] = profile.lutealPhase
             prefs[LEARN_FROM_HISTORY] = profile.learnFromHistory
+            prefs[CYCLE_CONTEXT] = profile.cycleContext.name
             if (profile.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = profile.pregnancyDueDate.toEpochDay()
             prefs[DAILY_ENABLED] = reminders.dailyLogEnabled
             prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
@@ -488,6 +495,7 @@ class ProfileRepository(context: Context) {
         val PERIOD_MINUTES = intPreferencesKey("period_minutes")
         val HEALTH_CONNECT_ENABLED = booleanPreferencesKey("health_connect_enabled")
         val LEARN_FROM_HISTORY = booleanPreferencesKey("learn_from_history")
+        val CYCLE_CONTEXT = stringPreferencesKey("cycle_context")
         val UPDATE_LAST_CHECK_DAY = longPreferencesKey("update_last_check_day")
         val UPDATE_DISMISSED_KEY = stringPreferencesKey("update_dismissed_key")
         val LOCK_ENABLED = booleanPreferencesKey("lock_enabled")

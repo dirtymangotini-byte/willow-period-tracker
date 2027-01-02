@@ -200,4 +200,20 @@
     <string name="ring_period_today">Adetin bugün bekleniyor</string>
     <string name="ring_period_today_sub">Kendinize iyi bakın</string>
     <string name="ring_period_in">Adete %1$d gün</string>
+    <string name="forecast_refused_stale">Kaydedilen son adetiniz 90 günden uzun süre önce başladı. Tahmin görmek için yeni bir adet tarihi kaydedin.</string>
+    <string name="forecast_refused_expired">Öngörülen son adet penceresi 21 günden uzun süre önce sona erdi. Tahmin görmek için yeni bir adet tarihi kaydedin.</string>
+    <string name="forecast_refused_stale_help">En son adet tarihinizi Bugün veya takvimde kaydedin.</string>
+    <string name="caution_late_not_diagnosis">Tahmini gecikme bir tanı değildir.</string>
+    <string name="patterns_missing_days_note">Kaydedilmeyen günler asla semptomsuz gün sayılmaz.</string>
+    <string name="clinic_missing_days_note">Kaydedilmeyen günler asla semptomsuz gün sayılmaz.</string>
+    <string name="backup_kdf_note">Yeni yedekler PBKDF2-HMAC-SHA256 (600.000 tur) ve AES-256-GCM kullanır. Eski yedekler dosyada kayıtlı tur sayısıyla açılmaya devam eder.</string>
+    <string name="predictor_context_irregular">Düzensiz döngüler daha çok değişir, bu yüzden aralık 4 gün daha geniştir.</string>
+    <string name="predictor_context_pcos">PKOS döngü uzunluğunu değiştirebilir, bu yüzden aralık 5 gün daha geniştir.</string>
+    <string name="predictor_context_perimenopause">Perimenopoz döngü uzunluğunu değiştirebilir, bu yüzden aralık 6 gün daha geniştir.</string>
+    <string name="set_cycle_context_title">Döngü bağlamı</string>
+    <string name="set_cycle_context_subtitle">Bunlardan biri sizin için geçerliyse Willow tahmin aralığını genişletir ve nedenini söyler. Bu bir tanı değildir ve kayıtlarınızı değiştirmez.</string>
+    <string name="set_cycle_context_none">Yok</string>
+    <string name="set_cycle_context_irregular">Düzensiz döngüler</string>
+    <string name="set_cycle_context_pcos">PKOS</string>
+    <string name="set_cycle_context_perimenopause">Perimenopoz</string>
 </resources>

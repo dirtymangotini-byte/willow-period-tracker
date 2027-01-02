@@ -86,6 +86,12 @@ fun PredictionBasisCard(prediction: CyclePrediction, modifier: Modifier = Modifi
                     color = WillowColors.Muted,
                     modifier = Modifier.padding(top = 4.dp)
                 )
+                Text(
+                    text = stringResource(R.string.caution_late_not_diagnosis),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
             }
             prediction.irregularNote?.let { note ->
                 Surface(

@@ -159,8 +159,8 @@ class ForecastHonestyTest {
 
     @Test
     fun steadyCycles_allowForecast_rangeFirstThenMostLikely_sameMonth() {
-        // Three 27-day cycles with one-day periods: start Apr 1, average 27, range 26..28.
-        // Next period: earliest Apr 27, most likely Apr 28, latest Apr 29 (all in April).
+        // Three 27-day cycles with one-day periods: start Apr 1, median 27, half-width 2.
+        // Next period: earliest Apr 26, most likely Apr 28, latest Apr 30 (all in April).
         val prediction = CyclePredictor.predict(
             profile,
             history(date("2026-04-01"), 27, 27, 27, periodDays = 1),
@@ -171,14 +171,14 @@ class ForecastHonestyTest {
         assertEquals(3, prediction.blockedCyclesLogged)
         assertEquals(0, prediction.blockedCyclesNeeded)
         assertEquals(0, prediction.variationDays)
-        assertEquals(date("2026-04-27"), prediction.nextPeriodEarliest)
+        assertEquals(date("2026-04-26"), prediction.nextPeriodEarliest)
         assertEquals(date("2026-04-28"), prediction.nextPeriodStart)
-        assertEquals(date("2026-04-29"), prediction.nextPeriodLatest)
+        assertEquals(date("2026-04-30"), prediction.nextPeriodLatest)
 
-        assertEquals("Likely between 27 and 29 April", ForecastWording.periodRangeLine(prediction))
+        assertEquals("Likely between 26 and 30 April", ForecastWording.periodRangeLine(prediction))
         assertEquals("Most likely 28 Apr", ForecastWording.mostLikelyLine(prediction))
         assertEquals(
-            "Next period: likely between 27 Apr and 29 Apr. Most likely 28 Apr. Estimated.",
+            "Next period: likely between 26 Apr and 30 Apr. Most likely 28 Apr. Estimated.",
             ForecastWording.clinicianNextPeriodLine(prediction)
         )
         // Range leads, the single most likely date comes after it.
@@ -190,7 +190,7 @@ class ForecastHonestyTest {
 
     @Test
     fun steadyCycles_crossMonthRangeUsesBothMonths() {
-        // Three 28-day cycles with 5-day periods from Mar 1: range Mar 28..Apr 3, most likely Mar 29.
+        // Three 28-day cycles with 5-day periods from Mar 1: range Mar 27..Apr 4, most likely Mar 29.
         val prediction = CyclePredictor.predict(
             profile,
             history(date("2026-03-01"), 28, 28, 28, periodDays = 5),
@@ -198,10 +198,10 @@ class ForecastHonestyTest {
         )
 
         assertTrue(prediction.forecastable)
-        assertEquals(date("2026-03-28"), prediction.nextPeriodEarliest)
+        assertEquals(date("2026-03-27"), prediction.nextPeriodEarliest)
         assertEquals(date("2026-03-29"), prediction.nextPeriodStart)
-        assertEquals(date("2026-04-03"), prediction.nextPeriodLatest)
-        assertEquals("Likely between 28 Mar and 3 Apr", ForecastWording.periodRangeLine(prediction))
+        assertEquals(date("2026-04-04"), prediction.nextPeriodLatest)
+        assertEquals("Likely between 27 Mar and 4 Apr", ForecastWording.periodRangeLine(prediction))
         assertEquals("Most likely 29 Mar", ForecastWording.mostLikelyLine(prediction))
     }
 

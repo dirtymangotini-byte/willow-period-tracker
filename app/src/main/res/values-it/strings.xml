@@ -204,4 +204,20 @@
     <string name="ring_period_today">Mestruazioni previste oggi</string>
     <string name="ring_period_today_sub">Con calma</string>
     <string name="ring_period_in">Mestruazioni tra %1$d giorni</string>
+    <string name="forecast_refused_stale">L’ultimo ciclo registrato è iniziato più di 90 giorni fa. Registra una nuova data del ciclo per vedere una previsione.</string>
+    <string name="forecast_refused_expired">L’ultima finestra di ciclo prevista è terminata più di 21 giorni fa. Registra una nuova data del ciclo per vedere una previsione.</string>
+    <string name="forecast_refused_stale_help">Registra la data del tuo ciclo più recente in Oggi o nel calendario.</string>
+    <string name="caution_late_not_diagnosis">Un ritardo stimato non è una diagnosi.</string>
+    <string name="patterns_missing_days_note">I giorni non registrati non vengono mai trattati come giorni senza sintomi.</string>
+    <string name="clinic_missing_days_note">I giorni non registrati non vengono mai trattati come giorni senza sintomi.</string>
+    <string name="backup_kdf_note">I nuovi backup usano PBKDF2-HMAC-SHA256 con 600.000 iterazioni e AES-256-GCM. I backup vecchi si aprono ancora con il numero di iterazioni salvato nel file.</string>
+    <string name="predictor_context_irregular">I cicli irregolari variano di più, quindi l’intervallo è più ampio di 4 giorni.</string>
+    <string name="predictor_context_pcos">La PCOS può cambiare la durata del ciclo, quindi l’intervallo è più ampio di 5 giorni.</string>
+    <string name="predictor_context_perimenopause">La perimenopausa può cambiare la durata del ciclo, quindi l’intervallo è più ampio di 6 giorni.</string>
+    <string name="set_cycle_context_title">Contesto del ciclo</string>
+    <string name="set_cycle_context_subtitle">Se uno di questi casi ti riguarda, Willow allarga l’intervallo della previsione e spiega perché. Non è una diagnosi e non cambia i tuoi dati.</string>
+    <string name="set_cycle_context_none">Nessuno</string>
+    <string name="set_cycle_context_irregular">Cicli irregolari</string>
+    <string name="set_cycle_context_pcos">PCOS</string>
+    <string name="set_cycle_context_perimenopause">Perimenopausa</string>
 </resources>

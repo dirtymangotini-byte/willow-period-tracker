@@ -2,6 +2,7 @@ package com.mangotini.willow.data
 
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.ContraceptionMethod
+import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
@@ -77,6 +78,7 @@ object BackupCodec {
                 put("periodLength", profile.periodLength)
                 put("lutealPhase", profile.lutealPhase)
                 put("learnFromHistory", profile.learnFromHistory)
+                put("cycleContext", profile.cycleContext.name)
                 put("pregnancyDueDate", profile.pregnancyDueDate?.toString() ?: JSONObject.NULL)
             }
         )
@@ -193,6 +195,7 @@ object BackupCodec {
             lutealPhase = (profileObj?.intOrNull("lutealPhase") ?: DEFAULT_LUTEAL_PHASE)
                 .coerceIn(CyclePredictor.MIN_LUTEAL_PHASE, CyclePredictor.MAX_LUTEAL_PHASE),
             learnFromHistory = profileObj?.optBoolean("learnFromHistory", true) ?: true,
+            cycleContext = CycleContext.entries.firstOrNull { it.name == profileObj?.stringOrNull("cycleContext") } ?: CycleContext.NONE,
             pregnancyDueDate = profileObj?.stringOrNull("pregnancyDueDate")
                 ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
         )

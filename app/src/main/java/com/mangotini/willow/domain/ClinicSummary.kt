@@ -246,6 +246,7 @@ object ClinicSummary {
             ),
             footer = listOf(
                 AppStrings.get(R.string.clinic_footer_1),
+                AppStrings.get(R.string.clinic_missing_days_note),
                 AppStrings.get(R.string.clinic_footer_2)
             )
         )

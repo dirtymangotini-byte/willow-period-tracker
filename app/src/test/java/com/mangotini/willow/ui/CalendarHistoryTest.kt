@@ -217,8 +217,8 @@ class CalendarHistoryTest {
         assertText("June 2026", "Sticky month header missing for June")
         assertDescription("10 June, Recorded: period day, Medium flow", "Older period missing in June")
         assertDescription("14 June, Recorded: period day, Medium flow", "Last day of the older period missing in June")
-        assertDescription("18 June, Estimated: fertile day, estimate", "Estimated fertile window missing in June")
-        assertDescription("23 June, Estimated: fertile day, estimate", "Estimated ovulation day missing in June")
+        assertDescription("19 June, Estimated: fertile day, estimate", "Estimated fertile window missing in June")
+        assertDescription("24 June, Estimated: fertile day, estimate", "Estimated ovulation day missing in June")
 
         // April keeps the pregnant band, March the first month of data, May the symptom day.
         scrollToMonth(YearMonth.of(2026, 4))
@@ -395,12 +395,12 @@ class CalendarHistoryTest {
         assertText("September 2026", "Month row missing in year view")
         val summaries = compose.onAllNodesWithText("Recorded period days", substring = true)
             .fetchSemanticsNodes().joinToString("\n") { it.config.toString() }
-        // September has 5 recorded days and 2 estimated period days (29 and 30 September).
-        // 1 September is no longer estimated: the recorded period started on 2 September,
+        // September has 5 recorded days and 1 estimated period day (30 September).
+        // 1 September is not estimated: the recorded period started on 2 September,
         // and a stale prediction must not stay before the recorded period start.
         assertTrue(
             "Year view summary for September is wrong. Summaries:\n$summaries",
-            compose.onAllNodesWithText("Recorded period days: 5 · Estimated period days: 2 · Estimated fertile days: 6")
+            compose.onAllNodesWithText("Recorded period days: 5 · Estimated period days: 1 · Estimated fertile days: 6")
                 .fetchSemanticsNodes().isNotEmpty()
         )
         assertText("No period or fertile days", "Year view must say when a month has no marks")
@@ -411,7 +411,7 @@ class CalendarHistoryTest {
 
         // Tapping a month in the year view opens that month in the month view.
         assertText("September 2026", "Month view must show the chosen month")
-        assertDescription("29 September, Estimated: predicted period", "Chosen month must show its estimated marks")
+        assertDescription("30 September, Estimated: predicted period", "Chosen month must show its estimated marks")
         assertDescription("2 September, Recorded: period day, Medium flow", "Chosen month must show recorded days")
 
         // Today jumps back to the current month.

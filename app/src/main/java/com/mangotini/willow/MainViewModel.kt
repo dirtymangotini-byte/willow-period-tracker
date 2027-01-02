@@ -42,6 +42,7 @@ import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.DiagnosticsInput
 import com.mangotini.willow.domain.DiagnosticsReport
 import com.mangotini.willow.domain.FlowLevel
+import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.LogOptions
@@ -493,6 +494,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** True: use learned averages from logged history. False: use the manual settings. */
     fun setLearnFromHistory(enabled: Boolean) = updateProfile { it.copy(learnFromHistory = enabled) }
+
+    /** Health context that widens the forecast range by a few days and says why. */
+    fun setCycleContext(context: CycleContext) = updateProfile { it.copy(cycleContext = context) }
 
     fun setLastPeriodStart(date: LocalDate) = updateProfile {
         val today = LocalDate.now()

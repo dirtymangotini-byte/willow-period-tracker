@@ -260,18 +260,18 @@ class CyclePredictorTest {
         val prediction = CyclePredictor.predict(oldProfile, periodDays, date("2025-08-10"))
 
         // Seven lengths exist: 35, 35, 35, 26, 26, 26, 26. The oldest 35 is outside the window.
-        // Average of the last six: (35 + 35 + 26 + 26 + 26 + 26) / 6 = 29.
+        // The last six are 35, 35, 26, 26, 26, 26: their median is 26 (the mean would be 29).
         assertEquals(date("2025-07-29"), prediction.cycleStart)
-        assertEquals(29, prediction.effectiveCycleLength)
+        assertEquals(26, prediction.effectiveCycleLength)
         assertEquals(3, prediction.effectivePeriodLength)
-        assertEquals(date("2025-08-13"), prediction.ovulation)
-        assertEquals(date("2025-08-08"), prediction.fertileStart)
-        assertEquals(date("2025-08-27"), prediction.nextPeriodStart)
+        assertEquals(date("2025-08-10"), prediction.ovulation)
+        assertEquals(date("2025-08-05"), prediction.fertileStart)
+        assertEquals(date("2025-08-24"), prediction.nextPeriodStart)
         assertEquals(13, prediction.cycleDay)
         assertEquals(Phase.OVULATION, prediction.phase)
 
         assertEquals(8, prediction.insights.cycleCount)
-        assertEquals(29, prediction.insights.averageCycleLength)
+        assertEquals(26, prediction.insights.averageCycleLength)
         assertEquals(3, prediction.insights.averagePeriodLength)
         assertEquals(9, prediction.insights.variationDays)
         assertEquals(false, prediction.insights.isRegular)

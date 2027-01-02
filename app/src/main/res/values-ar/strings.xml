@@ -225,4 +225,20 @@
     <string name="backup_enc_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Willow. حدّث التطبيق ثم حاول مرة أخرى.</string>
     <string name="backup_enc_damaged">ملف النسخة الاحتياطية هذا تالف ولا يمكن فتحه.</string>
     <string name="backup_enc_wrong_passphrase">لم تفتح عبارة المرور تلك النسخة الاحتياطية، أو تم تغيير الملف. تحقق من عبارة المرور وحاول مرة أخرى.</string>
+    <string name="forecast_refused_stale">بدأت آخر دورة سجلتها منذ أكثر من 90 يومًا. سجل تاريخ دورة جديدًا لرؤية توقع.</string>
+    <string name="forecast_refused_expired">انتهت آخر نافذة دورة متوقعة منذ أكثر من 21 يومًا. سجل تاريخ دورة جديدًا لرؤية توقع.</string>
+    <string name="forecast_refused_stale_help">سجل تاريخ آخر دورة في اليوم أو في التقويم.</string>
+    <string name="caution_late_not_diagnosis">التأخر المقدر ليس تشخيصًا.</string>
+    <string name="patterns_missing_days_note">الأيام غير المسجلة لا تعامل أبدًا كأيام بلا أعراض.</string>
+    <string name="clinic_missing_days_note">الأيام غير المسجلة لا تعامل أبدًا كأيام بلا أعراض.</string>
+    <string name="backup_kdf_note">تستخدم النسخ الاحتياطية الجديدة PBKDF2-HMAC-SHA256 مع 600,000 تكرار وAES-256-GCM. ما زالت النسخ القديمة تُفتح بعدد التكرارات المحفوظ في الملف.</string>
+    <string name="predictor_context_irregular">الدورات غير المنتظمة تتفاوت أكثر، لذا النطاق أوسع بـ 4 أيام.</string>
+    <string name="predictor_context_pcos">قد تغيّر متلازمة المبيض متعدد الكيسات طول الدورة، لذا النطاق أوسع بـ 5 أيام.</string>
+    <string name="predictor_context_perimenopause">قد تغيّر مرحلة ما قبل انقطاع الطمث طول الدورة، لذا النطاق أوسع بـ 6 أيام.</string>
+    <string name="set_cycle_context_title">سياق الدورة</string>
+    <string name="set_cycle_context_subtitle">إذا انطبق أحد هذه الحالات، يوسّع Willow نطاق التوقع ويوضح السبب. هذا ليس تشخيصًا ولا يغيّر سجلاتك.</string>
+    <string name="set_cycle_context_none">لا شيء</string>
+    <string name="set_cycle_context_irregular">دورات غير منتظمة</string>
+    <string name="set_cycle_context_pcos">متلازمة المبيض متعدد الكيسات</string>
+    <string name="set_cycle_context_perimenopause">ما قبل انقطاع الطمث</string>
 </resources>

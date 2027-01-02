@@ -59,11 +59,12 @@ class PastMonthPredictionTest {
         val logs = history()
         val prediction = predict(logs)
         assertTrue(prediction.forecastable)
-        assertEquals(27, prediction.effectiveCycleLength)
+        // Median of the kept lengths 25, 28, 28, 28, 28 is 28.
+        assertEquals(28, prediction.effectiveCycleLength)
         assertEquals(5, prediction.effectivePeriodLength)
 
-        // The September cycle starts Sep 2, so the next period was expected from Sep 29.
-        val expectedStart = date("2026-09-29")
+        // The September cycle starts Sep 2, so the next period was expected from Sep 30.
+        val expectedStart = date("2026-09-30")
         for (offset in 0L..4L) {
             val day = expectedStart.plusDays(offset)
             val status = CyclePredictor.statusFor(prediction, day)
@@ -72,25 +73,25 @@ class PastMonthPredictionTest {
             assertFalse(CalendarMonthMarks.forDay(day, logs[day], status).loggedPeriod)
         }
 
-        // The expected range runs from the shortest to the longest recent cycle: Sep 27 to Oct 4.
-        val beforeRange = CyclePredictor.statusFor(prediction, date("2026-09-26"))
+        // Median 28 with half-width 2: the expected range runs Sep 28 to Oct 6.
+        val beforeRange = CyclePredictor.statusFor(prediction, date("2026-09-27"))
         assertFalse(beforeRange.isPredictedPeriod)
         assertFalse(beforeRange.isPeriodRange)
-        val rangeOnly = CyclePredictor.statusFor(prediction, date("2026-10-04"))
+        val rangeOnly = CyclePredictor.statusFor(prediction, date("2026-10-06"))
         assertTrue(rangeOnly.isPeriodRange)
-        assertFalse("Oct 4 is after the 5 day estimate", rangeOnly.isPredictedPeriod)
-        val afterRange = CyclePredictor.statusFor(prediction, date("2026-10-05"))
+        assertFalse("Oct 6 is after the 5 day estimate", rangeOnly.isPredictedPeriod)
+        val afterRange = CyclePredictor.statusFor(prediction, date("2026-10-07"))
         assertFalse(afterRange.isPredictedPeriod)
         assertFalse(afterRange.isPeriodRange)
         assertFalse(afterRange.isFertile)
         assertFalse(afterRange.isFertileRange)
 
-        // October is the month with no recorded period at its start: days 1 to 3 are estimated
+        // October is the month with no recorded period at its start: days 1 to 4 are estimated
         // period days, and the recorded period from Oct 28 stays recorded.
         val october = CalendarMonthMarks.forMonth(YearMonth.of(2026, 10), logs) {
             CyclePredictor.statusFor(prediction, it)
         }
-        for (d in 1..3) {
+        for (d in 1..4) {
             val marks = october.getValue(LocalDate.of(2026, 10, d))
             assertTrue("Oct $d must be estimated as a predicted period", marks.predictedPeriod)
             assertFalse("Oct $d is not recorded", marks.loggedPeriod)
@@ -106,17 +107,17 @@ class PastMonthPredictionTest {
         val logs = history()
         val prediction = predict(logs)
 
-        // June cycle starts Jun 10, cycle length 27, luteal 14: ovulation Jun 23, fertile Jun 18-23.
-        for (d in 18..23) {
+        // June cycle starts Jun 10, cycle length 28, luteal 14: ovulation Jun 24, fertile Jun 19-24.
+        for (d in 19..24) {
             val day = LocalDate.of(2026, 6, d)
             val status = CyclePredictor.statusFor(prediction, day)
             assertTrue("Jun $d must be in the estimated fertile window", status.isFertile)
             assertTrue("Jun $d must be in the fertile estimate range", status.isFertileRange)
         }
-        val ovulation = CyclePredictor.statusFor(prediction, date("2026-06-23"))
+        val ovulation = CyclePredictor.statusFor(prediction, date("2026-06-24"))
         assertTrue("Ovulation day must be marked", ovulation.isPredictedOvulation)
-        assertFalse(CyclePredictor.statusFor(prediction, date("2026-06-17")).isFertile)
-        assertFalse(CyclePredictor.statusFor(prediction, date("2026-06-24")).isFertile)
+        assertFalse(CyclePredictor.statusFor(prediction, date("2026-06-18")).isFertile)
+        assertFalse(CyclePredictor.statusFor(prediction, date("2026-06-25")).isFertile)
 
         // Estimated marks never pretend to be a cycle day or phase; the log screen stays honest.
         assertEquals(null, ovulation.cycleDay)

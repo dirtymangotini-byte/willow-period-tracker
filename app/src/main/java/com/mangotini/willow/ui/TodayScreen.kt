@@ -176,10 +176,16 @@ fun TodayScreen(
                             } else {
                                 DateMath.formatCountdown(prediction.daysUntilNextPeriod)
                             }
+                            // A late estimate is a late estimate, never a diagnosis.
+                            val lateCaution = if (prediction.isLate) {
+                                "\n" + stringResource(R.string.caution_late_not_diagnosis)
+                            } else {
+                                ""
+                            }
                             CountdownCard(
                                 label = stringResource(R.string.today_next_period),
                                 headline = ForecastWording.periodRangeLine(prediction),
-                                dateText = ForecastWording.mostLikelyLine(prediction) + "\n" + nextPeriodCountdown,
+                                dateText = ForecastWording.mostLikelyLine(prediction) + "\n" + nextPeriodCountdown + lateCaution,
                                 accent = WillowColors.RoseText,
                                 estimated = true,
                                 modifier = Modifier.weight(1f)
