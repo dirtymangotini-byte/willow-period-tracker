@@ -2,6 +2,13 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.6.0
+
+- APK size: split per ABI (arm64-v8a and armeabi-v7a), R8 with full resource shrinking, debug symbols stripped, and unused resources removed. Release APK is about half the previous size.
+- Accessibility: a reduced motion setting stops animation, TalkBack labels on every calendar day and on the cycle ring, a 200% font scale pass with clipping fixed, and a full Arabic RTL pass.
+- Docs: architecture, feature parity against Opencycle, roadmap and honest limits added under docs/.
+- F-Droid: submitted with the fastlane metadata already in the repo; free only, no paid service.
+
 ## 2.5.0
 
 - The doctor report has date presets (last 3, 6 or 12 months, this year, custom) and opt-in section toggles for mood, sexual and intimacy, tests, plans, symptoms and cycles. The preview names what is left out and choices are not stored.

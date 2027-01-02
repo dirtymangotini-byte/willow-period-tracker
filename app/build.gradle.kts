@@ -17,8 +17,8 @@ android {
         applicationId = "com.mangotini.willow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 22
-        versionName = "2.5.0"
+        versionCode = 23
+        versionName = "2.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
     }
@@ -36,12 +36,31 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             // Signed with the same fixed project key as the debug build, so updates install
             // over older builds and F-Droid has a signed release APK to compare against.
             signingConfig = signingConfigs.getByName("debug")
+            ndk {
+                debugSymbolLevel = "NONE"
+            }
         }
     }
+
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = true
+        }
+    }
+
+
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -127,4 +146,3 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:rules:1.6.1")
-}

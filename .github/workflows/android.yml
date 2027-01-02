@@ -101,16 +101,18 @@ jobs:
 
       - name: Collect APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "willow-${{ steps.version.outputs.name }}-debug.apk"
-          cp app/build/outputs/apk/release/app-release.apk "willow-${{ steps.version.outputs.name }}.apk"
-          ls -l "willow-${{ steps.version.outputs.name }}-debug.apk" "willow-${{ steps.version.outputs.name }}.apk"
+          cp app/build/outputs/apk/debug/app-universal-debug.apk "willow-${{ steps.version.outputs.name }}-debug.apk"
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk "willow-${{ steps.version.outputs.name }}-arm64-v8a.apk"
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk "willow-${{ steps.version.outputs.name }}-armeabi-v7a.apk"
+          ls -l "willow-${{ steps.version.outputs.name }}-debug.apk" "willow-${{ steps.version.outputs.name }}-arm64-v8a.apk" "willow-${{ steps.version.outputs.name }}-armeabi-v7a.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: willow-period-tracker-apk
           path: |
             willow-${{ steps.version.outputs.name }}-debug.apk
-            willow-${{ steps.version.outputs.name }}.apk
+            willow-${{ steps.version.outputs.name }}-arm64-v8a.apk
+            willow-${{ steps.version.outputs.name }}-armeabi-v7a.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -132,7 +134,8 @@ jobs:
             The in-app updater APK is `willow-${{ steps.version.outputs.name }}-debug.apk`. The signed release build is `willow-${{ steps.version.outputs.name }}.apk`. Both use the same project key. Install one with `adb install <file>`, or copy it to an Android 8.0+ phone and open it. You can also update from Settings → Check for updates inside the app.
           files: |
             willow-${{ steps.version.outputs.name }}-debug.apk
-            willow-${{ steps.version.outputs.name }}.apk
+            willow-${{ steps.version.outputs.name }}-arm64-v8a.apk
+            willow-${{ steps.version.outputs.name }}-armeabi-v7a.apk
           fail_on_unmatched_files: true
 
       # Older installed apps look at the android-latest release. Keep it pointing at the
@@ -151,7 +154,8 @@ jobs:
             The in-app updater APK is `willow-${{ steps.version.outputs.name }}-debug.apk`. The signed release build is `willow-${{ steps.version.outputs.name }}.apk`. The versioned release for this build is tagged `v${{ steps.version.outputs.name }}`.
           files: |
             willow-${{ steps.version.outputs.name }}-debug.apk
-            willow-${{ steps.version.outputs.name }}.apk
+            willow-${{ steps.version.outputs.name }}-arm64-v8a.apk
+            willow-${{ steps.version.outputs.name }}-armeabi-v7a.apk
           fail_on_unmatched_files: true
 
   emulator:
