@@ -1,0 +1,215 @@
+Test and build debug APK	Unit tests	﻿2027-01-02T06:50:58.3922764Z ##[group]Run gradle testDebugUnitTest --no-daemon --console=plain
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3923308Z ^[[36;1mgradle testDebugUnitTest --no-daemon --console=plain^[[0m
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3952410Z shell: /usr/bin/bash -e {0}
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3952825Z env:
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3953206Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3953743Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3954168Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3954564Z   GRADLE_USER_HOME: /home/runner/.gradle
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3954909Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3955407Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3955885Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3956399Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3956787Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.3957185Z ##[endgroup]
+Test and build debug APK	Unit tests	2027-01-02T06:50:58.9532152Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Test and build debug APK	Unit tests	2027-01-02T06:50:59.8490860Z Daemon will be stopped at the end of the build 
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.1507330Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.1508109Z > Task :app:preBuild UP-TO-DATE
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.1508799Z > Task :app:preDebugBuild UP-TO-DATE
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.2501306Z > Task :app:generateDebugBuildConfig
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.5490658Z > Task :app:generateDebugResValues FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.5506866Z > Task :app:checkDebugAarMetadata
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.5507874Z > Task :app:mapDebugSourceSetPaths
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.6489699Z > Task :app:generateDebugResources FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.7488266Z > Task :app:mergeDebugResources FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:07.8488863Z > Task :app:packageDebugResources FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.8499823Z > Task :app:parseDebugLocalResources FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.8526979Z > Task :app:createDebugCompatibleScreenManifests
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.8546872Z > Task :app:extractDeepLinksDebug FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.9505035Z > Task :app:processDebugMainManifest FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.9525849Z > Task :app:processDebugManifest FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:08.9527041Z > Task :app:processDebugManifestForPackage FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:09.1505983Z > Task :app:processDebugResources FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.1523317Z > Task :app:javaPreCompileDebug FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.1536754Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.1537794Z > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.3517369Z > Task :app:mergeDebugShaders
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.3535920Z > Task :app:compileDebugShaders NO-SOURCE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.3564619Z > Task :app:generateDebugAssets UP-TO-DATE
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.3565611Z > Task :app:mergeDebugAssets
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.4497709Z > Task :app:packageDebugUnitTestForUnitTest
+Test and build debug APK	Unit tests	2027-01-02T06:51:10.4498492Z > Task :app:generateDebugUnitTestConfig
+Test and build debug APK	Unit tests	2027-01-02T06:51:15.6497258Z > Task :app:kspDebugKotlin
+Test and build debug APK	Unit tests	2027-01-02T06:51:45.6516923Z > Task :app:compileDebugKotlin
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2518518Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/MainViewModel.kt:173:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2536603Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/MainViewModel.kt:183:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2540738Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/domain/CalendarWidgetModel.kt:78:43 Condition is always 'true'.
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2543214Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/GoalModeScreens.kt:498:46 Condition is always 'true'.
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2546440Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/LearnScreen.kt:406:40 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.2548918Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/LearnScreen.kt:449:39 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+Test and build debug APK	Unit tests	2027-01-02T06:51:50.3497900Z w: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/src/main/java/com/mangotini/willow/ui/TodayScreen.kt:646:23 Condition is always 'true'.
+Test and build debug APK	Unit tests	2027-01-02T06:51:52.7488415Z 
+Test and build debug APK	Unit tests	2027-01-02T06:51:52.7502286Z > Task :app:compileDebugJavaWithJavac
+Test and build debug APK	Unit tests	2027-01-02T06:51:52.8517164Z > Task :app:processDebugJavaRes
+Test and build debug APK	Unit tests	2027-01-02T06:51:52.9491235Z > Task :app:bundleDebugClassesToRuntimeJar
+Test and build debug APK	Unit tests	2027-01-02T06:51:52.9513958Z > Task :app:bundleDebugClassesToCompileJar
+Test and build debug APK	Unit tests	2027-01-02T06:51:54.5493158Z > Task :app:kspDebugUnitTestKotlin
+Test and build debug APK	Unit tests	2027-01-02T06:52:01.1504573Z > Task :app:compileDebugUnitTestKotlin
+Test and build debug APK	Unit tests	2027-01-02T06:52:01.1517137Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+Test and build debug APK	Unit tests	2027-01-02T06:52:01.1536696Z > Task :app:processDebugUnitTestJavaRes
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3487360Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3489350Z > Task :app:testDebugUnitTest
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3495975Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3497257Z BackupServiceTest > shareFile_withFileOutsideProvider_returnsFalseWithoutThrowing FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3498417Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3499225Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3500147Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3500648Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3501052Z BackupServiceTest > plainBackupToFile_writesRealDataThatDecodesAgain FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3501828Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3502632Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.3503497Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.4486980Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.4488855Z BackupServiceTest > encryptedBackupWithShortPassphrase_returnsErrorAndNeverThrows FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.4489501Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.4490135Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.4490658Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5486936Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5488375Z BackupServiceTest > plainBackupThroughUri_writesTheChosenDocument FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5489382Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5490424Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5491363Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5491893Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5492512Z BackupServiceTest > encryptedBackupThroughUri_writesALockedFileThatOpensWithThePassphrase FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5493519Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5494409Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.5495586Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.6521278Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.6523096Z BackupServiceTest > encryptedAutoBackup_withBadPassphrase_returnsErrorAndNeverThrows FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.6524766Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.6526069Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.6527255Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7486708Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7487398Z BackupServiceTest > encryptedAutoBackup_roundTripsAndPrunesOldFiles FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7488141Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7488778Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7489363Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7489691Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7490098Z BackupServiceTest > plainBackupToMissingUri_returnsErrorAndRecordsOneLineWithoutThrowing FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7490741Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7491510Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.7492142Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.8487253Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.8488414Z CrashLoggerTest > recordCrash_writesTypeMessageAndShortStack FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.8489132Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.8489773Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.8490334Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9487940Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9489012Z CrashLoggerTest > install_setsAHandlerAndRecordDoesNotThrow FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9489706Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9490504Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9491150Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9491483Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9491696Z CrashLoggerTest > formatCrash_isCompactAndLimited FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9492192Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9492799Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:04.9493523Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:05.0486486Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:05.0487271Z CrashLoggerTest > recordCrash_keepsOnlyTheLastEntries FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:05.0487939Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:05.0488469Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:05.0489126Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.3487407Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.3488568Z BeyondPeriodsDataFlowTest > widgetViews_buildAndShowRecordedAndEstimatedMarks FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.3489334Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.3489852Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.3490361Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.4495950Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.4497695Z CalendarDataFlowTest > loggingANewPeriod_clearsStalePredictionAndMovesNextPeriodAndFertileWindow FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.4499020Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.4499900Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.4500874Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5496349Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5516844Z CalendarDataFlowTest > loggedPastPeriodsStayInStateLogs FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5518327Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5519432Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5520242Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5520687Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5521214Z CalendarDataFlowTest > loggingAPeriodDayFillsTheAveragePeriodLengthIncludingFutureDays FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5522122Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5522862Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:12.5523439Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.3488161Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.3489365Z CalendarHistoryTest > pregnantDatesCard_andMarkControl_areAvailable FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.3490287Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.3490924Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.3491743Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4506462Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4518579Z CalendarHistoryTest > calendarScrollsAsOneFlow_withNoCardsBetweenPastAndFuture FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4526631Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4576658Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4577601Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4578033Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4578600Z CalendarHistoryTest > pastMonths_showRecordedHistoryAndEstimatedPredictions FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4579279Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4579882Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.4580410Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5486526Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5492922Z CalendarHistoryTest > smallScreenAndLargeFont_keepsControlsVisible FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5493896Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5494951Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5496142Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5496726Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5497206Z CalendarHistoryTest > opensOnCurrentMonth_withControlsLegendAndCurrentMarks FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5498079Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5499010Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.5499911Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.6492935Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.6529532Z CalendarHistoryTest > refusedForecast_showsNoEstimatedMarksInPastMonths FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.6573632Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.6574498Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.6606522Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.7487798Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.7490297Z CalendarHistoryTest > newPeriodOn30December_removes29DecemberPrediction_andMovesNextPeriod FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.7491281Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.7492307Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.7493138Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9491150Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9492114Z CalendarHistoryTest > yearView_showsSummaries_jumpsToMonth_andTodayReturns FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9494843Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9495611Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9496251Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9496585Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9496892Z PastPeriodDialogTest > dialogConfirmReturnsSelectedDate FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9497459Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9498021Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:13.9498566Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.0486841Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.0488267Z UpdateManagerTest > install_missingFile_returnsErrorWithoutThrowing FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.0489119Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.0489738Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.0490390Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.1486544Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.1487698Z UpdateManagerTest > install_junkFile_returnsErrorWithoutThrowing FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.1488510Z     java.lang.AssertionError at MavenArtifactFetcher.java:129
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.1489288Z         Caused by: java.util.concurrent.ExecutionException at AbstractFuture.java:596
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.1490201Z             Caused by: java.io.IOException at HttpURLConnection.java:2059
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.2516009Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.2536437Z 486 tests completed, 27 failed
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.3489880Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.3490876Z > Task :app:testDebugUnitTest FAILED
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4519137Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4521895Z FAILURE: Build failed with an exception.
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4523013Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798872661602.json
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4525571Z 30 actionable tasks: 18 executed, 12 from cache
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4547959Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4576660Z * What went wrong:
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4591012Z Execution failed for task ':app:testDebugUnitTest'.
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4628106Z > There were failing tests. See the report at: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/build/reports/tests/testDebugUnitTest/index.html
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4636737Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4637496Z * Try:
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4638274Z > Run with --scan to get full insights.
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4638897Z 
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.4639196Z BUILD FAILED in 1m 15s
+Test and build debug APK	Unit tests	2027-01-02T06:52:14.8040496Z ##[error]Process completed with exit code 1.
