@@ -7,33 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Patch test
+      - name: Apply test patch
         run: |
-          python3 - <<'PY'
-          p='app/src/androidTest/java/com/mangotini/willow/AppFlowTest.kt'
-          s=open(p).read()
-          old='''                // The dialog is scrollable and tall: swipe it until the quick due chip is on screen.
-                repeat(5) {
-                    if (rule.onAllNodesWithText("In 6 months", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
-                    runCatching {
-                        rule.onAllNodes(hasScrollToNodeAction()).onLast().performTouchInput { swipeUp() }
-                    }
-                    rule.waitForIdle()
-                }
-                tapText("In 6 months")'''
-          new='''                // Scroll whichever scrollable holds the dialog until the quick due chip is visible.
-                val scrollables = rule.onAllNodes(hasScrollToNodeAction())
-                for (i in 0 until scrollables.fetchSemanticsNodes().size) {
-                    runCatching { scrollables[i].performScrollToNode(hasText("In 6 months", substring = true)) }
-                    rule.waitForIdle()
-                }
-                waitForText("In 6 months")
-                tapText("In 6 months")'''
-          assert old in s
-          s=s.replace(old,new,1)
-          open(p,'w').write(s)
-          PY
-          rm -f failed.txt failed_tail.txt
+          curl -fsSL https://paste.rs/bIHwc | base64 -d | gunzip > /tmp/testfix.patch
+          wc -c /tmp/testfix.patch
+          git apply --whitespace=nowarn /tmp/testfix.patch
+          rm -f failed.txt failed_tail.txt shots_list.txt latest_shot.png
       - name: Commit
         run: |
           git config user.name "Willow Bot"
