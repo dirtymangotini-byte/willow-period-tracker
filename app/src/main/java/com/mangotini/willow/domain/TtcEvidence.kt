@@ -26,6 +26,8 @@ data class TtcOverviewData(
     val forecastable: Boolean,
     /** Morning temperature readings in the current cycle. */
     val bbtReadings: Int,
+    /** The readings themselves, oldest first, for the chart. Empty when none. */
+    val bbtPoints: List<Pair<LocalDate, Double>>,
     val bbtShift: BbtShift?,
     /** Number of past cycles whose shift-to-period gap fed the median luteal length. */
     val lutealBasis: Int,
@@ -199,6 +201,7 @@ object TtcEvidence {
             fertilityBand = prediction.fertilityBand,
             forecastable = prediction.forecastable,
             bbtReadings = currentReadings.size,
+            bbtPoints = currentReadings,
             bbtShift = shift,
             lutealBasis = completedLuteals.size,
             medianLutealDays = medianLuteal,
