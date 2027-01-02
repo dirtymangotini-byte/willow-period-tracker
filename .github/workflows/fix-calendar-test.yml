@@ -1,0 +1,29 @@
+name: fix-calendar-test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch test
+        run: |
+          python3 - <<'PY'
+          p='app/src/androidTest/java/com/mangotini/willow/AppFlowTest.kt'
+          s=open(p).read()
+          old='                waitForText("Renewal or replacement date")\n                tapText("In 6 months")'
+          new='                waitForText("Renewal or replacement date")\n                rule.waitForIdle()\n                // The dialog is scrollable and tall: swipe it until the quick due chip is on screen.\n                repeat(5) {\n                    if (rule.onAllNodesWithText("In 6 months", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return@repeat\n                    runCatching {\n                        rule.onAllNodes(hasScrollToNodeAction()).onLast().performTouchInput { swipeUp() }\n                    }\n                    rule.waitForIdle()\n                }\n                tapText("In 6 months")'
+          assert old in s
+          s=s.replace(old,new,1)
+          open(p,'w').write(s)
+          PY
+          rm -f failed.txt failed_tail.txt
+          git rm -q .github/workflows/log-helper.yml || true
+      - name: Commit
+        run: |
+          git config user.name "Willow Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Scroll contraception dialog before tapping quick due chip in test [skip ci]"
+          git push
