@@ -55,7 +55,7 @@ object Changelog {
                 "Each logged day is now a complete or partial check-in. A filled dot marks complete days and a hollow ring marks partial days on the calendar and in the day detail.",
                 "Only complete check-ins count in pattern analysis. Partial days are logged and shown, but are never treated as symptom-free and never enter the numbers.",
                 "Patterns adds phase association (3+ occurrences across 2+ cycles, 35% or more above baseline rate, with rate and baseline shown), cycle-day clusters (IQR 4 days or less across 3+ cycles) and co-occurrence pairs.",
-                "Every finding now shows an early, developing or established confidence label and a plain Why this appeared line, plus a symptoms-by-phase table with denominators. The missing-days caution line stays."
+                "Every finding now shows an early, developing or established confidence label and a plain Why this appeared line, plus a symptoms-by-phase table with denominators. The missing-days caution line stays.",
             )
         ),
         ChangelogRelease(
@@ -66,7 +66,7 @@ object Changelog {
                 "Positive OPK tests are shown as suggestive only and never confirm ovulation, and temperature shifts never claim to confirm it either. The calendar marks the test plan: the expected period date, or estimated ovulation plus 14, never an earlier date.",
                 "Ovulation is now shown as a window 10 to 16 days before the next-period window, and the fertile range runs from 5 days before the earliest ovulation to the latest. Wording still says this is not contraception.",
                 "The Low, Medium and High chance of pregnancy labels are gone. Today shows a qualitative band instead: higher-fertility estimate, possible, or outside window, with no numeric chance anywhere.",
-                "New seeded fuzz test runs 600 generated histories through the predictor and fails on any broken rule: range contains the estimate, half-width 2 to 14 days, refusal rule, no forecast on stale history, no cycle day above 91."
+                "New seeded fuzz test runs 600 generated histories through the predictor and fails on any broken rule: range contains the estimate, half-width 2 to 14 days, refusal rule, no forecast on stale history, no cycle day above 91.",
             )
         ),
         ChangelogRelease(
