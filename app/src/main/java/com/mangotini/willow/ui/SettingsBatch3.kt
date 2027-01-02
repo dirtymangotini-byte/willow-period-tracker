@@ -230,7 +230,7 @@ fun LazyListScope.settingsBatch3Items(
         }
     }
 
-    // ------------------------------------------------ Help and diagnostics
+    // ------------------------------------------------------------------ Help and diagnostics
     if (section == "ABOUT_DIAG") item(key = "batch3_help") {
         WillowCard {
             SectionLabel(text = stringResource(R.string.settings_help_label), color = WillowColors.Plum)
@@ -276,7 +276,7 @@ fun LazyListScope.settingsBatch3Items(
         }
     }
 
-    // ------------------------------------------------ Start fresh
+    // ------------------------------------------------------------------ Start fresh
     if (section == "DATA_BACKUP") item(key = "batch3_start_fresh") {
         StartFreshCard(viewModel = viewModel)
     }
@@ -342,7 +342,7 @@ private fun StartFreshCard(viewModel: MainViewModel) {
     }
 }
 
-// ========================================================================= Flexible reminders card
+// ====================================================================== Flexible reminders card
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -614,17 +614,17 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
         val initial = when (target) {
             "period" -> settings.periodMinutes
             "daily" -> settings.dailyLogMinutes
-            "pill" -> settings.pillMinutes,
-            "pillTaken" -> settings.pillTakenMinutes,
+            "pill" -> settings.pillMinutes
+            "pillTaken" -> settings.pillTakenMinutes
             "packChange" -> settings.packChangeMinutes
             "weekly" -> settings.weeklyCheckInMinutes
             "appointment" -> settings.appointmentMinutes
-            "backup" -> settings.backupMinutes 
-            "quietStart" -> settings.quietStartMinutes,
-            else -> settings.quietEndMinutes 
+            "backup" -> settings.backupMinutes
+            "quietStart" -> settings.quietStartMinutes
+            else -> settings.quietEndMinutes
         }
         val titleRes = when (target) {
-            "period" -> R.string.reminder_time_period 
+            "period" -> R.string.reminder_time_period
             "daily" -> R.string.reminder_time_daily
             "pill" -> R.string.reminder_time_pill
             "pillTaken" -> R.string.reminder_time_pill_taken
@@ -672,7 +672,7 @@ private val DAY_LABELS: List<DayLabel> = listOf(
     DayLabel(DayOfWeek.SUNDAY, R.string.reminder_day_sun)
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReminderRow(
     title: String,
@@ -709,7 +709,7 @@ private fun ReminderRow(
                 onClick = onTimeClick,
                 shape = CircleShape,
                 modifier = Modifier.height(48.dp)
-            ) { Text(stringResource(R.string.reminder_time_button, DatcMath.formatTime(minutes))) }
+            ) { Text(stringResource(R.string.reminder_time_button, DateMath.formatTime(minutes))) }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = when {

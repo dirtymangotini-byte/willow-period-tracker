@@ -219,7 +219,7 @@ class UpdateManager(context: Context) {
             ErrorLog.record(appContext, "Update installer blocked: SecurityException")
             UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
         } catch (t: Throwable) {
-            ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
+            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
             UpdateResult.Error(AppStrings.get(R.string.update_installer_failed))
         }
     }

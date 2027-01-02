@@ -575,28 +575,12 @@ fun LogScreen(
                         Text(UrgentRouting.noMatchNote(), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 10.dp))
                     }
                 }
-                existing?.provenance?.takeIf { it.isNotEmpty() }?.let { provenance ->
-                    item {
-                        WillowCard {
-                            SectionLabel(text = stringResource(R.string.prov_title), color = WillowColors.Plum)
-                            provenance.forEach { (field, p) ->
-                                val importedTime = java.time.Instant.ofEpochMilli(p.importedAtMillis)
-                                    .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
-                                Text(
-                                    text = com.mangotini.willow.domain.ProvenanceRules.describe(
-                                        fieldLabel = provenanceFieldLabel(field),
-                                        provenance = p,
-                                        importedTime = DateMath.formatShort(importedTime.toLocalDate()) + " " + DateMath.formatTime(importedTime.hour * 60 + importedTime.minute)
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = WillowColors.Ink,
-                                    modifier = Modifier.padding(top = 6.dp)
-                                )
-                            }
-                        }
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level })
+                        ProvenanceCaption("flow", existing?.provenance)
                     }
                 }
-                item { PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_symptoms))
@@ -757,6 +741,7 @@ fun LogScreen(
                             modifier = Modifier.padding(top = 10.dp)
                         )
                     }
+                    ProvenanceCaption("discharge", existing?.provenance)
                 }
                 if (goal.showsFertilityLog) {
                     item {
@@ -784,6 +769,9 @@ fun LogScreen(
                         }
                     }
                 }
+                if (goal.showsFertilityLog) {
+                    item { ProvenanceCaption("ovulationTest", existing?.provenance) }
+                }
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_intimacy))
@@ -809,6 +797,7 @@ fun LogScreen(
                             )
                         }
                     }
+                    ProvenanceCaption("sex", existing?.provenance)
                 }
                 item {
                     WillowCard {
@@ -849,6 +838,7 @@ fun LogScreen(
                             }
                         }
                     }
+                    ProvenanceCaption("waterMl", existing?.provenance)
                 }
                 item {
                     WillowCard {
@@ -877,6 +867,8 @@ fun LogScreen(
                             )
                         }
                     }
+                    ProvenanceCaption("temperatureC", existing?.provenance)
+                    ProvenanceCaption("weightKg", existing?.provenance)
                 }
                 shownGroups.forEach { group ->
                     val isFavourite = group in favouriteGroups
@@ -958,6 +950,8 @@ fun LogScreen(
                                 care = care,
                                 onToggleCare = { option -> care = toggle(care, option) }
                             )
+                            if (group == LogGroup.SLEEP) ProvenanceCaption("sleepHours", existing?.provenance)
+                            if (group == LogGroup.MOVEMENT) ProvenanceCaption("exerciseMinutes", existing?.provenance)
                             }
                         } else {
                             WillowCard(
@@ -1723,6 +1717,24 @@ private fun MenopauseSignsCard(signs: Set<String>, onToggle: (String) -> Unit) {
 @Composable
 private fun UrgentFlagChip(labelRes: Int, selected: Boolean, onChange: (Boolean) -> Unit) {
     ChoiceChip(label = stringResource(labelRes), selected = selected, onClick = { onChange(!selected) })
+}
+
+@Composable
+private fun ProvenanceCaption(field: String, provenance: Map<String, com.mangotini.willow.domain.FieldProvenance>?) {
+    provenance?.get(field)?.let { p ->
+        val importedTime = java.time.Instant.ofEpochMilli(p.importedAtMillis)
+            .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
+        Text(
+            text = com.mangotini.willow.domain.ProvenanceRules.describe(
+                fieldLabel = provenanceFieldLabel(field),
+                provenance = p,
+                importedTime = DateMath.formatShort(importedTime.toLocalDate()) + " " + DateMath.formatTime(importedTime.hour * 60 + importedTime.minute)
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+    }
 }
 
 private fun provenanceFieldLabel(field: String): String = when (field) {
