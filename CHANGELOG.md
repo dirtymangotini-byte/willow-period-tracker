@@ -2,6 +2,11 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.7.0
+
+- Encrypted partner share card: generate a card on the phone with cycle summary and fertility for today; symptoms, intimacy and notes only when you tick them on. Optional passphrase (AES-256-GCM, PBKDF2 600,000 iterations). Turn it off any time. No server, upload, account or telemetry.
+- BBT chart in the TTC view: readings, the mean of the 4 to 6 before the shift, the 0.2 C threshold and the detected shift, on the same chart style. Sparse readings show no line and a plain note. No numeric chance.
+
 ## 2.6.0
 
 - APK size: split per ABI (arm64-v8a and armeabi-v7a), R8 with full resource shrinking, debug symbols stripped, and unused resources removed. Release APK is about half the previous size.
@@ -83,7 +88,6 @@ Willow Period Tracker changes, newest first.
 - A sex note you can add to the detailed log beside Protected, Unprotected and Solo.
 - A home screen calendar widget with recorded days and estimated period and fertile days. It shows no estimates when a forecast is refused, and no period or fertile words in discreet mode.
 - Discreet notifications: switches for neutral wording and hiding content on the lock screen now apply to every notification.
-- A What's new screen in Settings and a CHANGELOG.md file, both built from the same bundled text. Works offline.
 
 ## 1.7.0
 

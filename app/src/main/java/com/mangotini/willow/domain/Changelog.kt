@@ -17,6 +17,13 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "2.7.0",
+            changes = listOf(
+                "Encrypted partner share card: generate a card on the phone with cycle summary and fertility for today; symptoms, intimacy and notes only when you tick them on. Optional passphrase (AES-256-GCM, PBKDF2 600,000 iterations). Turn it off any time. No server, upload, account or telemetry.",
+                "BBT chart in the TTC view: readings, the mean of the 4 to 6 before the shift, the 0.2 C threshold and the detected shift, on the same chart style. Sparse readings show no line and a plain note. No numeric chance."
+            )
+        ),
+        ChangelogRelease(
             version = "2.6.0",
             changes = listOf(
                 "APK size: split per ABI (arm64-v8a and armeabi-v7a), R8 with full resource shrinking, debug symbols stripped, and unused resources removed. Release APK is about half the previous size.",
@@ -44,7 +51,7 @@ object Changelog {
                 "Leaving pregnancy mode is loss-safe: it keeps every date, asks no questions and plainly switches the mode. Contraception and medication plans record start, stop, days on and off, renewal interval and dose outcomes (taken, late, missed, next-day).",
                 "A dated plan can be shown for any past day, and plans appear in the clinic summary and PDF report with dose counts. Onboarding adds an age gate, regularity, contraception method, conditions with prefer not to say, and baseline symptoms that feed the cycle context.",
                 "Today adds three quick actions (How I feel, Period, Intimacy) beside the single main Log today button. Two people can share one phone and switch between their logs, and a short transfer code merges logs both ways with the original author kept.",
-                "New rules and date calculations are covered by unit tests: perimenopause observations and burden, all five pregnancy dating offsets, plan schedules and renewal, onboarding context mapping, and transfer merge and code round trips.",
+                "New rules and date calculations are covered by unit tests: perimenopause observations and burden, all five pregnancy dating offsets, plan schedules and renewal, onboarding context mapping, and transfer merge and code round trips."
             )
         ),
         ChangelogRelease(
@@ -55,7 +62,7 @@ object Changelog {
                 "Each logged day is now a complete or partial check-in. A filled dot marks complete days and a hollow ring marks partial days on the calendar and in the day detail.",
                 "Only complete check-ins count in pattern analysis. Partial days are logged and shown, but are never treated as symptom-free and never enter the numbers.",
                 "Patterns adds phase association (3+ occurrences across 2+ cycles, 35% or more above baseline rate, with rate and baseline shown), cycle-day clusters (IQR 4 days or less across 3+ cycles) and co-occurrence pairs.",
-                "Every finding now shows an early, developing or established confidence label and a plain Why this appeared line, plus a symptoms-by-phase table with denominators. The missing-days caution line stays.",
+                "Every finding now shows an early, developing or established confidence label and a plain Why this appeared line, plus a symptoms-by-phase table with denominators. The missing-days caution line stays."
             )
         ),
         ChangelogRelease(
@@ -66,7 +73,7 @@ object Changelog {
                 "Positive OPK tests are shown as suggestive only and never confirm ovulation, and temperature shifts never claim to confirm it either. The calendar marks the test plan: the expected period date, or estimated ovulation plus 14, never an earlier date.",
                 "Ovulation is now shown as a window 10 to 16 days before the next-period window, and the fertile range runs from 5 days before the earliest ovulation to the latest. Wording still says this is not contraception.",
                 "The Low, Medium and High chance of pregnancy labels are gone. Today shows a qualitative band instead: higher-fertility estimate, possible, or outside window, with no numeric chance anywhere.",
-                "New seeded fuzz test runs 600 generated histories through the predictor and fails on any broken rule: range contains the estimate, half-width 2 to 14 days, refusal rule, no forecast on stale history, no cycle day above 91.",
+                "New seeded fuzz test runs 600 generated histories through the predictor and fails on any broken rule: range contains the estimate, half-width 2 to 14 days, refusal rule, no forecast on stale history, no cycle day above 91."
             )
         ),
         ChangelogRelease(
@@ -117,8 +124,7 @@ object Changelog {
                 "Hygiene reminders for a cup, pad, tampon or disc with your own interval. Tampon reminders always show the toxic shock safety line and a source link.",
                 "A sex note you can add to the detailed log beside Protected, Unprotected and Solo.",
                 "A home screen calendar widget with recorded days and estimated period and fertile days. It shows no estimates when a forecast is refused, and no period or fertile words in discreet mode.",
-                "Discreet notifications: switches for neutral wording and hiding content on the lock screen now apply to every notification.",
-                "A What's new screen in Settings and a CHANGELOG.md file, both built from the same bundled text. Works offline."
+                "Discreet notifications: switches for neutral wording and hiding content on the lock screen now apply to every notification."
             )
         ),
         ChangelogRelease(
@@ -175,23 +181,18 @@ object Changelog {
         )
     )
 
-    /** The newest release, which is the version in this build. */
-    val latest: ChangelogRelease get() = releases.first()
-
-    /** True when [version] is the newest version in this list. */
-    fun isCurrent(version: String): Boolean = version == latest.version
-
-    /** Renders the repository CHANGELOG.md text from [releases]. */
-    fun markdown(): String {
-        val builder = StringBuilder()
-        builder.append("# Changelog\n\n")
-        builder.append("Willow Period Tracker changes, newest first.\n")
+    fun markdown(): String = buildString {
+        appendLine("# Changelog")
+        appendLine()
+        appendLine("Willow Period Tracker changes, newest first.")
+        appendLine()
         for (release in releases) {
-            builder.append("\n## ").append(release.version).append("\n\n")
+            appendLine("## ${release.version}")
+            appendLine()
             for (change in release.changes) {
-                builder.append("- ").append(change).append("\n")
+                appendLine("- $change")
             }
+            appendLine()
         }
-        return builder.toString()
     }
 }
