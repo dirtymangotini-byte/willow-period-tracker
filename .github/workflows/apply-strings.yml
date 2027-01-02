@@ -1,0 +1,19 @@
+name: Apply v2.7.0 strings
+on:
+  workflow_dispatch:
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          git apply v270_strings.patch
+          git rm v270_strings.patch
+          git config user.email "ci@willow"
+          git config user.name "Willow CI"
+          git add -A
+          git commit -m "v2.7.0: apply strings patch" || echo "nothing to commit"
+          git push
