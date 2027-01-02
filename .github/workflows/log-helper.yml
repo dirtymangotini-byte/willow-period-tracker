@@ -1,0 +1,21 @@
+name: Log helper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh run view 53274987847 --log-failed > failed_tail.txt 2>&1 || true
+          tail -c 50000 failed_tail.txt > failed_small.txt
+          git config user.name "Willow Helper"
+          git config user.email "actions@users.noreply.github.com"
+          git add failed_small.txt
+          git commit -m "Add failed log [skip ci]"
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
