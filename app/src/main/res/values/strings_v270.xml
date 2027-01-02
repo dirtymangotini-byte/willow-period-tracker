@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="partner_share_title">Partner share card</string>
+    <string name="partner_share_preview">Preview</string>
+    <string name="partner_share_include_symptoms">Include symptoms</string>
+    <string name="partner_share_include_intimacy">Include intimacy</string>
+    <string name="partner_share_include_notes">Include notes</string>
+    <string name="partner_share_passphrase">Passphrase (optional)</string>
+    <string name="partner_share_generate">Generate and share</string>
+    <string name="partner_share_disable">Turn off partner share card</string>
+    <string name="partner_share_limits">Limits: only what you tick is included. The card is an estimate, not contraception. Without a passphrase it is not protected.</string>
+    <string name="partner_share_no_passphrase_note">Without a passphrase the card is not protected.</string>
+    <string name="partner_share_disabled_note">Partner share card is turned off.</string>
+    <string name="ttc_bbt_chart_summary">Baseline mean %1$s °C · threshold %2$s °C (rise of 0.2 °C). Readings are your logged temperatures.</string>
+</resources>

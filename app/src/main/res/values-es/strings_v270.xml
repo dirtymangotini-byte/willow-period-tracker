@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Media base %1$s °C · umbral %2$s °C (subida de 0,2 °C). Las lecturas son tus temperaturas registradas.</string>
+    <string name="partner_share_title">Tarjeta para compartir con la pareja</string>
+    <string name="partner_share_preview">Vista previa</string>
+    <string name="partner_share_include_symptoms">Incluir síntomas</string>
+    <string name="partner_share_include_intimacy">Incluir intimidad</string>
+    <string name="partner_share_include_notes">Incluir notas</string>
+    <string name="partner_share_passphrase">Contraseña (opcional)</string>
+    <string name="partner_share_generate">Generar y compartir</string>
+    <string name="partner_share_disable">Desactivar tarjeta para compartir</string>
+    <string name="partner_share_limits">Límites: solo lo que marques se incluye. La tarjeta es una estimación, no anticoncepción. Sin contraseña no está protegida.</string>
+    <string name="partner_share_no_passphrase_note">Sin contraseña la tarjeta no está protegida.</string>
+    <string name="partner_share_disabled_note">La tarjeta para compartir está desactivada.</string>
+</resources>

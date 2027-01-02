@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">متوسط الأساس %1$s °C · العتبة %2$s °C (ارتفاع 0,2 °C). القراءات هي درجات حرارتك المُسجَّلة.</string>
+    <string name="partner_share_title">بطاقة مشاركة الشريك</string>
+    <string name="partner_share_preview">معاينة</string>
+    <string name="partner_share_include_symptoms">تضمين الأعراض</string>
+    <string name="partner_share_include_intimacy">تضمين الحميمية</string>
+    <string name="partner_share_include_notes">تضمين الملاحظات</string>
+    <string name="partner_share_passphrase">عبارة مرور (اختياري)</string>
+    <string name="partner_share_generate">إنشاء ومشاركة</string>
+    <string name="partner_share_disable">إيقاف بطاقة مشاركة الشريك</string>
+    <string name="partner_share_limits">الحدود: ما تضع علامة عليه فقط يُضمَّن. البطاقة تقدير، وليست وسيلة منع حمل. بدون عبارة مرور ليست محمية.</string>
+    <string name="partner_share_no_passphrase_note">بدون عبارة مرور، البطاقة غير محمية.</string>
+    <string name="partner_share_disabled_note">تم إيقاف بطاقة مشاركة الشريك.</string>
+</resources>

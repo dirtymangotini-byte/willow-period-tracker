@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Basis-Mittelwert %1$s °C · Schwelle %2$s °C (Anstieg von 0,2 °C). Die Werte sind Ihre protokollierten Temperaturen.</string>
+    <string name="partner_share_title">Partner-Freigabekarte</string>
+    <string name="partner_share_preview">Vorschau</string>
+    <string name="partner_share_include_symptoms">Symptome einbeziehen</string>
+    <string name="partner_share_include_intimacy">Intimität einbeziehen</string>
+    <string name="partner_share_include_notes">Notizen einbeziehen</string>
+    <string name="partner_share_passphrase">Passphrase (optional)</string>
+    <string name="partner_share_generate">Erstellen und teilen</string>
+    <string name="partner_share_disable">Partner-Freigabekarte ausschalten</string>
+    <string name="partner_share_limits">Grenzen: nur was Sie ankreuzen wird aufgenommen. Die Karte ist eine Schätzung, keine Verhütung. Ohne Passphrase nicht geschützt.</string>
+    <string name="partner_share_no_passphrase_note">Ohne Passphrase ist die Karte nicht geschützt.</string>
+    <string name="partner_share_disabled_note">Partner-Freigabekarte ist ausgeschaltet.</string>
+</resources>
