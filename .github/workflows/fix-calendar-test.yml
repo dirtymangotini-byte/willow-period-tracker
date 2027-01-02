@@ -1,0 +1,81 @@
+name: fix-calendar-test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch dialog
+        run: |
+          python3 - <<'PY'
+          p='app/src/main/java/com/mangotini/willow/ui/BeyondPeriodsScreen.kt'
+          s=open(p).read()
+          old='''                Text(
+                    text = DateMath.formatFull(due),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Plum
+                )
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ChoiceChip(
+                        label = stringResource(R.string.beyond_contra_quick6),
+                        selected = false,
+                        onClick = {
+                            due = since.plusMonths(6)
+                            dueMonth = YearMonth.from(due).toString()
+                        }
+                    )
+                    ChoiceChip(
+                        label = stringResource(R.string.beyond_contra_quick12),
+                        selected = false,
+                        onClick = {
+                            due = since.plusMonths(12)
+                            dueMonth = YearMonth.from(due).toString()
+                        }
+                    )
+                }'''
+          new='''                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ChoiceChip(
+                        label = stringResource(R.string.beyond_contra_quick6),
+                        selected = false,
+                        onClick = {
+                            due = since.plusMonths(6)
+                            dueMonth = YearMonth.from(due).toString()
+                        }
+                    )
+                    ChoiceChip(
+                        label = stringResource(R.string.beyond_contra_quick12),
+                        selected = false,
+                        onClick = {
+                            due = since.plusMonths(12)
+                            dueMonth = YearMonth.from(due).toString()
+                        }
+                    )
+                }
+                Text(
+                    text = DateMath.formatFull(due),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Plum
+                )'''
+          assert old in s
+          s=s.replace(old,new,1)
+          open(p,'w').write(s)
+          PY
+          rm -f failed.txt failed_tail.txt
+          git rm -q .github/workflows/log-helper.yml || true
+      - name: Commit
+        run: |
+          git config user.name "Willow Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Show quick renewal chips beside the due date heading [skip ci]"
+          git push
