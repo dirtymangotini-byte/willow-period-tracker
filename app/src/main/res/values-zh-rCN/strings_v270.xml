@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">基线均值 %1$s °C · 阈值 %2$s °C (上升 0,2 °C)。读数为记录的体温。</string>
+    <string name="partner_share_title">伴侣分享卡片</string>
+    <string name="partner_share_preview">预览</string>
+    <string name="partner_share_include_symptoms">包含症状</string>
+    <string name="partner_share_include_intimacy">包含亲密</string>
+    <string name="partner_share_include_notes">包含笔记</string>
+    <string name="partner_share_passphrase">密码短语 (可选)</string>
+    <string name="partner_share_generate">生成并分享</string>
+    <string name="partner_share_disable">关闭伴侣分享卡片</string>
+    <string name="partner_share_limits">限制: 仅包含你勾选的内容。卡片是估算值, 不是避孕。没有密码短语则不受保护。</string>
+    <string name="partner_share_no_passphrase_note">没有密码短语, 卡片不受保护。</string>
+    <string name="partner_share_disabled_note">伴侣分享卡片已关闭。</string>
+</resources>
