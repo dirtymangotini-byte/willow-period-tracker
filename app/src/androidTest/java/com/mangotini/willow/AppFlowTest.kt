@@ -308,20 +308,21 @@ class AppFlowTest {
         // Keep the past month in the same calendar year so the year view can find it in January and February.
         val pastStart = if (today.monthValue >= 3) today.minusMonths(2).withDayOfMonth(10) else java.time.LocalDate.of(today.year, 1, 1)
         val pastMonthName = pastStart.format(DateTimeFormatter.ofPattern("MMMM", Locale.US))
+        val pastDay = pastStart.dayOfMonth
         tapText("Log past period")
         waitForText("Log a past period")
         var sawDay = false
         for (i in 0 until 6) {
             rule.waitForIdle()
-            if (rule.onAllNodesWithContentDescription("10 $pastMonthName", substring = true).fetchSemanticsNodes().isNotEmpty()) {
+            if (rule.onAllNodesWithContentDescription("$pastDay $pastMonthName", substring = true).fetchSemanticsNodes().isNotEmpty()) {
                 sawDay = true
                 break
             }
             rule.onAllNodesWithContentDescription("Previous month").onFirst().performClick()
             rule.waitForIdle()
         }
-        if (!sawDay) throw AssertionError("Could not find 10 $pastMonthName in the past period picker")
-        rule.onAllNodesWithContentDescription("10 $pastMonthName", substring = true).onFirst().performClick()
+        if (!sawDay) throw AssertionError("Could not find $pastDay $pastMonthName in the past period picker")
+        rule.onAllNodesWithContentDescription("$pastDay $pastMonthName", substring = true).onFirst().performClick()
         rule.waitForIdle()
         shot("15b-past-period-picker")
         tapText("Log period")
@@ -355,7 +356,7 @@ class AppFlowTest {
             .performClick()
         rule.waitForIdle()
         waitForText(pastMonthLabel)
-        waitForContentDescription("10 $pastMonthName, Recorded: period day")
+        waitForContentDescription("$pastDay $pastMonthName, Recorded: period day")
         shot("15c-calendar-earlier-month")
         rule.onNodeWithTag("calendar_today_button").performClick()
         rule.waitForIdle()
