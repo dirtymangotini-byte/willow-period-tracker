@@ -8,6 +8,7 @@ import android.provider.MediaStore
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -487,14 +488,13 @@ class AppFlowTest {
                 tapText("Add a method")
                 waitForText("Renewal or replacement date")
                 rule.waitForIdle()
-                // Scroll whichever scrollable holds the dialog until the quick due chip is visible.
-                val scrollables = rule.onAllNodes(hasScrollToNodeAction())
-                for (i in 0 until scrollables.fetchSemanticsNodes().size) {
-                    runCatching { scrollables[i].performScrollToNode(hasText("In 6 months", substring = true)) }
-                    rule.waitForIdle()
-                }
-                waitForText("In 6 months")
-                tapText("In 6 months")
+                // Scroll only the dialog itself so the page behind it is not touched, then click the chip.
+                rule.onNode(
+                    hasScrollToNodeAction() and hasAnyDescendant(hasText("Renewal or replacement date"))
+                ).performScrollToNode(hasText("In 6 months", substring = true))
+                rule.waitForIdle()
+                rule.onAllNodesWithText("In 6 months", ignoreCase = true).onFirst().performClick()
+                rule.waitForIdle()
                 rule.onNodeWithTag("beyond_contra_save").performScrollTo().performClick()
                 rule.waitForIdle()
                 waitForText("IUD or coil", substring = true)
