@@ -17,6 +17,17 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "2.5.0",
+            changes = listOf(
+                "The doctor report has date presets (last 3, 6 or 12 months, this year, custom) and opt-in section toggles for mood, sexual and intimacy, tests, plans, symptoms and cycles. The preview names what is left out and choices are not stored.",
+                "Learn adds full-text search over every article with highlighted matches and matched counts, plus bookmarks: save an article, see saved ones in one list, and remove them. Search and bookmarks work in all 12 languages.",
+                "The log adds an optional quick care check for very heavy bleeding with red flags, possible pregnancy with bleeding or pain and red flags, and thoughts of self-harm. Each routes to a care level with a named source, in a calm banner that never blocks logging. No match does not mean safe.",
+                "Reminders add pill taken, pack change and weekly check-in kinds, quick presets, snooze actions from 5 minutes to 24 hours, and done and missed records per reminder. Lock-screen text never names a health term.",
+                "Health Connect keeps per-field provenance (source, sample IDs and imported time) and shows it on the log. A manual edit drops provenance. A revoked permission is handled cleanly. You can delete imported Health Connect records only, without touching Willow data.",
+                "New tests cover every date preset, each export toggle, each urgent match, reminder presets and snooze limits, lock-screen wording, Learn search and bookmarks, and each provenance rule."
+            )
+        ),
+        ChangelogRelease(
             version = "2.4.0",
             changes = listOf(
                 "Perimenopause mode adds a 28-day tracking-burden snapshot across five symptom domains (hot flushes, sleep, mood, cycle and body), a six-window trend, plain observations with no stage or prediction, and a relief notebook.",

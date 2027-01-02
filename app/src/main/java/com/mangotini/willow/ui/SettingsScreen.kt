@@ -203,6 +203,7 @@ fun SettingsScreen(
     var draftDate by remember { mutableStateOf(shownLastStart) }
     var pickerMonthText by remember { mutableStateOf(YearMonth.from(shownLastStart).toString()) }
     var showTimeDialog by remember { mutableStateOf(false) }
+    var showDoctorReport by remember { mutableStateOf(false) }
     var showHealthDialog by remember { mutableStateOf(false) }
     var showHealthRationale by remember { mutableStateOf(false) }
     var showInstallPermissionDialog by remember { mutableStateOf(false) }
@@ -447,6 +448,9 @@ fun SettingsScreen(
                                 reminders.periodEnabled,
                                 reminders.dailyLogEnabled,
                                 reminders.pillEnabled,
+                                reminders.pillTakenEnabled,
+                                reminders.packChangeEnabled,
+                                reminders.weeklyCheckInEnabled,
                                 reminders.appointmentEnabled,
                                 reminders.backupEnabled
                             ).count { it }
@@ -807,7 +811,7 @@ fun SettingsScreen(
             exportLauncher = exportLauncher,
             restoreLauncher = restoreLauncher,
             doShareCsv = { fileName, content -> shareCsv(fileName, content) },
-            doShareClinicPdf = { shareClinicPdf() },
+            doShareClinicPdf = { showDoctorReport = true },
             doShareLatestAutoBackup = { shareLatestAutoBackup() },
             doSaveEncryptedBackup = {
                 encPass1 = ""
@@ -873,6 +877,10 @@ fun SettingsScreen(
         item {
             Spacer(modifier = Modifier.height(4.dp).navigationBarsPadding())
         }
+    }
+
+    if (showDoctorReport) {
+        DoctorReportScreen(viewModel = viewModel, onClose = { showDoctorReport = false })
     }
 
     if (showLanguageDialog) {

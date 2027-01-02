@@ -35,6 +35,17 @@ import com.mangotini.willow.domain.DoseOutcome
 import com.mangotini.willow.domain.OnboardingAnswers
 import com.mangotini.willow.domain.Person
 import com.mangotini.willow.domain.Plans
+import com.mangotini.willow.domain.DoctorReportBuilder
+import com.mangotini.willow.domain.DoctorReportOptions
+import com.mangotini.willow.domain.DoctorReportResult
+import com.mangotini.willow.domain.LearnBookmarks
+import com.mangotini.willow.domain.HealthLibrary
+import com.mangotini.willow.domain.ProvenanceRules
+import com.mangotini.willow.domain.ReminderHistory
+import com.mangotini.willow.domain.ReminderKind
+import com.mangotini.willow.domain.ReminderPreset
+import com.mangotini.willow.domain.ReminderPresets
+import com.mangotini.willow.domain.ReminderRecord
 import com.mangotini.willow.domain.PregnancyDatingCalc
 import com.mangotini.willow.domain.ReliefEntry
 import com.mangotini.willow.domain.TransferMerge
@@ -138,7 +149,11 @@ data class WillowUiState(
     /** Last backup save error, shown in Settings until the next try. */
     val backupError: String? = null,
     /** Last transfer or merge message, shown on the People and transfer screen. */
-    val transferMessage: String? = null
+    val transferMessage: String? = null,
+    /** Saved Learn article ids, in save order. */
+    val savedArticles: List<String> = emptyList(),
+    /** Done and missed records for reminders. */
+    val reminderHistory: List<ReminderRecord> = emptyList()
 )
 
 /** One view model for the whole app. The data set is small, so screens share one state. */
@@ -248,6 +263,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     hygiene = beyond.hygiene
                 )
             }
+        }.let { base ->
+            combine(base, combine(repo.savedArticlesFlow, repo.reminderHistoryFlow) { saved, history -> saved to history }) { ui, (saved, history) ->
+                ui.copy(savedArticles = saved, reminderHistory = history)
+            }
         }
 
     val state: StateFlow<WillowUiState> =
@@ -340,7 +359,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             logMutex.withLock {
                 val current = state.value
                 val activeAuthor = current.profile.activeAuthor
-                val stamped = if (log.author.isBlank() && activeAuthor.isNotBlank()) log.copy(author = activeAuthor) else log
+                val stamped = ProvenanceRules.afterManualEdit(
+                    if (log.author.isBlank() && activeAuthor.isNotBlank()) log.copy(author = activeAuthor) else log
+                )
                 val previousIsPeriod = current.logs[stamped.date.minusDays(1)]?.isPeriodDay == true
                 val startsPeriod = stamped.isPeriodDay && !previousIsPeriod
                 val written = mutableListOf(stamped)
@@ -354,7 +375,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             when {
                                 existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM, author = activeAuthor)
                                 existing.flow?.isPeriod == true -> null
-                                else -> existing.copy(flow = FlowLevel.MEDIUM)
+                                else -> ProvenanceRules.afterManualEdit(existing.copy(flow = FlowLevel.MEDIUM))
                             }
                         }
                     if (fills.isNotEmpty()) {
@@ -1253,6 +1274,58 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Saves or removes a Learn article. The list is stored in settings, only the ids. */
+    fun toggleSavedArticle(id: String) {
+        viewModelScope.launch {
+            val available = HealthLibrary.articles.map { it.id }.toSet()
+            repo.updateSavedArticles { ids -> LearnBookmarks.toggle(ids, id, available) }
+        }
+    }
+
+    /** Builds a doctor report for the chosen date range and sections. Choices are not stored. */
+    fun doctorReport(options: DoctorReportOptions): DoctorReportResult? {
+        val current = state.value
+        val prediction = current.prediction ?: return null
+        return DoctorReportBuilder.build(
+            goal = current.profile.goal,
+            prediction = prediction,
+            logs = current.logs.values.toList(),
+            today = LocalDate.now(),
+            plans = current.profile.plans,
+            options = options
+        )
+    }
+
+    /** Records a reminder as done or missed in the local history. */
+    fun recordReminderOutcome(kind: ReminderKind, atMillis: Long, done: Boolean) {
+        viewModelScope.launch {
+            repo.updateReminderHistory { records ->
+                if (done) ReminderHistory.markDone(records, kind, atMillis)
+                else ReminderHistory.markMissed(records, kind, atMillis)
+            }
+        }
+    }
+
+    /** Turns on one quick reminder preset. */
+    fun applyReminderPreset(preset: ReminderPreset) = updateReminders { ReminderPresets.apply(it, preset) }
+
+    /** Deletes imported Health Connect records only. Willow's own data stays. */
+    fun deleteImportedHealthConnectRecords() {
+        viewModelScope.launch {
+            healthFlow.update { it.copy(busy = true, message = null) }
+            val granted = health.grantedPermissions()
+            if (!granted.containsAll(HealthConnectManager.permissions)) {
+                refreshHealthConnect(enabled = true)
+                healthFlow.update { it.copy(busy = false, message = AppStrings.get(R.string.vm_hc_needs_permission)) }
+                return@launch
+            }
+            val deleted = health.deleteImportedRecords()
+            healthFlow.update {
+                it.copy(busy = false, message = AppStrings.get(R.string.vm_hc_deleted_imported, deleted))
+            }
+        }
+    }
+
     /** Builds the one-page clinic summary from the current data. */
     fun clinicReport(): ClinicReport? {
         val current = state.value
@@ -1405,10 +1478,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val connected = enabled && availability == HealthConnectAvailability.AVAILABLE &&
             granted.containsAll(HealthConnectManager.permissions)
         healthFlow.update { current ->
+            val revoked = enabled && current.connected && !connected
             current.copy(
                 enabled = enabled,
                 connected = connected,
-                needsPermission = enabled && availability == HealthConnectAvailability.AVAILABLE && !connected
+                needsPermission = enabled && availability == HealthConnectAvailability.AVAILABLE && !connected,
+                message = if (revoked) AppStrings.get(R.string.vm_hc_permission_revoked) else current.message
             )
         }
     }

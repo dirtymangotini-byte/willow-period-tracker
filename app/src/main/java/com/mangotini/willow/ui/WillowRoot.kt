@@ -278,7 +278,12 @@ fun WillowRoot(
                     }
                 }
                 composable("learn") {
-                    LearnScreen(onBack = { navController.popBackStack() }, phase = state.prediction?.phase)
+                    LearnScreen(
+                        onBack = { navController.popBackStack() },
+                        phase = state.prediction?.phase,
+                        savedIds = state.savedArticles,
+                        onToggleSaved = { viewModel.toggleSavedArticle(it) }
+                    )
                 }
                 composable("help") {
                     HelpScreen(onBack = { navController.popBackStack() })

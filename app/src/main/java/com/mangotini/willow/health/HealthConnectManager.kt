@@ -141,6 +141,35 @@ class HealthConnectManager(context: Context) {
         HealthConnectMapper.toDayLogs(bundle, zone)
     }.getOrDefault(emptyMap())
 
+    /**
+     * Deletes records that came from other apps only. Willow's own records and Willow's own
+     * logs are never touched. Returns the number of deleted records, or -1 when unavailable.
+     */
+    suspend fun deleteImportedRecords(daysBack: Long = 366, today: LocalDate = LocalDate.now()): Int = runCatching {
+        val client = clientOrNull() ?: return -1
+        val zone = ZoneId.systemDefault()
+        val start = today.minusDays(daysBack).atStartOfDay(zone).toInstant()
+        val end = today.plusDays(2).atStartOfDay(zone).toInstant()
+        val filter = TimeRangeFilter.between(start, end)
+        var deleted = 0
+        @Suppress("UNCHECKED_CAST")
+        for (klass in recordClasses()) {
+            val typed = klass as KClass<Record>
+            val records = runCatching {
+                client.readRecords(ReadRecordsRequest(recordType = typed, timeRangeFilter = filter)).records
+            }.getOrDefault(emptyList())
+            val ids = com.mangotini.willow.domain.ProvenanceRules.deletableSampleIds(
+                records.map { it.metadata.dataOrigin.packageName to it.metadata.id },
+                appContext.packageName
+            )
+            if (ids.isNotEmpty()) {
+                runCatching { client.deleteRecords(typed, ids, emptyList()) }
+                    .onSuccess { deleted += ids.size }
+            }
+        }
+        deleted
+    }.getOrDefault(0)
+
     companion object {
         const val PLAY_STORE_PACKAGE = "com.google.android.apps.healthdata"
 

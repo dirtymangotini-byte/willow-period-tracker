@@ -155,6 +155,7 @@ object BackupCodec {
                     put("care", JSONArray(log.care.sorted().toList()))
                     put("completeCheckIn", log.completeCheckIn)
                     put("author", log.author)
+                    put("provenance", com.mangotini.willow.domain.ProvenanceRules.encode(log.provenance))
                 }
             )
         }
@@ -310,7 +311,8 @@ object BackupCodec {
                     contraception = obj.stringSet("contraception"),
                     care = obj.stringSet("care"),
                     completeCheckIn = obj.optBoolean("completeCheckIn", false),
-                    author = (obj.stringOrNull("author") ?: "").take(40)
+                    author = (obj.stringOrNull("author") ?: "").take(40),
+                    provenance = com.mangotini.willow.domain.ProvenanceRules.decode(obj.stringOrNull("provenance"))
                 )
                 if (log.hasAnything) byDate[date] = log
             }

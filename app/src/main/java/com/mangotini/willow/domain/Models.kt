@@ -148,7 +148,9 @@ data class DayLog(
     /** True when the user marked this day as a complete check-in. Only complete days count in patterns. */
     val completeCheckIn: Boolean = false,
     /** Name of the person who wrote this entry. Kept when logs are merged or transferred. */
-    val author: String = ""
+    val author: String = "",
+    /** Where each field came from when it was imported. Empty after a manual edit. */
+    val provenance: Map<String, FieldProvenance> = emptyMap()
 ) {
     val isPeriodDay: Boolean get() = flow?.isPeriod == true
 
@@ -161,7 +163,7 @@ data class DayLog(
             temperatureEveningC != null || menopauseSigns.isNotEmpty() || appointment != null ||
             note.isNotBlank() || clots != null || symptomDetails.isNotEmpty() || intimacyEvents.isNotEmpty() ||
             movementTypes.isNotEmpty() || lifestyle.isNotEmpty() || sleepQuality != null ||
-            contraception.isNotEmpty() || care.isNotEmpty()
+            contraception.isNotEmpty() || care.isNotEmpty() || provenance.isNotEmpty()
 }
 
 /**

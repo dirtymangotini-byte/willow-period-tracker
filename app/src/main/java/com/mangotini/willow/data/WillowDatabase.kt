@@ -35,7 +35,7 @@ interface DayLogDao {
 
 @Database(
     entities = [DayLogEntity::class, CustomEntryEntity::class],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 abstract class WillowDatabase : RoomDatabase() {
@@ -115,7 +115,14 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
-        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+        /** Version 8 (2.5.0) adds per-field Health Connect provenance. Existing logs stay. */
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN provenance TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
 
         /**
          * Opens the encrypted database with [passphrase]. A plain 1.5.4 database is encrypted in

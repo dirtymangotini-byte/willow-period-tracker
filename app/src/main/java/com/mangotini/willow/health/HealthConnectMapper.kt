@@ -250,8 +250,25 @@ object HealthConnectMapper {
      * - Sleep and exercise records are de-duplicated by client id, then added per day.
      * - Unknown record values are ignored.
      */
-    fun toDayLogs(bundle: RecordBundle, zone: ZoneId = ZoneId.systemDefault()): Map<LocalDate, DayLog> {
+    fun toDayLogs(
+        bundle: RecordBundle,
+        zone: ZoneId = ZoneId.systemDefault(),
+        importedAtMillis: Long = System.currentTimeMillis()
+    ): Map<LocalDate, DayLog> {
         val days = LinkedHashMap<LocalDate, DayLog>()
+        val provenance = LinkedHashMap<LocalDate, MutableMap<String, com.mangotini.willow.domain.FieldProvenance>>()
+
+        fun prov(date: LocalDate, field: String, metadata: androidx.health.connect.client.records.metadata.Metadata) {
+            val source = metadata.dataOrigin.packageName
+            val id = metadata.id
+            val map = provenance.getOrPut(date) { linkedMapOf() }
+            val old = map[field]
+            map[field] = if (old != null && old.source == source) {
+                old.copy(sampleIds = (old.sampleIds + id).distinct(), importedAtMillis = importedAtMillis)
+            } else {
+                com.mangotini.willow.domain.FieldProvenance(source, listOf(id), importedAtMillis)
+            }
+        }
 
         fun update(date: LocalDate, transform: (DayLog) -> DayLog) {
             val current = days[date] ?: DayLog(date = date)
@@ -262,11 +279,13 @@ object HealthConnectMapper {
             val date = record.time.atZone(zone).toLocalDate()
             val level = flowFromHealthConnect(record.flow) ?: continue
             update(date) { it.copy(flow = level) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_FLOW, record.metadata)
         }
 
         for (record in bundle.spotting.sortedBy { it.time }) {
             val date = record.time.atZone(zone).toLocalDate()
             update(date) { if (it.flow == null) it.copy(flow = FlowLevel.SPOTTING) else it }
+            if (days[date]?.flow == FlowLevel.SPOTTING) prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_FLOW, record.metadata)
         }
 
         for (record in bundle.periods.sortedBy { it.startTime }) {
@@ -274,9 +293,11 @@ object HealthConnectMapper {
             val lastExclusive = record.endTime.atZone(zone).toLocalDate()
             var date = first
             while (date.isBefore(lastExclusive)) {
+                val filled = days[date]?.flow == null || days[date]?.flow == FlowLevel.SPOTTING
                 update(date) {
                     if (it.flow == null || it.flow == FlowLevel.SPOTTING) it.copy(flow = FlowLevel.MEDIUM) else it
                 }
+                if (filled) prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_FLOW, record.metadata)
                 date = date.plusDays(1)
             }
         }
@@ -285,18 +306,21 @@ object HealthConnectMapper {
             val date = record.time.atZone(zone).toLocalDate()
             val value = mucusFromHealthConnect(record.appearance) ?: continue
             update(date) { it.copy(discharge = value) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_DISCHARGE, record.metadata)
         }
 
         for (record in bundle.ovulation.sortedBy { it.time }) {
             val date = record.time.atZone(zone).toLocalDate()
             val value = ovulationFromHealthConnect(record.result) ?: continue
             update(date) { it.copy(ovulationTest = value) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_OVULATION, record.metadata)
         }
 
         for (record in bundle.sex.sortedBy { it.time }) {
             val date = record.time.atZone(zone).toLocalDate()
             val value = sexFromHealthConnect(record.protectionUsed) ?: continue
             update(date) { it.copy(sex = value) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_SEX, record.metadata)
         }
 
         // Temperature: records are de-duplicated by client id first (a re-sync can return the
@@ -322,12 +346,16 @@ object HealthConnectMapper {
                     temperatureEveningC = evening?.temperature?.inCelsius ?: current.temperatureEveningC
                 )
             }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_TEMPERATURE, wake.metadata)
         }
 
         for (record in bundle.weight.sortedBy { it.time }) {
             val date = record.time.atZone(zone).toLocalDate()
             val kilograms = record.weight.inKilograms
-            if (kilograms.isFinite() && kilograms > 0) update(date) { it.copy(weightKg = kilograms) }
+            if (kilograms.isFinite() && kilograms > 0) {
+                update(date) { it.copy(weightKg = kilograms) }
+                prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_WEIGHT, record.metadata)
+            }
         }
 
         for (record in bundle.water) {
@@ -335,6 +363,7 @@ object HealthConnectMapper {
             val ml = record.volume.inMilliliters
             if (!ml.isFinite() || ml <= 0) continue
             update(date) { it.copy(waterMl = (it.waterMl ?: 0) + ml.roundToInt()) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_WATER, record.metadata)
         }
 
         // Sleep sessions are matched to the date they end on. Sessions on the same date add up.
@@ -348,6 +377,7 @@ object HealthConnectMapper {
             if (hours > 24.0) continue
             val date = record.endTime.atZone(zone).toLocalDate()
             update(date) { it.copy(sleepHours = ((it.sleepHours ?: 0.0) + hours).coerceAtMost(24.0)) }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_SLEEP, record.metadata)
         }
 
         // Exercise sessions add up per date they start on, in whole minutes.
@@ -361,9 +391,13 @@ object HealthConnectMapper {
             update(date) {
                 it.copy(exerciseMinutes = ((it.exerciseMinutes ?: 0) + minutes).coerceAtMost(1440))
             }
+            prov(date, com.mangotini.willow.domain.ProvenanceRules.FIELD_EXERCISE, record.metadata)
         }
 
-        return days.filterValues { it.hasAnything }
+        return days.filterValues { it.hasAnything }.mapValues { (date, log) ->
+            val p = provenance[date]
+            if (p.isNullOrEmpty()) log else log.copy(provenance = com.mangotini.willow.domain.ProvenanceRules.sanitize(p))
+        }
     }
 
     /**

@@ -114,7 +114,16 @@ data class ReminderSettings(
     /** Skip the daily log nudge when that day already has a log. */
     val skipDailyWhenLogged: Boolean = true,
     /** One-tap silence: no reminder rings until this is turned off. */
-    val silencedAll: Boolean = false
+    val silencedAll: Boolean = false,
+    val pillTakenEnabled: Boolean = false,
+    val pillTakenMinutes: Int = 21 * 60,
+    val pillTakenDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val packChangeEnabled: Boolean = false,
+    val packChangeMinutes: Int = 21 * 60,
+    val packChangeDays: Set<DayOfWeek> = ReminderPlan.ALL_DAYS,
+    val weeklyCheckInEnabled: Boolean = false,
+    val weeklyCheckInMinutes: Int = 19 * 60,
+    val weeklyCheckInDays: Set<DayOfWeek> = setOf(DayOfWeek.SUNDAY)
 ) {
     companion object {
         fun daysFromText(text: String?): Set<DayOfWeek> =
@@ -218,8 +227,30 @@ class ProfileRepository(context: Context) {
             quietStartMinutes = prefs[QUIET_START] ?: (22 * 60),
             quietEndMinutes = prefs[QUIET_END] ?: (7 * 60),
             skipDailyWhenLogged = prefs[SKIP_LOGGED] ?: true,
-            silencedAll = prefs[SILENCED_ALL] ?: false
+            silencedAll = prefs[SILENCED_ALL] ?: false,
+            pillTakenEnabled = prefs[PILL_TAKEN_ENABLED] ?: false,
+            pillTakenMinutes = prefs[PILL_TAKEN_MINUTES] ?: (21 * 60),
+            pillTakenDays = ReminderSettings.daysFromText(prefs[PILL_TAKEN_DAYS]),
+            packChangeEnabled = prefs[PACK_CHANGE_ENABLED] ?: false,
+            packChangeMinutes = prefs[PACK_CHANGE_MINUTES] ?: (21 * 60),
+            packChangeDays = ReminderSettings.daysFromText(prefs[PACK_CHANGE_DAYS]),
+            weeklyCheckInEnabled = prefs[WEEKLY_CHECK_IN_ENABLED] ?: false,
+            weeklyCheckInMinutes = prefs[WEEKLY_CHECK_IN_MINUTES] ?: (19 * 60),
+            weeklyCheckInDays = ReminderSettings.daysFromText(prefs[WEEKLY_CHECK_IN_DAYS])
         )
+    }
+
+    /** Saved Learn articles in save order. Unknown article ids are dropped. */
+    val savedArticlesFlow: Flow<List<String>> = safeData.map { prefs ->
+        com.mangotini.willow.domain.LearnBookmarks.decode(
+            prefs[SAVED_ARTICLES],
+            com.mangotini.willow.domain.HealthLibrary.articles.map { it.id }.toSet()
+        )
+    }
+
+    /** Done and missed records for reminders. Local only. */
+    val reminderHistoryFlow: Flow<List<com.mangotini.willow.domain.ReminderRecord>> = safeData.map { prefs ->
+        com.mangotini.willow.domain.ReminderHistory.decode(prefs[REMINDER_HISTORY])
     }
 
     val privacyFlow: Flow<PrivacySettings> = safeData.map { prefs ->
@@ -467,7 +498,16 @@ class ProfileRepository(context: Context) {
                 quietStartMinutes = prefs[QUIET_START] ?: (22 * 60),
                 quietEndMinutes = prefs[QUIET_END] ?: (7 * 60),
                 skipDailyWhenLogged = prefs[SKIP_LOGGED] ?: true,
-                silencedAll = prefs[SILENCED_ALL] ?: false
+                silencedAll = prefs[SILENCED_ALL] ?: false,
+                pillTakenEnabled = prefs[PILL_TAKEN_ENABLED] ?: false,
+                pillTakenMinutes = prefs[PILL_TAKEN_MINUTES] ?: (21 * 60),
+                pillTakenDays = ReminderSettings.daysFromText(prefs[PILL_TAKEN_DAYS]),
+                packChangeEnabled = prefs[PACK_CHANGE_ENABLED] ?: false,
+                packChangeMinutes = prefs[PACK_CHANGE_MINUTES] ?: (21 * 60),
+                packChangeDays = ReminderSettings.daysFromText(prefs[PACK_CHANGE_DAYS]),
+                weeklyCheckInEnabled = prefs[WEEKLY_CHECK_IN_ENABLED] ?: false,
+                weeklyCheckInMinutes = prefs[WEEKLY_CHECK_IN_MINUTES] ?: (19 * 60),
+                weeklyCheckInDays = ReminderSettings.daysFromText(prefs[WEEKLY_CHECK_IN_DAYS])
             )
             val next = transform(current)
             prefs[DAILY_ENABLED] = next.dailyLogEnabled
@@ -491,6 +531,15 @@ class ProfileRepository(context: Context) {
             prefs[QUIET_END] = next.quietEndMinutes
             prefs[SKIP_LOGGED] = next.skipDailyWhenLogged
             prefs[SILENCED_ALL] = next.silencedAll
+            prefs[PILL_TAKEN_ENABLED] = next.pillTakenEnabled
+            prefs[PILL_TAKEN_MINUTES] = next.pillTakenMinutes
+            prefs[PILL_TAKEN_DAYS] = ReminderSettings.daysToText(next.pillTakenDays)
+            prefs[PACK_CHANGE_ENABLED] = next.packChangeEnabled
+            prefs[PACK_CHANGE_MINUTES] = next.packChangeMinutes
+            prefs[PACK_CHANGE_DAYS] = ReminderSettings.daysToText(next.packChangeDays)
+            prefs[WEEKLY_CHECK_IN_ENABLED] = next.weeklyCheckInEnabled
+            prefs[WEEKLY_CHECK_IN_MINUTES] = next.weeklyCheckInMinutes
+            prefs[WEEKLY_CHECK_IN_DAYS] = ReminderSettings.daysToText(next.weeklyCheckInDays)
         }
     }
 
@@ -537,6 +586,22 @@ class ProfileRepository(context: Context) {
             prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
             prefs[PERIOD_ENABLED] = reminders.periodEnabled
             prefs[PERIOD_DAYS_BEFORE] = reminders.periodDaysBefore
+        }
+    }
+
+    suspend fun updateSavedArticles(transform: (List<String>) -> List<String>) {
+        dataStore.edit { prefs ->
+            val available = com.mangotini.willow.domain.HealthLibrary.articles.map { it.id }.toSet()
+            val current = com.mangotini.willow.domain.LearnBookmarks.decode(prefs[SAVED_ARTICLES], available)
+            val next = com.mangotini.willow.domain.LearnBookmarks.normalize(transform(current), available)
+            prefs[SAVED_ARTICLES] = com.mangotini.willow.domain.LearnBookmarks.encode(next)
+        }
+    }
+
+    suspend fun updateReminderHistory(transform: (List<com.mangotini.willow.domain.ReminderRecord>) -> List<com.mangotini.willow.domain.ReminderRecord>) {
+        dataStore.edit { prefs ->
+            val current = com.mangotini.willow.domain.ReminderHistory.decode(prefs[REMINDER_HISTORY])
+            prefs[REMINDER_HISTORY] = com.mangotini.willow.domain.ReminderHistory.encode(transform(current))
         }
     }
 
@@ -635,6 +700,17 @@ class ProfileRepository(context: Context) {
         val HYGIENE = stringPreferencesKey("hygiene_reminders")
         val NEUTRAL_NOTIFICATIONS = booleanPreferencesKey("neutral_notifications")
         val HIDE_LOCK_SCREEN = booleanPreferencesKey("hide_notification_content_lock_screen")
+        val SAVED_ARTICLES = stringPreferencesKey("learn_saved_articles")
+        val REMINDER_HISTORY = stringPreferencesKey("reminder_history")
+        val PILL_TAKEN_ENABLED = booleanPreferencesKey("pill_taken_enabled")
+        val PILL_TAKEN_MINUTES = intPreferencesKey("pill_taken_minutes")
+        val PILL_TAKEN_DAYS = stringPreferencesKey("pill_taken_days")
+        val PACK_CHANGE_ENABLED = booleanPreferencesKey("pack_change_enabled")
+        val PACK_CHANGE_MINUTES = intPreferencesKey("pack_change_minutes")
+        val PACK_CHANGE_DAYS = stringPreferencesKey("pack_change_days")
+        val WEEKLY_CHECK_IN_ENABLED = booleanPreferencesKey("weekly_check_in_enabled")
+        val WEEKLY_CHECK_IN_MINUTES = intPreferencesKey("weekly_check_in_minutes")
+        val WEEKLY_CHECK_IN_DAYS = stringPreferencesKey("weekly_check_in_days")
 
         /** Encodes pill marks as "epochDay:T" or "epochDay:S", comma separated. */
         fun encodePlans(plans: List<DatedPlan>): String {

@@ -31,9 +31,15 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import com.mangotini.willow.domain.LearnSearch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,7 +70,12 @@ import com.mangotini.willow.ui.theme.WillowColors
  * this screen uses the network. Source links open in the phone's browser only when tapped.
  */
 @Composable
-fun LearnScreen(onBack: () -> Unit, phase: Phase? = null) {
+fun LearnScreen(
+    onBack: () -> Unit,
+    phase: Phase? = null,
+    savedIds: List<String> = emptyList(),
+    onToggleSaved: (String) -> Unit = {}
+) {
     var articleId by remember { mutableStateOf<String?>(null) }
     var flowId by remember { mutableStateOf<String?>(null) }
 
@@ -72,11 +83,18 @@ fun LearnScreen(onBack: () -> Unit, phase: Phase? = null) {
     val flow = flowId?.let { GuideFlows.flowById(it) }
 
     when {
-        article != null -> ArticleView(article = article, onBack = { articleId = null })
+        article != null -> ArticleView(
+            article = article,
+            saved = article.id in savedIds,
+            onToggleSaved = { onToggleSaved(article.id) },
+            onBack = { articleId = null }
+        )
         flow != null -> GuideFlowView(flow = flow, onBack = { flowId = null })
         else -> LearnHome(
             onBack = onBack,
             phase = phase,
+            savedIds = savedIds,
+            onToggleSaved = onToggleSaved,
             onOpenArticle = { articleId = it.id },
             onOpenFlow = { flowId = it.id }
         )
@@ -87,9 +105,16 @@ fun LearnScreen(onBack: () -> Unit, phase: Phase? = null) {
 private fun LearnHome(
     onBack: () -> Unit,
     phase: Phase?,
+    savedIds: List<String>,
+    onToggleSaved: (String) -> Unit,
     onOpenArticle: (HealthArticle) -> Unit,
     onOpenFlow: (GuideFlow) -> Unit
 ) {
+    var query by remember { mutableStateOf("") }
+    var showSaved by remember { mutableStateOf(false) }
+    val results = remember(query) { LearnSearch.search(HealthLibrary.articles, query) }
+    val savedArticles = HealthLibrary.articles.filter { it.id in savedIds }
+    val heading = MaterialTheme.typography.titleMedium
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -138,6 +163,94 @@ private fun LearnHome(
         }
 
         item {
+            Column {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    label = { Text(stringResource(R.string.learn_search_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ChoiceChip(label = stringResource(R.string.learn_all_articles), selected = !showSaved && query.isBlank(), onClick = { showSaved = false; query = "" })
+                    ChoiceChip(label = stringResource(R.string.learn_saved_list, savedIds.size), selected = showSaved && query.isBlank(), onClick = { showSaved = true; query = "" })
+                }
+            }
+        }
+
+        if (query.isNotBlank()) {
+            item {
+                WillowCard {
+                    SectionLabel(text = stringResource(R.string.learn_search_results), color = WillowColors.Plum)
+                    if (results.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.learn_search_none),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                    }
+                    results.forEach { match ->
+                        Column(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = highlighted(match.article.title, query),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = WillowColors.Ink,
+                                    modifier = Modifier.weight(1f).clickable { onOpenArticle(match.article) }
+                                )
+                                Text(
+                                    text = stringResource(R.string.learn_match_count, match.count),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = WillowColors.Plum
+                                )
+                            }
+                            Text(
+                                text = highlighted(match.article.summary, query),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WillowColors.Muted,
+                                modifier = Modifier.padding(top = 2.dp).clickable { onOpenArticle(match.article) }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        if (query.isBlank() && showSaved) {
+            item {
+                WillowCard {
+                    SectionLabel(text = stringResource(R.string.learn_saved_list, savedIds.size), color = WillowColors.Plum)
+                    if (savedArticles.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.learn_saved_none),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = WillowColors.Muted,
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                    }
+                    savedArticles.forEach { article ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 48.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f).clickable { onOpenArticle(article) }) {
+                                Text(article.title, style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+                                Text(article.summary, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+                            }
+                            TextButton(onClick = { onToggleSaved(article.id) }) {
+                                Text(stringResource(R.string.learn_saved_remove), color = WillowColors.Plum)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.learn_ask_guide), color = WillowColors.Plum)
                 Text(
@@ -170,7 +283,7 @@ private fun LearnHome(
             }
         }
 
-        item {
+        if (query.isBlank() && !showSaved) item {
             WillowCard {
                 SectionLabel(text = stringResource(R.string.learn_health_library), color = WillowColors.Plum)
                 Text(
@@ -188,15 +301,19 @@ private fun LearnHome(
                             .clickable { onOpenArticle(article) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f).clickable { onOpenArticle(article) }) {
                             Text(article.title, style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
                             Text(article.summary, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+                        }
+                        TextButton(onClick = { onToggleSaved(article.id) }) {
+                            Text(stringResource(if (article.id in savedIds) R.string.learn_saved_done else R.string.learn_save), color = WillowColors.Plum)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowForward,
                             contentDescription = stringResource(R.string.learn_cd_read),
-                            tint = WillowColors.Plum
+                            tint = WillowColors.Plum,
+                            modifier = Modifier.clickable { onOpenArticle(article) }
                         )
                     }
                 }
@@ -214,8 +331,24 @@ private fun LearnHome(
     }
 }
 
+private fun highlighted(text: String, query: String): AnnotatedString {
+    val spans = LearnSearch.highlight(text, query)
+    if (spans.isEmpty()) return AnnotatedString(text)
+    return buildAnnotatedString {
+        var at = 0
+        for (span in spans) {
+            if (span.start > at) append(text.substring(at, span.start))
+            withStyle(SpanStyle(background = WillowColors.AmberSoft, color = WillowColors.Ink)) {
+                append(text.substring(span.start.coerceAtLeast(at), span.end.coerceAtMost(text.length)))
+            }
+            at = maxOf(at, span.end.coerceAtMost(text.length))
+        }
+        if (at < text.length) append(text.substring(at))
+    }
+}
+
 @Composable
-private fun ArticleView(article: HealthArticle, onBack: () -> Unit) {
+private fun ArticleView(article: HealthArticle, saved: Boolean, onToggleSaved: () -> Unit, onBack: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(WillowColors.Cream),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -234,7 +367,12 @@ private fun ArticleView(article: HealthArticle, onBack: () -> Unit) {
             }
         }
         item {
-            Text(article.title, style = MaterialTheme.typography.headlineMedium, color = WillowColors.Ink)
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(article.title, style = MaterialTheme.typography.headlineMedium, color = WillowColors.Ink, modifier = Modifier.weight(1f))
+                TextButton(onClick = onToggleSaved) {
+                    Text(stringResource(if (saved) R.string.learn_saved_done else R.string.learn_save), color = WillowColors.Plum)
+                }
+            }
         }
         item {
             Surface(color = WillowColors.AmberSoft, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {

@@ -25,6 +25,7 @@ import com.mangotini.willow.domain.HygienePlan
 import com.mangotini.willow.domain.HygieneProduct
 import com.mangotini.willow.domain.HygieneReminder
 import com.mangotini.willow.domain.ReminderPlan
+import com.mangotini.willow.domain.ReminderKind
 import com.mangotini.willow.domain.needsTamponSafety
 import com.mangotini.willow.text.AppStrings
 import kotlinx.coroutines.CoroutineScope
@@ -52,6 +53,15 @@ object Reminders {
     const val ACTION_BACKUP = "com.mangotini.willow.action.BACKUP_REMINDER"
     const val ACTION_RENEWAL = "com.mangotini.willow.action.RENEWAL_REMINDER"
     const val ACTION_HYGIENE = "com.mangotini.willow.action.HYGIENE_REMINDER"
+    const val ACTION_PILL_TAKEN = "com.mangotini.willow.action.PILL_TAKEN_REMINDER"
+    const val ACTION_PACK_CHANGE = "com.mangotini.willow.action.PACK_CHANGE_REMINDER"
+    const val ACTION_WEEKLY = "com.mangotini.willow.action.WEEKLY_CHECK_IN_REMINDER"
+    const val ACTION_DONE = "com.mangotini.willow.action.REMINDER_DONE"
+    const val ACTION_SNOOZE = "com.mangotini.willow.action.REMINDER_SNOOZE"
+    const val EXTRA_SNOOZE_ACTION = "extra_snooze_action"
+    const val EXTRA_SNOOZE_MINUTES = "extra_snooze_minutes"
+    const val EXTRA_SNOOZE_NOTIFICATION = "extra_snooze_notification"
+    const val EXTRA_DONE_KIND = "extra_done_kind"
 
     const val CHANNEL_DAILY = "daily_log"
     const val CHANNEL_PERIOD = "period_reminder"
@@ -60,6 +70,8 @@ object Reminders {
     const val CHANNEL_BACKUP = "backup_reminder"
     const val CHANNEL_RENEWAL = "renewal_reminder"
     const val CHANNEL_HYGIENE = "hygiene_reminder"
+    const val CHANNEL_PACK = "pack_change_reminder"
+    const val CHANNEL_WEEKLY = "weekly_check_in_reminder"
 
     private const val REQUEST_DAILY = 4101
     private const val REQUEST_PERIOD = 4102
@@ -75,6 +87,12 @@ object Reminders {
     private const val NOTIFICATION_BACKUP = 4205
     private const val NOTIFICATION_RENEWAL = 4206
     private const val NOTIFICATION_HYGIENE = 4207
+    private const val REQUEST_PILL_TAKEN = 4108
+    private const val REQUEST_PACK_CHANGE = 4109
+    private const val REQUEST_WEEKLY = 4110
+    private const val NOTIFICATION_PILL_TAKEN = 4208
+    private const val NOTIFICATION_PACK_CHANGE = 4209
+    private const val NOTIFICATION_WEEKLY = 4210
 
     /** Reminder time for the daily renewal check. */
     private const val RENEWAL_CHECK_MINUTES = 9 * 60
@@ -119,6 +137,16 @@ object Reminders {
                     CHANNEL_HYGIENE,
                     AppStrings.get(R.string.chan_hygiene_name),
                     AppStrings.get(R.string.chan_hygiene_desc)
+                ),
+                channel(
+                    CHANNEL_PACK,
+                    AppStrings.get(R.string.chan_pack_name),
+                    AppStrings.get(R.string.chan_pack_desc)
+                ),
+                channel(
+                    CHANNEL_WEEKLY,
+                    AppStrings.get(R.string.chan_weekly_name),
+                    AppStrings.get(R.string.chan_weekly_desc)
                 )
             )
         )
@@ -131,7 +159,10 @@ object Reminders {
         Slot(ACTION_DAILY, REQUEST_DAILY, settings.dailyLogEnabled, settings.dailyLogMinutes, settings.dailyLogDays),
         Slot(ACTION_PILL, REQUEST_PILL, settings.pillEnabled, settings.pillMinutes, settings.pillDays),
         Slot(ACTION_APPOINTMENT, REQUEST_APPOINTMENT, settings.appointmentEnabled, settings.appointmentMinutes, settings.appointmentDays),
-        Slot(ACTION_BACKUP, REQUEST_BACKUP, settings.backupEnabled, settings.backupMinutes, settings.backupDays)
+        Slot(ACTION_BACKUP, REQUEST_BACKUP, settings.backupEnabled, settings.backupMinutes, settings.backupDays),
+        Slot(ACTION_PILL_TAKEN, REQUEST_PILL_TAKEN, settings.pillTakenEnabled, settings.pillTakenMinutes, settings.pillTakenDays),
+        Slot(ACTION_PACK_CHANGE, REQUEST_PACK_CHANGE, settings.packChangeEnabled, settings.packChangeMinutes, settings.packChangeDays),
+        Slot(ACTION_WEEKLY, REQUEST_WEEKLY, settings.weeklyCheckInEnabled, settings.weeklyCheckInMinutes, settings.weeklyCheckInDays)
     )
 
     /** Sets or cancels every reminder alarm from the saved settings. */
@@ -205,8 +236,44 @@ object Reminders {
         )
     }
 
+    private fun kindForNotification(channelId: String, notificationId: Int): ReminderKind? = when (notificationId) {
+        NOTIFICATION_DAILY -> ReminderKind.DAILY_LOG
+        NOTIFICATION_PERIOD -> ReminderKind.PERIOD
+        NOTIFICATION_PILL -> ReminderKind.PILL
+        NOTIFICATION_PILL_TAKEN -> ReminderKind.PILL_TAKEN
+        NOTIFICATION_PACK_CHANGE -> ReminderKind.PACK_CHANGE
+        NOTIFICATION_WEEKLY -> ReminderKind.WEEKLY_CHECK_IN
+        NOTIFICATION_APPOINTMENT -> ReminderKind.APPOINTMENT
+        NOTIFICATION_BACKUP -> ReminderKind.BACKUP
+        else -> null
+    }
+
+    private fun actionForKind(kind: ReminderKind): String = when (kind) {
+        ReminderKind.DAILY_LOG -> ACTION_DAILY
+        ReminderKind.PERIOD -> ACTION_PERIOD
+        ReminderKind.PILL -> ACTION_PILL
+        ReminderKind.PILL_TAKEN -> ACTION_PILL_TAKEN
+        ReminderKind.PACK_CHANGE -> ACTION_PACK_CHANGE
+        ReminderKind.WEEKLY_CHECK_IN -> ACTION_WEEKLY
+        ReminderKind.APPOINTMENT -> ACTION_APPOINTMENT
+        ReminderKind.BACKUP -> ACTION_BACKUP
+    }
+
+    private fun requestCodeForAction(action: String): Int = when (action) {
+        ACTION_PERIOD -> REQUEST_PERIOD
+        ACTION_DAILY -> REQUEST_DAILY
+        ACTION_PILL -> REQUEST_PILL
+        ACTION_APPOINTMENT -> REQUEST_APPOINTMENT
+        ACTION_BACKUP -> REQUEST_BACKUP
+        ACTION_PILL_TAKEN -> REQUEST_PILL_TAKEN
+        ACTION_PACK_CHANGE -> REQUEST_PACK_CHANGE
+        ACTION_WEEKLY -> REQUEST_WEEKLY
+        else -> 4199
+    }
+
     fun notify(context: Context, channelId: String, notificationId: Int, content: NotificationContent) {
         if (!canNotify(context)) return
+        val kind = kindForNotification(channelId, notificationId)
         val openApp = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
@@ -231,6 +298,42 @@ object Reminders {
             .setVisibility(visibility)
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
+        // The locked-screen version never names a health term.
+        val lockBuilder = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.ic_stat_willow)
+            .setContentTitle(content.lockTitle)
+            .setContentText(content.lockText)
+        builder.setPublicVersion(lockBuilder.build())
+        if (kind != null) {
+            val doneIntent = Intent(context, ReminderReceiver::class.java).apply {
+                action = ACTION_DONE
+                putExtra(EXTRA_DONE_KIND, kind.name)
+                putExtra(EXTRA_SNOOZE_NOTIFICATION, notificationId)
+            }
+            val donePending = PendingIntent.getBroadcast(
+                context,
+                notificationId * 10 + 1,
+                doneIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            builder.addAction(0, AppStrings.get(R.string.notif_action_done), donePending)
+            val reminderAction = actionForKind(kind)
+            for (snooze in com.mangotini.willow.domain.SnoozeDuration.entries) {
+                val snoozeIntent = Intent(context, ReminderReceiver::class.java).apply {
+                    action = ACTION_SNOOZE
+                    putExtra(EXTRA_SNOOZE_ACTION, reminderAction)
+                    putExtra(EXTRA_SNOOZE_MINUTES, snooze.minutes)
+                    putExtra(EXTRA_SNOOZE_NOTIFICATION, notificationId)
+                }
+                val snoozePending = PendingIntent.getBroadcast(
+                    context,
+                    notificationId * 10 + 2 + snooze.ordinal,
+                    snoozeIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                builder.addAction(0, snooze.label, snoozePending)
+            }
+        }
         val linkUrl = content.linkUrl
         if (linkUrl != null) {
             val view = Intent(Intent.ACTION_VIEW, Uri.parse(linkUrl)).apply {
@@ -261,7 +364,10 @@ object Reminders {
         return NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    private val ALL_ACTIONS = setOf(ACTION_DAILY, ACTION_PERIOD, ACTION_PILL, ACTION_APPOINTMENT, ACTION_BACKUP)
+    private val ALL_ACTIONS = setOf(
+        ACTION_DAILY, ACTION_PERIOD, ACTION_PILL, ACTION_APPOINTMENT, ACTION_BACKUP,
+        ACTION_PILL_TAKEN, ACTION_PACK_CHANGE, ACTION_WEEKLY
+    )
 
     private const val HYGIENE_PREFIX = "$ACTION_HYGIENE."
 
@@ -270,7 +376,9 @@ object Reminders {
     private fun hygieneProduct(action: String): HygieneProduct? =
         if (action.startsWith(HYGIENE_PREFIX)) HygieneProduct.fromName(action.removePrefix(HYGIENE_PREFIX)) else null
 
-    private fun isKnownAction(action: String): Boolean = action in ALL_ACTIONS || hygieneProduct(action) != null || action == ACTION_RENEWAL
+    private fun isKnownAction(action: String): Boolean =
+        action in ALL_ACTIONS || hygieneProduct(action) != null || action == ACTION_RENEWAL ||
+            action == ACTION_DONE || action == ACTION_SNOOZE
 
     /**
      * Reschedules the renewal and hygiene reminders from saved data. Called at app start, after
@@ -341,6 +449,33 @@ object Reminders {
                     val neutral = privacy.neutralNotifications
                     val hideLock = privacy.hideNotificationContentOnLockScreen
                     val today = LocalDate.now()
+
+                    if (action == ACTION_DONE) {
+                        val kind = com.mangotini.willow.domain.ReminderKind.fromName(intent.getStringExtra(EXTRA_DONE_KIND))
+                        if (kind != null) {
+                            repo.updateReminderHistory {
+                                com.mangotini.willow.domain.ReminderHistory.markDone(it, kind, System.currentTimeMillis())
+                            }
+                        }
+                        val id = intent.getIntExtra(EXTRA_SNOOZE_NOTIFICATION, 0)
+                        if (id != 0) NotificationManagerCompat.from(context).cancel(id)
+                        return@launch
+                    }
+
+                    if (action == ACTION_SNOOZE) {
+                        val originalAction = intent.getStringExtra(EXTRA_SNOOZE_ACTION) ?: return@launch
+                        val minutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, 5)
+                        val id = intent.getIntExtra(EXTRA_SNOOZE_NOTIFICATION, 0)
+                        if (id != 0) NotificationManagerCompat.from(context).cancel(id)
+                        val alarmManager = app.getSystemService(AlarmManager::class.java)
+                        if (alarmManager != null) {
+                            val at = com.mangotini.willow.domain.SnoozeRules.snoozeMillis(System.currentTimeMillis(), minutes)
+                            val pi = pendingIntent(context, originalAction, requestCodeForAction(originalAction))
+                            runCatching { alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
+                        }
+                        return@launch
+                    }
+
                     val slot = slots(settings).firstOrNull { it.action == action }
                     val hygieneProduct = hygieneProduct(action)
 
@@ -494,6 +629,40 @@ object Reminders {
                                         NotificationText.backup(style, neutral = neutral, hideOnLockScreen = hideLock)
                                     )
                                 }
+                            }
+                            ACTION_PILL_TAKEN -> {
+                                notify(
+                                    context, CHANNEL_PILL, NOTIFICATION_PILL_TAKEN,
+                                    NotificationText.pillTaken(style, neutral = neutral, hideOnLockScreen = hideLock)
+                                )
+                            }
+                            ACTION_PACK_CHANGE -> {
+                                notify(
+                                    context, CHANNEL_PACK, NOTIFICATION_PACK_CHANGE,
+                                    NotificationText.packChange(style, neutral = neutral, hideOnLockScreen = hideLock)
+                                )
+                            }
+                            ACTION_WEEKLY -> {
+                                notify(
+                                    context, CHANNEL_WEEKLY, NOTIFICATION_WEEKLY,
+                                    NotificationText.weeklyCheckIn(style, neutral = neutral, hideOnLockScreen = hideLock)
+                                )
+                            }
+                        }
+                        val kind = when (action) {
+                            ACTION_DAILY -> com.mangotini.willow.domain.ReminderKind.DAILY_LOG
+                            ACTION_PERIOD -> com.mangotini.willow.domain.ReminderKind.PERIOD
+                            ACTION_PILL -> com.mangotini.willow.domain.ReminderKind.PILL
+                            ACTION_PILL_TAKEN -> com.mangotini.willow.domain.ReminderKind.PILL_TAKEN
+                            ACTION_PACK_CHANGE -> com.mangotini.willow.domain.ReminderKind.PACK_CHANGE
+                            ACTION_WEEKLY -> com.mangotini.willow.domain.ReminderKind.WEEKLY_CHECK_IN
+                            ACTION_APPOINTMENT -> com.mangotini.willow.domain.ReminderKind.APPOINTMENT
+                            ACTION_BACKUP -> com.mangotini.willow.domain.ReminderKind.BACKUP
+                            else -> null
+                        }
+                        if (kind != null) {
+                            repo.updateReminderHistory {
+                                com.mangotini.willow.domain.ReminderHistory.markMissed(it, kind, System.currentTimeMillis())
                             }
                         }
                     }

@@ -359,6 +359,13 @@ internal fun LazyListScope.settingsTailItems(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.settail_hc_sync_now))
                     }
+                    TextButton(
+                        onClick = { viewModel.deleteImportedHealthConnectRecords() },
+                        enabled = !hc.busy,
+                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
+                    ) {
+                        Text(stringResource(R.string.settail_hc_delete_imported), color = WillowColors.Plum)
+                    }
                 }
                 Row(
                     modifier = Modifier

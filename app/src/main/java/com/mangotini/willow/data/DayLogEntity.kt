@@ -44,7 +44,8 @@ data class DayLogEntity(
     val contraception: String = "",
     val care: String = "",
     val completeCheckIn: Boolean = false,
-    val author: String = ""
+    val author: String = "",
+    val provenance: String = ""
 )
 
 private const val SEPARATOR = "\u001F"
@@ -85,7 +86,8 @@ fun DayLog.toEntity(): DayLogEntity = DayLogEntity(
     contraception = contraception.joinToString(SEPARATOR),
     care = care.joinToString(SEPARATOR),
     completeCheckIn = completeCheckIn,
-    author = author
+    author = author,
+    provenance = com.mangotini.willow.domain.ProvenanceRules.encode(provenance)
 )
 
 fun DayLogEntity.toDomain(): DayLog = DayLog(
@@ -124,7 +126,8 @@ fun DayLogEntity.toDomain(): DayLog = DayLog(
     contraception = splitList(contraception),
     care = splitList(care),
     completeCheckIn = completeCheckIn,
-    author = author
+    author = author,
+    provenance = com.mangotini.willow.domain.ProvenanceRules.decode(provenance)
 )
 
 private const val DETAIL_SEPARATOR = "\u001E"

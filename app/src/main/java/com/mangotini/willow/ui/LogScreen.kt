@@ -73,6 +73,9 @@ import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.SymptomDetail
+import com.mangotini.willow.domain.UrgentInput
+import com.mangotini.willow.domain.UrgentRouting
+import com.mangotini.willow.text.AppStrings
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
@@ -162,6 +165,8 @@ fun LogScreen(
     // Non-favourite optional groups start collapsed in the detailed view.
     var expandedGroups by rememberSaveable(date) { mutableStateOf(arrayListOf<String>()) }
     var showMenu by remember(date) { mutableStateOf(false) }
+    var urgentInput by remember(date) { mutableStateOf(UrgentInput()) }
+    val urgent = remember(urgentInput) { UrgentRouting.evaluate(urgentInput) }
 
     var showRemoveStartDialog by remember(date) { mutableStateOf(false) }
     var showDeletePeriodDialog by remember(date) { mutableStateOf(false) }
@@ -424,6 +429,21 @@ fun LogScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (urgent.hasMatch) {
+                item {
+                    Surface(color = WillowColors.AmberSoft, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            SectionLabel(text = stringResource(R.string.urgent_banner_title), color = WillowColors.Plum)
+                            urgent.matches.forEach { match ->
+                                Text(match.title, style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink, modifier = Modifier.padding(top = 6.dp))
+                                Text(match.advice, style = MaterialTheme.typography.bodyMedium, color = WillowColors.Ink, modifier = Modifier.padding(top = 2.dp))
+                                Text(stringResource(R.string.urgent_source_line, match.sourceName), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 2.dp))
+                            }
+                            Text(urgent.caveat, style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 8.dp))
+                        }
+                    }
+                }
+            }
             if (isFuture && existing?.isPeriodDay != true) {
                 item {
                     WillowCard(containerColor = WillowColors.AmberSoft) {
@@ -531,6 +551,50 @@ fun LogScreen(
                         complete = completeCheckIn,
                         onToggle = { checked -> completeCheckIn = checked }
                     )
+                }
+                item {
+                    WillowCard {
+                        SectionLabel(text = stringResource(R.string.urgent_check_title), color = WillowColors.Plum)
+                        Text(stringResource(R.string.urgent_check_hint), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 4.dp))
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            UrgentFlagChip(R.string.urgent_flag_heavy, urgentInput.veryHeavyBleeding) { urgentInput = urgentInput.copy(veryHeavyBleeding = it) }
+                            UrgentFlagChip(R.string.urgent_flag_dizzy, urgentInput.dizziness) { urgentInput = urgentInput.copy(dizziness = it) }
+                            UrgentFlagChip(R.string.urgent_flag_chest, urgentInput.chestPain) { urgentInput = urgentInput.copy(chestPain = it) }
+                            UrgentFlagChip(R.string.urgent_flag_breath, urgentInput.breathlessness) { urgentInput = urgentInput.copy(breathlessness = it) }
+                            UrgentFlagChip(R.string.urgent_flag_preg, urgentInput.possiblePregnancy) { urgentInput = urgentInput.copy(possiblePregnancy = it) }
+                            UrgentFlagChip(R.string.urgent_flag_preg_bleed, urgentInput.pregnancyBleedingOrPain) { urgentInput = urgentInput.copy(pregnancyBleedingOrPain = it) }
+                            UrgentFlagChip(R.string.urgent_flag_faint, urgentInput.fainting) { urgentInput = urgentInput.copy(fainting = it) }
+                            UrgentFlagChip(R.string.urgent_flag_shoulder, urgentInput.shoulderPain) { urgentInput = urgentInput.copy(shoulderPain = it) }
+                            UrgentFlagChip(R.string.urgent_flag_severe, urgentInput.suddenSeverePain) { urgentInput = urgentInput.copy(suddenSeverePain = it) }
+                            UrgentFlagChip(R.string.urgent_flag_self_harm, urgentInput.selfHarmThoughts) { urgentInput = urgentInput.copy(selfHarmThoughts = it) }
+                        }
+                        Text(UrgentRouting.noMatchNote(), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 10.dp))
+                    }
+                }
+                existing?.provenance?.takeIf { it.isNotEmpty() }?.let { provenance ->
+                    item {
+                        WillowCard {
+                            SectionLabel(text = stringResource(R.string.prov_title), color = WillowColors.Plum)
+                            provenance.forEach { (field, p) ->
+                                val importedTime = java.time.Instant.ofEpochMilli(p.importedAtMillis)
+                                    .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
+                                Text(
+                                    text = com.mangotini.willow.domain.ProvenanceRules.describe(
+                                        fieldLabel = provenanceFieldLabel(field),
+                                        provenance = p,
+                                        importedTime = DateMath.formatShort(importedTime.toLocalDate()) + " " + DateMath.formatTime(importedTime.hour * 60 + importedTime.minute)
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = WillowColors.Ink,
+                                    modifier = Modifier.padding(top = 6.dp)
+                                )
+                            }
+                        }
+                    }
                 }
                 item { PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
                 item {
@@ -1654,4 +1718,22 @@ private fun MenopauseSignsCard(signs: Set<String>, onToggle: (String) -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun UrgentFlagChip(labelRes: Int, selected: Boolean, onChange: (Boolean) -> Unit) {
+    ChoiceChip(label = stringResource(labelRes), selected = selected, onClick = { onChange(!selected) })
+}
+
+private fun provenanceFieldLabel(field: String): String = when (field) {
+    "flow" -> AppStrings.get(R.string.prov_field_flow)
+    "discharge" -> AppStrings.get(R.string.prov_field_discharge)
+    "ovulationTest" -> AppStrings.get(R.string.prov_field_ovulation)
+    "sex" -> AppStrings.get(R.string.prov_field_sex)
+    "temperatureC" -> AppStrings.get(R.string.prov_field_temperature)
+    "weightKg" -> AppStrings.get(R.string.prov_field_weight)
+    "waterMl" -> AppStrings.get(R.string.prov_field_water)
+    "sleepHours" -> AppStrings.get(R.string.prov_field_sleep)
+    "exerciseMinutes" -> AppStrings.get(R.string.prov_field_exercise)
+    else -> field
 }

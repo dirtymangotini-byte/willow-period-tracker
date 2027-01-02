@@ -14,7 +14,10 @@ data class NotificationContent(
     val showOnLockScreen: Boolean,
     /** Optional button that opens a source link, used by the tampon safety line. */
     val linkUrl: String? = null,
-    val linkLabel: String? = null
+    val linkLabel: String? = null,
+    /** Text shown on the lock screen. Never names a health term. */
+    val lockTitle: String = AppStrings.get(R.string.notif_lock_title),
+    val lockText: String = AppStrings.get(R.string.notif_lock_text)
 )
 
 /**
@@ -109,6 +112,48 @@ object NotificationText {
                 title = AppStrings.get(R.string.notif_pill_title),
                 text = AppStrings.get(R.string.notif_pill_text),
                 showOnLockScreen = true
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
+
+    /** "Pill taken?" check-in. The lock screen never names a health term. */
+    fun pillTaken(style: NotificationStyle, neutral: Boolean = false, hideOnLockScreen: Boolean = false): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_pill_taken_title),
+                text = AppStrings.get(R.string.notif_pill_taken_text),
+                showOnLockScreen = false
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
+
+    /** Pack change reminder. The lock screen never names a health term. */
+    fun packChange(style: NotificationStyle, neutral: Boolean = false, hideOnLockScreen: Boolean = false): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_pack_change_title),
+                text = AppStrings.get(R.string.notif_pack_change_text),
+                showOnLockScreen = false
+            )
+        }
+        return discreet(content, neutral, hideOnLockScreen)
+    }
+
+    /** Weekly check-in reminder. The lock screen never names a health term. */
+    fun weeklyCheckIn(style: NotificationStyle, neutral: Boolean = false, hideOnLockScreen: Boolean = false): NotificationContent {
+        val content = when (style) {
+            NotificationStyle.HIDDEN -> hidden()
+            NotificationStyle.GENERIC -> generic()
+            NotificationStyle.FULL -> NotificationContent(
+                title = AppStrings.get(R.string.notif_weekly_title),
+                text = AppStrings.get(R.string.notif_weekly_text),
+                showOnLockScreen = false
             )
         }
         return discreet(content, neutral, hideOnLockScreen)

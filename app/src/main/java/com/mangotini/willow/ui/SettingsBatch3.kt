@@ -326,11 +326,15 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
     // Which time is being edited: "period", "daily", "pill", "appointment", "backup", "quietStart", "quietEnd".
     var timeTarget by remember { mutableStateOf<String?>(null) }
     val anyOn = settings.periodEnabled || settings.dailyLogEnabled || settings.pillEnabled ||
+        settings.pillTakenEnabled || settings.packChangeEnabled || settings.weeklyCheckInEnabled ||
         settings.appointmentEnabled || settings.backupEnabled
     val enabledCount = listOf(
         settings.periodEnabled,
         settings.dailyLogEnabled,
         settings.pillEnabled,
+        settings.pillTakenEnabled,
+        settings.packChangeEnabled,
+        settings.weeklyCheckInEnabled,
         settings.appointmentEnabled,
         settings.backupEnabled
     ).count { it }
@@ -446,6 +450,55 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
 
         SettingDivider()
 
+        // ------------------------------------------------ Quick presets and more reminder kinds
+        Text(
+            text = stringResource(R.string.reminder_preset_label),
+            style = MaterialTheme.typography.titleSmall,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            com.mangotini.willow.domain.ReminderPreset.entries.forEach { preset ->
+                ChoiceChip(label = preset.label, selected = false, onClick = { viewModel.applyReminderPreset(preset) })
+            }
+        }
+        ReminderRow(
+            title = stringResource(R.string.reminder_pill_taken_title),
+            subtitle = stringResource(R.string.reminder_pill_taken_sub),
+            checked = settings.pillTakenEnabled,
+            onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(pillTakenEnabled = it) } },
+            minutes = settings.pillTakenMinutes,
+            onTimeClick = { timeTarget = "pillTaken" },
+            days = settings.pillTakenDays,
+            onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(pillTakenDays = days) } }
+        )
+        ReminderRow(
+            title = stringResource(R.string.reminder_pack_title),
+            subtitle = stringResource(R.string.reminder_pack_sub),
+            checked = settings.packChangeEnabled,
+            onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(packChangeEnabled = it) } },
+            minutes = settings.packChangeMinutes,
+            onTimeClick = { timeTarget = "packChange" },
+            days = settings.packChangeDays,
+            onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(packChangeDays = days) } }
+        )
+        ReminderRow(
+            title = stringResource(R.string.reminder_weekly_title),
+            subtitle = stringResource(R.string.reminder_weekly_sub),
+            checked = settings.weeklyCheckInEnabled,
+            onCheckedChange = { viewModel.updateReminderSettings { current -> current.copy(weeklyCheckInEnabled = it) } },
+            minutes = settings.weeklyCheckInMinutes,
+            onTimeClick = { timeTarget = "weekly" },
+            days = settings.weeklyCheckInDays,
+            onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(weeklyCheckInDays = days) } }
+        )
+
+        SettingDivider()
+
         // ------------------------------------------------ Appointment
         ReminderRow(
             title = stringResource(R.string.reminder_appointment_title),
@@ -518,6 +571,9 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             "period" -> settings.periodMinutes
             "daily" -> settings.dailyLogMinutes
             "pill" -> settings.pillMinutes
+            "pillTaken" -> settings.pillTakenMinutes
+            "packChange" -> settings.packChangeMinutes
+            "weekly" -> settings.weeklyCheckInMinutes
             "appointment" -> settings.appointmentMinutes
             "backup" -> settings.backupMinutes
             "quietStart" -> settings.quietStartMinutes
@@ -527,6 +583,9 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             "period" -> R.string.reminder_time_period
             "daily" -> R.string.reminder_time_daily
             "pill" -> R.string.reminder_time_pill
+            "pillTaken" -> R.string.reminder_time_pill_taken
+            "packChange" -> R.string.reminder_time_pack
+            "weekly" -> R.string.reminder_time_weekly
             "appointment" -> R.string.reminder_time_appointment
             "backup" -> R.string.reminder_time_backup
             "quietStart" -> R.string.reminder_time_quiet_start
@@ -542,6 +601,9 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
                         "period" -> current.copy(periodMinutes = minutes)
                         "daily" -> current.copy(dailyLogMinutes = minutes)
                         "pill" -> current.copy(pillMinutes = minutes)
+                        "pillTaken" -> current.copy(pillTakenMinutes = minutes)
+                        "packChange" -> current.copy(packChangeMinutes = minutes)
+                        "weekly" -> current.copy(weeklyCheckInMinutes = minutes)
                         "appointment" -> current.copy(appointmentMinutes = minutes)
                         "backup" -> current.copy(backupMinutes = minutes)
                         "quietStart" -> current.copy(quietStartMinutes = minutes)
