@@ -305,7 +305,8 @@ class AppFlowTest {
         // ------------------------------------------------------------ Past period and earlier calendar month
         // Log a period two months back, then move the calendar to that month and find its marks.
         val today = LocalDate.now()
-        val pastStart = today.minusMonths(2).withDayOfMonth(10)
+        // Keep the past month in the same calendar year so the year view can find it in January and February.
+        val pastStart = if (today.monthValue >= 3) today.minusMonths(2).withDayOfMonth(10) else java.time.LocalDate.of(today.year, 1, 1)
         val pastMonthName = pastStart.format(DateTimeFormatter.ofPattern("MMMM", Locale.US))
         tapText("Log past period")
         waitForText("Log a past period")
