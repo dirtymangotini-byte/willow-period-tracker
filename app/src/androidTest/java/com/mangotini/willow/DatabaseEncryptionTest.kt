@@ -167,10 +167,10 @@ class DatabaseEncryptionTest {
             assertEquals("Encrypted copy must keep both rows", 2, count)
         }
 
-        // Opening through the encrypted builder runs 3→4→5.
+        // Opening through the encrypted builder runs 3→4→5→6.
         val db = WillowDatabase.buildEncrypted(context, passphrase)
         val rawDb = db.openHelper.readableDatabase
-        assertEquals("Migrated database must report schema version 5", 5, rawDb.version)
+        assertEquals("Migrated database must report schema version 6", 6, rawDb.version)
         val rawCount = rawDb.query("SELECT COUNT(*) FROM day_logs").use { cursor ->
             cursor.moveToFirst()
             cursor.getInt(0)

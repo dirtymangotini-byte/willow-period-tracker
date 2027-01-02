@@ -330,6 +330,16 @@ class AppFlowTest {
         shot("12a-calendar-current-month")
         rule.onNodeWithTag("calendar_view_year").performClick()
         rule.waitForIdle()
+        // The year card holds all 12 months in one tall card, so scroll it with swipes until the
+        // past month label is on screen.
+        var sawPastLabel = rule.onAllNodesWithText(pastMonthLabel, ignoreCase = true).fetchSemanticsNodes().isNotEmpty()
+        var swipes = 0
+        while (!sawPastLabel && swipes < 8) {
+            rule.onNodeWithTag("calendar_year_list").performTouchInput { swipeUp() }
+            rule.waitForIdle()
+            sawPastLabel = rule.onAllNodesWithText(pastMonthLabel, ignoreCase = true).fetchSemanticsNodes().isNotEmpty()
+            swipes++
+        }
         waitForText(pastMonthLabel)
         shot("12b-calendar-year-view")
         rule.onNodeWithTag("calendar_year_month_${YearMonth.from(pastStart)}")
