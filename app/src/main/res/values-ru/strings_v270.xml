@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Базовое среднее %1$s °C · порог %2$s °C (рост 0,2 °C). Показания — ваши записанные температуры.</string>
+    <string name="partner_share_title">Карточка для партнёра</string>
+    <string name="partner_share_preview">Предпросмотр</string>
+    <string name="partner_share_include_symptoms">Включить симптомы</string>
+    <string name="partner_share_include_intimacy">Включить близость</string>
+    <string name="partner_share_include_notes">Включить заметки</string>
+    <string name="partner_share_passphrase">Пароль (необязательно)</string>
+    <string name="partner_share_generate">Создать и поделиться</string>
+    <string name="partner_share_disable">Отключить карточку для партнёра</string>
+    <string name="partner_share_limits">Ограничения: включается только то, что вы отметите. Карточка — оценка, не контрацепция. Без пароля не защищена.</string>
+    <string name="partner_share_no_passphrase_note">Без пароля карточка не защищена.</string>
+    <string name="partner_share_disabled_note">Карточка для партнёра отключена.</string>
+</resources>

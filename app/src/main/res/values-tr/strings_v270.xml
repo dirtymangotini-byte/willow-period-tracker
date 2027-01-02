@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Temel ortalama %1$s °C · eşik %2$s °C (0,2 °C artış). Okumalar kaydettiğiniz sıcaklıklardır.</string>
+    <string name="partner_share_title">Partner paylaşım kartı</string>
+    <string name="partner_share_preview">Önizleme</string>
+    <string name="partner_share_include_symptoms">Belirtileri dahil et</string>
+    <string name="partner_share_include_intimacy">Yakınlığı dahil et</string>
+    <string name="partner_share_include_notes">Notları dahil et</string>
+    <string name="partner_share_passphrase">Parola (isteğe bağlı)</string>
+    <string name="partner_share_generate">Oluştur ve paylaş</string>
+    <string name="partner_share_disable">Partner paylaşım kartını kapat</string>
+    <string name="partner_share_limits">Sınırlar: yalnızca işaretledikleriniz dahil edilir. Kart bir tahmindir, doğum kontrolü değildir. Parola olmadan korunmaz.</string>
+    <string name="partner_share_no_passphrase_note">Parola olmadan kart korunmaz.</string>
+    <string name="partner_share_disabled_note">Partner paylaşım kartı kapalı.</string>
+</resources>

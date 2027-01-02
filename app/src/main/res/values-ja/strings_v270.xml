@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">ベースライン平均 %1$s °C · 閾値 %2$s °C (0,2 °C の上昇)。読み取り値は記録した体温です。</string>
+    <string name="partner_share_title">パートナー共有カード</string>
+    <string name="partner_share_preview">プレビュー</string>
+    <string name="partner_share_include_symptoms">症状を含める</string>
+    <string name="partner_share_include_intimacy">親密さを含める</string>
+    <string name="partner_share_include_notes">メモを含める</string>
+    <string name="partner_share_passphrase">パスフレーズ (任意)</string>
+    <string name="partner_share_generate">生成して共有</string>
+    <string name="partner_share_disable">パートナー共有カードをオフにする</string>
+    <string name="partner_share_limits">制限: チェックした項目のみ含まれます。カードは推定値であり、避妊ではありません。パスフレーズなしでは保護されません。</string>
+    <string name="partner_share_no_passphrase_note">パスフレーズなしではカードは保護されません。</string>
+    <string name="partner_share_disabled_note">パートナー共有カードはオフになっています。</string>
+</resources>

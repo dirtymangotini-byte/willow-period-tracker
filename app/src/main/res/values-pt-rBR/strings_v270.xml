@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Média de base %1$s °C · limiar %2$s °C (aumento de 0,2 °C). As leituras são suas temperaturas registradas.</string>
+    <string name="partner_share_title">Cartão de partilha com parceiro</string>
+    <string name="partner_share_preview">Pré-visualização</string>
+    <string name="partner_share_include_symptoms">Incluir sintomas</string>
+    <string name="partner_share_include_intimacy">Incluir intimidade</string>
+    <string name="partner_share_include_notes">Incluir notas</string>
+    <string name="partner_share_passphrase">Frase secreta (opcional)</string>
+    <string name="partner_share_generate">Gerar e partilhar</string>
+    <string name="partner_share_disable">Desativar cartão de partilha com parceiro</string>
+    <string name="partner_share_limits">Limites: apenas o que você marcar é incluído. O cartão é uma estimativa, não contracepção. Sem frase secreta não está protegido.</string>
+    <string name="partner_share_no_passphrase_note">Sem frase secreta o cartão não está protegido.</string>
+    <string name="partner_share_disabled_note">O cartão de partilha com parceiro está desativado.</string>
+</resources>
