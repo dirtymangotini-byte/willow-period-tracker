@@ -13,7 +13,8 @@ jobs:
       - name: Apply patch
         run: |
           set -e
-          if [ ! -f .github/patches/v2.6.0.patch ]; then
+          cat .github/patches/v2.6.0.patch.c* > .github/patches/v2.6.0.patch
+          if [ ! -s .github/patches/v2.6.0.patch ]; then
             echo "No patch present; nothing to do."
             exit 0
           fi
@@ -21,7 +22,7 @@ jobs:
           git config user.email "willow@local"
           git apply --check .github/patches/v2.6.0.patch
           git apply .github/patches/v2.6.0.patch
-          rm -f .github/patches/v2.6.0.patch
+          rm -f .github/patches/v2.6.0.patch .github/patches/v2.6.0.patch.c*
           git add -A
           git commit -m "Ship v2.6.0: APK size, accessibility, docs, updater ABI selection"
           git push origin HEAD:main
