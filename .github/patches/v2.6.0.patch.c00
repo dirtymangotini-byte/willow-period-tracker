@@ -1,0 +1,67 @@
+diff --git a/app/src/main/java/com/mangotini/willow/MainViewModel.kt b/app/src/main/java/com/mangotini/willow/MainViewModel.kt
+index fae97c0..c7b5624 100644
+--- a/app/src/main/java/com/mangotini/willow/MainViewModel.kt
++++ b/app/src/main/java/com/mangotini/willow/MainViewModel.kt
+@@ -1518,6 +1518,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+         }
+     }
+ 
++    /** Shares local logs with Health Connect and brings in records that are already there. */
++    fun syncHealthConnect() {
++        viewModelScope.launch {
++            healthFlow.update { it.copy(busy = true, message = null) }
++            val granted = health.grantedPermissions()
++            if (!granted.containsAll(HealthConnectManager.permissions)) {
++                refreshHealthConnect(enabled = true)
++                healthFlow.update {
++                    it.copy(
++                        busy = false,
++                        message = AppStrings.get(R.string.vm_hc_needs_permission)
++                    )
++                }
++                return@launch
++            }
++            val message = runHealthConnectSync()
++            healthFlow.update { it.copy(busy = false, connected = true, message = message) }
++        }
++    }
++
+     /** Turns Health Connect sync off and removes Willow's access. Local data stays in Willow. */
+     fun disableHealthConnect() {
+         viewModelScope.launch {
+diff --git a/app/src/main/java/com/mangotini/willow/ui/LogScreen.kt b/app/src/main/java/com/mangotini/willow/ui/LogScreen.kt
+index b8717d9..aa15d3a 100644
+--- a/app/src/main/java/com/mangotini/willow/ui/LogScreen.kt
++++ b/app/src/main/java/com/mangotini/willow/ui/LogScreen.kt
+@@ -575,28 +575,12 @@ fun LogScreen(
+                         Text(UrgentRouting.noMatchNote(), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted, modifier = Modifier.padding(top = 10.dp))
+                     }
+                 }
+-                existing?.provenance?.takeIf { it.isNotEmpty() }?.let { provenance ->
+-                    item {
+-                        WillowCard {
+-                            SectionLabel(text = stringResource(R.string.prov_title), color = WillowColors.Plum)
+-                            provenance.forEach { (field, p) ->
+-                                val importedTime = java.time.Instant.ofEpochMilli(p.importedAtMillis)
+-                                    .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
+-                                Text(
+-                                    text = com.mangotini.willow.domain.ProvenanceRules.describe(
+-                                        fieldLabel = provenanceFieldLabel(field),
+-                                        provenance = p,
+-                                        importedTime = DateMath.formatShort(importedTime.toLocalDate()) + " " + DateMath.formatTime(importedTime.hour * 60 + importedTime.minute)
+-                                    ),
+-                                    style = MaterialTheme.typography.bodySmall,
+-                                    color = WillowColors.Ink,
+-                                    modifier = Modifier.padding(top = 6.dp)
+-                                )
+-                            }
+-                        }
++                item {
++                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
++                        PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level })
++                        ProvenanceCaption("flow", existing?.provenance)
+                     }
+                 }
+-                item { PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                 item {
+            

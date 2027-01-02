@@ -1,0 +1,80 @@
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 21d403c..1743c16 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Простой режим</string>
+     <string name="settings_simple_note">Размер текста следует настройке шрифта вашего телефона в обоих режимах, вплоть до самого крупного.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Помощь и диагностика</string>
+     <string name="settings_help_title">Помощь и диагностика</string>
+     <string name="settings_help_note">В разделе «Помощь» есть ответы на частые вопросы без интернета. «Диагностика» показывает данные приложения и короткий журнал ошибок, который хранится только на этом телефоне.</string>
+@@ -495,6 +497,7 @@
+     <string name="rem_kind_weekly">Еженедельный заезд</string>
+     <string name="rem_kind_appointment">Назначение</string>
+     <string name="rem_kind_backup">Резервное копирование</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Отложить на 5 минут</string>
+     <string name="snooze_15m">Отложить на 15 минут</string>
+     <string name="snooze_30m">Отложить на 30 мин.</string>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index c1eda86..fdacbd4 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Basit mod</string>
+     <string name="settings_simple_note">Yazı boyutları her iki modda da telefonunuzun yazı tipi boyutu ayarına uyar, en büyük boyuta kadar.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Yardım ve tanılar</string>
+     <string name="settings_help_title">Yardım ve tanılar</string>
+     <string name="settings_help_note">Yardım, sık sorulan soruları çevrimdışı yanıtlar. Tanılar uygulama bilgilerini ve yalnızca bu telefonda tutulan kısa bir hata günlüğünü gösterir.</string>
+@@ -487,6 +489,7 @@
+     <string name="rem_kind_weekly">Haftalık giriş</string>
+     <string name="rem_kind_appointment">Randevu</string>
+     <string name="rem_kind_backup">Yedekleme</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">5 dakika ertele</string>
+     <string name="snooze_15m">15 dakika ertele</string>
+     <string name="snooze_30m">30 dakika ertele</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index 17bebfd..b975a00 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">简洁模式</string>
+     <string name="settings_simple_note">两种模式下文字大小都跟随手机的字体大小设置，最大可到最大字号。</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">帮助与诊断</string>
+     <string name="settings_help_title">帮助与诊断</string>
+     <string name="settings_help_note">帮助可离线回答常见问题。诊断显示应用信息和仅保存在这部手机上的简短错误日志。</string>
+@@ -483,6 +485,7 @@
+     <string name="rem_kind_weekly">每周签到</string>
+     <string name="rem_kind_appointment">预约</string>
+     <string name="rem_kind_backup">备份</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">贪睡 5 分钟</string>
+     <string name="snooze_15m">贪睡 15 分钟</string>
+     <string name="snooze_30m">贪睡 30 分钟</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 4d1b431..c8f1f0e 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Simple mode</string>
+     <string name="settings_simple_note">Text sizes follow your phone\'s font size setting in both modes, up to the largest size.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Help and diagnostics</string>
+     <string name="settings_help_title">Help and diagnostics</string>
+     <string name="settings_help_note">Help answers common questions offline. Diagnostics shows app facts and a short error log kept on this phone only.</string>
+@@ -624,6 +626,7 @@
+     <string name="rem_kind_weekly">Weekly check-in</string>
+     <string name="rem_kind_appointment">Appointment</string>
+     <string name="rem_kind_backup">Backup</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Snooze 5 min</string>
+     <string name="snooze_15m">Snooze 15 min</string>
+     <string name="snooze_30m">Snooze 30 min</string>

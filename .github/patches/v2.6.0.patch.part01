@@ -1,0 +1,123 @@
+period" 
++            "period" -> R.string.reminder_time_period
+             "daily" -> R.string.reminder_time_daily
+             "pill" -> R.string.reminder_time_pill
+             "pillTaken" -> R.string.reminder_time_pill_taken
+@@ -672,7 +672,7 @@ private val DAY_LABELS: List<DayLabel> = listOf(
+     DayLabel(DayOfWeek.SUNDAY, R.string.reminder_day_sun)
+ )
+ 
+-@OptIn(ExperimentalMaterial3Api::class)
++@OptIn(ExperimentalLayoutApi::class)
+ @Composable
+ private fun ReminderRow(
+     title: String,
+@@ -709,7 +709,7 @@ private fun ReminderRow(
+                 onClick = onTimeClick,
+                 shape = CircleShape,
+                 modifier = Modifier.height(48.dp)
+-            ) { Text(stringResource(R.string.reminder_time_button, DatcMath.formatTime(minutes))) }
++            ) { Text(stringResource(R.string.reminder_time_button, DateMath.formatTime(minutes))) }
+             Spacer(modifier = Modifier.width(8.dp))
+             Text(
+                 text = when {
+diff --git a/app/src/main/java/com/mangotini/willow/updates/UpdateManager.kt b/app/src/main/java/com/mangotini/willow/updates/UpdateManager.kt
+index 3989626..e44d8cc 100644
+--- a/app/src/main/java/com/mangotini/willow/updates/UpdateManager.kt
++++ b/app/src/main/java/com/mangotini/willow/updates/UpdateManager.kt
+@@ -219,7 +219,7 @@ class UpdateManager(context: Context) {
+             ErrorLog.record(appContext, "Update installer blocked: SecurityException")
+             UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
+         } catch (t: Throwable) {
+-            ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
++            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
+             UpdateResult.Error(AppStrings.get(R.string.update_installer_failed))
+         }
+     }
+@@ -285,4 +285,4 @@ class UpdateManager(context: Context) {
+         }
+         return out
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
+index b4195b5..14e3d0a 100644
+--- a/app/src/main/res/values-ar/strings.xml
++++ b/app/src/main/res/values-ar/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">الوضع البسيط</string>
+     <string name="settings_simple_note">يتبع حجم النص إعداد حجم الخط في هاتفك في الوضعين، حتى أكبر حجم.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">المساعدة والتشخيص</string>
+     <string name="settings_help_title">المساعدة والتشخيص</string>
+     <string name="settings_help_note">تجيب المساعدة على الأسئلة الشائعة دون اتصال. يعرض التشخيص معلومات التطبيق وسجل أخطاء قصيرًا يبقى على هذا الهاتف فقط.</string>
+@@ -512,6 +514,7 @@
+     <string name="rem_kind_weekly">تسجيل الوصول الأسبوعي</string>
+     <string name="rem_kind_appointment">موعد</string>
+     <string name="rem_kind_backup">النسخ الاحتياطي</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">غفوة 5 دقائق</string>
+     <string name="snooze_15m">غفوة 15 دقيقة</string>
+     <string name="snooze_30m">غفوة 30 دقيقة</string>
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index c4345d9..43be5fe 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Einfacher Modus</string>
+     <string name="settings_simple_note">Die Textgröße folgt in beiden Modi der Schriftgröße deines Telefons, bis zur größten Stufe.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Hilfe und Diagnose</string>
+     <string name="settings_help_title">Hilfe und Diagnose</string>
+     <string name="settings_help_note">Die Hilfe beantwortet häufige Fragen offline. Die Diagnose zeigt App-Fakten und ein kurzes Fehlerprotokoll, das nur auf diesem Telefon gespeichert wird.</string>
+@@ -487,6 +489,7 @@
+     <string name="rem_kind_weekly">Wöchentlicher Check-in</string>
+     <string name="rem_kind_appointment">Termin</string>
+     <string name="rem_kind_backup">Sicherung</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">5 Min. Schlummern</string>
+     <string name="snooze_15m">15 Min. Schlummern</string>
+     <string name="snooze_30m">30 Min. schlafen</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index bdfc7e9..19628aa 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Modo sencillo</string>
+     <string name="settings_simple_note">El tamaño del texto sigue el ajuste de fuente de tu teléfono en ambos modos, hasta el tamaño más grande.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Ayuda y diagnóstico</string>
+     <string name="settings_help_title">Ayuda y diagnóstico</string>
+     <string name="settings_help_note">La ayuda responde preguntas frecuentes sin conexión. El diagnóstico muestra datos de la app y un registro breve de errores que solo se guarda en este teléfono.</string>
+@@ -491,6 +493,7 @@
+     <string name="rem_kind_weekly">Registro semanal</string>
+     <string name="rem_kind_appointment">Cita</string>
+     <string name="rem_kind_backup">Copia de seguridad</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Dormir 5 min</string>
+     <string name="snooze_15m">Dormir 15 min</string>
+     <string name="snooze_30m">Dormir 30 min</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 0d5d3b3..b8c635b 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -53,6 +53,8 @@
+     <string name="settings_simple_title">Mode simple</string>
+     <string name="settings_simple_note">La taille du texte suit le réglage de police de votre téléphone dans les deux modes, jusqu’à la taille maximale.</string>
++    <string name="settings_reduced_motion_title">Reduced motion</string>
++    <string name="settings_reduced_motion_desc">Less movement</string>
+     <string name="settings_help_label">Aide et diagnostic</string>
+     <string name="settings_help_title">Aide et diagnostic</string>
+     <string name="settings_help_note">L’aide répond hors ligne aux questions courantes. Le diagnostic affiche des informations sur l’application et un court journal d’erreurs conservé uniquement sur ce téléphone.</string>
+@@ -491,6 +493,7 @@
+     <string name="rem_kind_weekly">Enregistrement hebdomadaire</string>
+     <string name="rem_kind_appointment">Rendez-vous</string>
+     <string name="rem_kind_backup">Sauvegarde</string>
++    <string name="reminder_history_title">Reminder outcomes</string>
+     <string name="snooze_5m">Répéter 5 minutes</string>
+     <string name="snooze_15m">Répéter 15 minutes</string>
+     <string name="snooze_30m">Répéter 30 minutes</string>
