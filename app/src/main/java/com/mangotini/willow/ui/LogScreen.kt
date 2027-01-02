@@ -96,7 +96,8 @@ fun LogScreen(
     onSavePregnantRange: (PregnantRange?, LocalDate, LocalDate?) -> Unit = { _, _, _ -> },
     onRemovePregnantRange: (PregnantRange) -> Unit = {},
     onManageCustomSymptoms: () -> Unit = {},
-    onManageCustomMoods: () -> Unit = {}
+    onManageCustomMoods: () -> Unit = {},
+    focus: String? = null
 ) {
     val prediction = state.prediction ?: return
     val today = prediction.today
@@ -118,7 +119,7 @@ fun LogScreen(
     }
 
     // The log opens as a quick view. The detailed view holds the extra fields.
-    var detailed by remember(date) { mutableStateOf(false) }
+    var detailed by remember(date, focus) { mutableStateOf(focus != null && focus != "period") }
     var flow by remember(date) { mutableStateOf(existing?.flow) }
     var lastPeriodFlow by remember(date) {
         mutableStateOf(existing?.flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM)

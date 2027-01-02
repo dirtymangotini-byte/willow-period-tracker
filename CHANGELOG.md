@@ -2,6 +2,15 @@
 
 Willow Period Tracker changes, newest first.
 
+## 2.4.0
+
+- Perimenopause mode adds a 28-day tracking-burden snapshot across five symptom domains (hot flushes, sleep, mood, cycle and body), a six-window trend, plain observations with no stage or prediction, and a relief notebook.
+- Pregnancy dating now offers a method picker: clinician EDD (borrowed), last period plus 280 days, conception plus 266, IVF day-3 plus 263 and IVF day-5 plus 261 (all provisional). Each week has one original line in 12 languages and its own week guide.
+- Leaving pregnancy mode is loss-safe: it keeps every date, asks no questions and plainly switches the mode. Contraception and medication plans record start, stop, days on and off, renewal interval and dose outcomes (taken, late, missed, next-day).
+- A dated plan can be shown for any past day, and plans appear in the clinic summary and PDF report with dose counts. Onboarding adds an age gate, regularity, contraception method, conditions with prefer not to say, and baseline symptoms that feed the cycle context.
+- Today adds three quick actions (How I feel, Period, Intimacy) beside the single main Log today button. Two people can share one phone and switch between their logs, and a short transfer code merges logs both ways with the original author kept.
+- New rules and date calculations are covered by unit tests: perimenopause observations and burden, all five pregnancy dating offsets, plan schedules and renewal, onboarding context mapping, and transfer merge and code round trips.
+
 ## 2.3.0
 
 - The log now holds 32 symptoms (each with optional severity and an optional limited-my-routine flag), 14 moods, 9 discharge states in every mode, 12 intimacy events including drive levels, and period clots.

@@ -50,7 +50,9 @@ fun PregnancyCard(
     profile: UserProfile,
     prediction: CyclePrediction,
     logs: List<DayLog>,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenPregnancy: () -> Unit = onOpenSettings,
+    onOpenWeekGuide: () -> Unit = onOpenSettings
 ) {
     val today = prediction.today
     // Use the saved due date, or work one out from the last logged period start.
@@ -94,7 +96,7 @@ fun PregnancyCard(
                 trackColor = Color.White
             )
             Text(
-                text = progress.weekNote,
+                text = com.mangotini.willow.text.AppStrings.get(com.mangotini.willow.R.string.preg_current_week_line, progress.week, com.mangotini.willow.domain.PregnancyWeeks.lineFor(progress.week)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = WillowColors.Ink,
                 modifier = Modifier.padding(top = 10.dp)
@@ -149,9 +151,21 @@ fun PregnancyCard(
                 )
             }
             Button(
-                onClick = onOpenSettings,
+                onClick = onOpenPregnancy,
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(48.dp)
+            ) {
+                Text(com.mangotini.willow.text.AppStrings.get(com.mangotini.willow.R.string.preg_details_open))
+            }
+            androidx.compose.material3.TextButton(
+                onClick = onOpenWeekGuide,
+                modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
+            ) {
+                Text(com.mangotini.willow.text.AppStrings.get(com.mangotini.willow.R.string.preg_week_guide_open))
+            }
+            androidx.compose.material3.TextButton(
+                onClick = onOpenSettings,
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.action_open_settings))
             }

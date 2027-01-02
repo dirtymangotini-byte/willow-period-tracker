@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -54,6 +56,12 @@ import com.mangotini.willow.domain.CyclePredictor
 import com.mangotini.willow.domain.CycleProfile
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.Goal
+import com.mangotini.willow.domain.CycleRegularity
+import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.domain.OnboardingAnswers
+import com.mangotini.willow.domain.OnboardingCondition
+import com.mangotini.willow.domain.OnboardingContraception
+import com.mangotini.willow.ui.components.ChoiceChip
 import com.mangotini.willow.ui.components.LogoMark
 import com.mangotini.willow.ui.components.PickerCalendar
 import com.mangotini.willow.ui.components.SectionLabel
@@ -63,16 +71,24 @@ import com.mangotini.willow.ui.theme.WillowColors
 import java.time.LocalDate
 import java.time.YearMonth
 
-private const val PAGE_COUNT = 4
+private const val PAGE_COUNT = 7
 
 @Composable
-fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
+fun OnboardingScreen(
+    onFinish: (Goal, LocalDate, Int, Int) -> Unit,
+    onFinishWithAnswers: ((OnboardingAnswers) -> Unit)? = null
+) {
     val today = remember { LocalDate.now() }
     var page by rememberSaveable { mutableStateOf(0) }
     var goalName by rememberSaveable { mutableStateOf(Goal.TRACK_CYCLE.name) }
     var lastStartText by rememberSaveable { mutableStateOf(today.minusDays(9).toString()) }
     var cycleLength by rememberSaveable { mutableStateOf(28) }
     var periodLength by rememberSaveable { mutableStateOf(5) }
+    var ageConfirmed by rememberSaveable { mutableStateOf(false) }
+    var regularityName by rememberSaveable { mutableStateOf(CycleRegularity.UNSURE.name) }
+    var contraceptionName by rememberSaveable { mutableStateOf(OnboardingContraception.PREFER_NOT_TO_SAY.name) }
+    var conditionIds by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var baselineIds by rememberSaveable { mutableStateOf(listOf<String>()) }
     var pickerMonthText by rememberSaveable {
         mutableStateOf(YearMonth.from(LocalDate.parse(lastStartText)).toString())
     }
@@ -137,20 +153,37 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
 
             Box(modifier = Modifier.weight(1f)) {
                 when (page) {
-                    0 -> GoalPage(goal = goal, onGoal = { goalName = it.name })
-                    1 -> DatePage(
+                    0 -> AgeGatePage(confirmed = ageConfirmed, onConfirm = { ageConfirmed = it })
+                    1 -> GoalPage(goal = goal, onGoal = { goalName = it.name })
+                    2 -> DatePage(
                         today = today,
                         month = pickerMonth,
                         onMonthChange = { pickerMonthText = it.toString() },
                         selected = lastStart,
                         onSelect = { lastStartText = it.toString() }
                     )
-                    2 -> LengthPage(
+                    3 -> LengthPage(
                         cycleLength = cycleLength,
                         periodLength = periodLength,
                         onCycleLength = { cycleLength = it },
                         onPeriodLength = { periodLength = it },
                         nextPeriod = preview.nextPeriodStart
+                    )
+                    4 -> AboutYouPage(
+                        regularityName = regularityName,
+                        onRegularity = { regularityName = it.name },
+                        contraceptionName = contraceptionName,
+                        onContraception = { contraceptionName = it.name },
+                        conditionIds = conditionIds,
+                        onToggleCondition = { id ->
+                            conditionIds = if (id in conditionIds) conditionIds - id else conditionIds + id
+                        }
+                    )
+                    5 -> BaselineSymptomsPage(
+                        selected = baselineIds,
+                        onToggle = { name ->
+                            baselineIds = if (name in baselineIds) baselineIds - name else baselineIds + name
+                        }
                     )
                     else -> SummaryPage(goal = goal, preview = preview, lastStart = lastStart)
                 }
@@ -158,8 +191,27 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
 
             Button(
                 onClick = {
-                    if (page < PAGE_COUNT - 1) page++ else onFinish(goal, lastStart, cycleLength, periodLength)
+                    if (page < PAGE_COUNT - 1) {
+                        page++
+                    } else if (onFinishWithAnswers != null) {
+                        onFinishWithAnswers(
+                            OnboardingAnswers(
+                                goal = goal,
+                                lastPeriodStart = lastStart,
+                                cycleLength = cycleLength,
+                                periodLength = periodLength,
+                                ageConfirmed = ageConfirmed,
+                                regularity = CycleRegularity.entries.firstOrNull { it.name == regularityName } ?: CycleRegularity.UNSURE,
+                                contraception = OnboardingContraception.fromName(contraceptionName),
+                                conditions = conditionIds.mapNotNull { id -> OnboardingCondition.entries.firstOrNull { it.id == id } }.toSet(),
+                                baselineSymptoms = baselineIds.toSet()
+                            )
+                        )
+                    } else {
+                        onFinish(goal, lastStart, cycleLength, periodLength)
+                    }
                 },
+                enabled = page != 0 || ageConfirmed,
                 shape = CircleShape,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -169,7 +221,7 @@ fun OnboardingScreen(onFinish: (Goal, LocalDate, Int, Int) -> Unit) {
                 Text(
                     when (page) {
                         0 -> stringResource(R.string.onboard_get_started)
-                        3 -> stringResource(R.string.onboard_start_using)
+                        6 -> stringResource(R.string.onboard_start_using)
                         else -> stringResource(R.string.action_continue)
                     }
                 )
@@ -474,5 +526,133 @@ private fun SummaryRow(label: String, value: String) {
             style = MaterialTheme.typography.titleSmall,
             color = WillowColors.Ink
         )
+    }
+}
+
+
+@Composable
+private fun AgeGatePage(confirmed: Boolean, onConfirm: (Boolean) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.onboard_age_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = WillowColors.Ink
+        )
+        Text(
+            text = stringResource(R.string.onboard_age_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = WillowColors.Muted
+        )
+        ChoiceChip(
+            label = stringResource(R.string.onboard_age_yes),
+            selected = confirmed,
+            onClick = { onConfirm(true) }
+        )
+        ChoiceChip(
+            label = stringResource(R.string.onboard_age_no),
+            selected = !confirmed,
+            onClick = { onConfirm(false) }
+        )
+        if (!confirmed) {
+            Text(
+                text = stringResource(R.string.onboard_age_under),
+                style = MaterialTheme.typography.bodySmall,
+                color = WillowColors.Muted
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AboutYouPage(
+    regularityName: String,
+    onRegularity: (CycleRegularity) -> Unit,
+    contraceptionName: String,
+    onContraception: (OnboardingContraception) -> Unit,
+    conditionIds: List<String>,
+    onToggleCondition: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.onboard_about_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = WillowColors.Ink
+        )
+        Text(
+            text = stringResource(R.string.onboard_about_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = WillowColors.Muted
+        )
+        SectionLabel(text = stringResource(R.string.onboard_regularity_title), color = WillowColors.Plum)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            CycleRegularity.entries.forEach { option ->
+                ChoiceChip(
+                    label = option.label,
+                    selected = regularityName == option.name,
+                    onClick = { onRegularity(option) }
+                )
+            }
+        }
+        SectionLabel(text = stringResource(R.string.onboard_contraception_title), color = WillowColors.Plum)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            OnboardingContraception.entries.forEach { option ->
+                ChoiceChip(
+                    label = option.label,
+                    selected = contraceptionName == option.name,
+                    onClick = { onContraception(option) }
+                )
+            }
+        }
+        SectionLabel(text = stringResource(R.string.onboard_conditions_title), color = WillowColors.Plum)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            OnboardingCondition.entries.forEach { option ->
+                ChoiceChip(
+                    label = option.label,
+                    selected = option.id in conditionIds,
+                    onClick = { onToggleCondition(option.id) }
+                )
+            }
+        }
+        Text(
+            text = stringResource(R.string.onboard_prefer_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BaselineSymptomsPage(selected: List<String>, onToggle: (String) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.onboard_baseline_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = WillowColors.Ink
+        )
+        Text(
+            text = stringResource(R.string.onboard_baseline_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = WillowColors.Muted
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            LogOptions.symptoms.forEach { symptom ->
+                ChoiceChip(
+                    label = symptom,
+                    selected = symptom in selected,
+                    onClick = { onToggle(symptom) }
+                )
+            }
+        }
     }
 }

@@ -14,6 +14,14 @@ import com.mangotini.willow.domain.ContraceptionKind
 import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.CycleProfile
+import com.mangotini.willow.domain.DatedPlan
+import com.mangotini.willow.domain.DatingMethod
+import com.mangotini.willow.domain.DoseOutcome
+import com.mangotini.willow.domain.OnboardingContraception
+import com.mangotini.willow.domain.Person
+import com.mangotini.willow.domain.PlanKind
+import com.mangotini.willow.domain.ReliefEntry
+import com.mangotini.willow.domain.ReliefOutcome
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.HygienePlan
 import com.mangotini.willow.domain.HygieneProduct
@@ -32,6 +40,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.DayOfWeek
+import org.json.JSONArray
+import org.json.JSONObject
 import java.time.LocalDate
 
 private val Context.willowDataStore: DataStore<Preferences> by preferencesDataStore(name = "willow_profile")
@@ -47,8 +57,27 @@ data class UserProfile(
     /** Health context that widens the forecast range by a few days. Never a diagnosis. */
     val cycleContext: CycleContext = CycleContext.NONE,
     /** Due date for pregnancy mode. Null until the user sets one (or it is made from the last period). */
-    val pregnancyDueDate: LocalDate? = null
+    val pregnancyDueDate: LocalDate? = null,
+    /** How the pregnancy due date was dated, and the date it was worked out from. */
+    val pregnancyDatingMethod: String = DatingMethod.LMP.name,
+    val pregnancyDatingInput: LocalDate? = null,
+    /** Dated contraception and medication plans. */
+    val plans: List<DatedPlan> = emptyList(),
+    /** Relief notebook entries. */
+    val reliefEntries: List<ReliefEntry> = emptyList(),
+    /** People who share this phone and the active person. */
+    val people: List<Person> = emptyList(),
+    val activePersonId: String? = null,
+    /** Onboarding depth answers. They feed the cycle context layer. */
+    val regularity: String = "UNSURE",
+    val onboardingContraception: String = OnboardingContraception.PREFER_NOT_TO_SAY.name,
+    val onboardingConditions: Set<String> = emptySet(),
+    val baselineSymptoms: Set<String> = emptySet(),
+    val ageConfirmed: Boolean = false
 ) {
+    val activePerson: Person? get() = people.firstOrNull { it.id == activePersonId } ?: people.firstOrNull()
+    val activeAuthor: String get() = activePerson?.name ?: ""
+
     fun toCycleProfile(): CycleProfile =
         CycleProfile(lastPeriodStart, averageCycleLength, periodLength, lutealPhase, learnFromHistory, cycleContext)
 }
@@ -152,7 +181,18 @@ class ProfileRepository(context: Context) {
             lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
             learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
             cycleContext = CycleContext.entries.firstOrNull { it.name == prefs[CYCLE_CONTEXT] } ?: CycleContext.NONE,
-            pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
+            pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) },
+            pregnancyDatingMethod = prefs[PREGNANCY_METHOD] ?: DatingMethod.LMP.name,
+            pregnancyDatingInput = prefs[PREGNANCY_INPUT]?.let { LocalDate.ofEpochDay(it) },
+            plans = decodePlans(prefs[PLANS]),
+            reliefEntries = decodeRelief(prefs[RELIEF]),
+            people = decodePeople(prefs[PEOPLE]),
+            activePersonId = prefs[ACTIVE_PERSON],
+            regularity = prefs[REGULARITY] ?: "UNSURE",
+            onboardingContraception = prefs[ONBOARD_CONTRACEPTION] ?: OnboardingContraception.PREFER_NOT_TO_SAY.name,
+            onboardingConditions = prefs[ONBOARD_CONDITIONS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
+            baselineSymptoms = prefs[BASELINE_SYMPTOMS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
+            ageConfirmed = prefs[AGE_CONFIRMED] ?: false
         )
     }
 
@@ -346,7 +386,18 @@ class ProfileRepository(context: Context) {
                 lutealPhase = prefs[LUTEAL_PHASE] ?: 14,
                 learnFromHistory = prefs[LEARN_FROM_HISTORY] ?: true,
                 cycleContext = CycleContext.entries.firstOrNull { it.name == prefs[CYCLE_CONTEXT] } ?: CycleContext.NONE,
-                pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) }
+                pregnancyDueDate = prefs[PREGNANCY_DUE_DATE]?.let { LocalDate.ofEpochDay(it) },
+                pregnancyDatingMethod = prefs[PREGNANCY_METHOD] ?: DatingMethod.LMP.name,
+                pregnancyDatingInput = prefs[PREGNANCY_INPUT]?.let { LocalDate.ofEpochDay(it) },
+                plans = decodePlans(prefs[PLANS]),
+                reliefEntries = decodeRelief(prefs[RELIEF]),
+                people = decodePeople(prefs[PEOPLE]),
+                activePersonId = prefs[ACTIVE_PERSON],
+                regularity = prefs[REGULARITY] ?: "UNSURE",
+                onboardingContraception = prefs[ONBOARD_CONTRACEPTION] ?: OnboardingContraception.PREFER_NOT_TO_SAY.name,
+                onboardingConditions = prefs[ONBOARD_CONDITIONS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
+                baselineSymptoms = prefs[BASELINE_SYMPTOMS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
+                ageConfirmed = prefs[AGE_CONFIRMED] ?: false
             )
             val next = transform(current)
             prefs[ONBOARDED] = next.onboarded
@@ -358,6 +409,38 @@ class ProfileRepository(context: Context) {
             prefs[LEARN_FROM_HISTORY] = next.learnFromHistory
             prefs[CYCLE_CONTEXT] = next.cycleContext.name
             if (next.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = next.pregnancyDueDate.toEpochDay()
+            writeExtendedProfile(prefs, next)
+        }
+    }
+
+    private fun writeExtendedProfile(prefs: androidx.datastore.preferences.core.MutablePreferences, next: UserProfile) {
+        prefs[PREGNANCY_METHOD] = next.pregnancyDatingMethod
+        if (next.pregnancyDatingInput == null) prefs.remove(PREGNANCY_INPUT) else prefs[PREGNANCY_INPUT] = next.pregnancyDatingInput.toEpochDay()
+        if (next.plans.isEmpty()) prefs.remove(PLANS) else prefs[PLANS] = encodePlans(next.plans)
+        if (next.reliefEntries.isEmpty()) prefs.remove(RELIEF) else prefs[RELIEF] = encodeRelief(next.reliefEntries)
+        if (next.people.isEmpty()) prefs.remove(PEOPLE) else prefs[PEOPLE] = encodePeople(next.people)
+        if (next.activePersonId == null) prefs.remove(ACTIVE_PERSON) else prefs[ACTIVE_PERSON] = next.activePersonId
+        prefs[REGULARITY] = next.regularity
+        prefs[ONBOARD_CONTRACEPTION] = next.onboardingContraception
+        prefs[ONBOARD_CONDITIONS] = next.onboardingConditions.joinToString(",")
+        prefs[BASELINE_SYMPTOMS] = next.baselineSymptoms.joinToString(",")
+        prefs[AGE_CONFIRMED] = next.ageConfirmed
+    }
+
+    /** Saves completed onboarding with all goal-conditioned answers and the context layer result. */
+    suspend fun completeOnboardingAnswers(answers: com.mangotini.willow.domain.OnboardingAnswers) {
+        dataStore.edit { prefs ->
+            prefs[ONBOARDED] = true
+            prefs[GOAL] = answers.goal.name
+            prefs[LAST_PERIOD_START] = answers.lastPeriodStart.toEpochDay()
+            prefs[CYCLE_LENGTH] = answers.effectiveCycleLength
+            prefs[PERIOD_LENGTH] = answers.effectivePeriodLength
+            prefs[CYCLE_CONTEXT] = answers.cycleContext().name
+            prefs[REGULARITY] = answers.regularity.name
+            prefs[ONBOARD_CONTRACEPTION] = answers.contraception.name
+            prefs[ONBOARD_CONDITIONS] = answers.conditions.joinToString(",") { it.id }
+            prefs[BASELINE_SYMPTOMS] = answers.baselineSymptoms.joinToString(",")
+            prefs[AGE_CONFIRMED] = answers.ageConfirmed
         }
     }
 
@@ -449,6 +532,7 @@ class ProfileRepository(context: Context) {
             prefs[LEARN_FROM_HISTORY] = profile.learnFromHistory
             prefs[CYCLE_CONTEXT] = profile.cycleContext.name
             if (profile.pregnancyDueDate == null) prefs.remove(PREGNANCY_DUE_DATE) else prefs[PREGNANCY_DUE_DATE] = profile.pregnancyDueDate.toEpochDay()
+            writeExtendedProfile(prefs, profile)
             prefs[DAILY_ENABLED] = reminders.dailyLogEnabled
             prefs[DAILY_MINUTES] = reminders.dailyLogMinutes
             prefs[PERIOD_ENABLED] = reminders.periodEnabled
@@ -510,6 +594,17 @@ class ProfileRepository(context: Context) {
         val LOG_GROUPS = stringPreferencesKey("log_groups")
         val FAVOURITE_LOG_GROUPS = stringPreferencesKey("favourite_log_groups")
         val PREGNANCY_DUE_DATE = longPreferencesKey("pregnancy_due_date")
+        val PREGNANCY_METHOD = stringPreferencesKey("pregnancy_dating_method")
+        val PREGNANCY_INPUT = longPreferencesKey("pregnancy_dating_input")
+        val PLANS = stringPreferencesKey("dated_plans")
+        val RELIEF = stringPreferencesKey("relief_notebook")
+        val PEOPLE = stringPreferencesKey("household_people")
+        val ACTIVE_PERSON = stringPreferencesKey("active_person_id")
+        val REGULARITY = stringPreferencesKey("onboarding_regularity")
+        val ONBOARD_CONTRACEPTION = stringPreferencesKey("onboarding_contraception")
+        val ONBOARD_CONDITIONS = stringPreferencesKey("onboarding_conditions")
+        val BASELINE_SYMPTOMS = stringPreferencesKey("baseline_symptoms")
+        val AGE_CONFIRMED = booleanPreferencesKey("age_confirmed")
         val DAILY_DAYS = stringPreferencesKey("daily_log_days")
         val PERIOD_DAYS = stringPreferencesKey("period_days")
         val PILL_ENABLED = booleanPreferencesKey("pill_enabled")
@@ -542,6 +637,108 @@ class ProfileRepository(context: Context) {
         val HIDE_LOCK_SCREEN = booleanPreferencesKey("hide_notification_content_lock_screen")
 
         /** Encodes pill marks as "epochDay:T" or "epochDay:S", comma separated. */
+        fun encodePlans(plans: List<DatedPlan>): String {
+            val array = JSONArray()
+            for (plan in plans) {
+                array.put(JSONObject().apply {
+                    put("id", plan.id)
+                    put("kind", plan.kind.name)
+                    put("name", plan.name)
+                    put("start", plan.start.toString())
+                    put("stop", plan.stop?.toString() ?: JSONObject.NULL)
+                    put("daysOn", plan.daysOn)
+                    put("daysOff", plan.daysOff)
+                    put("renewalDays", plan.renewalDays ?: JSONObject.NULL)
+                    put("nextDayWindowDays", plan.nextDayWindowDays)
+                    put("doses", JSONObject().apply {
+                        for ((date, outcome) in plan.doses) put(date.toString(), outcome.name)
+                    })
+                })
+            }
+            return array.toString()
+        }
+
+        fun decodePlans(text: String?): List<DatedPlan> {
+            if (text.isNullOrBlank()) return emptyList()
+            return runCatching {
+                val array = JSONArray(text)
+                (0 until array.length()).mapNotNull { i ->
+                    val obj = array.optJSONObject(i) ?: return@mapNotNull null
+                    val start = runCatching { LocalDate.parse(obj.optString("start")) }.getOrNull() ?: return@mapNotNull null
+                    val kind = PlanKind.entries.firstOrNull { it.name == obj.optString("kind") } ?: PlanKind.MEDICATION
+                    val stop = obj.optString("stop").takeIf { it.isNotBlank() && it != "null" }
+                        ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                    val dosesObj = obj.optJSONObject("doses")
+                    val doses = linkedMapOf<LocalDate, DoseOutcome>()
+                    if (dosesObj != null) {
+                        for (key in dosesObj.keys()) {
+                            val date = runCatching { LocalDate.parse(key) }.getOrNull() ?: continue
+                            val outcome = DoseOutcome.entries.firstOrNull { it.name == dosesObj.optString(key) } ?: continue
+                            doses[date] = outcome
+                        }
+                    }
+                    DatedPlan(
+                        id = obj.optString("id").ifBlank { "plan-$i" },
+                        kind = kind,
+                        name = obj.optString("name").take(80),
+                        start = start,
+                        stop = stop,
+                        daysOn = obj.optInt("daysOn", 28).coerceIn(1, 400),
+                        daysOff = obj.optInt("daysOff", 0).coerceIn(0, 400),
+                        renewalDays = if (obj.has("renewalDays") && !obj.isNull("renewalDays")) obj.optInt("renewalDays").takeIf { it > 0 } else null,
+                        doses = doses,
+                        nextDayWindowDays = obj.optInt("nextDayWindowDays", 1).coerceIn(0, 7)
+                    )
+                }
+            }.getOrDefault(emptyList())
+        }
+
+        fun encodeRelief(entries: List<ReliefEntry>): String {
+            val array = JSONArray()
+            for (entry in entries) array.put(JSONObject().apply {
+                put("date", entry.date.toString())
+                put("tried", entry.tried)
+                put("outcome", entry.outcome.name)
+            })
+            return array.toString()
+        }
+
+        fun decodeRelief(text: String?): List<ReliefEntry> {
+            if (text.isNullOrBlank()) return emptyList()
+            return runCatching {
+                val array = JSONArray(text)
+                (0 until array.length()).mapNotNull { i ->
+                    val obj = array.optJSONObject(i) ?: return@mapNotNull null
+                    val date = runCatching { LocalDate.parse(obj.optString("date")) }.getOrNull() ?: return@mapNotNull null
+                    val tried = obj.optString("tried").trim().take(120).ifEmpty { return@mapNotNull null }
+                    val outcome = ReliefOutcome.entries.firstOrNull { it.name == obj.optString("outcome") } ?: ReliefOutcome.UNSURE
+                    ReliefEntry(date, tried, outcome)
+                }
+            }.getOrDefault(emptyList())
+        }
+
+        fun encodePeople(people: List<Person>): String {
+            val array = JSONArray()
+            for (person in people) array.put(JSONObject().apply {
+                put("id", person.id)
+                put("name", person.name)
+                put("logsCode", person.logsCode)
+            })
+            return array.toString()
+        }
+
+        fun decodePeople(text: String?): List<Person> {
+            if (text.isNullOrBlank()) return emptyList()
+            return runCatching {
+                val array = JSONArray(text)
+                (0 until array.length()).mapNotNull { i ->
+                    val obj = array.optJSONObject(i) ?: return@mapNotNull null
+                    val id = obj.optString("id").ifBlank { return@mapNotNull null }
+                    Person(id, obj.optString("name").take(40).ifBlank { "Me" }, obj.optString("logsCode"))
+                }
+            }.getOrDefault(emptyList())
+        }
+
         fun encodePillMarks(marks: Map<LocalDate, PillMark>): String =
             marks.entries.sortedBy { it.key }.joinToString(",") { (date, mark) ->
                 "${date.toEpochDay()}:${if (mark == PillMark.TAKEN) "T" else "S"}"

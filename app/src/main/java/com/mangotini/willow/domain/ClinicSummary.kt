@@ -30,7 +30,8 @@ object ClinicSummary {
         goal: Goal,
         prediction: CyclePrediction,
         logs: List<DayLog>,
-        today: LocalDate = prediction.today
+        today: LocalDate = prediction.today,
+        plans: List<DatedPlan> = emptyList()
     ): ClinicReport {
         val insights = prediction.insights
         val cycles = prediction.cycles.take(MAX_CYCLES)
@@ -228,6 +229,26 @@ object ClinicSummary {
             }
             .ifEmpty { listOf(AppStrings.get(R.string.clinic_no_notes)) }
 
+        val planLines = if (plans.isEmpty()) {
+            emptyList()
+        } else {
+            val inEffectToday = Plans.inEffectOn(plans, today)
+            buildList {
+                if (inEffectToday.isEmpty()) add(AppStrings.get(R.string.clinic_plans_none_today))
+                for (onDay in inEffectToday) {
+                    add(
+                        AppStrings.get(
+                            R.string.clinic_plan_today,
+                            onDay.plan.name.ifBlank { onDay.plan.kind.label },
+                            AppStrings.get(if (onDay.dayOn) R.string.plan_day_on else R.string.plan_day_off),
+                            onDay.plan.stop?.let { DateMath.formatShort(it) } ?: AppStrings.get(R.string.plan_no_stop)
+                        )
+                    )
+                }
+                for (plan in plans.sortedBy { it.start }) add(Plans.reportLine(plan, today))
+            }
+        }
+
         return ClinicReport(
             title = AppStrings.get(R.string.clinic_title),
             subtitle = AppStrings.get(R.string.clinic_subtitle, DateMath.formatFull(today)),
@@ -242,6 +263,7 @@ object ClinicSummary {
                     }
                 ),
                 ClinicSection(AppStrings.get(R.string.clinic_section_symptoms), symptomLines),
+                ClinicSection(AppStrings.get(R.string.clinic_section_plans), planLines),
                 ClinicSection(AppStrings.get(R.string.clinic_section_notes), noteLines)
             ),
             footer = listOf(

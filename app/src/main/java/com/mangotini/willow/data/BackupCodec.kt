@@ -4,6 +4,9 @@ import com.mangotini.willow.R
 import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.CycleContext
 import com.mangotini.willow.domain.CyclePredictor
+import com.mangotini.willow.domain.CycleRegularity
+import com.mangotini.willow.domain.DatingMethod
+import com.mangotini.willow.domain.OnboardingContraception
 import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
@@ -80,6 +83,17 @@ object BackupCodec {
                 put("learnFromHistory", profile.learnFromHistory)
                 put("cycleContext", profile.cycleContext.name)
                 put("pregnancyDueDate", profile.pregnancyDueDate?.toString() ?: JSONObject.NULL)
+                put("pregnancyDatingMethod", profile.pregnancyDatingMethod)
+                put("pregnancyDatingInput", profile.pregnancyDatingInput?.toString() ?: JSONObject.NULL)
+                put("plans", ProfileRepository.encodePlans(profile.plans))
+                put("reliefEntries", ProfileRepository.encodeRelief(profile.reliefEntries))
+                put("people", ProfileRepository.encodePeople(profile.people))
+                put("activePersonId", profile.activePersonId ?: JSONObject.NULL)
+                put("regularity", profile.regularity)
+                put("onboardingContraception", profile.onboardingContraception)
+                put("onboardingConditions", JSONArray(profile.onboardingConditions.sorted().toList()))
+                put("baselineSymptoms", JSONArray(profile.baselineSymptoms.sorted().toList()))
+                put("ageConfirmed", profile.ageConfirmed)
             }
         )
 
@@ -140,6 +154,7 @@ object BackupCodec {
                     put("contraception", JSONArray(log.contraception.sorted().toList()))
                     put("care", JSONArray(log.care.sorted().toList()))
                     put("completeCheckIn", log.completeCheckIn)
+                    put("author", log.author)
                 }
             )
         }
@@ -214,7 +229,20 @@ object BackupCodec {
             learnFromHistory = profileObj?.optBoolean("learnFromHistory", true) ?: true,
             cycleContext = CycleContext.entries.firstOrNull { it.name == profileObj?.stringOrNull("cycleContext") } ?: CycleContext.NONE,
             pregnancyDueDate = profileObj?.stringOrNull("pregnancyDueDate")
-                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
+            pregnancyDatingMethod = profileObj?.stringOrNull("pregnancyDatingMethod") ?: DatingMethod.LMP.name,
+            pregnancyDatingInput = profileObj?.stringOrNull("pregnancyDatingInput")
+                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
+            plans = ProfileRepository.decodePlans(profileObj?.optString("plans").orEmpty()),
+            reliefEntries = ProfileRepository.decodeRelief(profileObj?.optString("reliefEntries").orEmpty()),
+            people = ProfileRepository.decodePeople(profileObj?.optString("people").orEmpty()),
+            activePersonId = profileObj?.stringOrNull("activePersonId"),
+            regularity = profileObj?.stringOrNull("regularity") ?: CycleRegularity.UNSURE.name,
+            onboardingContraception = profileObj?.stringOrNull("onboardingContraception")
+                ?: OnboardingContraception.PREFER_NOT_TO_SAY.name,
+            onboardingConditions = profileObj?.stringSet("onboardingConditions") ?: emptySet(),
+            baselineSymptoms = profileObj?.stringSet("baselineSymptoms") ?: emptySet(),
+            ageConfirmed = profileObj?.optBoolean("ageConfirmed", false) ?: false
         )
 
         val remindersObj = root.optJSONObject("reminders")
@@ -281,7 +309,8 @@ object BackupCodec {
                     sleepQuality = obj.stringOrNull("sleepQuality")?.take(40),
                     contraception = obj.stringSet("contraception"),
                     care = obj.stringSet("care"),
-                    completeCheckIn = obj.optBoolean("completeCheckIn", false)
+                    completeCheckIn = obj.optBoolean("completeCheckIn", false),
+                    author = (obj.stringOrNull("author") ?: "").take(40)
                 )
                 if (log.hasAnything) byDate[date] = log
             }

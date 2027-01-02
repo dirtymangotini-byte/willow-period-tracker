@@ -183,6 +183,12 @@ fun WillowRoot(
                             navController.navigate("today") {
                                 popUpTo("onboarding") { inclusive = true }
                             }
+                        },
+                        onFinishWithAnswers = { answers ->
+                            viewModel.completeOnboardingAnswers(answers)
+                            navController.navigate("today") {
+                                popUpTo("onboarding") { inclusive = true }
+                            }
                         }
                     )
                 }
@@ -199,6 +205,9 @@ fun WillowRoot(
                         onOpenMore = { navController.navigate("more") },
                         onOpenBeyond = { navController.navigate("settings?group=BEYOND_PERIODS") },
                         onOpenTtc = { navController.navigate("ttc") },
+                        onOpenPregnancy = { navController.navigate("pregnancy") },
+                        onOpenWeekGuide = { navController.navigate("pregnancyguide") },
+                        onQuickAction = { key -> navController.navigate("log/${state.prediction?.today?.toEpochDay() ?: LocalDate.now().toEpochDay()}?focus=$key") },
                         viewModel = viewModel
                     )
                 }
@@ -306,7 +315,64 @@ fun WillowRoot(
                         onOpenWhatsNew = { navController.navigate("whatsnew") },
                         onOpenDiagnostics = { navController.navigate("diagnostics") },
                         onOpenCustomSymptoms = { navController.navigate("custom/${CustomKind.SYMPTOM.name}") },
-                        onOpenCustomMoods = { navController.navigate("custom/${CustomKind.MOOD.name}") }
+                        onOpenCustomMoods = { navController.navigate("custom/${CustomKind.MOOD.name}") },
+                        onOpenPerimenopause = { navController.navigate("perimenopause") },
+                        onOpenPregnancy = { navController.navigate("pregnancy") },
+                        onOpenWeekGuide = { navController.navigate("pregnancyguide") },
+                        onOpenPlans = { navController.navigate("plans") },
+                        onOpenPeople = { navController.navigate("people") }
+                    )
+                }
+                composable("perimenopause") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        PerimenopauseScreen(
+                            logs = state.logs.values.toList(),
+                            prediction = prediction,
+                            profile = state.profile,
+                            onAddRelief = { entry -> viewModel.addReliefEntry(entry) },
+                            onRemoveRelief = { entry -> viewModel.removeReliefEntry(entry) },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                }
+                composable("pregnancy") {
+                    PregnancyScreen(
+                        profile = state.profile,
+                        today = state.prediction?.today ?: LocalDate.now(),
+                        onPickDating = { method, date -> viewModel.setPregnancyDating(method, date) },
+                        onOpenWeekGuide = { navController.navigate("pregnancyguide") },
+                        onLeavePregnancy = { viewModel.leavePregnancyMode() },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+                composable("pregnancyguide") {
+                    PregnancyWeekGuideScreen(
+                        profile = state.profile,
+                        today = state.prediction?.today ?: LocalDate.now(),
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+                composable("plans") {
+                    PlansScreen(
+                        profile = state.profile,
+                        today = state.prediction?.today ?: LocalDate.now(),
+                        onSavePlan = { plan -> viewModel.savePlan(plan) },
+                        onRemovePlan = { id -> viewModel.removePlan(id) },
+                        onMarkDose = { id, day, outcome -> viewModel.markPlanDose(id, day, outcome) },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+                composable("people") {
+                    PeopleTransferScreen(
+                        profile = state.profile,
+                        transferMessage = state.transferMessage,
+                        makeCode = { viewModel.transferCode() },
+                        onAddPerson = { name -> viewModel.addPerson(name) },
+                        onSwitchPerson = { id -> viewModel.switchPerson(id) },
+                        onImportCode = { code -> viewModel.importTransferCode(code) },
+                        onClearMessage = { viewModel.clearTransferMessage() },
+                        onBack = { navController.popBackStack() }
                     )
                 }
                 composable("privacy") {
@@ -325,13 +391,17 @@ fun WillowRoot(
                     )
                 }
                 composable(
-                    route = "log/{day}",
-                    arguments = listOf(navArgument("day") { type = NavType.LongType })
+                    route = "log/{day}?focus={focus}",
+                    arguments = listOf(
+                        navArgument("day") { type = NavType.LongType },
+                        navArgument("focus") { type = NavType.StringType; nullable = true; defaultValue = null }
+                    )
                 ) { entry ->
                     val epochDay = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
                     LogScreen(
                         state = state,
                         date = LocalDate.ofEpochDay(epochDay),
+                        focus = entry.arguments?.getString("focus"),
                         onBack = { navController.popBackStack() },
                         onSave = { log ->
                             viewModel.saveLog(log)

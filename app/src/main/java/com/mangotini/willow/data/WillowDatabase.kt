@@ -35,7 +35,7 @@ interface DayLogDao {
 
 @Database(
     entities = [DayLogEntity::class, CustomEntryEntity::class],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class WillowDatabase : RoomDatabase() {
@@ -108,7 +108,14 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
-        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+        /** Version 7 (2.4.0) adds the author of each log entry so merged logs keep who wrote it. */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN author TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
 
         /**
          * Opens the encrypted database with [passphrase]. A plain 1.5.4 database is encrypted in

@@ -24,10 +24,20 @@ import com.mangotini.willow.data.PrivacySettings
 import com.mangotini.willow.data.ReminderSettings
 import com.mangotini.willow.data.UserProfile
 import com.mangotini.willow.data.toDomain
+import com.mangotini.willow.data.TransferCodec
 import com.mangotini.willow.data.toEntity
 import com.mangotini.willow.domain.ClinicReport
 import com.mangotini.willow.domain.ClinicSummary
 import com.mangotini.willow.domain.ContraceptionKind
+import com.mangotini.willow.domain.DatedPlan
+import com.mangotini.willow.domain.DatingMethod
+import com.mangotini.willow.domain.DoseOutcome
+import com.mangotini.willow.domain.OnboardingAnswers
+import com.mangotini.willow.domain.Person
+import com.mangotini.willow.domain.Plans
+import com.mangotini.willow.domain.PregnancyDatingCalc
+import com.mangotini.willow.domain.ReliefEntry
+import com.mangotini.willow.domain.TransferMerge
 import com.mangotini.willow.domain.ContraceptionMethod
 import com.mangotini.willow.domain.HygieneProduct
 import com.mangotini.willow.domain.HygieneReminder
@@ -126,7 +136,9 @@ data class WillowUiState(
     /** User-defined symptoms and moods, oldest position first. */
     val customEntries: List<CustomEntry> = emptyList(),
     /** Last backup save error, shown in Settings until the next try. */
-    val backupError: String? = null
+    val backupError: String? = null,
+    /** Last transfer or merge message, shown on the People and transfer screen. */
+    val transferMessage: String? = null
 )
 
 /** One view model for the whole app. The data set is small, so screens share one state. */
@@ -141,6 +153,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val todayFlow = MutableStateFlow(LocalDate.now())
     private val healthFlow = MutableStateFlow(HealthConnectState())
     private val updateFlow = MutableStateFlow(UpdateUiState())
+    private val transferFlow = MutableStateFlow<String?>(null)
     private val privacyFlow = MutableStateFlow(PrivacySettings())
     private val lockFlow = MutableStateFlow(LockUiState())
     private val backupErrorFlow = MutableStateFlow<String?>(null)
@@ -242,8 +255,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             combine(baseState, updateFlow, backupErrorFlow) { ui, update, backupError ->
                 ui.copy(update = update, backupError = backupError)
             },
-            lockFlow
-        ) { ui, lock -> ui.copy(lock = lock) }
+            combine(lockFlow, transferFlow) { lock, message -> lock to message }
+        ) { ui, (lock, message) -> ui.copy(lock = lock, transferMessage = message) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, WillowUiState())
 
     init {
@@ -326,18 +339,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             logMutex.withLock {
                 val current = state.value
-                val previousIsPeriod = current.logs[log.date.minusDays(1)]?.isPeriodDay == true
-                val startsPeriod = log.isPeriodDay && !previousIsPeriod
-                val written = mutableListOf(log)
-                dao.upsert(log.toEntity())
+                val activeAuthor = current.profile.activeAuthor
+                val stamped = if (log.author.isBlank() && activeAuthor.isNotBlank()) log.copy(author = activeAuthor) else log
+                val previousIsPeriod = current.logs[stamped.date.minusDays(1)]?.isPeriodDay == true
+                val startsPeriod = stamped.isPeriodDay && !previousIsPeriod
+                val written = mutableListOf(stamped)
+                dao.upsert(stamped.toEntity())
                 if (startsPeriod) {
                     val periodLength = current.prediction?.effectivePeriodLength ?: current.profile.periodLength
-                    val fills = CyclePredictor.periodDaysFromStart(log.date, periodLength)
-                        .filter { it != log.date }
+                    val fills = CyclePredictor.periodDaysFromStart(stamped.date, periodLength)
+                        .filter { it != stamped.date }
                         .mapNotNull { date ->
                             val existing = current.logs[date]
                             when {
-                                existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM)
+                                existing == null -> DayLog(date = date, flow = FlowLevel.MEDIUM, author = activeAuthor)
                                 existing.flow?.isPeriod == true -> null
                                 else -> existing.copy(flow = FlowLevel.MEDIUM)
                             }
@@ -348,7 +363,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 val allLogs = current.logs + written.associateBy { it.date }
-                if (log.isPeriodDay || startsPeriod) syncLastPeriodStart(allLogs)
+                if (stamped.isPeriodDay || startsPeriod) syncLastPeriodStart(allLogs)
                 // Share the day only when the user has turned Health Connect on and allowed it.
                 if (healthFlow.value.connected) {
                     health.pushAll(allLogs.values)
@@ -449,6 +464,144 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Sets or clears the due date used by pregnancy mode. */
     fun setPregnancyDueDate(date: LocalDate?) = updateProfile { it.copy(pregnancyDueDate = date) }
+
+    // ---------------------------------------------------------------- v2.4.0 goal-mode depth
+
+    fun completeOnboardingAnswers(answers: OnboardingAnswers) {
+        viewModelScope.launch {
+            repo.completeOnboardingAnswers(answers)
+            Reminders.schedule(app, state.value.reminders)
+        }
+    }
+
+    /** Sets the pregnancy due date from a dating method. Provisional for LMP, conception and IVF; borrowed for clinician EDD. */
+    fun setPregnancyDating(method: DatingMethod, inputDate: LocalDate) {
+        val result = PregnancyDatingCalc.date(method, inputDate) ?: return
+        updateProfile {
+            it.copy(
+                pregnancyDueDate = result.dueDate,
+                pregnancyDatingMethod = method.name,
+                pregnancyDatingInput = inputDate
+            )
+        }
+    }
+
+    /** Loss-safe exit: leaving pregnancy mode keeps the dates and asks nothing. */
+    fun leavePregnancyMode() = updateProfile { it.copy(goal = Goal.TRACK_CYCLE) }
+
+    fun savePlan(plan: DatedPlan) = updateProfile { profile ->
+        profile.copy(plans = (profile.plans.filterNot { it.id == plan.id } + plan).sortedBy { it.start })
+    }
+
+    fun removePlan(planId: String) = updateProfile { profile ->
+        profile.copy(plans = profile.plans.filterNot { it.id == planId })
+    }
+
+    fun markPlanDose(planId: String, date: LocalDate, outcome: DoseOutcome?) = updateProfile { profile ->
+        profile.copy(plans = profile.plans.map { if (it.id == planId) Plans.markDose(it, date, outcome) else it })
+    }
+
+    fun addReliefEntry(entry: ReliefEntry) = updateProfile { profile ->
+        profile.copy(reliefEntries = com.mangotini.willow.domain.Perimenopause.addRelief(profile.reliefEntries, entry))
+    }
+
+    fun removeReliefEntry(entry: ReliefEntry) = updateProfile { profile ->
+        profile.copy(reliefEntries = com.mangotini.willow.domain.Perimenopause.removeRelief(profile.reliefEntries, entry))
+    }
+
+    /** Adds a person who shares this phone. The first person becomes active. */
+    fun addPerson(name: String) {
+        val clean = name.trim()
+        if (clean.isEmpty()) return
+        updateProfile { profile ->
+            if (profile.people.any { it.name.equals(clean, ignoreCase = true) }) profile
+            else {
+                val person = Person.create(clean)
+                val first = profile.people.isEmpty()
+                profile.copy(
+                    people = profile.people + person,
+                    activePersonId = if (first) person.id else profile.activePersonId
+                )
+            }
+        }
+    }
+
+    /** Current person's transfer code with every entry tagged with its author. */
+    fun transferCode(): String {
+        val profile = state.value.profile
+        val author = profile.activeAuthor.ifBlank { "Me" }
+        return TransferCodec.encode(author, state.value.logs.values.toList())
+    }
+
+    /**
+     * Merges a transfer code into the local logs, both ways: entries with new dates are added
+     * and keep their original author; entries already present stay. Saves the result for the
+     * active person.
+     */
+    fun importTransferCode(code: String) {
+        val incoming = TransferCodec.decode(code)
+        if (incoming == null) {
+            transferFlow.value = AppStrings.get(R.string.transfer_code_invalid)
+            return
+        }
+        viewModelScope.launch {
+            runCatching {
+                val profile = state.value.profile
+                val author = profile.activeAuthor.ifBlank { "Me" }
+                val local = state.value.logs.values.map { if (it.author.isBlank()) it.copy(author = author) else it }
+                val outcome = TransferMerge.merge(local, incoming)
+                dao.clear()
+                dao.upsertAll(outcome.logs.map { it.toEntity() })
+                val updatedPeople = profile.people.map { person ->
+                    if (person.id == profile.activePersonId) person.copy(logsCode = TransferCodec.encode(author, outcome.logs))
+                    else person
+                }
+                repo.updateProfile { it.copy(people = updatedPeople) }
+                transferFlow.value = AppStrings.get(R.string.transfer_merged, outcome.added, outcome.keptLocal)
+                CalendarWidgetProvider.updateAll(app)
+            }.onFailure { error ->
+                transferFlow.value = AppStrings.get(R.string.transfer_code_invalid)
+                ErrorLog.record(app, "Transfer merge failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
+        }
+    }
+
+    /**
+     * Switches the active person on this phone. The current person's logs are saved into their
+     * household slot, and the other person's logs are loaded into the log store.
+     */
+    fun switchPerson(personId: String) {
+        viewModelScope.launch {
+            runCatching {
+                val profile = state.value.profile
+                if (profile.people.none { it.id == personId }) return@runCatching
+                if (personId == profile.activePersonId) return@runCatching
+                val currentAuthor = profile.activeAuthor.ifBlank { "Me" }
+                val targetBefore = profile.people.firstOrNull { it.id == personId } ?: return@runCatching
+                val savedCurrent = TransferCodec.encode(currentAuthor, state.value.logs.values.toList())
+                val updatedPeople = profile.people.map { person ->
+                    if (person.id == profile.activePersonId) person.copy(logsCode = savedCurrent) else person
+                }
+                val targetLogs = TransferCodec.decode(targetBefore.logsCode).orEmpty()
+                dao.clear()
+                if (targetLogs.isNotEmpty()) dao.upsertAll(targetLogs.map { it.toEntity() })
+                val newestPeriod = targetLogs.filter { it.isPeriodDay }.map { it.date }.maxOrNull()
+                repo.updateProfile { current ->
+                    current.copy(
+                        people = updatedPeople,
+                        activePersonId = personId,
+                        lastPeriodStart = newestPeriod ?: current.lastPeriodStart
+                    )
+                }
+                transferFlow.value = AppStrings.get(R.string.people_switched, targetBefore.name)
+                CalendarWidgetProvider.updateAll(app)
+            }.onFailure { error ->
+                ErrorLog.record(app, "Person switch failed: ${error.javaClass.simpleName}: ${error.message.orEmpty()}")
+            }
+        }
+    }
+
+    fun clearTransferMessage() { transferFlow.value = null }
 
     // ---------------------------------------------------------------- Log groups (rich log)
 
@@ -1104,7 +1257,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun clinicReport(): ClinicReport? {
         val current = state.value
         val prediction = current.prediction ?: return null
-        return ClinicSummary.build(current.profile.goal, prediction, current.logs.values.toList(), LocalDate.now())
+        return ClinicSummary.build(current.profile.goal, prediction, current.logs.values.toList(), LocalDate.now(), current.profile.plans)
     }
 
     // ---------------------------------------------------------------- In-app update

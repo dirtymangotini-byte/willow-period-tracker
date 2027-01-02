@@ -38,6 +38,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -155,6 +156,11 @@ fun SettingsScreen(
     onOpenDiagnostics: () -> Unit = {},
     onOpenCustomSymptoms: () -> Unit = {},
     onOpenCustomMoods: () -> Unit = {},
+    onOpenPerimenopause: () -> Unit = {},
+    onOpenPregnancy: () -> Unit = {},
+    onOpenWeekGuide: () -> Unit = {},
+    onOpenPlans: () -> Unit = {},
+    onOpenPeople: () -> Unit = {},
     initialGroup: String? = null
 ) {
     val context = LocalContext.current
@@ -490,6 +496,39 @@ fun SettingsScreen(
                                 Icons.AutoMirrored.Rounded.ArrowForward,
                                 contentDescription = null,
                                 tint = WillowColors.Plum
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ Goal-mode depth
+        if (openGroup == SettingsGroup.BEYOND_PERIODS.name) {
+            listOf(
+                Triple(R.string.set_open_perimenopause, R.string.set_open_perimenopause_sub, onOpenPerimenopause),
+                Triple(R.string.set_open_pregnancy, R.string.set_open_pregnancy_sub, onOpenPregnancy),
+                Triple(R.string.set_open_week_guide, R.string.set_open_week_guide_sub, onOpenWeekGuide),
+                Triple(R.string.set_open_plans, R.string.set_open_plans_sub, onOpenPlans),
+                Triple(R.string.set_open_people, R.string.set_open_people_sub, onOpenPeople)
+            ).forEach { (title, sub, action) ->
+                item(key = "goal_mode_$title") {
+                    WillowCard(
+                        modifier = Modifier.clickable { action() },
+                        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(text = stringResource(title), style = MaterialTheme.typography.titleMedium, color = WillowColors.Ink)
+                                Text(text = stringResource(sub), style = MaterialTheme.typography.bodySmall, color = WillowColors.Muted)
+                            }
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = WillowColors.Muted
                             )
                         }
                     }

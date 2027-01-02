@@ -146,7 +146,9 @@ data class DayLog(
     /** Care, supplements and medication taken for the day. */
     val care: Set<String> = emptySet(),
     /** True when the user marked this day as a complete check-in. Only complete days count in patterns. */
-    val completeCheckIn: Boolean = false
+    val completeCheckIn: Boolean = false,
+    /** Name of the person who wrote this entry. Kept when logs are merged or transferred. */
+    val author: String = ""
 ) {
     val isPeriodDay: Boolean get() = flow?.isPeriod == true
 

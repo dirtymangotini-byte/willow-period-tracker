@@ -81,6 +81,9 @@ fun TodayScreen(
     onOpenMore: () -> Unit = {},
     onOpenBeyond: () -> Unit = {},
     onOpenTtc: () -> Unit = {},
+    onOpenPregnancy: () -> Unit = {},
+    onOpenWeekGuide: () -> Unit = {},
+    onQuickAction: (String) -> Unit = {},
     viewModel: com.mangotini.willow.MainViewModel? = null
 ) {
     val prediction = state.prediction ?: return
@@ -119,7 +122,9 @@ fun TodayScreen(
                     profile = state.profile,
                     prediction = prediction,
                     logs = allLogs,
-                    onOpenSettings = onOpenSettingsLogging
+                    onOpenSettings = onOpenSettingsLogging,
+                    onOpenPregnancy = onOpenPregnancy,
+                    onOpenWeekGuide = onOpenWeekGuide
                 )
             }
             item {
@@ -128,6 +133,7 @@ fun TodayScreen(
                     onOpenLog = { onOpenLog(today) }
                 )
             }
+            item { TodayQuickActions(onQuickAction = onQuickAction) }
             if (!simpleMode) {
                 item {
                     Column {
@@ -160,6 +166,7 @@ fun TodayScreen(
                     onOpenLog = { onOpenLog(today) }
                 )
             }
+            item { TodayQuickActions(onQuickAction = onQuickAction) }
             if (viewModel != null && !simpleMode) {
                 item {
                     TodayPillCard(state = state, viewModel = viewModel, onOpenBeyond = onOpenBeyond)
@@ -725,5 +732,47 @@ private fun TrackingNoteCard(note: String) {
             color = WillowColors.Ink,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
         )
+    }
+}
+
+
+/** Quick actions on Today: How I feel, Period and Intimacy. The main Log today button stays. */
+@Composable
+private fun TodayQuickActions(onQuickAction: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SectionLabel(
+            text = stringResource(R.string.today_quick_actions_title),
+            color = WillowColors.Plum
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf(
+                "feel" to R.string.today_quick_feel,
+                "period" to R.string.today_quick_period,
+                "intimacy" to R.string.today_quick_intimacy
+            ).forEach { (key, label) ->
+                Surface(
+                    onClick = { onQuickAction(key) },
+                    shape = CircleShape,
+                    color = WillowColors.PlumSoft,
+                    modifier = Modifier.weight(1f).heightIn(min = 44.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = stringResource(label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = WillowColors.PlumDark,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
     }
 }

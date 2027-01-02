@@ -43,7 +43,8 @@ data class DayLogEntity(
     val sleepQuality: String? = null,
     val contraception: String = "",
     val care: String = "",
-    val completeCheckIn: Boolean = false
+    val completeCheckIn: Boolean = false,
+    val author: String = ""
 )
 
 private const val SEPARATOR = "\u001F"
@@ -83,7 +84,8 @@ fun DayLog.toEntity(): DayLogEntity = DayLogEntity(
     sleepQuality = sleepQuality,
     contraception = contraception.joinToString(SEPARATOR),
     care = care.joinToString(SEPARATOR),
-    completeCheckIn = completeCheckIn
+    completeCheckIn = completeCheckIn,
+    author = author
 )
 
 fun DayLogEntity.toDomain(): DayLog = DayLog(
@@ -121,7 +123,8 @@ fun DayLogEntity.toDomain(): DayLog = DayLog(
     sleepQuality = sleepQuality,
     contraception = splitList(contraception),
     care = splitList(care),
-    completeCheckIn = completeCheckIn
+    completeCheckIn = completeCheckIn,
+    author = author
 )
 
 private const val DETAIL_SEPARATOR = "\u001E"
