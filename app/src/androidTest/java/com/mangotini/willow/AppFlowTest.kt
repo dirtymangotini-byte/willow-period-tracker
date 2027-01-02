@@ -536,9 +536,8 @@ class AppFlowTest {
         scrollToText("Pelvic ache")
         waitForText("Pelvic ache")
         shot("17c1-quick-log-custom-symptom")
-        // Sex log: protected / unprotected exist under the fertility log fields. Switch the
-        // goal to Trying to conceive so those fields are shown, add the free note, then
-        // switch back to Track my cycle.
+        // Intimacy log: the Intimacy card is shown in every mode. Pick Protected sex, add the
+        // free note, then switch the goal back to Track my cycle.
         tapText("Save changes")
         waitForText("How this is predicted")
         tapTab("Settings")
@@ -554,8 +553,8 @@ class AppFlowTest {
         if (rule.onAllNodesWithText("Add more details", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) {
             tapText("Add more details")
         }
-        scrollToText("Sex")
-        tapText("Protected")
+        scrollToText("Intimacy")
+        tapText("Protected sex")
         waitForText("Sex note (optional)")
         rule.onNodeWithTag("log_sex_note").performScrollTo().performTextInput("Felt relaxed")
         shot("17c2-quick-log-sex-note")
