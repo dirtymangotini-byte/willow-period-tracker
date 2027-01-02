@@ -487,14 +487,13 @@ class AppFlowTest {
                 tapText("Add a method")
                 waitForText("Renewal or replacement date")
                 rule.waitForIdle()
-                // The dialog is scrollable and tall: swipe it until the quick due chip is on screen.
-                repeat(5) {
-                    if (rule.onAllNodesWithText("In 6 months", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
-                    runCatching {
-                        rule.onAllNodes(hasScrollToNodeAction()).onLast().performTouchInput { swipeUp() }
-                    }
+                // Scroll whichever scrollable holds the dialog until the quick due chip is visible.
+                val scrollables = rule.onAllNodes(hasScrollToNodeAction())
+                for (i in 0 until scrollables.fetchSemanticsNodes().size) {
+                    runCatching { scrollables[i].performScrollToNode(hasText("In 6 months", substring = true)) }
                     rule.waitForIdle()
                 }
+                waitForText("In 6 months")
                 tapText("In 6 months")
                 rule.onNodeWithTag("beyond_contra_save").performScrollTo().performClick()
                 rule.waitForIdle()
