@@ -219,7 +219,7 @@ class UpdateManager(context: Context) {
             ErrorLog.record(appContext, "Update installer blocked: SecurityException")
             UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
         } catch (t: Throwable) {
-            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
+            ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
             UpdateResult.Error(AppStrings.get(R.string.update_installer_failed))
         }
     }
@@ -241,7 +241,7 @@ class UpdateManager(context: Context) {
         }
 
     private fun signingFlags(): Int =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             PackageManager.GET_SIGNING_CERTIFICATES
         } else {
             @Suppress("DEPRECATION")
