@@ -227,6 +227,17 @@ fun WillowRoot(
                         TtcOverviewScreen(
                             prediction = prediction,
                             logs = state.logs,
+                            onBack = { navController.popBackStack() },
+                            onOpenPartnerShare = { navController.navigate("partnershare") }
+                        )
+                    }
+                }
+                composable("partnershare") {
+                    val prediction = state.prediction
+                    if (prediction != null) {
+                        PartnerShareScreen(
+                            prediction = prediction,
+                            logs = state.logs,
                             onBack = { navController.popBackStack() }
                         )
                     }
