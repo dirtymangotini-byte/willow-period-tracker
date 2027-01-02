@@ -1,0 +1,30 @@
+name: Emulator log helper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  helper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Grab failed log excerpt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 53251357857 --log-failed > /tmp/failed.log || true
+          wc -c /tmp/failed.log
+          { grep -nE "FAILED|Assertion|Exception|Error|expected|Could not|tests completed|failure excerpt|androidx.compose" /tmp/failed.log | tail -40; echo ---TAIL---; tail -c 6000 /tmp/failed.log; } > emulator-failure.txt || true
+          git config user.name "Willow"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add emulator-failure.txt
+          git commit -m "Record emulator failure excerpt [skip ci]"
+          git push origin main
+          git rm .github/workflows/emulator-log-helper.yml
+          git commit -m "Remove emulator log helper [skip ci]"
+          git push origin main
