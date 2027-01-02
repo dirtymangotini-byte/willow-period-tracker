@@ -311,6 +311,11 @@ class AppFlowTest {
         val pastDay = pastStart.dayOfMonth
         tapText("Log past period")
         waitForText("Log a past period")
+        // The picker opens on the month of today minus 7 days. Move forward first when the chosen month is the current one.
+        if (YearMonth.from(pastStart).isAfter(YearMonth.from(today.minusDays(7)))) {
+            rule.onAllNodesWithContentDescription("Next month").onFirst().performClick()
+            rule.waitForIdle()
+        }
         var sawDay = false
         for (i in 0 until 6) {
             rule.waitForIdle()
