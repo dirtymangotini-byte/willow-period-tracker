@@ -19,6 +19,7 @@ jobs:
             echo "No patch present; nothing to do."
             exit 0
           fi
+          sed -i 's/gönlüğünü/günlüğünü/g' .github/patches/v2.6.0.patch
           git config user.name "Willow"
           git config user.email "willow@local"
           git apply --check .github/patches/v2.6.0.patch
