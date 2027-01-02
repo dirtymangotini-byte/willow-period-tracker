@@ -24,7 +24,11 @@ data class PatternFinding(
     val numbers: List<FindingNumber>,
     val basis: String,
     val strength: Double,
-    val usefulness: Double
+    val usefulness: Double,
+    /** Confidence label: early, developing or established. */
+    val confidence: PatternConfidence = PatternConfidence.EARLY,
+    /** Plain "why this appeared" line with the counts behind the finding. */
+    val why: String = ""
 ) {
     val score: Double get() = strength * 0.65 + usefulness * 0.35
 }
@@ -32,7 +36,16 @@ data class PatternFinding(
 /** A finding Willow cannot show yet because there is too little data. [text] says how much is needed. */
 data class PatternNeed(val id: String, val text: String)
 
-data class PatternsReport(val findings: List<PatternFinding>, val needs: List<PatternNeed>)
+data class PatternsReport(
+    val findings: List<PatternFinding>,
+    val needs: List<PatternNeed>,
+    /** Symptoms by phase table with denominators, from complete check-ins only. */
+    val phaseTable: SymptomsPhaseTable = SymptomsPhaseTable.EMPTY,
+    /** Number of complete check-in days counted in pattern analysis. */
+    val completeDays: Int = 0,
+    /** Logged days that are partial and excluded from pattern analysis. */
+    val partialDays: Int = 0
+)
 
 /**
  * Builds the Patterns findings from real logged days and cycle history only. No link is ever
@@ -75,30 +88,62 @@ object PatternsFindings {
     )
 
     fun build(prediction: CyclePrediction, logs: List<DayLog>): PatternsReport {
+        // Only complete check-ins count in pattern analysis. Partial days are never treated as
+        // symptom-free; they are simply left out and counted for the note on the screen.
+        val completeLogs = logs.filter { it.completeCheckIn }
+        val partialDays = logs.count { !it.completeCheckIn && it.hasAnything }
         // prediction.cycles is newest first. Every rule works oldest first.
         val cycles = prediction.cycles.sortedBy { it.start }
         val complete = cycles.filter { it.cycleLengthDays != null }
         val fallbackLength = prediction.effectiveCycleLength
-        val classified = classify(logs, cycles, fallbackLength)
+        val classified = classify(completeLogs, cycles, fallbackLength)
         val findings = mutableListOf<PatternFinding>()
         val needs = mutableListOf<PatternNeed>()
 
         cycleDrift(complete, findings, needs)
         periodDrift(complete, findings, needs)
-        heavyTiming(cycles, fallbackLength, logs, findings, needs)
+        heavyTiming(cycles, fallbackLength, completeLogs, findings, needs)
         symptomClusters(classified, findings, needs)
         moodClusters(classified, findings, needs)
-        spottingBeforeShortCycles(complete, logs, findings, needs)
-        symptomLongVsShortCycles(complete, logs, findings, needs)
+        spottingBeforeShortCycles(complete, completeLogs, findings, needs)
+        symptomLongVsShortCycles(complete, completeLogs, findings, needs)
         sleepOnPeriodDays(classified, findings, needs)
         waterOnPeriodDays(classified, findings, needs)
         temperatureAfterOvulation(classified, findings, needs)
-        loggingLapses(prediction.today, logs, findings, needs)
+        loggingLapses(prediction.today, completeLogs, findings, needs)
 
-        val sorted = findings.sortedWith(
+        // Evidence-backed symptom patterns: phase association, cycle-day clusters, co-occurrence.
+        val evidence = PatternsEvidence.build(prediction, completeLogs, partialDays)
+        findings += evidence.findings
+        needs += PatternNeed(
+            "complete_checkins",
+            AppStrings.get(R.string.patterns_need_complete, completeLogs.size, partialDays)
+        )
+
+        // Every finding gets a confidence label and a plain "why this appeared" line.
+        val enriched = findings.map { finding ->
+            if (finding.why.isNotBlank()) finding else finding.copy(
+                confidence = confidenceFor(finding),
+                why = AppStrings.get(R.string.patterns_why_generic, finding.basis)
+            )
+        }
+        val sorted = enriched.sortedWith(
             compareByDescending<PatternFinding> { it.score }.thenBy { it.id }
         )
-        return PatternsReport(sorted, needs)
+        return PatternsReport(
+            findings = sorted,
+            needs = needs,
+            phaseTable = evidence.table,
+            completeDays = completeLogs.size,
+            partialDays = partialDays
+        )
+    }
+
+    /** Confidence for older findings that do not set their own: more data and a stronger score mean more trust. */
+    private fun confidenceFor(finding: PatternFinding): PatternConfidence = when {
+        finding.strength >= 0.75 && finding.usefulness >= 0.8 -> PatternConfidence.ESTABLISHED
+        finding.strength >= 0.45 -> PatternConfidence.DEVELOPING
+        else -> PatternConfidence.EARLY
     }
 
     // ------------------------------------------------------------------ helpers

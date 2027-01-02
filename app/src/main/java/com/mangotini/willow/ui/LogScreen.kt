@@ -72,6 +72,7 @@ import com.mangotini.willow.domain.FlowLevel
 import com.mangotini.willow.domain.Goal
 import com.mangotini.willow.domain.LogGroup
 import com.mangotini.willow.domain.LogOptions
+import com.mangotini.willow.domain.SymptomDetail
 import com.mangotini.willow.domain.PregnantRange
 import com.mangotini.willow.ui.components.WillowSwitch
 import com.mangotini.willow.ui.components.ChoiceChip
@@ -125,8 +126,18 @@ fun LogScreen(
     var symptoms by remember(date) { mutableStateOf(existing?.symptoms ?: emptySet()) }
     var moods by remember(date) { mutableStateOf(existing?.moods ?: emptySet()) }
     var discharge by remember(date) { mutableStateOf(existing?.discharge) }
-    var sex by remember(date) { mutableStateOf(existing?.sex) }
     var sexNote by remember(date) { mutableStateOf(existing?.sexNote ?: "") }
+    var clots by remember(date) { mutableStateOf(existing?.clots) }
+    var symptomDetails by remember(date) { mutableStateOf(existing?.symptomDetails ?: emptyMap()) }
+    var intimacyEvents by remember(date) {
+        mutableStateOf(LogOptions.intimacyFromSex(existing?.sex, existing?.intimacyEvents ?: emptySet()))
+    }
+    var movementTypes by remember(date) { mutableStateOf(existing?.movementTypes ?: emptySet()) }
+    var lifestyle by remember(date) { mutableStateOf(existing?.lifestyle ?: emptySet()) }
+    var sleepQuality by remember(date) { mutableStateOf(existing?.sleepQuality) }
+    var contraception by remember(date) { mutableStateOf(existing?.contraception ?: emptySet()) }
+    var care by remember(date) { mutableStateOf(existing?.care ?: emptySet()) }
+    var completeCheckIn by remember(date) { mutableStateOf(existing?.completeCheckIn ?: false) }
     var ovulationTest by remember(date) { mutableStateOf(existing?.ovulationTest) }
     var waterMl by remember(date) { mutableStateOf(existing?.waterMl ?: 0) }
     var tempText by remember(date) { mutableStateOf(existing?.temperatureC?.let { formatNumber(it) } ?: "") }
@@ -193,6 +204,14 @@ fun LogScreen(
         if (existing?.isPeriodDay == true) {
             append(stringResource(R.string.log_subtitle_separator) + stringResource(R.string.log_subtitle_period_day))
         }
+        if (existing?.hasAnything == true) {
+            append(
+                stringResource(R.string.log_subtitle_separator) +
+                    stringResource(
+                        if (existing.completeCheckIn) R.string.log_checkin_complete else R.string.log_checkin_partial
+                    )
+            )
+        }
     }
 
     fun currentLog(): DayLog = DayLog(
@@ -201,8 +220,17 @@ fun LogScreen(
         symptoms = symptoms,
         moods = moods,
         discharge = discharge,
-        sex = sex,
+        sex = LogOptions.sexFromIntimacy(intimacyEvents),
         sexNote = sexNote.trim().take(LogOptions.SEX_NOTE_MAX),
+        clots = clots,
+        symptomDetails = symptomDetails.filterKeys { it in symptoms }.filterValues { !it.isEmpty },
+        intimacyEvents = intimacyEvents,
+        movementTypes = movementTypes,
+        lifestyle = lifestyle,
+        sleepQuality = sleepQuality,
+        contraception = contraception,
+        care = care,
+        completeCheckIn = completeCheckIn,
         ovulationTest = ovulationTest,
         waterMl = waterMl.takeIf { it > 0 },
         temperatureC = tempText.toDoubleOrNull()?.takeIf { it in 30.0..45.0 },
@@ -268,10 +296,15 @@ fun LogScreen(
 
     /** Number of values set in the log for an optional group, shown in its collapsed row. */
     fun groupCount(group: LogGroup): Int = when (group) {
-        LogGroup.SLEEP -> (if (sleepText.isNotBlank()) 1 else 0) + (if (exerciseMinutes != null) 1 else 0)
+        LogGroup.SLEEP -> (if (sleepText.isNotBlank()) 1 else 0) + (if (sleepQuality != null) 1 else 0)
         LogGroup.FOOD -> (if (cravings != null) 1 else 0) + (if (appetite != null) 1 else 0)
         LogGroup.PAIN -> listOf(headache, backPain, breastTenderness).count { it != null }
-        LogGroup.BODY -> listOf(skin, digestion, libido).count { it != null }
+        LogGroup.BODY -> listOf(skin, libido).count { it != null }
+        LogGroup.DIGESTION -> if (digestion != null) 1 else 0
+        LogGroup.MOVEMENT -> movementTypes.size + (if (exerciseMinutes != null) 1 else 0)
+        LogGroup.LIFESTYLE -> lifestyle.size
+        LogGroup.CONTRACEPTION -> contraception.size
+        LogGroup.CARE -> care.size
         LogGroup.MEDICATION -> (if (medication.isNotBlank()) 1 else 0) + (if (tempEveningText.isNotBlank()) 1 else 0)
         LogGroup.PERIMENOPAUSE -> menopauseSigns.size
     }
@@ -423,6 +456,15 @@ fun LogScreen(
                         onQuickTap = { level -> quickFlowTap(level) }
                     )
                 }
+                item {
+                    CompleteCheckInCard(
+                        complete = completeCheckIn,
+                        onToggle = { checked ->
+                            completeCheckIn = checked
+                            onSave(currentLog().copy(completeCheckIn = checked))
+                        }
+                    )
+                }
                 // Saved/Undo row sits below the flow chips so the chips never move on a tap.
                 item {
                     val saved = lastSavedFlow
@@ -483,7 +525,13 @@ fun LogScreen(
                         }
                     }
                 }
-                item { PeriodFlowCard(flow = flow, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
+                item {
+                    CompleteCheckInCard(
+                        complete = completeCheckIn,
+                        onToggle = { checked -> completeCheckIn = checked }
+                    )
+                }
+                item { PeriodFlowCard(flow = flow, clots = clots, onClots = { clots = if (clots == it) null else it }, onFlowChange = { level -> flow = level; if (level != null && level.isPeriod) lastPeriodFlow = level }) }
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_symptoms))
@@ -525,6 +573,41 @@ fun LogScreen(
                                     selected = true,
                                     onClick = { symptoms = toggle(symptoms, name) }
                                 )
+                            }
+                        }
+                        symptoms.filter { it in LogOptions.symptoms || symptomChoices.any { c -> c.value == it } }.forEach { name ->
+                            val detail = symptomDetails[name] ?: SymptomDetail()
+                            Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                                Text(
+                                    text = LogOptions.symptomLabel(name),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = WillowColors.Ink
+                                )
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    LogOptions.severity.forEachIndexed { index, _ ->
+                                        val level = index + 1
+                                        ChoiceChip(
+                                            label = LogOptions.severityLabel(level),
+                                            selected = detail.severity == level,
+                                            onClick = {
+                                                val next = if (detail.severity == level) detail.copy(severity = null) else detail.copy(severity = level)
+                                                symptomDetails = if (next.isEmpty) symptomDetails - name else symptomDetails + (name to next)
+                                            }
+                                        )
+                                    }
+                                    ChoiceChip(
+                                        label = stringResource(R.string.log_symptom_limited),
+                                        selected = detail.limitedRoutine,
+                                        onClick = {
+                                            val next = detail.copy(limitedRoutine = !detail.limitedRoutine)
+                                            symptomDetails = if (next.isEmpty) symptomDetails - name else symptomDetails + (name to next)
+                                        }
+                                    )
+                                }
                             }
                         }
                         TextButton(
@@ -586,7 +669,6 @@ fun LogScreen(
                         }
                     }
                 }
-                if (goal.showsFertilityLog) {
                 item {
                     WillowCard {
                         SectionLabel(text = stringResource(R.string.log_discharge))
@@ -611,47 +693,49 @@ fun LogScreen(
                         )
                     }
                 }
-                item {
-                    WillowCard {
-                        SectionLabel(text = stringResource(R.string.log_ovulation_test))
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            LogOptions.ovulationTest.forEach { option ->
-                                ChoiceChip(
-                                    label = LogOptions.ovulationTestLabel(option),
-                                    selected = ovulationTest == option,
-                                    onClick = { ovulationTest = if (ovulationTest == option) null else option }
-                                )
+                if (goal.showsFertilityLog) {
+                    item {
+                        WillowCard {
+                            SectionLabel(text = stringResource(R.string.log_ovulation_test))
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                LogOptions.ovulationTest.forEach { option ->
+                                    ChoiceChip(
+                                        label = LogOptions.ovulationTestLabel(option),
+                                        selected = ovulationTest == option,
+                                        onClick = { ovulationTest = if (ovulationTest == option) null else option }
+                                    )
+                                }
                             }
+                            Text(
+                                text = stringResource(R.string.log_ovulation_test_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WillowColors.Muted,
+                                modifier = Modifier.padding(top = 10.dp)
+                            )
                         }
-                        Text(
-                            text = stringResource(R.string.log_ovulation_test_note),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = WillowColors.Muted,
-                            modifier = Modifier.padding(top = 10.dp)
-                        )
                     }
                 }
                 item {
                     WillowCard {
-                        SectionLabel(text = stringResource(R.string.log_sex))
+                        SectionLabel(text = stringResource(R.string.log_intimacy))
                         FlowRow(
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            LogOptions.sex.forEach { option ->
+                            LogOptions.intimacyEvents.forEach { option ->
                                 ChoiceChip(
-                                    label = LogOptions.sexLabel(option),
-                                    selected = sex == option,
-                                    onClick = { sex = if (sex == option) null else option }
+                                    label = LogOptions.intimacyLabel(option),
+                                    selected = option in intimacyEvents,
+                                    onClick = { intimacyEvents = toggle(intimacyEvents, option) }
                                 )
                             }
                         }
-                        if (sex != null || sexNote.isNotBlank()) {
+                        if (intimacyEvents.isNotEmpty() || sexNote.isNotBlank()) {
                             OutlinedTextField(
                                 value = sexNote,
                                 onValueChange = { input -> sexNote = input.take(LogOptions.SEX_NOTE_MAX) },
@@ -660,7 +744,6 @@ fun LogScreen(
                             )
                         }
                     }
-                }
                 }
                 item {
                     WillowCard {
@@ -798,7 +881,17 @@ fun LogScreen(
                                 tempEveningText = tempEveningText,
                                 onTempEveningChange = { input -> if (isDecimalInput(input)) tempEveningText = input.replace(',', '.') },
                                 menopauseSigns = menopauseSigns,
-                                onToggleSign = { sign -> menopauseSigns = toggle(menopauseSigns, sign) }
+                                onToggleSign = { sign -> menopauseSigns = toggle(menopauseSigns, sign) },
+                                movementTypes = movementTypes,
+                                onToggleMovement = { option -> movementTypes = toggle(movementTypes, option) },
+                                lifestyle = lifestyle,
+                                onToggleLifestyle = { option -> lifestyle = toggle(lifestyle, option) },
+                                sleepQuality = sleepQuality,
+                                onSleepQuality = { option -> sleepQuality = if (sleepQuality == option) null else option },
+                                contraception = contraception,
+                                onToggleContraception = { option -> contraception = toggle(contraception, option) },
+                                care = care,
+                                onToggleCare = { option -> care = toggle(care, option) }
                             )
                             }
                         } else {
@@ -974,7 +1067,9 @@ private fun PeriodFlowCard(
     flow: FlowLevel?,
     onFlowChange: (FlowLevel?) -> Unit,
     quick: Boolean = false,
-    onQuickTap: ((FlowLevel) -> Unit)? = null
+    onQuickTap: ((FlowLevel) -> Unit)? = null,
+    clots: String? = null,
+    onClots: ((String) -> Unit)? = null
 ) {
     var lastPeriodFlow by remember { mutableStateOf(flow?.takeIf { it.isPeriod } ?: FlowLevel.MEDIUM) }
     WillowCard {
@@ -1040,6 +1135,27 @@ private fun PeriodFlowCard(
                 )
             }
         }
+        if (!quick && onClots != null) {
+            Text(
+                text = stringResource(R.string.log_clots),
+                style = MaterialTheme.typography.titleMedium,
+                color = WillowColors.Ink,
+                modifier = Modifier.padding(top = 10.dp)
+            )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                LogOptions.clots.forEach { option ->
+                    ChoiceChip(
+                        label = LogOptions.clotsLabel(option),
+                        selected = clots == option,
+                        onClick = { onClots(option) }
+                    )
+                }
+            }
+        }
         Text(
             text = if (quick) stringResource(R.string.log_flow_one_tap_short) else stringResource(R.string.log_flow_note),
             style = MaterialTheme.typography.bodySmall,
@@ -1078,14 +1194,46 @@ private fun LogGroupBody(
     tempEveningText: String,
     onTempEveningChange: (String) -> Unit,
     menopauseSigns: Set<String>,
-    onToggleSign: (String) -> Unit
+    onToggleSign: (String) -> Unit,
+    movementTypes: Set<String>,
+    onToggleMovement: (String) -> Unit,
+    lifestyle: Set<String>,
+    onToggleLifestyle: (String) -> Unit,
+    sleepQuality: String?,
+    onSleepQuality: (String) -> Unit,
+    contraception: Set<String>,
+    onToggleContraception: (String) -> Unit,
+    care: Set<String>,
+    onToggleCare: (String) -> Unit
 ) {
     when (group) {
-        LogGroup.SLEEP -> SleepMovementCard(
+        LogGroup.SLEEP -> SleepCard(
             sleepText = sleepText,
             onSleepChange = onSleepChange,
+            sleepQuality = sleepQuality,
+            onSleepQuality = onSleepQuality
+        )
+        LogGroup.DIGESTION -> DigestionCard(
+            digestion = digestion,
+            onDigestion = onDigestion
+        )
+        LogGroup.MOVEMENT -> MovementCard(
+            movementTypes = movementTypes,
+            onToggleMovement = onToggleMovement,
             exerciseMinutes = exerciseMinutes,
             onExercise = onExercise
+        )
+        LogGroup.LIFESTYLE -> LifestyleCard(
+            lifestyle = lifestyle,
+            onToggleLifestyle = onToggleLifestyle
+        )
+        LogGroup.CONTRACEPTION -> ContraceptionCard(
+            contraception = contraception,
+            onToggleContraception = onToggleContraception
+        )
+        LogGroup.CARE -> CareCard(
+            care = care,
+            onToggleCare = onToggleCare
         )
         LogGroup.FOOD -> FoodCard(
             cravings = cravings,
@@ -1104,8 +1252,6 @@ private fun LogGroupBody(
         LogGroup.BODY -> BodyDetailsCard(
             skin = skin,
             onSkin = onSkin,
-            digestion = digestion,
-            onDigestion = onDigestion,
             libido = libido,
             onLibido = onLibido
         )
@@ -1140,11 +1286,11 @@ private fun formatForDisplay(value: Double): String = String.format(Locale.getDe
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SleepMovementCard(
+private fun SleepCard(
     sleepText: String,
     onSleepChange: (String) -> Unit,
-    exerciseMinutes: Int?,
-    onExercise: (Int?) -> Unit
+    sleepQuality: String?,
+    onSleepQuality: (String) -> Unit
 ) {
     WillowCard {
         SectionLabel(text = stringResource(R.string.log_sleep_section))
@@ -1157,6 +1303,89 @@ private fun SleepMovementCard(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
+        Text(
+            text = stringResource(R.string.log_sleep_quality),
+            style = MaterialTheme.typography.titleMedium,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.sleepQuality.forEach { option ->
+                ChoiceChip(label = LogOptions.sleepQualityLabel(option), selected = sleepQuality == option, onClick = { onSleepQuality(option) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompleteCheckInCard(complete: Boolean, onToggle: (Boolean) -> Unit) {
+    WillowCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.log_checkin_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = WillowColors.Ink
+                )
+                Text(
+                    text = stringResource(if (complete) R.string.log_checkin_on else R.string.log_checkin_off),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted
+                )
+            }
+            Spacer(modifier = Modifier.size(10.dp))
+            WillowSwitch(checked = complete, onCheckedChange = onToggle)
+        }
+        Text(
+            text = stringResource(R.string.log_checkin_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DigestionCard(digestion: String?, onDigestion: (String) -> Unit) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.log_digestion_section))
+        PickRow(
+            title = stringResource(R.string.log_digestion),
+            options = LogOptions.digestion,
+            value = digestion,
+            onPick = onDigestion,
+            display = LogOptions::digestionLabel
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MovementCard(
+    movementTypes: Set<String>,
+    onToggleMovement: (String) -> Unit,
+    exerciseMinutes: Int?,
+    onExercise: (Int?) -> Unit
+) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.log_movement_section))
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.movementTypes.forEach { option ->
+                ChoiceChip(label = LogOptions.movementLabel(option), selected = option in movementTypes, onClick = { onToggleMovement(option) })
+            }
+        }
         Text(
             text = stringResource(R.string.log_exercise),
             style = MaterialTheme.typography.titleMedium,
@@ -1179,6 +1408,63 @@ private fun SleepMovementCard(
                     selected = exerciseMinutes == minutes,
                     onClick = { onExercise(if (exerciseMinutes == minutes) null else minutes) }
                 )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LifestyleCard(lifestyle: Set<String>, onToggleLifestyle: (String) -> Unit) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.log_lifestyle_section))
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.lifestyle.forEach { option ->
+                ChoiceChip(label = LogOptions.lifestyleLabel(option), selected = option in lifestyle, onClick = { onToggleLifestyle(option) })
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ContraceptionCard(contraception: Set<String>, onToggleContraception: (String) -> Unit) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.log_contraception_section))
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.contraception.forEach { option ->
+                ChoiceChip(label = LogOptions.contraceptionLabel(option), selected = option in contraception, onClick = { onToggleContraception(option) })
+            }
+        }
+        Text(
+            text = stringResource(R.string.log_contraception_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CareCard(care: Set<String>, onToggleCare: (String) -> Unit) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.log_care_section))
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LogOptions.care.forEach { option ->
+                ChoiceChip(label = LogOptions.careLabel(option), selected = option in care, onClick = { onToggleCare(option) })
             }
         }
     }
@@ -1275,15 +1561,12 @@ private fun SeverityPicker(label: String, value: Int?, onChange: (Int?) -> Unit)
 private fun BodyDetailsCard(
     skin: String?,
     onSkin: (String) -> Unit,
-    digestion: String?,
-    onDigestion: (String) -> Unit,
     libido: String?,
     onLibido: (String) -> Unit
 ) {
     WillowCard {
         SectionLabel(text = stringResource(R.string.log_body_section))
         PickRow(title = stringResource(R.string.log_skin), options = LogOptions.skin, value = skin, onPick = onSkin, display = LogOptions::skinLabel)
-        PickRow(title = stringResource(R.string.log_digestion), options = LogOptions.digestion, value = digestion, onPick = onDigestion, display = LogOptions::digestionLabel)
         PickRow(title = stringResource(R.string.log_libido), options = LogOptions.libido, value = libido, onPick = onLibido, display = LogOptions::libidoLabel)
     }
 }

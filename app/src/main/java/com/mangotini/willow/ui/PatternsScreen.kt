@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mangotini.willow.R
 import com.mangotini.willow.domain.CustomEntry
@@ -55,6 +56,7 @@ import com.mangotini.willow.domain.DayLog
 import com.mangotini.willow.domain.LogOptions
 import com.mangotini.willow.domain.PatternFinding
 import com.mangotini.willow.domain.PatternsFindings
+import com.mangotini.willow.domain.SymptomsPhaseTable
 import com.mangotini.willow.domain.TrendCount
 import com.mangotini.willow.domain.TrendPoint
 import com.mangotini.willow.domain.Trends
@@ -217,6 +219,32 @@ fun PatternsScreen(
                         color = WillowColors.Plum
                     )
                 }
+            }
+        }
+
+        // ------------------------------------------------------------------ Complete check-ins
+        item {
+            WillowCard {
+                SectionLabel(text = stringResource(R.string.patterns_checkin_label), color = WillowColors.Plum)
+                Text(
+                    text = stringResource(R.string.patterns_checkin_body, report.completeDays, report.partialDays),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+                Text(
+                    text = stringResource(R.string.patterns_missing_days_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Muted,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+        }
+
+        // ------------------------------------------------------------------ Symptoms by phase table
+        if (report.phaseTable.rows.isNotEmpty()) {
+            item {
+                SymptomsPhaseCard(table = report.phaseTable)
             }
         }
 
@@ -487,7 +515,17 @@ fun PatternsScreen(
 @Composable
 private fun FindingCard(finding: PatternFinding) {
     WillowCard {
-        SectionLabel(text = finding.label, color = WillowColors.Plum)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            SectionLabel(text = finding.label, color = WillowColors.Plum, modifier = Modifier.weight(1f))
+            Text(
+                text = stringResource(R.string.patterns_confidence_label, finding.confidence.label),
+                style = MaterialTheme.typography.labelMedium,
+                color = WillowColors.Plum
+            )
+        }
         Text(
             text = finding.title,
             style = MaterialTheme.typography.titleMedium,
@@ -528,6 +566,77 @@ private fun FindingCard(finding: PatternFinding) {
             color = WillowColors.Muted,
             modifier = Modifier.padding(top = 10.dp)
         )
+        if (finding.why.isNotBlank()) {
+            Text(
+                text = stringResource(R.string.patterns_why_prefix, finding.why),
+                style = MaterialTheme.typography.bodySmall,
+                color = WillowColors.Muted,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SymptomsPhaseCard(table: SymptomsPhaseTable) {
+    WillowCard {
+        SectionLabel(text = stringResource(R.string.patterns_table_title), color = WillowColors.Plum)
+        Text(
+            text = stringResource(R.string.patterns_table_sub, table.completeDays),
+            style = MaterialTheme.typography.bodySmall,
+            color = WillowColors.Muted,
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
+        )
+        Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+            Text(
+                text = stringResource(R.string.patterns_table_symptom),
+                style = MaterialTheme.typography.labelMedium,
+                color = WillowColors.Muted,
+                modifier = Modifier.weight(1.4f)
+            )
+            table.phaseLabels.forEachIndexed { index, label ->
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = WillowColors.Ink,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
+                    )
+                    val denominator = table.denominators.getOrElse(index) { 0 }
+                    Text(
+                        text = stringResource(R.string.patterns_table_denominator, denominator),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = WillowColors.Muted
+                    )
+                }
+            }
+        }
+        table.rows.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = row.symptom,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = WillowColors.Ink,
+                    modifier = Modifier.weight(1.4f)
+                )
+                row.counts.forEach { count ->
+                    Text(
+                        text = count.toString(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (count > 0) WillowColors.Ink else WillowColors.Muted,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
     }
 }
 

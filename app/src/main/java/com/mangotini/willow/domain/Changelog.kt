@@ -17,6 +17,17 @@ object Changelog {
     /** Newest version first. The first entry must match the app's versionName. */
     val releases: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            version = "2.3.0",
+            changes = listOf(
+                "The log now holds 32 symptoms (each with optional severity and an optional limited-my-routine flag), 14 moods, 9 discharge states in every mode, 12 intimacy events including drive levels, and period clots.",
+                "New log groups: Digestion, Movement, Lifestyle, Sleep quality, Contraception and Care. Common items stay one tap from Today; everything else lives behind short grouped sections within two taps.",
+                "Each logged day is now a complete or partial check-in. A filled dot marks complete days and a hollow ring marks partial days on the calendar and in the day detail.",
+                "Only complete check-ins count in pattern analysis. Partial days are logged and shown, but are never treated as symptom-free and never enter the numbers.",
+                "Patterns adds phase association (3+ occurrences across 2+ cycles, 35% or more above baseline rate, with rate and baseline shown), cycle-day clusters (IQR 4 days or less across 3+ cycles) and co-occurrence pairs.",
+                "Every finding now shows an early, developing or established confidence label and a plain Why this appeared line, plus a symptoms-by-phase table with denominators. The missing-days caution line stays.",
+            )
+        ),
+        ChangelogRelease(
             version = "2.2.0",
             changes = listOf(
                 "Trying to conceive now shows a TTC overview with today's fertility band, the test-plan date, temperature shift and OPK evidence lines, sex days in the estimated fertile window, and prenatal-vitamin days from the last 14 days.",

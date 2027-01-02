@@ -35,7 +35,7 @@ interface DayLogDao {
 
 @Database(
     entities = [DayLogEntity::class, CustomEntryEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class WillowDatabase : RoomDatabase() {
@@ -93,7 +93,22 @@ abstract class WillowDatabase : RoomDatabase() {
             }
         }
 
-        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+        /** Version 6 (2.3.0) adds logging breadth and the complete check-in marker. Old logs stay. */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN clots TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN symptomDetails TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN intimacyEvents TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN movementTypes TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN lifestyle TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN sleepQuality TEXT")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN contraception TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN care TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE day_logs ADD COLUMN completeCheckIn INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
 
         /**
          * Opens the encrypted database with [passphrase]. A plain 1.5.4 database is encrypted in

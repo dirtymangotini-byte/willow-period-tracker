@@ -123,6 +123,23 @@ object BackupCodec {
                     put("menopauseSigns", JSONArray(log.menopauseSigns.sorted().toList()))
                     put("appointment", log.appointment ?: JSONObject.NULL)
                     put("note", log.note)
+                    put("clots", log.clots ?: JSONObject.NULL)
+                    put("symptomDetails", JSONObject().apply {
+                        for ((name, d) in log.symptomDetails) {
+                            if (d.isEmpty) continue
+                            put(name, JSONObject().apply {
+                                put("severity", d.severity ?: JSONObject.NULL)
+                                put("limited", d.limitedRoutine)
+                            })
+                        }
+                    })
+                    put("intimacyEvents", JSONArray(log.intimacyEvents.sorted().toList()))
+                    put("movementTypes", JSONArray(log.movementTypes.sorted().toList()))
+                    put("lifestyle", JSONArray(log.lifestyle.sorted().toList()))
+                    put("sleepQuality", log.sleepQuality ?: JSONObject.NULL)
+                    put("contraception", JSONArray(log.contraception.sorted().toList()))
+                    put("care", JSONArray(log.care.sorted().toList()))
+                    put("completeCheckIn", log.completeCheckIn)
                 }
             )
         }
@@ -244,7 +261,27 @@ object BackupCodec {
                     temperatureEveningC = obj.doubleOrNull("temperatureEveningC")?.takeIf { it.isFinite() && it > 0 },
                     menopauseSigns = obj.stringSet("menopauseSigns"),
                     appointment = obj.stringOrNull("appointment")?.take(200),
-                    note = (obj.stringOrNull("note") ?: "").take(MAX_NOTE_LENGTH)
+                    note = (obj.stringOrNull("note") ?: "").take(MAX_NOTE_LENGTH),
+                    clots = obj.stringOrNull("clots")?.take(40),
+                    symptomDetails = obj.optJSONObject("symptomDetails")?.let { details ->
+                        val out = linkedMapOf<String, com.mangotini.willow.domain.SymptomDetail>()
+                        val keys = details.keys()
+                        while (keys.hasNext()) {
+                            val name = keys.next()
+                            val d = details.optJSONObject(name) ?: continue
+                            val severity = d.optInt("severity", 0).takeIf { it in 1..3 }
+                            val limited = d.optBoolean("limited", false)
+                            out[name.take(60)] = com.mangotini.willow.domain.SymptomDetail(severity, limited)
+                        }
+                        out
+                    } ?: emptyMap(),
+                    intimacyEvents = obj.stringSet("intimacyEvents"),
+                    movementTypes = obj.stringSet("movementTypes"),
+                    lifestyle = obj.stringSet("lifestyle"),
+                    sleepQuality = obj.stringOrNull("sleepQuality")?.take(40),
+                    contraception = obj.stringSet("contraception"),
+                    care = obj.stringSet("care"),
+                    completeCheckIn = obj.optBoolean("completeCheckIn", false)
                 )
                 if (log.hasAnything) byDate[date] = log
             }

@@ -13,6 +13,11 @@ enum class LogGroup(private val labelRes: Int, private val descriptionRes: Int) 
     FOOD(R.string.opt_group_food_label, R.string.opt_group_food_desc),
     PAIN(R.string.opt_group_pain_label, R.string.opt_group_pain_desc),
     BODY(R.string.opt_group_body_label, R.string.opt_group_body_desc),
+    DIGESTION(R.string.opt_group_digestion_label, R.string.opt_group_digestion_desc),
+    MOVEMENT(R.string.opt_group_movement_label, R.string.opt_group_movement_desc),
+    LIFESTYLE(R.string.opt_group_lifestyle_label, R.string.opt_group_lifestyle_desc),
+    CONTRACEPTION(R.string.opt_group_contraception_label, R.string.opt_group_contraception_desc),
+    CARE(R.string.opt_group_care_label, R.string.opt_group_care_desc),
     MEDICATION(R.string.opt_group_medication_label, R.string.opt_group_medication_desc),
     PERIMENOPAUSE(R.string.opt_group_perimenopause_label, R.string.opt_group_perimenopause_desc);
 
@@ -25,20 +30,65 @@ enum class LogGroup(private val labelRes: Int, private val descriptionRes: Int) 
     }
 }
 
+/** Optional detail for one selected symptom. A symptom without a detail row is still valid. */
+data class SymptomDetail(
+    /** 1 mild, 2 moderate, 3 severe. Null when no severity was chosen. */
+    val severity: Int? = null,
+    /** True when the symptom limited the user's usual routine. */
+    val limitedRoutine: Boolean = false
+) {
+    val isEmpty: Boolean get() = severity == null && !limitedRoutine
+}
+
 /** Fixed options for the daily log. Labels contain no commas or separators. */
 object LogOptions {
+    /** 32 built-in symptoms. Every one accepts an optional severity and routine flag. */
     val symptoms = listOf(
         "Cramps", "Headache", "Bloating", "Tender breasts", "Backache", "Fatigue",
-        "Acne", "Cravings", "Nausea", "Dizziness", "Diarrhea", "Constipation", "Insomnia"
+        "Acne", "Cravings", "Nausea", "Dizziness", "Diarrhea", "Constipation", "Insomnia",
+        "Hot flushes", "Night sweats", "Chills", "Fever", "Sore throat", "Runny nose",
+        "Itchy skin", "Dry skin", "Hair loss", "Joint pain", "Muscle pain", "Swollen fingers",
+        "Leg cramps", "Restless legs", "Brain fog", "Breast swelling", "Vaginal dryness",
+        "Pelvic pain", "Mouth sores"
     )
 
+    /** 14 built-in moods. */
     val moods = listOf(
-        "Calm", "Happy", "Sad", "Anxious", "Irritable", "Mood swings", "Low energy", "Energetic"
+        "Calm", "Happy", "Sad", "Anxious", "Irritable", "Mood swings", "Low energy", "Energetic",
+        "Hopeful", "Overwhelmed", "Sensitive", "Confident", "Excited", "Content"
     )
 
-    val discharge = listOf("None", "Sticky", "Creamy", "Watery", "Egg white")
+    /** 9 discharge states, offered in every mode. */
+    val discharge = listOf("None", "Dry", "Sticky", "Creamy", "Milky", "Watery", "Egg white", "Thick", "Clumpy")
 
+    /** Legacy single intimacy value kept for older logs and TTC evidence. */
     val sex = listOf("Protected", "Unprotected", "Solo")
+
+    /** 12 intimacy events, including drive levels. Offered in every mode. */
+    val intimacyEvents = listOf(
+        "Protected sex", "Unprotected sex", "Solo", "Oral sex", "Anal sex", "Masturbation",
+        "Toys", "Orgasm", "High drive", "Medium drive", "Low drive", "No drive"
+    )
+
+    /** Intimacy events that count as sex for the TTC overview. Drive levels do not. */
+    val sexLikeIntimacy: Set<String> = setOf(
+        "Protected sex", "Unprotected sex", "Solo", "Oral sex", "Anal sex", "Masturbation", "Toys", "Orgasm"
+    )
+
+    /** Flow clots: none, small, medium, large or with clots. */
+    val clots = listOf("None", "Small", "Medium", "Large", "With clots")
+
+    val movementTypes = listOf("Walking", "Running", "Strength", "Yoga", "Swimming", "Cycling", "Rest day")
+
+    val lifestyle = listOf("Alcohol", "Caffeine", "Smoking", "Stress", "Travel", "Screen time")
+
+    val sleepQuality = listOf("Poor", "Fair", "Good", "Restful")
+
+    val contraception = listOf(
+        "None", "Pill", "Condom", "IUD", "Implant", "Injection", "Ring", "Other"
+    )
+
+    val care = listOf("Pain reliever", "Antihistamine", "Supplement", "Prenatal vitamin", "Appointment")
 
     val ovulationTest = listOf("Negative", "Positive")
 
@@ -49,7 +99,7 @@ object LogOptions {
 
     val appetite = listOf("Low", "Usual", "High", "Very high")
 
-    /** Severity labels for headache, back pain and breast tenderness, index 0 is mild. */
+    /** Severity labels, index 0 is mild. */
     val severity = listOf("Mild", "Moderate", "Severe")
 
     val skin = listOf("Clear", "Oily", "Dry", "Spots", "Sensitive")
@@ -81,7 +131,26 @@ object LogOptions {
         "Dizziness" to R.string.opt_symptom_dizziness,
         "Diarrhea" to R.string.opt_symptom_diarrhea,
         "Constipation" to R.string.opt_symptom_constipation,
-        "Insomnia" to R.string.opt_symptom_insomnia
+        "Insomnia" to R.string.opt_symptom_insomnia,
+        "Hot flushes" to R.string.opt_symptom_hot_flushes,
+        "Night sweats" to R.string.opt_symptom_night_sweats,
+        "Chills" to R.string.opt_symptom_chills,
+        "Fever" to R.string.opt_symptom_fever,
+        "Sore throat" to R.string.opt_symptom_sore_throat,
+        "Runny nose" to R.string.opt_symptom_runny_nose,
+        "Itchy skin" to R.string.opt_symptom_itchy_skin,
+        "Dry skin" to R.string.opt_symptom_dry_skin,
+        "Hair loss" to R.string.opt_symptom_hair_loss,
+        "Joint pain" to R.string.opt_symptom_joint_pain,
+        "Muscle pain" to R.string.opt_symptom_muscle_pain,
+        "Swollen fingers" to R.string.opt_symptom_swollen_fingers,
+        "Leg cramps" to R.string.opt_symptom_leg_cramps,
+        "Restless legs" to R.string.opt_symptom_restless_legs,
+        "Brain fog" to R.string.opt_symptom_brain_fog,
+        "Breast swelling" to R.string.opt_symptom_breast_swelling,
+        "Vaginal dryness" to R.string.opt_symptom_vaginal_dryness,
+        "Pelvic pain" to R.string.opt_symptom_pelvic_pain,
+        "Mouth sores" to R.string.opt_symptom_mouth_sores
     )
 
     private val moodLabels = mapOf(
@@ -92,21 +161,99 @@ object LogOptions {
         "Irritable" to R.string.opt_mood_irritable,
         "Mood swings" to R.string.opt_mood_mood_swings,
         "Low energy" to R.string.opt_mood_low_energy,
-        "Energetic" to R.string.opt_mood_energetic
+        "Energetic" to R.string.opt_mood_energetic,
+        "Hopeful" to R.string.opt_mood_hopeful,
+        "Overwhelmed" to R.string.opt_mood_overwhelmed,
+        "Sensitive" to R.string.opt_mood_sensitive,
+        "Confident" to R.string.opt_mood_confident,
+        "Excited" to R.string.opt_mood_excited,
+        "Content" to R.string.opt_mood_content
     )
 
     private val dischargeLabels = mapOf(
         "None" to R.string.opt_none,
+        "Dry" to R.string.opt_discharge_dry,
         "Sticky" to R.string.opt_discharge_sticky,
         "Creamy" to R.string.opt_discharge_creamy,
+        "Milky" to R.string.opt_discharge_milky,
         "Watery" to R.string.opt_discharge_watery,
-        "Egg white" to R.string.opt_discharge_egg_white
+        "Egg white" to R.string.opt_discharge_egg_white,
+        "Thick" to R.string.opt_discharge_thick,
+        "Clumpy" to R.string.opt_discharge_clumpy
     )
 
     private val sexLabels = mapOf(
         "Protected" to R.string.opt_sex_protected,
         "Unprotected" to R.string.opt_sex_unprotected,
         "Solo" to R.string.opt_sex_solo
+    )
+
+    private val intimacyLabels = mapOf(
+        "Protected sex" to R.string.opt_intimacy_protected_sex,
+        "Unprotected sex" to R.string.opt_intimacy_unprotected_sex,
+        "Solo" to R.string.opt_intimacy_solo,
+        "Oral sex" to R.string.opt_intimacy_oral,
+        "Anal sex" to R.string.opt_intimacy_anal,
+        "Masturbation" to R.string.opt_intimacy_masturbation,
+        "Toys" to R.string.opt_intimacy_toys,
+        "Orgasm" to R.string.opt_intimacy_orgasm,
+        "High drive" to R.string.opt_intimacy_high_drive,
+        "Medium drive" to R.string.opt_intimacy_medium_drive,
+        "Low drive" to R.string.opt_intimacy_low_drive,
+        "No drive" to R.string.opt_intimacy_no_drive
+    )
+
+    private val clotsLabels = mapOf(
+        "None" to R.string.opt_none,
+        "Small" to R.string.opt_clots_small,
+        "Medium" to R.string.opt_clots_medium,
+        "Large" to R.string.opt_clots_large,
+        "With clots" to R.string.opt_clots_with_clots
+    )
+
+    private val movementLabels = mapOf(
+        "Walking" to R.string.opt_movement_walking,
+        "Running" to R.string.opt_movement_running,
+        "Strength" to R.string.opt_movement_strength,
+        "Yoga" to R.string.opt_movement_yoga,
+        "Swimming" to R.string.opt_movement_swimming,
+        "Cycling" to R.string.opt_movement_cycling,
+        "Rest day" to R.string.opt_movement_rest
+    )
+
+    private val lifestyleLabels = mapOf(
+        "Alcohol" to R.string.opt_lifestyle_alcohol,
+        "Caffeine" to R.string.opt_lifestyle_caffeine,
+        "Smoking" to R.string.opt_lifestyle_smoking,
+        "Stress" to R.string.opt_lifestyle_stress,
+        "Travel" to R.string.opt_lifestyle_travel,
+        "Screen time" to R.string.opt_lifestyle_screen_time
+    )
+
+    private val sleepQualityLabels = mapOf(
+        "Poor" to R.string.opt_sleep_quality_poor,
+        "Fair" to R.string.opt_sleep_quality_fair,
+        "Good" to R.string.opt_sleep_quality_good,
+        "Restful" to R.string.opt_sleep_quality_restful
+    )
+
+    private val contraceptionLabels = mapOf(
+        "None" to R.string.opt_none,
+        "Pill" to R.string.opt_contra_pill,
+        "Condom" to R.string.opt_contra_condom,
+        "IUD" to R.string.opt_contra_iud,
+        "Implant" to R.string.opt_contra_implant,
+        "Injection" to R.string.opt_contra_injection,
+        "Ring" to R.string.opt_contra_ring,
+        "Other" to R.string.opt_contra_other
+    )
+
+    private val careLabels = mapOf(
+        "Pain reliever" to R.string.opt_care_pain_reliever,
+        "Antihistamine" to R.string.opt_care_antihistamine,
+        "Supplement" to R.string.opt_care_supplement,
+        "Prenatal vitamin" to R.string.opt_care_prenatal_vitamin,
+        "Appointment" to R.string.opt_care_appointment
     )
 
     private val ovulationTestLabels = mapOf(
@@ -177,6 +324,13 @@ object LogOptions {
     fun moodLabel(value: String): String = label(moodLabels, value)
     fun dischargeLabel(value: String): String = label(dischargeLabels, value)
     fun sexLabel(value: String): String = label(sexLabels, value)
+    fun intimacyLabel(value: String): String = label(intimacyLabels, value)
+    fun clotsLabel(value: String): String = label(clotsLabels, value)
+    fun movementLabel(value: String): String = label(movementLabels, value)
+    fun lifestyleLabel(value: String): String = label(lifestyleLabels, value)
+    fun sleepQualityLabel(value: String): String = label(sleepQualityLabels, value)
+    fun contraceptionLabel(value: String): String = label(contraceptionLabels, value)
+    fun careLabel(value: String): String = label(careLabels, value)
     fun ovulationTestLabel(value: String): String = label(ovulationTestLabels, value)
     fun cravingsLabel(value: String): String = label(cravingsLabels, value)
     fun appetiteLabel(value: String): String = label(appetiteLabels, value)
@@ -224,4 +378,33 @@ object LogOptions {
                 .filter { it.kind == CustomKind.MOOD && !it.hidden }
                 .sortedWith(compareBy<CustomEntry> { it.position }.thenBy { it.id })
                 .map { LogChoice(value = it.name, label = it.name, icon = it.icon, colorHex = it.colorHex, custom = true) }
+
+    /** Adds or removes a symptom. Removing also drops its optional detail row. */
+    fun toggleSymptom(
+        symptoms: Set<String>,
+        details: Map<String, SymptomDetail>,
+        name: String
+    ): Pair<Set<String>, Map<String, SymptomDetail>> =
+        if (name in symptoms) {
+            (symptoms - name) to (details - name)
+        } else {
+            (symptoms + name) to details
+        }
+
+    /** Legacy sex value derived from the new intimacy events, for TTC evidence and old screens. */
+    fun sexFromIntimacy(events: Set<String>): String? = when {
+        "Unprotected sex" in events -> "Unprotected"
+        "Protected sex" in events -> "Protected"
+        "Solo" in events -> "Solo"
+        else -> null
+    }
+
+    /** Intimacy events for an older log that only had the single sex value. */
+    fun intimacyFromSex(sex: String?, existing: Set<String>): Set<String> = when {
+        existing.isNotEmpty() -> existing
+        sex == "Protected" -> setOf("Protected sex")
+        sex == "Unprotected" -> setOf("Unprotected sex")
+        sex == "Solo" -> setOf("Solo")
+        else -> emptySet()
+    }
 }

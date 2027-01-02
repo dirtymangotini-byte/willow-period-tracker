@@ -108,7 +108,7 @@ class RichLogTest {
             LogGroup.fromNames(listOf("SLEEP", "PAIN", "NOPE", ""))
         )
         assertEquals(emptySet<LogGroup>(), LogGroup.fromNames(emptyList()))
-        assertEquals(6, LogGroup.entries.size)
+        assertEquals(11, LogGroup.entries.size)
         for (group in LogGroup.entries) {
             assertTrue(group.label.isNotBlank())
             assertTrue(group.description.isNotBlank())

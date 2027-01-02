@@ -608,6 +608,14 @@ private fun DayCell(
             if (isNotEmpty()) append(", ")
             append(stringResource(R.string.log_mood) + ": " + moods)
         }
+        if (log?.hasAnything == true) {
+            if (isNotEmpty()) append(", ")
+            append(
+                stringResource(
+                    if (log.completeCheckIn) R.string.calendar_checkin_complete else R.string.calendar_checkin_partial
+                )
+            )
+        }
     }
     // Every cell says where its state came from: logged days are Recorded, predicted days
     // (period, fertile window, ovulation) are Estimated.
@@ -709,6 +717,22 @@ private fun DayCell(
                     center = center,
                     style = Stroke(width = 2.dp.toPx())
                 )
+            }
+
+            // Check-in marker: a filled plum dot for a complete day, a hollow plum ring for a
+            // partial day, in the top-left corner of the day circle.
+            if (log?.hasAnything == true) {
+                val checkCenter = Offset(center.x - radius * 0.65f, center.y - radius * 0.65f)
+                if (log.completeCheckIn) {
+                    drawCircle(color = WillowColors.Plum, radius = 3.dp.toPx(), center = checkCenter)
+                } else {
+                    drawCircle(
+                        color = WillowColors.Plum,
+                        radius = 2.4.dp.toPx(),
+                        center = checkCenter,
+                        style = Stroke(width = 1.4.dp.toPx())
+                    )
+                }
             }
 
             // TTC test-plan marker: a small plum dot in the top-right corner of the day circle.

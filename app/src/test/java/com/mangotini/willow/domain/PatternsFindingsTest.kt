@@ -94,9 +94,9 @@ class PatternsFindingsTest {
     fun symptomCluster_countsDaysAcrossCyclesAndNamesPhase() {
         val p = prediction(regularStarts(5), "2026-03-15")
         val logs = listOf(
-            DayLog(date = date("2026-01-26"), headache = 2),
-            DayLog(date = date("2026-01-27"), headache = 1),
-            DayLog(date = date("2026-02-23"), headache = 3)
+            DayLog(completeCheckIn = true, date = date("2026-01-26"), headache = 2),
+            DayLog(completeCheckIn = true, date = date("2026-01-27"), headache = 1),
+            DayLog(completeCheckIn = true, date = date("2026-02-23"), headache = 3)
         )
         val report = PatternsFindings.build(p, logs)
         val cluster = report.findings.first { it.id == "symptom_Headache" }
@@ -113,7 +113,7 @@ class PatternsFindingsTest {
         val p = prediction(regularStarts(5), "2026-03-15")
         // Cycle day 10 of the cycle: middle of the cycle, not period, pre-period or ovulation.
         val logs = (0 until 3).map { i ->
-            DayLog(date = date(regularStarts(5)[i]).plusDays(9), symptoms = setOf("Bloating"))
+            DayLog(completeCheckIn = true, date = date(regularStarts(5)[i]).plusDays(9), symptoms = setOf("Bloating"))
         }
         val report = PatternsFindings.build(p, logs)
         assertFalse(report.findings.any { it.id.startsWith("symptom_") })
@@ -125,9 +125,9 @@ class PatternsFindingsTest {
     fun moodCluster_foundOnPeriodDays() {
         val p = prediction(regularStarts(5), "2026-03-15")
         val logs = listOf(
-            DayLog(date = date("2026-01-02"), moods = setOf("Irritable")),
-            DayLog(date = date("2026-01-30"), moods = setOf("Irritable")),
-            DayLog(date = date("2026-02-27"), moods = setOf("Irritable"))
+            DayLog(completeCheckIn = true, date = date("2026-01-02"), moods = setOf("Irritable")),
+            DayLog(completeCheckIn = true, date = date("2026-01-30"), moods = setOf("Irritable")),
+            DayLog(completeCheckIn = true, date = date("2026-02-27"), moods = setOf("Irritable"))
         )
         val report = PatternsFindings.build(p, logs)
         val cluster = report.findings.first { it.id == "mood_Irritable" }
@@ -141,9 +141,9 @@ class PatternsFindingsTest {
     fun heavyFlow_samePeriodDayInMostCycles() {
         val p = prediction(regularStarts(5), "2026-03-15")
         val logs = listOf(
-            DayLog(date = date("2026-01-02"), flow = FlowLevel.HEAVY),
-            DayLog(date = date("2026-01-30"), flow = FlowLevel.HEAVY),
-            DayLog(date = date("2026-02-27"), flow = FlowLevel.HEAVY)
+            DayLog(completeCheckIn = true, date = date("2026-01-02"), flow = FlowLevel.HEAVY),
+            DayLog(completeCheckIn = true, date = date("2026-01-30"), flow = FlowLevel.HEAVY),
+            DayLog(completeCheckIn = true, date = date("2026-02-27"), flow = FlowLevel.HEAVY)
         )
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "heavy_timing" }
@@ -158,8 +158,8 @@ class PatternsFindingsTest {
         val starts = listOf("2026-01-01", "2026-01-27", "2026-02-22", "2026-03-26", "2026-04-27")
         val p = prediction(starts, "2026-06-01")
         val logs = listOf(
-            DayLog(date = date("2026-01-26"), flow = FlowLevel.SPOTTING),
-            DayLog(date = date("2026-02-21"), flow = FlowLevel.SPOTTING)
+            DayLog(completeCheckIn = true, date = date("2026-01-26"), flow = FlowLevel.SPOTTING),
+            DayLog(completeCheckIn = true, date = date("2026-02-21"), flow = FlowLevel.SPOTTING)
         )
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "spotting" }
@@ -177,11 +177,11 @@ class PatternsFindingsTest {
         val logs = mutableListOf<DayLog>()
         // Three period nights with 5 hours of sleep.
         listOf("2026-01-02", "2026-01-30", "2026-02-27").forEach {
-            logs += DayLog(date = date(it), sleepHours = 5.0)
+            logs += DayLog(completeCheckIn = true, date = date(it), sleepHours = 5.0)
         }
         // Five other nights with 7.5 hours of sleep.
         listOf("2026-01-11", "2026-01-13", "2026-02-08", "2026-03-08", "2026-04-05").forEach {
-            logs += DayLog(date = date(it), sleepHours = 7.5)
+            logs += DayLog(completeCheckIn = true, date = date(it), sleepHours = 7.5)
         }
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "sleep_period" }
@@ -198,10 +198,10 @@ class PatternsFindingsTest {
         val p = prediction(starts, "2026-05-01")
         val logs = mutableListOf<DayLog>()
         listOf("2026-01-02", "2026-01-30", "2026-02-27").forEach {
-            logs += DayLog(date = date(it), waterMl = 1200)
+            logs += DayLog(completeCheckIn = true, date = date(it), waterMl = 1200)
         }
         listOf("2026-01-11", "2026-01-13", "2026-02-08", "2026-03-08", "2026-04-05").forEach {
-            logs += DayLog(date = date(it), waterMl = 2200)
+            logs += DayLog(completeCheckIn = true, date = date(it), waterMl = 2200)
         }
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "water_period" }
@@ -224,10 +224,10 @@ class PatternsFindingsTest {
         val p = prediction(starts, "2026-05-01")
         val logs = mutableListOf<DayLog>()
         listOf("2026-01-09", "2026-02-06", "2026-03-06").forEach {
-            logs += DayLog(date = date(it), temperatureC = 36.30)
+            logs += DayLog(completeCheckIn = true, date = date(it), temperatureC = 36.30)
         }
         listOf("2026-01-21", "2026-02-18", "2026-03-18").forEach {
-            logs += DayLog(date = date(it), temperatureC = 36.70)
+            logs += DayLog(completeCheckIn = true, date = date(it), temperatureC = 36.70)
         }
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "temperature_ovulation" }
@@ -243,10 +243,10 @@ class PatternsFindingsTest {
         val p = prediction(starts, "2026-06-01")
         // Two 32-day cycles, two 26-day cycles. Bloating is logged twice in each long cycle only.
         val logs = listOf(
-            DayLog(date = date("2026-03-02"), symptoms = setOf("Bloating")),
-            DayLog(date = date("2026-03-03"), symptoms = setOf("Bloating")),
-            DayLog(date = date("2026-04-03"), symptoms = setOf("Bloating")),
-            DayLog(date = date("2026-04-04"), symptoms = setOf("Bloating"))
+            DayLog(completeCheckIn = true, date = date("2026-03-02"), symptoms = setOf("Bloating")),
+            DayLog(completeCheckIn = true, date = date("2026-03-03"), symptoms = setOf("Bloating")),
+            DayLog(completeCheckIn = true, date = date("2026-04-03"), symptoms = setOf("Bloating")),
+            DayLog(completeCheckIn = true, date = date("2026-04-04"), symptoms = setOf("Bloating"))
         )
         val report = PatternsFindings.build(p, logs)
         val finding = report.findings.first { it.id == "long_short_Bloating" }
@@ -265,7 +265,7 @@ class PatternsFindingsTest {
         var day = start
         while (!day.isAfter(today)) {
             if (day.dayOfWeek != java.time.DayOfWeek.FRIDAY) {
-                logs += DayLog(date = day, note = "logged")
+                logs += DayLog(completeCheckIn = true, date = day, note = "logged")
             }
             day = day.plusDays(1)
         }
@@ -289,9 +289,9 @@ class PatternsFindingsTest {
         )
         val p = prediction(starts, "2026-08-01")
         val logs = listOf(
-            DayLog(date = date("2026-01-02"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0),
-            DayLog(date = date("2026-01-30"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0),
-            DayLog(date = date("2026-02-27"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0)
+            DayLog(completeCheckIn = true, date = date("2026-01-02"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0),
+            DayLog(completeCheckIn = true, date = date("2026-01-30"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0),
+            DayLog(completeCheckIn = true, date = date("2026-02-27"), headache = 1, moods = setOf("Irritable"), sleepHours = 5.0)
         )
         val report = PatternsFindings.build(p, logs)
         assertTrue(report.findings.size >= 3)

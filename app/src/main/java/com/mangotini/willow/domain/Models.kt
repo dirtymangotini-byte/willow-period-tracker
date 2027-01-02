@@ -128,7 +128,25 @@ data class DayLog(
     val menopauseSigns: Set<String> = emptySet(),
     /** Antenatal appointment or other pregnancy note for this day. */
     val appointment: String? = null,
-    val note: String = ""
+    val note: String = "",
+    /** Flow clots, when flow is logged: none, small, medium, large or with clots. */
+    val clots: String? = null,
+    /** Optional severity and routine flag per selected symptom. Never required. */
+    val symptomDetails: Map<String, SymptomDetail> = emptyMap(),
+    /** Intimacy events and drive levels for the day. Offered in every mode. */
+    val intimacyEvents: Set<String> = emptySet(),
+    /** Types of movement logged for the day. */
+    val movementTypes: Set<String> = emptySet(),
+    /** Lifestyle factors logged for the day. */
+    val lifestyle: Set<String> = emptySet(),
+    /** Sleep quality for the day: poor, fair, good or restful. */
+    val sleepQuality: String? = null,
+    /** Contraception used or noted for the day. */
+    val contraception: Set<String> = emptySet(),
+    /** Care, supplements and medication taken for the day. */
+    val care: Set<String> = emptySet(),
+    /** True when the user marked this day as a complete check-in. Only complete days count in patterns. */
+    val completeCheckIn: Boolean = false
 ) {
     val isPeriodDay: Boolean get() = flow?.isPeriod == true
 
@@ -139,7 +157,9 @@ data class DayLog(
             appetite != null || headache != null || backPain != null || breastTenderness != null ||
             skin != null || digestion != null || libido != null || medication != null ||
             temperatureEveningC != null || menopauseSigns.isNotEmpty() || appointment != null ||
-            note.isNotBlank()
+            note.isNotBlank() || clots != null || symptomDetails.isNotEmpty() || intimacyEvents.isNotEmpty() ||
+            movementTypes.isNotEmpty() || lifestyle.isNotEmpty() || sleepQuality != null ||
+            contraception.isNotEmpty() || care.isNotEmpty()
 }
 
 /**
