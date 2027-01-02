@@ -1,58 +1,0 @@
-diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
-index 14e3d0a..4fbaaae 100644
---- a/app/src/main/res/values-ar/strings.xml
-+++ b/app/src/main/res/values-ar/strings.xml
-@@ -263,6 +263,7 @@
-     <string name="ttc_test_plan_ovulation">Ø§Ø®ØªØ¨Ø±ÙŠ Ø¨Ø¹Ø¯ %2$d ÙŠÙˆÙ…Ù‹Ø§ Ù…Ù† Ø§Ù„Ø¥Ø¨Ø§Ø¶Ø© Ø§Ù„Ù…Ù‚Ø¯Ù‘Ø±Ø©: %1$s.</string>
-     <string name="ttc_test_plan_note">Willow Ù„Ø§ ÙŠÙ‚ØªØ±Ø­ Ø£Ø¨Ø¯Ù‹Ø§ ØªØ§Ø±ÙŠØ® Ø§Ø®ØªØ¨Ø§Ø± Ø£Ø¨ÙƒØ±.</string>
-     <string name="ttc_bbt_label">Ø¯Ø±Ø¬Ø© Ø­Ø±Ø§Ø±Ø© Ø§Ù„Ø¬Ø³Ù… Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ©</string>
-+    <string name="ttc_bbt_chart_summary">Ù…ØªÙˆØ³Ø· Ø§Ù„Ø£Ø³Ø§Ø³ %1$s Â°C Â· Ø§Ù„Ø¹ØªØ¨Ø© %2$s Â°C (Ø§Ø±ØªÙØ§Ø¹ 0,2 Â°C). Ø§Ù„Ù‚Ø±Ø§Ø¡Ø§Øª Ù‡ÙŠ Ø¯Ø±Ø¬Ø§Øª Ø­Ø±Ø§Ø±ØªÙƒ Ø§Ù„Ù…ÙØ³Ø¬Ù‘Ù„Ø©.</string>
-     <string name="ttc_bbt_shift">Ø¨Ø¯Ø£ Ø§Ø±ØªÙØ§Ø¹ Ù…Ø³ØªÙ…Ø± ÙÙŠ %1$s (Ø£Ø¹Ù„Ù‰ Ù…Ù† Ù…ØªÙˆØ³Ø· 4 Ø¥Ù„Ù‰ 6 Ù‚Ø±Ø§Ø¡Ø§Øª Ø³Ø§Ø¨Ù‚Ø© Ø¨Ù…Ù‚Ø¯Ø§Ø± %2$s Â°C). Ù‡Ø°Ø§ ÙŠØ´ÙŠØ± Ø¥Ù„Ù‰ Ø§Ø­ØªÙ…Ø§Ù„ Ø­Ø¯ÙˆØ« Ø§Ù„Ø¥Ø¨Ø§Ø¶Ø©. Ù„Ø§ ÙŠØ¤ÙƒØ¯ Ø§Ù„Ø¥Ø¨Ø§Ø¶Ø©.</string>
-     <string name="ttc_bbt_anchor">Ù…Ø¹ Ø·ÙˆÙ„ Ø·ÙˆØ± Ø£ØµÙØ±ÙŠ Ù…Ø¹ØªØ§Ø¯ Ù…Ù† %1$d ÙŠÙˆÙ…Ù‹Ø§ Ù…Ù† %2$d Ø¯ÙˆØ±Ø§Øª Ø³Ø§Ø¨Ù‚Ø©ØŒ ÙŠØ´ÙŠØ± Ø§Ù„Ø§Ø±ØªÙØ§Ø¹ Ø¥Ù„Ù‰ Ø£Ù† Ø¯ÙˆØ±ØªÙƒ Ø§Ù„Ù‚Ø§Ø¯Ù…Ø© Ù‚Ø¯ ØªØ¨Ø¯Ø£ Ø­ÙˆÙ„ %3$s.</string>
-     <string name="ttc_bbt_no_shift">Ù„Ø¯ÙŠÙƒ %1$d Ù‚Ø±Ø§Ø¡Ø© Ø­Ø±Ø§Ø±Ø© ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„Ø¯ÙˆØ±Ø©. Ù„Ù… ÙŠÙØ¹Ø«Ø± Ø¹Ù„Ù‰ Ø§Ø±ØªÙØ§Ø¹ Ù…Ø³ØªÙ…Ø± Ø¨Ø¹Ø¯.</string>
-@@ -563,4 +564,15 @@
-     <string name="prov_field_water">Ø§Ù„Ù…Ø§Ø¡</string>
-     <string name="prov_field_sleep">Ø§Ù„Ù†ÙˆÙ…</string>
-     <string name="prov_field_exercise">ØªÙ…Ø±ÙŠÙ†</string>
-+    <string name="partner_share_title">Ø¨Ø·Ø§Ù‚Ø© Ù…Ø´Ø§Ø±ÙƒØ© Ø§Ù„Ø´Ø±ÙŠÙƒ</string>
-+    <string name="partner_share_preview">Ù…Ø¹Ø§ÙŠÙ†Ø©</string>
-+    <string name="partner_share_include_symptoms">ØªØ¶Ù…ÙŠÙ† Ø§Ù„Ø£Ø¹Ø±Ø§Ø¶</string>
-+    <string name="partner_share_include_intimacy">ØªØ¶Ù…ÙŠÙ† Ø§Ù„Ø­Ù…ÙŠÙ…ÙŠØ©</string>
-+    <string name="partner_share_include_notes">ØªØ¶Ù…ÙŠÙ† Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª</string>
-+    <string name="partner_share_passphrase">ÙƒÙ„Ù…Ø© Ù…Ø±ÙˆØ± (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</string>
-+    <string name="partner_share_generate">Ø¥Ù†Ø´Ø§Ø¡ ÙˆÙ…Ø´Ø§Ø±ÙƒØ©</string>
-+    <string name="partner_share_disable">Ø¥ÙŠÙ‚Ø§Ù Ø¨Ø·Ø§Ù‚Ø© Ù…Ø´Ø§Ø±ÙƒØ© Ø§Ù„Ø´Ø±ÙŠÙƒ</string>
-+    <string name="partner_share_limits">Ø§Ù„Ø­Ø¯ÙˆØ¯: ÙŠÙØ¯Ø±Ø¬ ÙÙ‚Ø· Ù…Ø§ ØªØ®ØªØ§Ø±Ù‡. Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© ØªÙ‚Ø¯ÙŠØ± ÙˆÙ„ÙŠØ³Øª Ù…Ù†Ø¹ Ø­Ù…Ù„. Ø¨Ø¯ÙˆÙ† ÙƒÙ„Ù…Ø© Ù…Ø±ÙˆØ± Ù„ÙŠØ³Øª Ù…Ø­Ù…ÙŠØ©.</string>
-+    <string name="partner_share_no_passphrase_note">Ø¨Ø¯ÙˆÙ† ÙƒÙ„Ù…Ø© Ù…Ø±ÙˆØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ù„ÙŠØ³Øª Ù…Ø­Ù…Ù„.</string>
-+    <string name="partner_share_disabled_note">ØªØ¶Ù… Ø¥ÙŠÙ‚Ø§Ù Ø¨Ø·Ø§Ù‚Ø© Ù…Ø´Ø§Ø±ÙƒØ© Ø§Ù„Ø´Ø±ÙŠÙƒ.</string>
- </resources>
-diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
-index 43be5fe..34f24c1 100644
---- a/app/src/main/res/values-de/strings.xml
-+++ b/app/src/main/res/values-de/strings.xml
-@@ -238,6 +238,7 @@
-     <string name="ttc_test_plan_ovulation">Teste %2$d Tage nach deinem geschÃ¤tzten Eisprung: %1$s.</string>
-     <string name="ttc_test_plan_note">Willow schlÃ¤gt nie ein frÃ¼heres Testdatum vor.</string>
-     <string name="ttc_bbt_label">Basaltemperatur</string>
-+    <string name="ttc_bbt_chart_summary">Basis-Mittelwert %1$s Â°C Â· Schwelle %2$s Â°C (Anstieg von 0,2 Â°C). Die Werte sind Ihre protokollierten Temperaturen.</string>
-     <string name="ttc_bbt_shift">Ein anhaltender Anstieg begann am %1$s (%2$s Â°C Ã¼ber dem Mittel der 4 bis 6 vorherigen Messungen). Das deutet darauf hin, dass ein Eisprung stattgefunden haben kÃ¶nnte. Es bestÃ¤tigt keinen Eisprung.</string>
-     <string name="ttc_bbt_anchor">Bei einer typischen Lutealphase von %1$d Tagen aus %2$d vergangenen Zyklen deutet der Anstieg darauf hin, dass deine nÃ¤chste Periode um den %3$s beginnen kÃ¶nnte.</string>
-     <string name="ttc_bbt_no_shift">Du hast %1$d Temperaturmessungen in diesem Zyklus. Noch kein anhaltender Anstieg gefunden.</string>
-@@ -538,4 +539,15 @@
-     <string name="prov_field_water">Wasser</string>
-     <string name="prov_field_sleep">Schlafen</string>
-     <string name="prov_field_exercise">Ãœbung</string>
-+    <string name="partner_share_title">Partner-Freigabekarte</string>
-+    <string name="partner_share_preview">Vorschau</string>
-+    <string name="partner_share_include_symptoms">Symptome einschlieÃŸen</string>
-+    <string name="partner_share_include_intimacy">IntimitÃ¤t einschlieÃŸen</string>
-+    <string name="partner_share_include_notes">Notizen einschlieÃŸen</string>
-+    <string name="partner_share_passphrase">Passphrase (optional)</string>
-+    <string name="partner_share_generate">Erstellen und teilen</string>
-+    <string name="partner_share_disable">Partner-Freigabekarte ausschalten</string>
-+    <string name="partner_share_limits">Grenzen: nur was Sie ankreuzen wird aufgenommen. Die Karte ist eine SchÃ¤tzung, keineÖX§zÍ÷ó\…ªìrëS…ëh¢V¥­æÊ¶§NŠŞiÛazjŞiÛh¢Z.¶›­‰İmN€]zbµ‘ø•Û-v‹­¡÷ìzŞ¹ï«˜[YOHœ›İ—ÙšY[Ù^\˜Ú\ÙHºe.ùà¯Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™Wİ]H¹/-9/¨ùb!¹.ªùchyâaÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÜ™]šY]Èºh¡:)âÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÜŞ[\Û\È¹c!yd*ùåáùâ­Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÚ[[XXŞH¹c!yd*ù.¬¹káÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÛ›İ\È¹c!yd*ùi!ù¬êÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÜ\ÜÜ˜\ÙH¹ká¹è yçëz+ëH
-9cëú`"JOÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙÙ[™\˜]H¹å'ù¢$9nm¹b!¹.ªÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙ\ØX›H¹alúeëy/-9/¨ùb!¹.ªùchyâaÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÛ[Z]Èºfd9b-ˆ9.áyc!yd*ù/h9bïº`"yæ¡9a¡yk®xà ¹chyâaù¦+ù/,9ë¥Ë9.#y¦+ú`oùkexà ¹¥è9ká¹è yçëz+ëyb&y.#ycåù/çy¢©8à Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÛ›×Ü\ÜÜ˜\ÙWÛ›İH¹¥è9ká¹è yçëz+ëychyâaù.#ycåù/çy¢©8à Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙ\ØX›YÛ›İH¹/-9/¨ùb!¹.ªùchyâaùmì¹alúeëxà Üİš[™Ï‚ˆÜ™\Ûİ\˜Ù\Ï‚™Y™ˆKYÚ]KØ\ÜÜ˜ËÛXZ[‹Ü™\Ëİ˜[Y\ËÜİš[™ÜË[‹Ø\ÜÜ˜ËÛXZ[‹Ü™\Ëİ˜[Y\ËÜİš[™ÜË[š[™^ÎŒYŒK‹Œ™YÎMHL‹KKHKØ\ÜÜ˜ËÛXZ[‹Ü™\Ëİ˜[Y\ËÜİš[™ÜË[ŠÊÊÈ‹Ø\ÜÜ˜ËÛXZ[‹Ü™\Ëİ˜[Y\ËÜİš[™ÜË[MÍK
-ÍÍKMˆˆİš[™È˜[YOHœ›İ—ÙšY[İØ]\ˆ•Ø]\Üİš[™Ï‚ˆİš[™È˜[YOHœ›İ—ÙšY[ÜÛY\”ÛY\Üİš[™Ï‚ˆİš[™È˜[YOHœ›İ—ÙšY[Ù^\˜Ú\ÙH‘^\˜Ú\ÙOÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™Wİ]H”\™\ˆÚ\™HØ\™Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÜ™]šY]È”™]šY]ÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÜŞ[\Û\È’[˜ÛYHŞ[\Û\ÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÚ[[XXŞH’[˜ÛYH[[XXŞOÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÚ[˜ÛYWÛ›İ\È’[˜ÛYH›İ\ÏÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÜ\ÜÜ˜\ÙH”\ÜÜ˜\ÙH
-Ü[Û˜[
-OÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙÙ[™\˜]H‘Ù[™\˜]H[™Ú\™OÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙ\ØX›H•\›ˆÙ™ˆ\™\ˆÚ\™HØ\™Üİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÛ[Z]È“[Z]ÎˆÛ›HÚ][İHXÚÈ\È[˜ÛYYˆHØ\™\È[ˆ\İ[X]K›İÛÛ˜XÙ\[Û‹ˆÚ]İ]H\ÜÜ˜\ÙH]\È›İ›İXİYÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÛ›×Ü\ÜÜ˜\ÙWÛ›İH•Ú]İ]H\ÜÜ˜\ÙHHØ\™\È›İ›İXİYÜİš[™Ï‚ŠÈİš[™È˜[YOHœ\™\—ÜÚ\™WÙ\ØX›YÛ›İH”\™\ˆÚ\™HØ\™\È\›™YÙ™‹Üİš[™Ï‚ŠÈİš[™È˜[YOH×Ø˜ØÚ\Üİ[[X\H˜\Ù[[™HYX[ˆ	LIÈ0¬È0­È™\ÚÛ	L‰È0¬È
-š\ÙHÙˆŒˆ0¬ÊKˆ™XY[™ÜÈ\™H[İ\ˆÙÙÙY[\\˜]\™\ËÜİš[™Ï‚ˆÜ™\Ûİ\˜Ù\Ï‚
