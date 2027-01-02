@@ -486,6 +486,15 @@ class AppFlowTest {
                 scrollToText("Add a method")
                 tapText("Add a method")
                 waitForText("Renewal or replacement date")
+                rule.waitForIdle()
+                // The dialog is scrollable and tall: swipe it until the quick due chip is on screen.
+                repeat(5) {
+                    if (rule.onAllNodesWithText("In 6 months", ignoreCase = true).fetchSemanticsNodes().isNotEmpty()) return@repeat
+                    runCatching {
+                        rule.onAllNodes(hasScrollToNodeAction()).onLast().performTouchInput { swipeUp() }
+                    }
+                    rule.waitForIdle()
+                }
                 tapText("In 6 months")
                 rule.onNodeWithTag("beyond_contra_save").performScrollTo().performClick()
                 rule.waitForIdle()
