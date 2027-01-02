@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">आधार औसत %1$s °C · दहलीज़ %2$s °C (0,2 °C की वृद्धि)। रीडिंग आपके दर्ज तापमान हैं।</string>
+    <string name="partner_share_title">साझेदार साझा कार्ड</string>
+    <string name="partner_share_preview">पूर्वावलोकन</string>
+    <string name="partner_share_include_symptoms">लक्षण शामिल करें</string>
+    <string name="partner_share_include_intimacy">संभोग शामिल करें</string>
+    <string name="partner_share_include_notes">नोट्स शामिल करें</string>
+    <string name="partner_share_passphrase">पासफ़्रेज़ (वैकल्पिक)</string>
+    <string name="partner_share_generate">बनाएं और साझा करें</string>
+    <string name="partner_share_disable">साझेदार साझा कार्ड बंद करें</string>
+    <string name="partner_share_limits">सीमाएँ: केवल जो आप चिह्नित करते हैं वह शामिल होता है। कार्ड एक अनुमान है, गर्भनिरोधक नहीं। बिना पासफ़्रेज़ के सुरक्षित नहीं है।</string>
+    <string name="partner_share_no_passphrase_note">बिना पासफ़्रेज़ के कार्ड सुरक्षित नहीं है।</string>
+    <string name="partner_share_disabled_note">साझेदार साझा कार्ड बंद है।</string>
+</resources>

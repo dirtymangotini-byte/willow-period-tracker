@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Media di base %1$s °C · soglia %2$s °C (aumento di 0,2 °C). Le letture sono le tue temperature registrate.</string>
+    <string name="partner_share_title">Scheda di condivisione partner</string>
+    <string name="partner_share_preview">Anteprima</string>
+    <string name="partner_share_include_symptoms">Includi sintomi</string>
+    <string name="partner_share_include_intimacy">Includi intimità</string>
+    <string name="partner_share_include_notes">Includi note</string>
+    <string name="partner_share_passphrase">Passphrase (opzionale)</string>
+    <string name="partner_share_generate">Genera e condividi</string>
+    <string name="partner_share_disable">Disattiva scheda di condivisione partner</string>
+    <string name="partner_share_limits">Limiti: solo ciò che selezioni viene incluso. La scheda è una stima, non un contraccettivo. Senza passphrase non è protetta.</string>
+    <string name="partner_share_no_passphrase_note">Senza passphrase la scheda non è protetta.</string>
+    <string name="partner_share_disabled_note">La scheda di condivisione partner è disattivata.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ttc_bbt_chart_summary">Rata-rata dasar %1$s °C · ambang %2$s °C (kenaikan 0,2 °C). Pembacaan adalah suhu yang Anda catat.</string>
+    <string name="partner_share_title">Kartu berbagi pasangan</string>
+    <string name="partner_share_preview">Pratinjau</string>
+    <string name="partner_share_include_symptoms">Sertakan gejala</string>
+    <string name="partner_share_include_intimacy">Sertakan keintiman</string>
+    <string name="partner_share_include_notes">Sertakan catatan</string>
+    <string name="partner_share_passphrase">Frasa sandi (opsional)</string>
+    <string name="partner_share_generate">Buat dan bagikan</string>
+    <string name="partner_share_disable">Matikan kartu berbagi pasangan</string>
+    <string name="partner_share_limits">Batasan: hanya yang Anda centang yang disertakan. Kartu adalah perkiraan, bukan kontrasepsi. Tanpa frasa sandi tidak terlindungi.</string>
+    <string name="partner_share_no_passphrase_note">Tanpa frasa sandi kartu tidak terlindungi.</string>
+    <string name="partner_share_disabled_note">Kartu berbagi pasangan dimatikan.</string>
+</resources>
