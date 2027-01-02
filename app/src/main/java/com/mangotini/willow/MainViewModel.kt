@@ -1518,6 +1518,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Shares local logs with Health Connect and brings in records that are already there. */
+    fun syncHealthConnect() {
+        viewModelScope.launch {
+            healthFlow.update { it.copy(busy = true, message = null) }
+            val granted = health.grantedPermissions()
+            if (!granted.containsAll(HealthConnectManager.permissions)) {
+                refreshHealthConnect(enabled = true)
+                healthFlow.update {
+                    it.copy(
+                        busy = false,
+                        message = AppStrings.get(R.string.vm_hc_needs_permission)
+                    )
+                }
+                return@launch
+            }
+            val message = runHealthConnectSync()
+            healthFlow.update { it.copy(busy = false, connected = true, message = message) }
+        }
+    }
+
     /** Turns Health Connect sync off and removes Willow's access. Local data stays in Willow. */
     fun disableHealthConnect() {
         viewModelScope.launch {
