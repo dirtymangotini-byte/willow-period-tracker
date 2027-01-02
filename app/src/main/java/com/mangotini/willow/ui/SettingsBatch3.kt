@@ -41,13 +41,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.mangotini.willow.MainViewModel
 import com.mangotini.willow.R
 import com.mangotini.willow.WillowUiState
 import com.mangotini.willow.domain.DateMath
 import com.mangotini.willow.domain.HelpContent
 import com.mangotini.willow.domain.Pronouns
+import com.mangotini.willow.domain.ReminderHistory
+import com.mangotini.willow.domain.ReminderKind
 import com.mangotini.willow.domain.ReminderPlan
 import com.mangotini.willow.domain.TrackingFor
 import com.mangotini.willow.ui.components.WillowRow
@@ -202,6 +203,29 @@ fun LazyListScope.settingsBatch3Items(
                 color = WillowColors.Muted,
                 modifier = Modifier.padding(top = 8.dp)
             )
+            SettingDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_reduced_motion_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = WillowColors.Ink
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_reduced_motion_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WillowColors.Muted
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                WillowSwitch(
+                    checked = state.privacy.reducedMotion,
+                    onCheckedChange = { viewModel.setReducedMotion(it) }
+                )
+            }
         }
     }
 
@@ -524,6 +548,25 @@ private fun FlexibleRemindersCard(state: WillowUiState, viewModel: MainViewModel
             days = settings.backupDays,
             onDaysChange = { days -> viewModel.updateReminderSettings { it.copy(backupDays = days) } }
         )
+
+        SettingDivider()
+
+        // ------------------------------------------------ Reminder outcomes
+        Text(
+            text = stringResource(R.string.reminder_history_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = WillowColors.Ink,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+        com.mangotini.willow.domain.ReminderKind.entries.forEach { kind ->
+            val (done, missed) = com.mangotini.willow.domain.ReminderHistory.counts(state.reminderHistory, kind)
+            Text(
+                text = "${kind.label}: $done done, $missed missed",
+                style = MaterialTheme.typography.bodySmall,
+                color = WillowColors.Muted,
+                modifier = Modifier.padding(top = 2.dp)
+            )
+        }
 
         SettingDivider()
 
