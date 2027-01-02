@@ -1,0 +1,80 @@
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:11.2357349Z 	java.lang.AssertionError: Text not found: 'November 2026'. Screen:
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:11.2386963Z 	| Text = '[Calendar]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:14.6147118Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:14.6183488Z com.mangotini.willow.DatabaseEncryptionTest > plain154DatabaseIsEncryptedInPlaceAndKeepsRows[emulator-5554 - 16] ^[[31mFAILED ^[[0m
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:14.6207780Z 	java.lang.AssertionError: Migrated database must report schema version 5 expected:<5> but was:<6>
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:14.6297544Z 	at org.junit.Assert.fail(Assert.java:89)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:15.7117302Z Tests on emulator-5554 - 16 failed: There was 2 failure(s).
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:15.7170450Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:15.7174991Z emulator-5554 - 16 Tests 3/3 completed. (0 skipped) (2 failed)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:15.7179672Z Finished 3 tests on emulator-5554 - 16
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.8127379Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.8128368Z > Task :app:connectedDebugAndroidTest FAILED
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.8130789Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798866456980.json
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9113691Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9116961Z FAILURE: Build failed with an exception.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9126343Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9127075Z * What went wrong:
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9128013Z Execution failed for task ':app:connectedDebugAndroidTest'.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9138049Z > There were failing tests. See the report at: file:///home/runner/work/willow-period-tracker/willow-period-tracker/app/build/reports/androidTests/connected/debug/index.html
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9139259Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9139428Z * Try:
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9139926Z > Run with --stacktrace option to get the stack trace.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9140643Z > Run with --info or --debug option to get more log output.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9147407Z > Run with --scan to get full insights.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9148342Z > Get more help at https://help.gradle.org.
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9149553Z 
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9150212Z BUILD FAILED in 3m 50s
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:16.9151788Z 69 actionable tasks: 43 executed, 26 from cache
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3517206Z === failure excerpt ===
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3537575Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3538648Z com.mangotini.willow.AppFlowTest > fullJourney[emulator-5554 - 16] ^[[31mFAILED ^[[0m
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3539301Z 	java.lang.AssertionError: Text not found: 'November 2026'. Screen:
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3540240Z com.mangotini.willow.DatabaseEncryptionTest > plain154DatabaseIsEncryptedInPlaceAndKeepsRows[emulator-5554 - 16] ^[[31mFAILED ^[[0m
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3541195Z 	java.lang.AssertionError: Migrated database must report schema version 5 expected:<5> but was:<6>
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3541774Z > Task :app:connectedDebugAndroidTest FAILED
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3542124Z BUILD FAILED in 3m 50s
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3563053Z     <failure>java.lang.AssertionError: Text not found: 'November 2026'. Screen:
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3563710Z | Text = '[Calendar]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3564314Z | Text = '[Tap any past or present day to open its log.]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3565521Z | Text = '[Today]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3566009Z | ContentDescription = '[Coming up]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3566789Z | Text = '[Month]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3567226Z | Text = '[Year]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3567693Z | Text = '[Mark pregnant dates]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3568249Z | Text = '[Hide legend]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3568731Z | Text = '[Recorded]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3569081Z | Text = '[Estimated]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3569354Z | Text = '[Period]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3569621Z | Text = '[Light flow]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3569879Z | Text = '[Heavy flow]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3570128Z | Text = '[Predicted]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3570395Z | Text = '[Fertile (estimate)]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3570684Z | Text = '[Estimate range]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3570952Z | Text = '[Ovulation]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3571200Z | Text = '[Today]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3571440Z | Text = '[Pregnant]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3571700Z | Text = '[Symptoms]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3572278Z | Text = '[Mood]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3572954Z |  |  | Text = '[January 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3573700Z |  |  | Text = '[February 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3574375Z |  |  | Text = '[March 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3575028Z |  |  | Text = '[April 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3575683Z |  |  | Text = '[May 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3576359Z |  |  | Text = '[June 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3577163Z |  |  | Text = '[July 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3577676Z |  |  | Text = '[August 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3578086Z |  |  | Text = '[September 2026, No period or fertile days]'
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3578445Z --
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3578970Z     <failure>java.lang.AssertionError: Migrated database must report schema version 5 expected:&lt;5&gt; but was:&lt;6&gt;
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3579596Z at org.junit.Assert.fail(Assert.java:89)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3580002Z at org.junit.Assert.failNotEquals(Assert.java:835)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3580412Z at org.junit.Assert.assertEquals(Assert.java:120)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3581308Z at com.mangotini.willow.DatabaseEncryptionTest$plain154DatabaseIsEncryptedInPlaceAndKeepsRows$1.invokeSuspend(DatabaseEncryptionTest.kt:173)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3582246Z at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3582883Z at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3583873Z at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3584999Z at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3586033Z at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3587159Z at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+Emulator UI journey	Run emulator UI tests	2027-01-02T05:11:17.3587978Z at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
