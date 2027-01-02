@@ -554,11 +554,6 @@ private fun ContraceptionDialog(
                     color = WillowColors.Ink,
                     modifier = Modifier.padding(top = 10.dp)
                 )
-                Text(
-                    text = DateMath.formatFull(due),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = WillowColors.Plum
-                )
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -581,6 +576,11 @@ private fun ContraceptionDialog(
                         }
                     )
                 }
+                Text(
+                    text = DateMath.formatFull(due),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WillowColors.Plum
+                )
                 PickerCalendar(
                     month = YearMonth.parse(dueMonth),
                     onMonthChange = { dueMonth = it.toString() },
