@@ -224,7 +224,7 @@ index 3989626..e44d8cc 100644
              ErrorLog.record(appContext, "Update installer blocked: SecurityException")
              UpdateResult.Error(AppStrings.get(R.string.update_no_installer))
          } catch (t: Throwable) {
--            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
+-            ErrorLog.record(appContext, "Update check error: ${t.javaClass.simpleName}")
 +            ErrorLog.record(appContext, "Update installer failed: ${t.javaClass.simpleName}")
              UpdateResult.Error(AppStrings.get(R.string.update_installer_failed))
          }
@@ -429,15 +429,6 @@ diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru
 index 21d403c..1743c16 100644
 --- a/app/src/main/res/values-ru/strings.xml
 +++ b/app/src/main/res/values-ru/strings.xml
-@@ -53,6 +53,8 @@
-     <string name="settings_simple_title">Простой режим</string>
-     <string name="settings_simple_explainer">Крупнее текст, меньше карточек, а дополнительные экраны — за одной кнопкой.</string>
-     <string name="settings_simple_note">Размер текста следует настройке шрифта вашего телефона в обоих режимах, вплоть до самого крупного.</string>
-+    <string name="settings_reduced_motion_title">Reduced motion</string>
-+    <string name="settings_reduced_motion_desc">Less movement</string>
-     <string name="settings_help_label">Помощь и диагностика</string>
-     <string name="settings_help_title">Помощь и диагностика</string>
-     <string name="settings_help_note">В разделе «Помощь» есть ответы на частые вопросы без интернета. «Диагностика» показывает данные приложения и короткий журнал ошибок, который хранится только на этом телефоне.</string>
 @@ -495,6 +497,7 @@
      <string name="rem_kind_weekly">Еженедельный заезд</string>
      <string name="rem_kind_appointment">Назначение</string>
